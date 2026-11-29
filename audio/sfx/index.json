@@ -13,5 +13,19 @@
  "singa": "10bffa69",
  "ayam": "989d56d0",
  "gajah": "f6420142",
- "monyet": "b016d4fa"
+ "monyet": "b016d4fa",
+ "ambulans": "48cf5fde",
+ "angin": "415a44dc",
+ "basikal": "fa4e9d9a",
+ "bomba": "18bf8ab4",
+ "guruh": "24d3e554",
+ "helikopter": "d89572cd",
+ "hujan": "56427df6",
+ "kapal": "1151dce0",
+ "kapalterbang": "f82331d3",
+ "kereta": "66bb08f4",
+ "keretaapi": "a8eabc23",
+ "motosikal": "a2d39b65",
+ "ombak": "b3a15f98",
+ "polis": "b1cdfb25"
 }
