@@ -4,12 +4,6 @@
 Cari epal!
 
 
-Negeri Gula-gula, level dua puluh lima.
-
-
-Negeri Gula-gula, level dua puluh enam.
-
-
 Negeri Gula-gula, level dua puluh tujuh.
 
 
@@ -26,9 +20,6 @@ Tapak Binaan Cilik, level dua puluh tujuh.
 
 
 Tapak Binaan Cilik, level dua puluh lapan.
-
-
-Tapak Binaan Cilik, level dua puluh sembilan.
 
 
 [gently] Itu Aiskrim.
@@ -49,10 +40,7 @@ Dhod.
 [softly] Kho.
 
 
-[warmly] Gaul.
-
-
-Jom surih huruf ei guna jari.
+[warmly] Jom surih huruf ei guna jari.
 
 
 Ngiau, ngiau!
@@ -73,148 +61,127 @@ Aiskrim.
 i untuk Epal.
 
 
-Kemudian tekan Bayar!
-
-
-Lala mahu beli kuih satu ringgit.
-
-
-Bayar dengan tepat!
-
-
-Mimi mahu beli susu satu ringgit.
-
-
-Mimi mahu beli telur satu ringgit.
-
-
-Coco mahu beli jagung dua ringgit.
-
-
-Bobo mahu beli mangga dua ringgit.
-
-
-Lala mahu beli mi tiga ringgit.
-
-
-Bobo mahu beli o-ren tiga ringgit.
-
-
-Mimi mahu beli madu dua ringgit.
-
-
-Coco mahu beli telur empat ringgit.
-
-
-Lala mahu beli kuih lima ringgit.
-
-
-Dino mahu beli teh lima ringgit.
-
-
-Dino mahu beli lobak merah empat ringgit.
-
-
-Coco mahu beli nanas empat ringgit.
-
-
-Bobo mahu beli mangga lima ringgit.
-
-
-Dino mahu beli o-ren lima ringgit.
-
-
-Mimi mahu beli madu lima ringgit.
-
-
-Bobo mahu beli madu empat ringgit.
-
-
-Coco mahu beli telur tujuh ringgit.
-
-
-Dino mahu beli o-ren enam ringgit.
-
-
-Mimi mahu beli o-ren lapan ringgit.
-
-
-Dino mahu beli pisang tiga ringgit.
-
-
-Lala mahu beli teh sembilan ringgit.
-
-
-Mimi mahu beli lobak merah tiga ringgit.
-
-
-Dino mahu beli tembikai tiga ringgit.
-
-
-Lala mahu beli beras empat ringgit.
-
-
-Bobo mahu beli lobak merah lima ringgit.
-
-
-Mimi mahu beli roti lapan ringgit.
-
-
-Lala mahu beli kurma lapan ringgit.
-
-
-Coco mahu beli tembikai dua ringgit.
-
-
 Coco mahu beli kelapa sembilan ringgit.
 
 
-Mimi mahu beli madu lapan ringgit.
+Buat warna o-ren!
 
 
-Lala mahu beli lobak merah sepuluh ringgit.
+Cuba teka!
 
 
-Dino mahu beli jagung enam ringgit.
+Skru.
 
 
-Mimi mahu beli kuih sembilan ringgit.
+Pemadam.
 
 
-Coco mahu beli tembikai enam ringgit.
+Ada dua tingkat.
 
 
-Mimi mahu beli kek sepuluh ringgit.
+Ada tiga tingkat.
 
 
-Lala mahu beli garam sepuluh ringgit.
+[cheerfully] Wisel.
 
 
-Dino mahu beli tembikai sepuluh ringgit.
+Feri.
 
 
-Coco mahu beli kelapa sepuluh ringgit.
+Zho.
 
 
-Coco mahu beli susu dua belas ringgit.
+Dua ringgit.
 
 
-Mimi mahu beli anggur dua belas ringgit.
+Tiga ringgit.
 
 
-Bobo mahu beli susu enam ringgit.
+Dua belas ringgit.
 
 
-Bobo mahu beli lobak merah tujuh ringgit.
+Tiga belas ringgit.
 
 
-Dino mahu beli o-ren tiga belas ringgit.
+Enam belas ringgit.
 
 
-Coco mahu beli kurma tujuh ringgit.
+Epal timbul!
 
 
-Bobo mahu beli tembikai sebelas ringgit.
+Tertib!
 
 
-Coco mahu beli mangga sepuluh ringgit.
+Pagar Kayu kamu sama seperti pelan.
+
+
+Bunga Merah kamu sama seperti pelan.
+
+
+Menara Batu kamu sama seperti pelan.
+
+
+Meja kamu sama seperti pelan.
+
+
+Kerusi kamu sama seperti pelan.
+
+
+Pokok kamu sama seperti pelan.
+
+
+Kereta kamu sama seperti pelan.
+
+
+Roket kamu sama seperti pelan.
+
+
+Rumah Kecil kamu sama seperti pelan.
+
+
+Piramid kamu sama seperti pelan.
+
+
+Lampu Isyarat kamu sama seperti pelan.
+
+
+Itu warna putih.
+
+
+[softly] Membasuh muka (dengan niat).
+
+
+Qof.
+
+
+Wau.
+
+
+Tho.
+
+
+[cheerfully] Sijil pencapaian ei, bi, si Ceria untuk Beybi.
+
+
+Sijil pencapaian Dunia Nombor untuk Beybi.
+
+
+Sijil pencapaian Warna dan Bentuk untuk Beybi.
+
+
+Sijil pencapaian Teka Bunyi untuk Beybi.
+
+
+Sijil pencapaian Pazel Pintar untuk Beybi.
+
+
+Sijil pencapaian Ingatan Hebat untuk Beybi.
+
+
+Sijil pencapaian Seni dan Mewarna untuk Beybi.
+
+
+Sijil pencapaian Cari Bayang untuk Beybi.
+
+
+Sijil pencapaian Maze Pengembaraan untuk Beybi.
