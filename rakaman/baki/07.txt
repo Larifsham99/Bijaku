@@ -1,193 +1,157 @@
-[cheerfully] Bulu burung dan epal timbul!
+[cheerfully] Sijil pencapaian Warna dan Bentuk untuk Abang.
 
 
-Span dan bulu burung timbul!
+Sijil pencapaian Teka Bunyi untuk Abang.
 
 
-Kelapa timbul!
+Sijil pencapaian Pazel Pintar untuk Abang.
 
 
-Epal timbul!
+Sijil pencapaian Ingatan Hebat untuk Abang.
 
 
-Epal tidak melekat pada magnet.
+Sijil pencapaian Seni dan Mewarna untuk Abang.
 
 
-Peniti diperbuat daripada besi, jadi ia melekat pada magnet!
+Sijil pencapaian Cari Bayang untuk Abang.
 
 
-Kertas tidak melekat pada magnet.
+Sijil pencapaian Maze Pengembaraan untuk Abang.
 
 
-Gunting diperbuat daripada besi, jadi ia melekat pada magnet!
+Sijil pencapaian Kehidupan Harian untuk Abang.
 
 
-Itik getah tidak melekat pada magnet.
+Sijil pencapaian Bijak Mengelaskan untuk Abang.
 
 
-Gelas tidak melekat pada magnet.
+Sijil pencapaian Si Cilik Soleh untuk Abang.
 
 
-Paku diperbuat daripada besi, jadi ia melekat pada magnet!
+Sijil pencapaian Dunia Haiwan untuk Abang.
 
 
-Klip kertas diperbuat daripada besi, jadi ia melekat pada magnet!
+Sijil pencapaian Asah Minda untuk Abang.
 
 
-Kayu tidak melekat pada magnet.
+Sijil pencapaian Misi Pengembaraan untuk Abang.
 
 
-Bola plastik tidak melekat pada magnet.
+Sijil pencapaian ei, bi, si Ceria untuk Adik.
 
 
-Skru diperbuat daripada besi, jadi ia melekat pada magnet!
+Sijil pencapaian Dunia Nombor untuk Adik.
 
 
-Pemadam tidak melekat pada magnet.
+Sijil pencapaian Warna dan Bentuk untuk Adik.
 
 
-Sepana melekat pada magnet!
+Sijil pencapaian Teka Bunyi untuk Adik.
 
 
-Paku melekat pada magnet!
+Sijil pencapaian Pazel Pintar untuk Adik.
 
 
-Peniti dan klip kertas melekat pada magnet!
+Sijil pencapaian Ingatan Hebat untuk Adik.
 
 
-Sepana dan skru melekat pada magnet!
+Sijil pencapaian Seni dan Mewarna untuk Adik.
 
 
-Klip kertas melekat pada magnet!
+Sijil pencapaian Cari Bayang untuk Adik.
 
 
-Tertib!
+Sijil pencapaian Maze Pengembaraan untuk Adik.
 
 
-Semua langkah tersusun dengan betul.
+Sijil pencapaian Kehidupan Harian untuk Adik.
 
 
-Selepas itu, basuh tapak tangan.
+Sijil pencapaian Bijak Mengelaskan untuk Adik.
 
 
-Selepas itu, berkumur.
+Sijil pencapaian Si Cilik Soleh untuk Adik.
 
 
-Selepas itu, basuh tangan kiri hingga siku.
+Sijil pencapaian Dunia Haiwan untuk Adik.
 
 
-Selepas itu, sapu sebahagian kepala.
+Sijil pencapaian Asah Minda untuk Adik.
 
 
-Selepas itu, sapu telinga.
+Sijil pencapaian Misi Pengembaraan untuk Adik.
 
 
-Selepas itu, basuh tangan kanan hingga siku.
+Sijil pencapaian ei, bi, si Ceria untuk Kakak.
 
 
-Selepas itu, baca doa selepas wuduk.
+Sijil pencapaian Dunia Nombor untuk Kakak.
 
 
-Selepas itu, basuh kaki kanan hingga buku lali.
+Sijil pencapaian Warna dan Bentuk untuk Kakak.
 
 
-Basuh kaki kiri hingga buku lali ialah rukun wuduk.
+Sijil pencapaian Teka Bunyi untuk Kakak.
 
 
-Basuh tangan kanan hingga siku ialah rukun wuduk.
+Sijil pencapaian Pazel Pintar untuk Kakak.
 
 
-Basuh kaki kanan hingga buku lali ialah rukun wuduk.
+Sijil pencapaian Ingatan Hebat untuk Kakak.
 
 
-Sapu sebahagian kepala ialah rukun wuduk.
+Sijil pencapaian Seni dan Mewarna untuk Kakak.
 
 
-Basuh tangan kiri hingga siku ialah rukun wuduk.
+Sijil pencapaian Cari Bayang untuk Kakak.
 
 
-Basuh muka dan berniat ialah rukun wuduk.
+Sijil pencapaian Maze Pengembaraan untuk Kakak.
 
 
-Checkpoint!
+Sijil pencapaian Kehidupan Harian untuk Kakak.
 
 
-Kalau jatuh, kamu mula semula di sini.
+Sijil pencapaian Bijak Mengelaskan untuk Kakak.
 
 
-Kamu sampai ke tro-fi!
+Sijil pencapaian Si Cilik Soleh untuk Kakak.
 
 
-Wah!
+Sijil pencapaian Dunia Haiwan untuk Kakak.
 
 
-Jalan Batu kamu sama seperti pelan.
+Sijil pencapaian Asah Minda untuk Kakak.
 
 
-Arkitek hebat!
+Sijil pencapaian Misi Pengembaraan untuk Kakak.
 
 
-Huruf el kamu sama seperti pelan.
+Sijil pencapaian ei, bi, si Ceria untuk Beybi.
 
 
-Pagar Kayu kamu sama seperti pelan.
+Sijil pencapaian Dunia Nombor untuk Beybi.
 
 
-Bunga Merah kamu sama seperti pelan.
+Sijil pencapaian Warna dan Bentuk untuk Beybi.
 
 
-Menara Batu kamu sama seperti pelan.
+Sijil pencapaian Teka Bunyi untuk Beybi.
 
 
-Meja kamu sama seperti pelan.
+Sijil pencapaian Pazel Pintar untuk Beybi.
 
 
-Kerusi kamu sama seperti pelan.
+Sijil pencapaian Ingatan Hebat untuk Beybi.
 
 
-Pokok kamu sama seperti pelan.
+Sijil pencapaian Seni dan Mewarna untuk Beybi.
 
 
-Kereta kamu sama seperti pelan.
+Sijil pencapaian Cari Bayang untuk Beybi.
 
 
-Roket kamu sama seperti pelan.
+Sijil pencapaian Maze Pengembaraan untuk Beybi.
 
 
-Rumah Kecil kamu sama seperti pelan.
-
-
-Piramid kamu sama seperti pelan.
-
-
-Lampu Isyarat kamu sama seperti pelan.
-
-
-Jambatan kamu sama seperti pelan.
-
-
-Kek Hari Jadi kamu sama seperti pelan.
-
-
-Robot kamu sama seperti pelan.
-
-
-Surau Kecil kamu sama seperti pelan.
-
-
-Kapal kamu sama seperti pelan.
-
-
-Menara Jam kamu sama seperti pelan.
-
-
-Rumah Dua Tingkat kamu sama seperti pelan.
-
-
-Rumah Kampung kamu sama seperti pelan.
-
-
-Istana Kecil kamu sama seperti pelan.
-
-
-Kereta Api kamu sama seperti pelan.
+Sijil pencapaian Kehidupan Harian untuk Beybi.

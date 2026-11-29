@@ -1,88 +1,72 @@
-Cabaran Arkitek: bina Robot Besar!
-Cabaran Arkitek: bina Taman Bunga!
-Cabaran Arkitek: bina Kapal Layar Besar!
-Cabaran Arkitek: bina Istana Mawar!
-Tekan gambar yang berwarna merah.
-Tekan gambar yang berwarna kuning.
-Tekan gambar yang berwarna hijau.
-Tekan gambar yang berwarna biru.
-Tekan gambar yang berwarna coklat.
-Tekan gambar yang berwarna ungu.
-Tekan gambar yang berwarna merah jambu.
-Tekan gambar yang berwarna oren.
-Tekan gambar yang berwarna putih.
-Tekan gambar yang berwarna hitam.
-Bobo sedang bermain.
-Dino mengambil nasi yang terlalu banyak.
-Dino sudah kenyang.
-Apa yang terbaik untuk lain kali?
-Ayah memanggil Lala dari dapur.
-Bagaimana Lala patut menjawab?
-Mimi ada bola baharu.
-Coco juga mahu bermain.
-Ada tabung derma di masjid.
-Ibu memberi Coco sekeping syiling.
-Apa yang Coco mahu buat?
-Bobo baru pulang dari bermain di luar.
-Tangan Bobo kotor.
-Apa yang Bobo buat sebelum makan?
-Dino sedang bermain buaian.
-Lala juga mahu naik buaian.
-Selamat datang ke Taman Akhlak!
-Jom pilih kebaikan, dan kebun kamu akan mekar.
-Cuba cari warna biru.
-Cuba cari warna coklat.
-Cuba cari warna hijau.
-Cuba cari warna hitam.
-Cuba cari warna kuning.
-Cuba cari warna merah jambu.
-Cuba cari warna merah.
-Cuba cari warna oren.
-Cuba cari warna putih.
-Cuba cari warna ungu.
-Ini warna biru.
-Ini warna hijau.
-Ini warna hitam.
-Hmm, waktu solat sudah tiba.
-Hmm, makanan jadi membazir.
-Hmm, hari ini kita mahu bersedekah.
-Hmm, kuman boleh masuk ke perut.
-Wisel
-Feri
-Zho
-satu ringgit.
-Betul, cukup-cukup!
-Tepat sekali!
-dua ringgit.
-tiga ringgit.
-empat ringgit.
-lima ringgit.
-tujuh ringgit.
-enam ringgit.
-lapan ringgit.
-sembilan ringgit.
-sepuluh ringgit.
-dua belas ringgit.
-tiga belas ringgit.
-sebelas ringgit.
-lima belas ringgit.
-enam belas ringgit.
-empat belas ringgit.
-Biru campur kuning, jadi hijau!
-Merah campur kuning, jadi oren!
-Merah campur biru, jadi ungu!
-Merah campur putih, jadi merah jambu!
-Kayu timbul di atas air!
-Kunci tenggelam ke dasar!
-Bola plastik timbul di atas air!
-Sepana tenggelam ke dasar!
-Daun timbul di atas air!
-Kelapa timbul di atas air!
-Batu tenggelam ke dasar!
-Itik getah timbul di atas air!
-Telur tenggelam ke dasar!
-Botol plastik kosong timbul di atas air!
-Gunting tenggelam ke dasar!
-Pensel timbul di atas air!
-Tepat!
-Daun dan itik getah timbul!
+Kereta kamu sama seperti pelan.
+Roket kamu sama seperti pelan.
+Rumah Kecil kamu sama seperti pelan.
+Piramid kamu sama seperti pelan.
+Lampu Isyarat kamu sama seperti pelan.
+Jambatan kamu sama seperti pelan.
+Kek Hari Jadi kamu sama seperti pelan.
+Robot kamu sama seperti pelan.
+Surau Kecil kamu sama seperti pelan.
+Kapal kamu sama seperti pelan.
+Menara Jam kamu sama seperti pelan.
+Rumah Dua Tingkat kamu sama seperti pelan.
+Rumah Kampung kamu sama seperti pelan.
+Istana Kecil kamu sama seperti pelan.
+Kereta Api kamu sama seperti pelan.
+Pokok Besar kamu sama seperti pelan.
+Roket Besar kamu sama seperti pelan.
+Piramid Tangga kamu sama seperti pelan.
+Robot Besar kamu sama seperti pelan.
+Taman Bunga kamu sama seperti pelan.
+Kapal Layar Besar kamu sama seperti pelan.
+Istana Mawar kamu sama seperti pelan.
+Red!
+Yellow!
+Green!
+Blue!
+Brown!
+Purple!
+Pink!
+Orange!
+Itu warna putih.
+White!
+Itu warna hitam.
+Black!
+Bola sampai ke penamat!
+Si Bulat sampai dengan selamat!
+Bobo solat bersama ayah.
+Apabila azan, kita bersiap untuk solat.
+Tiada makanan dibazirkan.
+Ambil makanan secukupnya.
+Jangan membazir.
+Ayah gembira mendengar jawapan yang sopan.
+Kita bercakap dengan sopan kepada ibu bapa.
+Main bersama lebih seronok!
+Berkongsi mainan dengan kawan.
+Sedekah membantu orang lain.
+Bersedekah membantu orang yang memerlukan.
+Tangan bersih, badan sihat!
+Kebersihan sebahagian daripada iman.
+Basuh tangan sebelum makan.
+Dino turun dan memberi giliran kepada Lala.
+Bersabar menunggu giliran.
+Rekod baharu!
+Membasuh muka (dengan niat)
+Qof
+Wau
+Maksudnya: Dengan nama Allah, aku bertawakal kepada Allah; tiada daya dan kekuatan melainkan dengan Allah.
+Maksudnya: Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami kembali.
+Maksudnya: Wahai Tuhanku, ampunkanlah aku dan kedua ibu bapaku.
+Susun huruf hijaiyah mengikut urutan, bermula dengan Alif.
+Susun huruf hijaiyah mengikut urutan, bermula dengan Zho.
+Susun nama nabi mengikut urutan, bermula dengan Nabi Ismail.
+Tho
+Ya
+Apakah rukun Islam yang keempat?
+Apakah rukun Islam yang kelima?
+Apakah rukun Islam yang ketiga?
+Maksudnya: Segala puji bagi Allah.
+Maksudnya: Ya Allah, aku berlindung kepada-Mu daripada syaitan lelaki dan perempuan.
+Huruf Zho
+Sijil pencapaian A, B, C Ceria untuk Abang.
+Sijil pencapaian Dunia Nombor untuk Abang.

@@ -1,64 +1,84 @@
-Bobo mahu beli kelapa tiga ringgit, dan pisang lima ringgit.
-Mimi mahu beli oren empat ringgit, dan kurma dua ringgit.
-Lala mahu beli telur empat ringgit, dan roti lima ringgit.
-Bobo mahu beli anggur dua ringgit, dan nanas dua ringgit.
-Dino mahu beli kelapa satu ringgit, dan lobak merah empat ringgit.
-Lala mahu beli susu tiga ringgit, dan mi tiga ringgit.
-Coco mahu beli epal lima ringgit, dan kelapa satu ringgit.
-Lala mahu beli jagung dua ringgit, dan oren tiga ringgit.
-Bobo mahu beli kelapa tiga ringgit, dan tembikai empat ringgit.
-Bobo mahu beli mangga tiga ringgit, dan nanas lima ringgit.
-Mimi mahu beli lobak merah satu ringgit, dan mi satu ringgit.
-Dino mahu beli sayur lima ringgit, dan kuih empat ringgit.
-Mimi mahu beli gula lima ringgit, dan madu lapan ringgit.
-Dino mahu beli epal lima ringgit, dan telur sembilan ringgit.
-Lala mahu beli mi tiga ringgit, dan nanas lima ringgit.
-Mimi mahu beli oren enam ringgit, dan mi lapan ringgit.
-Lala mahu beli oren enam ringgit, dan beras enam ringgit.
-Dino mahu beli madu lapan ringgit, dan telur tujuh ringgit.
-Dino mahu beli anggur enam ringgit, dan tembikai tiga ringgit.
-Coco mahu beli roti tujuh ringgit, dan gula tiga ringgit.
-Lala mahu beli teh satu ringgit, dan mangga lapan ringgit.
-Coco mahu beli kek empat ringgit, dan lobak merah empat ringgit.
-Mimi mahu beli sayur tujuh ringgit, dan anggur dua ringgit.
-Bobo mahu beli kuih dua ringgit, dan pisang tiga ringgit.
-Lala mahu beli madu satu ringgit, dan sayur enam ringgit.
-Dino mahu beli kurma lapan ringgit, dan mangga tujuh ringgit.
-Mimi mahu beli madu sembilan ringgit, dan gula dua ringgit.
-Jom jadi saintis!
-Buat warna hijau.
-Pilih dua cat untuk dicampur.
-Buat warna oren!
-Pilih dua cat.
-Buat warna ungu!
-Buat warna merah jambu!
-Kayu.
-Timbul atau tenggelam?
-Cuba teka!
-Bola plastik.
-Sepana.
-Batu.
-Itik getah.
-Botol plastik kosong.
-Gunting.
-Benda mana yang akan timbul?
-Tekan semuanya, kemudian tekan Uji!
-Melekat pada magnet atau tidak?
-Peniti.
-Kertas.
-Paku.
-Klip kertas.
-Skru.
-Pemadam.
-Benda mana yang akan melekat pada magnet?
-Tertib ialah salah satu rukun wuduk.
-Susun tiga langkah ini ikut urutan yang betul!
-Baca Bismillah
-Basuh tapak tangan
-Satu lagi!
-Susun ikut tertib.
-Sapu telinga
-Basuh kaki kanan hingga buku lali
-Sapu sebahagian kepala
-Susun empat langkah ini ikut urutan yang betul!
-Basuh tangan kiri hingga siku
+Lihat model 3D, kemudian bina Jambatan!
+Lihat model 3D, kemudian bina Kek Hari Jadi!
+Lihat model 3D, kemudian bina Robot!
+Lihat model 3D, kemudian bina Surau Kecil!
+Lihat model 3D, kemudian bina Kapal!
+Lihat model 3D, kemudian bina Menara Jam!
+Lihat model 3D, kemudian bina Rumah Dua Tingkat!
+Cabaran Arkitek!
+Binaan lebih besar.
+Putar paparan dan teliti setiap tingkat.
+Cabaran Arkitek: bina Istana Kecil!
+Cabaran Arkitek: bina Kereta Api!
+Cabaran Arkitek: bina Pokok Besar!
+Cabaran Arkitek: bina Roket Besar!
+Cabaran Arkitek: bina Piramid Tangga!
+Cabaran Arkitek: bina Robot Besar!
+Cabaran Arkitek: bina Taman Bunga!
+Cabaran Arkitek: bina Kapal Layar Besar!
+Cabaran Arkitek: bina Istana Mawar!
+Tekan gambar yang berwarna merah.
+Tekan gambar yang berwarna kuning.
+Tekan gambar yang berwarna hijau.
+Tekan gambar yang berwarna biru.
+Tekan gambar yang berwarna coklat.
+Tekan gambar yang berwarna ungu.
+Tekan gambar yang berwarna merah jambu.
+Tekan gambar yang berwarna oren.
+Tekan gambar yang berwarna putih.
+Tekan gambar yang berwarna hitam.
+Bobo sedang bermain.
+Dino mengambil nasi yang terlalu banyak.
+Dino sudah kenyang.
+Apa yang terbaik untuk lain kali?
+Ayah memanggil Lala dari dapur.
+Bagaimana Lala patut menjawab?
+Mimi ada bola baharu.
+Coco juga mahu bermain.
+Ada tabung derma di masjid.
+Ibu memberi Coco sekeping syiling.
+Apa yang Coco mahu buat?
+Bobo baru pulang dari bermain di luar.
+Tangan Bobo kotor.
+Apa yang Bobo buat sebelum makan?
+Dino sedang bermain buaian.
+Lala juga mahu naik buaian.
+Selamat datang ke Taman Akhlak!
+Jom pilih kebaikan, dan kebun kamu akan mekar.
+Cuba cari warna biru.
+Cuba cari warna coklat.
+Cuba cari warna hijau.
+Cuba cari warna hitam.
+Cuba cari warna kuning.
+Cuba cari warna merah jambu.
+Cuba cari warna merah.
+Cuba cari warna oren.
+Cuba cari warna putih.
+Cuba cari warna ungu.
+Ini warna biru.
+Ini warna hijau.
+Ini warna hitam.
+Hmm, waktu solat sudah tiba.
+Hmm, makanan jadi membazir.
+Hmm, hari ini kita mahu bersedekah.
+Hmm, kuman boleh masuk ke perut.
+Wisel
+Feri
+Zho
+satu ringgit.
+Betul, cukup-cukup!
+Tepat sekali!
+dua ringgit.
+tiga ringgit.
+empat ringgit.
+lima ringgit.
+tujuh ringgit.
+enam ringgit.
+lapan ringgit.
+sembilan ringgit.
+sepuluh ringgit.
+dua belas ringgit.
+tiga belas ringgit.
+sebelas ringgit.
+lima belas ringgit.
+enam belas ringgit.

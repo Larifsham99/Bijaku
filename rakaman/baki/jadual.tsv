@@ -1,638 +1,517 @@
 Bahagian	ID Audio	Teks paparan	Skrip VO	Nota sebutan	Status
-01	a9ab4f0b8f.mp3	Pandainya, Abang!	Pandainya, Abang!		SEDIA
-01	dfa7f6df76.mp3	Terbaik, Abang!	Terbaik, Abang!		SEDIA
-01	4b6a83b1e6.mp3	Pandainya, Adik!	Pandainya, Adik!		SEDIA
-01	b5ccd11759.mp3	Terbaik, Adik!	Terbaik, Adik!		SEDIA
-01	9d5a9cae79.mp3	Pandainya, Kakak!	Pandainya, Kakak!		SEDIA
-01	d2594ceda0.mp3	Terbaik, Kakak!	Terbaik, Kakak!		SEDIA
-01	e17c406347.mp3	Pandainya, Beybi!	Pandainya, Beybi!		SEDIA
-01	53d1c6190c.mp3	Terbaik, Beybi!	Terbaik, Beybi!		SEDIA
-01	2ebc76cb08.mp3	Pandainya, Manja!	Pandainya, Manja!		SEDIA
-01	17ed64e30b.mp3	Terbaik, Manja!	Terbaik, Manja!		SEDIA
-01	3caaf22677.mp3	Pandainya, Intan Payung!	Pandainya, Intan Payung!		SEDIA
-01	14e1ee4ab1.mp3	Terbaik, Intan Payung!	Terbaik, Intan Payung!		SEDIA
-01	e5708e2457.mp3	Huruf H kecil	Huruf Heish kecil.	huruf H = "Heish"	SEDIA
-01	053c23743e.mp3	Jom cari huruf A!	Jom cari huruf ei!	huruf A = "ei"	SEDIA
-01	90735f549c.mp3	Ini huruf H.	Ini huruf Heish.	huruf H = "Heish"	SEDIA
 01	854aaf27a3.mp3	Teksi	Teksi.		SEDIA
-01	f26adf39bd.mp3	Gambar mana yang bermula dengan H?	Gambar mana yang bermula dengan Heish?	huruf H = "Heish"	SEDIA
-01	b276650c24.mp3	Tangan terbuka	Tangan terbuka.		SEDIA
-01	cc57ab1c51.mp3	Unta tinggal di mana, ya?	Unta tinggal di mana, ya?		SEDIA
-01	fbfc0623e5.mp3	Level juara!	Level juara!		SEDIA
-01	d22e15b7a0.mp3	Cari huruf E!	Cari huruf i!	huruf E = "i"	SEDIA
-01	dce7b12e7b.mp3	Jom eja wau.	Jom eja wau.		SEDIA
-01	77527838e5.mp3	Jom eja oren.	Jom eja o-ren.	ejaan sebutan dari kamus	SEDIA
-01	11b60cc5c2.mp3	Selesaikan sepuluh level di Litar Kampung dahulu, ya.	Selesaikan sepuluh level di Litar Kampung dahulu, ya.		SEDIA
 01	2a9e6fbccb.mp3	Cari epal!	Cari epal!		SEDIA
-01	f7ef8d6e02.mp3	Bangunan mainan, lampu isyarat dan jalan pelangi.	Bangunan mainan, lampu isyarat dan jalan pelangi.		SEDIA
-01	4958b0b28f.mp3	Selesaikan sepuluh level di Bandar Warna dahulu, ya.	Selesaikan sepuluh level di Bandar Warna dahulu, ya.		SEDIA
-01	edc7a333f6.mp3	Kutip dua segi tiga!	Kutip dua segi tiga!		SEDIA
-01	e2cff9cd56.mp3	Angkasawan naik apa ke angkasa?	Angkasawan naik apa ke angkasa?		SEDIA
 01	62e6489ee6.mp3	Negeri Gula-gula, level dua puluh lima.	Negeri Gula-gula, level dua puluh lima.		SEDIA
 01	b533cc5b87.mp3	Negeri Gula-gula, level dua puluh enam.	Negeri Gula-gula, level dua puluh enam.		SEDIA
 01	9ea360b1d4.mp3	Negeri Gula-gula, level dua puluh tujuh.	Negeri Gula-gula, level dua puluh tujuh.		SEDIA
 01	4d86d55aef.mp3	Negeri Gula-gula, level dua puluh lapan.	Negeri Gula-gula, level dua puluh lapan.		SEDIA
-01	f42eeccaab.mp3	Negeri Gula-gula, level dua puluh sembilan.	Negeri Gula-gula, level dua puluh sembilan.		SEDIA
-01	1cef7e0341.mp3	Negeri Gula-gula, level tiga puluh.	Negeri Gula-gula, level tiga puluh.		SEDIA
 01	c530b38e44.mp3	Berapa epal?	Berapa epal?		SEDIA
 01	6695494857.mp3	Tapak Binaan Cilik, level dua puluh enam.	Tapak Binaan Cilik, level dua puluh enam.		SEDIA
 01	c2160ef49e.mp3	Tapak Binaan Cilik, level dua puluh tujuh.	Tapak Binaan Cilik, level dua puluh tujuh.		SEDIA
 01	214c8857ac.mp3	Tapak Binaan Cilik, level dua puluh lapan.	Tapak Binaan Cilik, level dua puluh lapan.		SEDIA
 01	7823e19b89.mp3	Tapak Binaan Cilik, level dua puluh sembilan.	Tapak Binaan Cilik, level dua puluh sembilan.		SEDIA
-01	9bcab9e279.mp3	Ada sembilan kereta.	Ada sembilan kereta.		SEDIA
-01	72b8059bde.mp3	Tapak Binaan Cilik, level tiga puluh.	Tapak Binaan Cilik, level tiga puluh.		SEDIA
-01	ebc3572686.mp3	Tapak Binaan Cilik, level tiga puluh dua.	Tapak Binaan Cilik, level tiga puluh dua.		SEDIA
-01	fccddfc232.mp3	Garaj	Garaj.		SEDIA
-01	9f0785ccd0.mp3	Koleksi	Koleksi.		SEDIA
-01	d80177e4bd.mp3	Selamat pagi, Abang!	Selamat pagi, Abang!		SEDIA
-01	dacf91cc9e.mp3	Selamat tengah hari, Abang!	Selamat tengah hari, Abang!		SEDIA
-01	9f8d88ba55.mp3	Selamat petang, Abang!	Selamat petang, Abang!		SEDIA
-01	6f2a39494e.mp3	Selamat malam, Abang!	Selamat malam, Abang!		SEDIA
-01	6db352c9d4.mp3	Ini Laluan Bijak, Abang!	Ini Laluan Bijak, Abang!		SEDIA
-01	d6a473a8d4.mp3	Selamat pagi, Adik!	Selamat pagi, Adik!		SEDIA
-01	758c0e612b.mp3	Selamat tengah hari, Adik!	Selamat tengah hari, Adik!		SEDIA
-01	5e5e1ebd19.mp3	Selamat petang, Adik!	Selamat petang, Adik!		SEDIA
-01	9c3e484e1c.mp3	Selamat malam, Adik!	Selamat malam, Adik!		SEDIA
-01	5b52443026.mp3	Selamat pagi, Kakak!	Selamat pagi, Kakak!		SEDIA
-01	06eff5b0c0.mp3	Selamat tengah hari, Kakak!	Selamat tengah hari, Kakak!		SEDIA
-01	b5586fad9c.mp3	Selamat petang, Kakak!	Selamat petang, Kakak!		SEDIA
-01	afaa3bdbf6.mp3	Selamat malam, Kakak!	Selamat malam, Kakak!		SEDIA
-01	a8d40c4a9e.mp3	Ini Laluan Bijak, Kakak!	Ini Laluan Bijak, Kakak!		SEDIA
-01	bbc559f2dd.mp3	Selamat pagi, Beybi!	Selamat pagi, Beybi!		SEDIA
-01	63ab665f56.mp3	Selamat tengah hari, Beybi!	Selamat tengah hari, Beybi!		SEDIA
-01	ec0101d01d.mp3	Selamat petang, Beybi!	Selamat petang, Beybi!		SEDIA
-01	a5ffd025f6.mp3	Selamat malam, Beybi!	Selamat malam, Beybi!		SEDIA
-01	d7e0d7e7f1.mp3	Ini Laluan Bijak, Beybi!	Ini Laluan Bijak, Beybi!		SEDIA
-01	29d672b9b9.mp3	Selamat pagi, Manja!	Selamat pagi, Manja!		SEDIA
-01	bc7067730d.mp3	Selamat tengah hari, Manja!	Selamat tengah hari, Manja!		SEDIA
-01	420ac961da.mp3	Selamat petang, Manja!	Selamat petang, Manja!		SEDIA
-01	4515c2e650.mp3	Selamat malam, Manja!	Selamat malam, Manja!		SEDIA
-01	d3add492f3.mp3	Ini Laluan Bijak, Manja!	Ini Laluan Bijak, Manja!		SEDIA
-01	2b6661f301.mp3	Selamat pagi, Intan Payung!	Selamat pagi, Intan Payung!		SEDIA
-01	f733107ee9.mp3	Selamat tengah hari, Intan Payung!	Selamat tengah hari, Intan Payung!		SEDIA
-01	4c9a13417e.mp3	Selamat petang, Intan Payung!	Selamat petang, Intan Payung!		SEDIA
-01	c921031858.mp3	Selamat malam, Intan Payung!	Selamat malam, Intan Payung!		SEDIA
-01	bc0a029020.mp3	Ini Laluan Bijak, Intan Payung!	Ini Laluan Bijak, Intan Payung!		SEDIA
-01	b87bfa8729.mp3	Itu H.	Itu Heish.	huruf H = "Heish"	SEDIA
-01	fd118e5412.mp3	Itu A.	Itu ei.	huruf A = "ei"	SEDIA
 01	649528387c.mp3	Itu Aiskrim.	Itu Aiskrim.		SEDIA
 01	91db431411.mp3	Itu Pic.	Itu Pic.		SEDIA
-01	14c0213af9.mp3	Cari huruf H.	Cari huruf Heish.	huruf H = "Heish"	SEDIA
-01	44e2449df0.mp3	Jom rehatkan mata, Abang!	Jom rehatkan mata, Abang!		SEDIA
-01	f3f2f1b0bd.mp3	Jom rehatkan mata, Adik!	Jom rehatkan mata, Adik!		SEDIA
-01	4b2bfaf30e.mp3	Jom rehatkan mata, Beybi!	Jom rehatkan mata, Beybi!		SEDIA
-01	b89fb2630f.mp3	Jom rehatkan mata, Manja!	Jom rehatkan mata, Manja!		SEDIA
-01	2705b446a2.mp3	Jom rehatkan mata, Intan Payung!	Jom rehatkan mata, Intan Payung!		SEDIA
-01	1cd02e31b4.mp3	Jim	Jim.		SEDIA
 01	d9b0fe4040.mp3	Tsa	Tsa.		SEDIA
 01	bf4db86a46.mp3	Ain	Ain.		SEDIA
-01	b292d1118a.mp3	Huruf A kecil	Huruf ei kecil.	huruf A = "ei"	SEDIA
 01	f4109467db.mp3	Dhod	Dhod.		SEDIA
-01	ed944cd295.mp3	Api!	Api!		SEDIA
-01	58e6b3a414.mp3	E	i.	huruf E = "i"	SEDIA
-01	d0841dbd52.mp3	Jip Hutan	Jiip Hutan.	ejaan sebutan dari kamus	SEDIA
-01	16ccf39b55.mp3	Pelekat wau	Pelekat wau.		SEDIA
-01	7363b41e25.mp3	Bila kita baca doa ini?	Bila kita baca doa ini?		SEDIA
 01	282e14a497.mp3	Kho	Kho.		SEDIA
-01	69401a4c7e.mp3	Terus tidur	Terus tidur.		SEDIA
-02	ac786b89ff.mp3	Maksudnya: Wahai Tuhanku, tambahkanlah ilmuku.	Maksudnya: Wahai Tuhanku, tambahkanlah ilmuku.		SEDIA
-02	0530f318ca.mp3	Maksudnya: Aku memohon keampunan-Mu.	Maksudnya: Aku memohon keampunan-Mu.		SEDIA
-02	23b940040f.mp3	Maksudnya: Dengan nama-Mu ya Allah, aku mati dan aku hidup.	Maksudnya: Dengan nama-Mu ya Allah, aku mati dan aku hidup.		SEDIA
-02	c8ffc7d1c9.mp3	Maksudnya: Dengan nama Allah.	Maksudnya: Dengan nama Allah.		SEDIA
-02	58c8c30203.mp3	Manusia salji	Manusia salji.		SEDIA
-02	069a65b8b2.mp3	Gaul	Gaul.		SEDIA
-02	02da2dad23.mp3	Jom surih huruf A guna jari.	Jom surih huruf ei guna jari.	huruf A = "ei"	SEDIA
-02	7f82a85929.mp3	Mula dengan H, ya.	Mula dengan Heish, ya.	huruf H = "Heish"	SEDIA
-02	b5dc3d6987.mp3	Naik bas	Naik bas.		SEDIA
-02	372ef5aef5.mp3	Ngiau, ngiau!	Ngiau, ngiau!		SEDIA
-02	e7c11bc55a.mp3	Ada sepuluh biji epal.	Ada sepuluh biji epal.		SEDIA
-02	adc519a182.mp3	Ini aiskrim.	Ini aiskrim.		SEDIA
-02	be940ca80d.mp3	Ini coklat.	Ini coklat.		SEDIA
-02	07290b50a4.mp3	Ini epal.	Ini epal.		SEDIA
-02	10460f17f4.mp3	Ini feri.	Ini feri.		SEDIA
-02	ea23b6a374.mp3	Jom surih huruf I guna jari.	Jom surih huruf ai guna jari.	huruf I = "ai"	SEDIA
-02	56ebfce8af.mp3	Jom surih huruf V guna jari.	Jom surih huruf vi guna jari.	huruf V = "vi"	SEDIA
-02	5f591705da.mp3	Jom surih huruf W guna jari.	Jom surih huruf dabel yu guna jari.	huruf W = "dabel yu"	SEDIA
-02	435da3dcdf.mp3	Jom surih nombor tujuh guna jari.	Jom surih nombor tujuh guna jari.		SEDIA
-02	9bbd705388.mp3	Mana bentuk bujur?	Mana bentuk bujur?		SEDIA
-02	66b855b8eb.mp3	Niu, niu, niu!	Niu, niu, niu!		SEDIA
-02	8228c13d94.mp3	Tekan semua huruf H yang kamu nampak!	Tekan semua huruf Heish yang kamu nampak!	huruf H = "Heish"	SEDIA
-02	db36a72249.mp3	Warnakan badan dengan warna coklat.	Warnakan badan dengan warna coklat.		SEDIA
-02	0bba9f0c7c.mp3	Warnakan belon kiri dengan warna merah.	Warnakan belon kiri dengan warna merah.		SEDIA
-02	773ed6243a.mp3	Aiskrim	Aiskrim.		SEDIA
-02	820c94697e.mp3	Datang lagi esok ya!	Datang lagi esok ya!		SEDIA
-02	25ab16ee67.mp3	E untuk Epal	i untuk Epal.	huruf E = "i"	SEDIA
-02	be5188db9a.mp3	H untuk Harimau	Heish untuk Harimau.	huruf H = "Heish"	SEDIA
-02	0575b7e844.mp3	Jom dapatkan versi penuh Bijaku!	Jom dapatkan versi penuh Bi-ja-ku!	ejaan sebutan dari kamus	SEDIA
-02	5b57b1c215.mp3	Jom rehatkan mata, Kakak!	Jom rehatkan mata, Kakak!		SEDIA
-02	e991fa1d53.mp3	Jom teroka Dunia Bijaku!	Jom teroka Dunia Bi-ja-ku!	ejaan sebutan dari kamus	SEDIA
-02	e43666da4b.mp3	Kamu suka dipanggil apa?	Kamu suka dipanggil apa?		SEDIA
-02	407a05e9a7.mp3	Orang utan	Orang utan.		SEDIA
-02	541bc8ae03.mp3	Permainan ini sedang dikunci oleh ibu bapa.	Permainan ini sedang dikunci oleh ibu bapa.		SEDIA
-02	941f02c02c.mp3	Pilih satu pulau.	Pilih satu pulau.		SEDIA
-02	df22cfd008.mp3	Priiit!	Priiit!		SEDIA
-02	01527a7e6b.mp3	Prok, prok, prok!	Prok, prok, prok!		SEDIA
-02	07d7208f7d.mp3	Semua cabaran hari ini sudah selesai.	Semua cabaran hari ini sudah selesai.		SEDIA
-02	394794297d.mp3	Tamatkan semua level Asah Minda untuk mendapat sijil.	Tamatkan semua level Asah Minda untuk mendapat sijil.		SEDIA
-02	bc3798e574.mp3	Tik, tok, tik, tok!	Tik, tok, tik, tok!		SEDIA
-02	c369f99c21.mp3	Wang	Wang.		SEDIA
-02	139a3e3d06.mp3	Wiu, wiu!	Wiu, wiu!		SEDIA
-02	9aaf4c5a38.mp3	Wuuu,	Wuuu,.		SEDIA
-02	bf6cfeb6ce.mp3	Y untuk Yoyo	Wai untuk Yoyo.	huruf Y = "wai"	SEDIA
-02	8b312c2918.mp3	Z untuk Zirafah	Zed untuk Zirafah.	huruf Z = "zed"	SEDIA
-02	f0a7374220.mp3	Ini Laluan Bijak, Adik!	Ini Laluan Bijak, Adik!		SEDIA
-02	79f2789879.mp3	Setiap hari, ikut tiga langkah.	Setiap hari, ikut tiga langkah.		SEDIA
-02	88065ba4e5.mp3	Tekan bulatan yang bersinar untuk mula.	Tekan bulatan yang bersinar untuk mula.		SEDIA
-02	731f72f944.mp3	Bobo mahu beli lobak merah satu ringgit.	Bobo mahu beli lobak merah satu ringgit.		SEDIA
-02	2b2679ccc7.mp3	Tekan duit.	Tekan duit.		SEDIA
-03	70c2e67c17.mp3	Kemudian tekan Bayar!	Kemudian tekan Bayar!		SEDIA
-03	fce619873c.mp3	Lala mahu beli kuih satu ringgit.	Lala mahu beli kuih satu ringgit.		SEDIA
-03	2705f40ad9.mp3	Bayar dengan tepat!	Bayar dengan tepat!		SEDIA
-03	a2d92c07f4.mp3	Mimi mahu beli susu satu ringgit.	Mimi mahu beli susu satu ringgit.		SEDIA
-03	90b1a41cb7.mp3	Mimi mahu beli telur satu ringgit.	Mimi mahu beli telur satu ringgit.		SEDIA
-03	b7c8ab8f2d.mp3	Coco mahu beli jagung dua ringgit.	Coco mahu beli jagung dua ringgit.		SEDIA
-03	710ca5fa01.mp3	Bobo mahu beli mangga dua ringgit.	Bobo mahu beli mangga dua ringgit.		SEDIA
-03	9127a73c97.mp3	Lala mahu beli mi tiga ringgit.	Lala mahu beli mi tiga ringgit.		SEDIA
-03	97a86bf7a3.mp3	Bobo mahu beli oren tiga ringgit.	Bobo mahu beli o-ren tiga ringgit.	ejaan sebutan dari kamus	SEDIA
-03	9fc6394c32.mp3	Mimi mahu beli madu dua ringgit.	Mimi mahu beli madu dua ringgit.		SEDIA
-03	ac8b9fed8e.mp3	Coco mahu beli telur empat ringgit.	Coco mahu beli telur empat ringgit.		SEDIA
-03	cfd3ac2396.mp3	Lala mahu beli kuih lima ringgit.	Lala mahu beli kuih lima ringgit.		SEDIA
-03	1ebf9907f0.mp3	Dino mahu beli teh lima ringgit.	Dino mahu beli teh lima ringgit.		SEDIA
-03	5cd0c8ca17.mp3	Dino mahu beli lobak merah empat ringgit.	Dino mahu beli lobak merah empat ringgit.		SEDIA
-03	3f4fdc89fa.mp3	Coco mahu beli nanas empat ringgit.	Coco mahu beli nanas empat ringgit.		SEDIA
-03	42c5fc0aa4.mp3	Bobo mahu beli mangga lima ringgit.	Bobo mahu beli mangga lima ringgit.		SEDIA
-03	5a99546315.mp3	Dino mahu beli oren lima ringgit.	Dino mahu beli o-ren lima ringgit.	ejaan sebutan dari kamus	SEDIA
-03	57ec21da27.mp3	Mimi mahu beli madu lima ringgit.	Mimi mahu beli madu lima ringgit.		SEDIA
-03	05b23bee1c.mp3	Bobo mahu beli madu empat ringgit.	Bobo mahu beli madu empat ringgit.		SEDIA
-03	da613bcde6.mp3	Coco mahu beli telur tujuh ringgit.	Coco mahu beli telur tujuh ringgit.		SEDIA
-03	177dd078c6.mp3	Dino mahu beli oren enam ringgit.	Dino mahu beli o-ren enam ringgit.	ejaan sebutan dari kamus	SEDIA
-03	90adbbee61.mp3	Mimi mahu beli oren lapan ringgit.	Mimi mahu beli o-ren lapan ringgit.	ejaan sebutan dari kamus	SEDIA
-03	8ea44e7574.mp3	Dino mahu beli pisang tiga ringgit.	Dino mahu beli pisang tiga ringgit.		SEDIA
-03	6ca301c971.mp3	Lala mahu beli teh sembilan ringgit.	Lala mahu beli teh sembilan ringgit.		SEDIA
-03	bb60d6f467.mp3	Mimi mahu beli lobak merah tiga ringgit.	Mimi mahu beli lobak merah tiga ringgit.		SEDIA
-03	06c42b5578.mp3	Dino mahu beli tembikai tiga ringgit.	Dino mahu beli tembikai tiga ringgit.		SEDIA
-03	5ecbbc7954.mp3	Lala mahu beli beras empat ringgit.	Lala mahu beli beras empat ringgit.		SEDIA
-03	ee8d2da883.mp3	Bobo mahu beli lobak merah lima ringgit.	Bobo mahu beli lobak merah lima ringgit.		SEDIA
-03	7d2b9dd852.mp3	Mimi mahu beli roti lapan ringgit.	Mimi mahu beli roti lapan ringgit.		SEDIA
-03	418e3e55e6.mp3	Lala mahu beli kurma lapan ringgit.	Lala mahu beli kurma lapan ringgit.		SEDIA
-03	f95e85ceca.mp3	Coco mahu beli tembikai dua ringgit.	Coco mahu beli tembikai dua ringgit.		SEDIA
-03	f213dee652.mp3	Coco mahu beli kelapa sembilan ringgit.	Coco mahu beli kelapa sembilan ringgit.		SEDIA
-03	dee3039d89.mp3	Mimi mahu beli madu lapan ringgit.	Mimi mahu beli madu lapan ringgit.		SEDIA
-03	ac5ab118a1.mp3	Lala mahu beli lobak merah sepuluh ringgit.	Lala mahu beli lobak merah sepuluh ringgit.		SEDIA
-03	70fdaab3bb.mp3	Dino mahu beli jagung enam ringgit.	Dino mahu beli jagung enam ringgit.		SEDIA
-03	73645f0b81.mp3	Mimi mahu beli kuih sembilan ringgit.	Mimi mahu beli kuih sembilan ringgit.		SEDIA
-03	edf4a67165.mp3	Coco mahu beli tembikai enam ringgit.	Coco mahu beli tembikai enam ringgit.		SEDIA
-03	969e2109ce.mp3	Mimi mahu beli kek sepuluh ringgit.	Mimi mahu beli kek sepuluh ringgit.		SEDIA
-03	4c57d12d83.mp3	Lala mahu beli garam sepuluh ringgit.	Lala mahu beli garam sepuluh ringgit.		SEDIA
-03	c33ddabbee.mp3	Dino mahu beli tembikai sepuluh ringgit.	Dino mahu beli tembikai sepuluh ringgit.		SEDIA
-03	a4c1ad9781.mp3	Coco mahu beli kelapa sepuluh ringgit.	Coco mahu beli kelapa sepuluh ringgit.		SEDIA
-03	81037ea124.mp3	Coco mahu beli susu dua belas ringgit.	Coco mahu beli susu dua belas ringgit.		SEDIA
-03	3ef6c4a9a8.mp3	Mimi mahu beli anggur dua belas ringgit.	Mimi mahu beli anggur dua belas ringgit.		SEDIA
-03	fadad51a4b.mp3	Bobo mahu beli susu enam ringgit.	Bobo mahu beli susu enam ringgit.		SEDIA
-03	eae3cdb83a.mp3	Bobo mahu beli lobak merah tujuh ringgit.	Bobo mahu beli lobak merah tujuh ringgit.		SEDIA
-03	2fe958f7e1.mp3	Dino mahu beli oren tiga belas ringgit.	Dino mahu beli o-ren tiga belas ringgit.	ejaan sebutan dari kamus	SEDIA
-03	3e13ca2a71.mp3	Coco mahu beli kurma tujuh ringgit.	Coco mahu beli kurma tujuh ringgit.		SEDIA
-03	7ac936716d.mp3	Bobo mahu beli tembikai sebelas ringgit.	Bobo mahu beli tembikai sebelas ringgit.		SEDIA
-03	8eaf4e3f47.mp3	Coco mahu beli mangga sepuluh ringgit.	Coco mahu beli mangga sepuluh ringgit.		SEDIA
-03	0779a43578.mp3	Lala mahu beli susu lima belas ringgit.	Lala mahu beli susu lima belas ringgit.		SEDIA
-03	422c4f6759.mp3	Dino mahu beli gula lima belas ringgit.	Dino mahu beli gula lima belas ringgit.		SEDIA
-03	71d5891607.mp3	Lala mahu beli epal lima belas ringgit.	Lala mahu beli epal lima belas ringgit.		SEDIA
-03	9f3ecf2ed2.mp3	Coco mahu beli kuih sembilan ringgit.	Coco mahu beli kuih sembilan ringgit.		SEDIA
-03	bacb865127.mp3	Coco mahu beli garam enam belas ringgit.	Coco mahu beli garam enam belas ringgit.		SEDIA
-03	1d4b01becf.mp3	Bobo mahu beli nanas dua belas ringgit.	Bobo mahu beli nanas dua belas ringgit.		SEDIA
-03	c1b0c8e571.mp3	Lala mahu beli pisang lapan ringgit.	Lala mahu beli pisang lapan ringgit.		SEDIA
-03	597d9b4586.mp3	Coco mahu beli gula tujuh ringgit.	Coco mahu beli gula tujuh ringgit.		SEDIA
-03	55ed5b1797.mp3	Mimi mahu beli mi sembilan ringgit.	Mimi mahu beli mi sembilan ringgit.		SEDIA
-03	263b23f781.mp3	Lala mahu beli mangga lapan ringgit.	Lala mahu beli mangga lapan ringgit.		SEDIA
-03	fb415494b1.mp3	Coco mahu beli nanas tiga ringgit, dan lobak merah satu ringgit.	Coco mahu beli nanas tiga ringgit, dan lobak merah satu ringgit.		SEDIA
-03	c19c47194a.mp3	Berapa jumlahnya?	Berapa jumlahnya?		SEDIA
-03	2a7495f3b2.mp3	Bobo mahu beli ikan empat ringgit, dan kek dua ringgit.	Bobo mahu beli ikan empat ringgit, dan kek dua ringgit.		SEDIA
-03	7f0c470215.mp3	Mimi mahu beli mi empat ringgit, dan madu empat ringgit.	Mimi mahu beli mi empat ringgit, dan madu empat ringgit.		SEDIA
-04	32b0787bd8.mp3	Bobo mahu beli kelapa tiga ringgit, dan pisang lima ringgit.	Bobo mahu beli kelapa tiga ringgit, dan pisang lima ringgit.		SEDIA
-04	768b927a69.mp3	Mimi mahu beli oren empat ringgit, dan kurma dua ringgit.	Mimi mahu beli o-ren empat ringgit, dan kurma dua ringgit.	ejaan sebutan dari kamus	SEDIA
-04	3020512c37.mp3	Lala mahu beli telur empat ringgit, dan roti lima ringgit.	Lala mahu beli telur empat ringgit, dan roti lima ringgit.		SEDIA
-04	b973dc9fd7.mp3	Bobo mahu beli anggur dua ringgit, dan nanas dua ringgit.	Bobo mahu beli anggur dua ringgit, dan nanas dua ringgit.		SEDIA
-04	ad078f000e.mp3	Dino mahu beli kelapa satu ringgit, dan lobak merah empat ringgit.	Dino mahu beli kelapa satu ringgit, dan lobak merah empat ringgit.		SEDIA
-04	ce3aaf621b.mp3	Lala mahu beli susu tiga ringgit, dan mi tiga ringgit.	Lala mahu beli susu tiga ringgit, dan mi tiga ringgit.		SEDIA
-04	a87ebf394a.mp3	Coco mahu beli epal lima ringgit, dan kelapa satu ringgit.	Coco mahu beli epal lima ringgit, dan kelapa satu ringgit.		SEDIA
-04	5d914a056c.mp3	Lala mahu beli jagung dua ringgit, dan oren tiga ringgit.	Lala mahu beli jagung dua ringgit, dan o-ren tiga ringgit.	ejaan sebutan dari kamus	SEDIA
-04	a23b2c8123.mp3	Bobo mahu beli kelapa tiga ringgit, dan tembikai empat ringgit.	Bobo mahu beli kelapa tiga ringgit, dan tembikai empat ringgit.		SEDIA
-04	1a44027446.mp3	Bobo mahu beli mangga tiga ringgit, dan nanas lima ringgit.	Bobo mahu beli mangga tiga ringgit, dan nanas lima ringgit.		SEDIA
-04	aff323f4bb.mp3	Mimi mahu beli lobak merah satu ringgit, dan mi satu ringgit.	Mimi mahu beli lobak merah satu ringgit, dan mi satu ringgit.		SEDIA
-04	d1abae68e0.mp3	Dino mahu beli sayur lima ringgit, dan kuih empat ringgit.	Dino mahu beli sayur lima ringgit, dan kuih empat ringgit.		SEDIA
-04	4d2895feb1.mp3	Mimi mahu beli gula lima ringgit, dan madu lapan ringgit.	Mimi mahu beli gula lima ringgit, dan madu lapan ringgit.		SEDIA
-04	941be496cc.mp3	Dino mahu beli epal lima ringgit, dan telur sembilan ringgit.	Dino mahu beli epal lima ringgit, dan telur sembilan ringgit.		SEDIA
-04	b4743a05a9.mp3	Lala mahu beli mi tiga ringgit, dan nanas lima ringgit.	Lala mahu beli mi tiga ringgit, dan nanas lima ringgit.		SEDIA
-04	29535f354e.mp3	Mimi mahu beli oren enam ringgit, dan mi lapan ringgit.	Mimi mahu beli o-ren enam ringgit, dan mi lapan ringgit.	ejaan sebutan dari kamus	SEDIA
-04	83a1cd9e11.mp3	Lala mahu beli oren enam ringgit, dan beras enam ringgit.	Lala mahu beli o-ren enam ringgit, dan beras enam ringgit.	ejaan sebutan dari kamus	SEDIA
-04	e7e913ba01.mp3	Dino mahu beli madu lapan ringgit, dan telur tujuh ringgit.	Dino mahu beli madu lapan ringgit, dan telur tujuh ringgit.		SEDIA
-04	99629f37ee.mp3	Dino mahu beli anggur enam ringgit, dan tembikai tiga ringgit.	Dino mahu beli anggur enam ringgit, dan tembikai tiga ringgit.		SEDIA
-04	eb9b1ae380.mp3	Coco mahu beli roti tujuh ringgit, dan gula tiga ringgit.	Coco mahu beli roti tujuh ringgit, dan gula tiga ringgit.		SEDIA
-04	8784ef660d.mp3	Lala mahu beli teh satu ringgit, dan mangga lapan ringgit.	Lala mahu beli teh satu ringgit, dan mangga lapan ringgit.		SEDIA
-04	41c61dd364.mp3	Coco mahu beli kek empat ringgit, dan lobak merah empat ringgit.	Coco mahu beli kek empat ringgit, dan lobak merah empat ringgit.		SEDIA
-04	6bae19e308.mp3	Mimi mahu beli sayur tujuh ringgit, dan anggur dua ringgit.	Mimi mahu beli sayur tujuh ringgit, dan anggur dua ringgit.		SEDIA
-04	d0d84fdb92.mp3	Bobo mahu beli kuih dua ringgit, dan pisang tiga ringgit.	Bobo mahu beli kuih dua ringgit, dan pisang tiga ringgit.		SEDIA
-04	4e54c9ac9d.mp3	Lala mahu beli madu satu ringgit, dan sayur enam ringgit.	Lala mahu beli madu satu ringgit, dan sayur enam ringgit.		SEDIA
-04	8704ccf678.mp3	Dino mahu beli kurma lapan ringgit, dan mangga tujuh ringgit.	Dino mahu beli kurma lapan ringgit, dan mangga tujuh ringgit.		SEDIA
-04	0fd88a7685.mp3	Mimi mahu beli madu sembilan ringgit, dan gula dua ringgit.	Mimi mahu beli madu sembilan ringgit, dan gula dua ringgit.		SEDIA
-04	480e2b08fc.mp3	Jom jadi saintis!	Jom jadi saintis!		SEDIA
-04	9584a719a9.mp3	Buat warna hijau.	Buat warna hijau.		SEDIA
-04	85fcc9b233.mp3	Pilih dua cat untuk dicampur.	Pilih dua cat untuk dicampur.		SEDIA
-04	9fb6607831.mp3	Buat warna oren!	Buat warna o-ren!	ejaan sebutan dari kamus	SEDIA
-04	e0f968ecab.mp3	Pilih dua cat.	Pilih dua cat.		SEDIA
-04	e96dd6da81.mp3	Buat warna ungu!	Buat warna ungu!		SEDIA
-04	3f1286fab9.mp3	Buat warna merah jambu!	Buat warna merah jambu!		SEDIA
-04	a15e9b6354.mp3	Kayu.	Kayu.		SEDIA
-04	390699c605.mp3	Timbul atau tenggelam?	Timbul atau tenggelam?		SEDIA
-04	b64eb6838e.mp3	Cuba teka!	Cuba teka!		SEDIA
-04	a0fe45e6f1.mp3	Bola plastik.	Bola plastik.		SEDIA
-04	6305e034c9.mp3	Sepana.	Sepana.		SEDIA
-04	5f4cecc303.mp3	Batu.	Batu.		SEDIA
-04	7365a167a3.mp3	Itik getah.	Itik getah.		SEDIA
-04	0312189597.mp3	Botol plastik kosong.	Botol plastik kosong.		SEDIA
-04	e66a00d4fa.mp3	Gunting.	Gunting.		SEDIA
-04	5694c7df36.mp3	Benda mana yang akan timbul?	Benda mana yang akan timbul?		SEDIA
-04	af0b156ab5.mp3	Tekan semuanya, kemudian tekan Uji!	Tekan semuanya, kemudian tekan Uji!		SEDIA
-04	332a2fd2c5.mp3	Melekat pada magnet atau tidak?	Melekat pada magnet atau tidak?		SEDIA
-04	b60082bc22.mp3	Peniti.	Peniti.		SEDIA
-04	d3c569b67b.mp3	Kertas.	Kertas.		SEDIA
-04	35f878acd0.mp3	Paku.	Paku.		SEDIA
-04	3df73728a8.mp3	Klip kertas.	Klip kertas.		SEDIA
-04	cca5441a81.mp3	Skru.	Skru.		SEDIA
-04	78c4dab9fe.mp3	Pemadam.	Pemadam.		SEDIA
-04	3ff8cbe03f.mp3	Benda mana yang akan melekat pada magnet?	Benda mana yang akan melekat pada magnet?		SEDIA
-04	449bafeef2.mp3	Tertib ialah salah satu rukun wuduk.	Tertib ialah salah satu rukun wuduk.		SEDIA
-04	b01429ddc5.mp3	Susun tiga langkah ini ikut urutan yang betul!	Susun tiga langkah ini ikut urutan yang betul!		SEDIA
-04	96791f9fdd.mp3	Baca Bismillah	Baca Bismillah.		SEDIA
-04	d9b13fcdcc.mp3	Basuh tapak tangan	Basuh tapak tangan.		SEDIA
-04	91fb11161c.mp3	Satu lagi!	Satu lagi!		SEDIA
-04	dc59705641.mp3	Susun ikut tertib.	Susun ikut tertib.		SEDIA
-04	e3a6f42abf.mp3	Sapu telinga	Sapu telinga.		SEDIA
-04	64a4b07822.mp3	Basuh kaki kanan hingga buku lali	Basuh kaki kanan hingga buku lali.		SEDIA
-04	237ef61d00.mp3	Sapu sebahagian kepala	Sapu sebahagian kepala.		SEDIA
-04	2f6a466780.mp3	Susun empat langkah ini ikut urutan yang betul!	Susun empat langkah ini ikut urutan yang betul!		SEDIA
-04	e8a8464c2b.mp3	Basuh tangan kiri hingga siku	Basuh tangan kiri hingga siku.		SEDIA
-05	4f30c95ef2.mp3	Basuh muka dan berniat	Basuh muka dan berniat.		SEDIA
-05	06fe8922b3.mp3	Basuh tangan kanan hingga siku	Basuh tangan kanan hingga siku.		SEDIA
-05	b745b7c6a8.mp3	Basuh kaki kiri hingga buku lali	Basuh kaki kiri hingga buku lali.		SEDIA
-05	53c733ec71.mp3	Susun lima langkah ini ikut urutan yang betul!	Susun lima langkah ini ikut urutan yang betul!		SEDIA
-05	83308a6bde.mp3	Masukkan air ke hidung	Masukkan air ke hidung.		SEDIA
-05	132e5c812f.mp3	Berkumur	Berkumur.		SEDIA
-05	3a2ff91fb4.mp3	Susun enam langkah ini ikut urutan yang betul!	Susun enam langkah ini ikut urutan yang betul!		SEDIA
-05	4c3e050bd6.mp3	Susun tujuh langkah ini ikut urutan yang betul!	Susun tujuh langkah ini ikut urutan yang betul!		SEDIA
-05	608126eb55.mp3	Selepas baca bismillah, apa langkah seterusnya?	Selepas baca Bismillah, apa langkah seterusnya?	ejaan sebutan dari kamus	SEDIA
-05	383a492735.mp3	Selepas basuh tapak tangan, apa langkah seterusnya?	Selepas basuh tapak tangan, apa langkah seterusnya?		SEDIA
-05	f86448d683.mp3	Selepas basuh tangan kanan hingga siku, apa langkah seterusnya?	Selepas basuh tangan kanan hingga siku, apa langkah seterusnya?		SEDIA
-05	588fbcc99c.mp3	Selepas basuh tangan kiri hingga siku, apa langkah seterusnya?	Selepas basuh tangan kiri hingga siku, apa langkah seterusnya?		SEDIA
-05	b2984aaaff.mp3	Selepas sapu sebahagian kepala, apa langkah seterusnya?	Selepas sapu sebahagian kepala, apa langkah seterusnya?		SEDIA
-05	58ea01bb8b.mp3	Selepas basuh muka dan berniat, apa langkah seterusnya?	Selepas basuh muka dan berniat, apa langkah seterusnya?		SEDIA
-05	9e92a63adc.mp3	Selepas basuh kaki kiri hingga buku lali, apa langkah seterusnya?	Selepas basuh kaki kiri hingga buku lali, apa langkah seterusnya?		SEDIA
-05	de39075149.mp3	Selepas sapu telinga, apa langkah seterusnya?	Selepas sapu telinga, apa langkah seterusnya?		SEDIA
-05	191304c7b5.mp3	Antara tiga ini, yang mana wajib dalam wuduk?	Antara tiga ini, yang mana wajib dalam wuduk?		SEDIA
-05	f8ffafee2a.mp3	Bawa robot ke bintang.	Bawa robot ke bintang.		SEDIA
-05	0664e6dc12.mp3	Susun anak panah, kemudian tekan Jalan!	Susun anak panah, kemudian tekan Jalan!		SEDIA
-05	5def0c6d8d.mp3	Ada halangan di papan.	Ada halangan di papan.		SEDIA
-05	a75398d485.mp3	Susun anak panah supaya robot sampai ke bintang tanpa terlanggar!	Susun anak panah supaya robot sampai ke bintang tanpa terlanggar!		SEDIA
-05	7ab84f4018.mp3	Kutip semua bateri dahulu, kemudian bawa robot ke bintang.	Kutip semua bateri dahulu, kemudian bawa robot ke bintang.		SEDIA
-05	77584d828b.mp3	Lompat ke trofi!	Lompat ke tro-fi!	ejaan sebutan dari kamus	SEDIA
-05	22a2501e84.mp3	Kutip permata biru kalau boleh.	Kutip permata biru kalau boleh.		SEDIA
-05	4518f806bf.mp3	Blok retak akan runtuh.	Blok retak akan runtuh.		SEDIA
-05	804678f8b3.mp3	Jangan berhenti di atasnya, terus lompat!	Jangan berhenti di atasnya, terus lompat!		SEDIA
-05	afb2e436f5.mp3	Pulau Lava!	Pulau Lava!		SEDIA
-05	b767bed64b.mp3	Tunggu platform kayu datang dekat, lompat naik, kemudian lompat turun di blok seterusnya.	Tunggu platform kayu datang dekat, lompat naik, kemudian lompat turun di blok seterusnya.		SEDIA
-05	ec51e9218a.mp3	Hati-hati dengan duri dan lava!	Hati-hati dengan duri dan lava!		SEDIA
-05	ae02a7c004.mp3	Tunggu masa yang sesuai, baru lompat.	Tunggu masa yang sesuai, baru lompat.		SEDIA
-05	4814ec6dec.mp3	Pulau Awan!	Pulau Awan!		SEDIA
-05	be4de56143.mp3	Pijak spring merah untuk melompat jauh ke hadapan.	Pijak spring merah untuk melompat jauh ke hadapan.		SEDIA
-05	b97e6ce4f0.mp3	Cabaran terakhir!	Cabaran terakhir!		SEDIA
-05	300439d57a.mp3	Platform, duri, spring dan blok retak.	Platform, duri, spring dan blok retak.		SEDIA
-05	8e13c9a3fe.mp3	Bina Huruf L seperti pelan!	Bina Huruf el seperti pelan!	huruf L = "el"	SEDIA
-05	cdd2b08cf6.mp3	Bina Pagar Kayu!	Bina Pagar Kayu!		SEDIA
-05	5db297d7a1.mp3	Ada dua tingkat.	Ada dua tingkat.		SEDIA
-05	a8b40f8806.mp3	Tekan anak panah untuk naik tingkat.	Tekan anak panah untuk naik tingkat.		SEDIA
-05	ed34059a38.mp3	Bina Bunga Merah!	Bina Bunga Merah!		SEDIA
-05	0a5358da2a.mp3	Ada tiga tingkat.	Ada tiga tingkat.		SEDIA
-05	ebdf7a60d7.mp3	Bina Menara Batu!	Bina Menara Batu!		SEDIA
-05	75437dd8cc.mp3	Ada empat tingkat.	Ada empat tingkat.		SEDIA
-05	4b5d7b1d7c.mp3	Bina Meja!	Bina Meja!		SEDIA
-05	0d5190302e.mp3	Bina Kerusi!	Bina Kerusi!		SEDIA
-05	400ec16dc1.mp3	Bina Pokok!	Bina Pokok!		SEDIA
-05	79e4aaa44a.mp3	Bina Kereta!	Bina Kereta!		SEDIA
-05	2aa854669d.mp3	Bina Roket!	Bina Roket!		SEDIA
-05	2325d72f96.mp3	Sekarang tiada pelan tingkat.	Sekarang tiada pelan tingkat.		SEDIA
-05	02abfa5f3e.mp3	Lihat model 3D yang berputar, kemudian bina sama sepertinya!	Lihat model 3di yang berputar, kemudian bina sama sepertinya!	huruf D = "di"	SEDIA
-05	ff5d05e2bc.mp3	Lihat model 3D, kemudian bina Piramid!	Lihat model 3di, kemudian bina Piramid!	huruf D = "di"	SEDIA
-05	68c7ef6001.mp3	Lihat model 3D, kemudian bina Lampu Isyarat!	Lihat model 3di, kemudian bina Lampu Isyarat!	huruf D = "di"	SEDIA
-05	5660b57530.mp3	Lihat model 3D, kemudian bina Jambatan!	Lihat model 3di, kemudian bina Jambatan!	huruf D = "di"	SEDIA
-05	237dac39d7.mp3	Lihat model 3D, kemudian bina Kek Hari Jadi!	Lihat model 3di, kemudian bina Kek Hari Jadi!	huruf D = "di"	SEDIA
-05	45a0d94b3e.mp3	Lihat model 3D, kemudian bina Robot!	Lihat model 3di, kemudian bina Robot!	huruf D = "di"	SEDIA
-05	867ce1e49c.mp3	Lihat model 3D, kemudian bina Surau Kecil!	Lihat model 3di, kemudian bina Surau Kecil!	huruf D = "di"	SEDIA
-05	ad674e041d.mp3	Lihat model 3D, kemudian bina Kapal!	Lihat model 3di, kemudian bina Kapal!	huruf D = "di"	SEDIA
-05	24b71e4785.mp3	Lihat model 3D, kemudian bina Menara Jam!	Lihat model 3di, kemudian bina Menara Jam!	huruf D = "di"	SEDIA
-05	73acd440e4.mp3	Lihat model 3D, kemudian bina Rumah Dua Tingkat!	Lihat model 3di, kemudian bina Rumah Dua Tingkat!	huruf D = "di"	SEDIA
-05	85af07b69e.mp3	Cabaran Arkitek!	Cabaran Arkitek!		SEDIA
-05	f1a8d2af7b.mp3	Binaan lebih besar.	Binaan lebih besar.		SEDIA
-05	26e91ff54b.mp3	Putar paparan dan teliti setiap tingkat.	Putar paparan dan teliti setiap tingkat.		SEDIA
-05	4f7426a71b.mp3	Cabaran Arkitek: bina Istana Kecil!	Cabaran Arkitek: bina Istana Kecil!		SEDIA
-05	ebc756277f.mp3	Cabaran Arkitek: bina Kereta Api!	Cabaran Arkitek: bina Kereta Api!		SEDIA
-05	cf12f901d2.mp3	Cabaran Arkitek: bina Pokok Besar!	Cabaran Arkitek: bina Pokok Besar!		SEDIA
-05	dbda25e087.mp3	Cabaran Arkitek: bina Roket Besar!	Cabaran Arkitek: bina Roket Besar!		SEDIA
-05	486d44a5d0.mp3	Cabaran Arkitek: bina Piramid Tangga!	Cabaran Arkitek: bina Piramid Tangga!		SEDIA
-06	85a5611e19.mp3	Cabaran Arkitek: bina Robot Besar!	Cabaran Arkitek: bina Robot Besar!		SEDIA
-06	4dd5dc0ef8.mp3	Cabaran Arkitek: bina Taman Bunga!	Cabaran Arkitek: bina Taman Bunga!		SEDIA
-06	c79ee62ebf.mp3	Cabaran Arkitek: bina Kapal Layar Besar!	Cabaran Arkitek: bina Kapal Layar Besar!		SEDIA
-06	6e22b90518.mp3	Cabaran Arkitek: bina Istana Mawar!	Cabaran Arkitek: bina Istana Mawar!		SEDIA
-06	fec02bd12b.mp3	Tekan gambar yang berwarna merah.	Tekan gambar yang berwarna merah.		SEDIA
-06	c140a97d0d.mp3	Tekan gambar yang berwarna kuning.	Tekan gambar yang berwarna kuning.		SEDIA
-06	c345572e1f.mp3	Tekan gambar yang berwarna hijau.	Tekan gambar yang berwarna hijau.		SEDIA
-06	3e439aa0fb.mp3	Tekan gambar yang berwarna biru.	Tekan gambar yang berwarna biru.		SEDIA
-06	cb802eb3ee.mp3	Tekan gambar yang berwarna coklat.	Tekan gambar yang berwarna coklat.		SEDIA
-06	e551231426.mp3	Tekan gambar yang berwarna ungu.	Tekan gambar yang berwarna ungu.		SEDIA
-06	dd0564af0f.mp3	Tekan gambar yang berwarna merah jambu.	Tekan gambar yang berwarna merah jambu.		SEDIA
-06	57d6378480.mp3	Tekan gambar yang berwarna oren.	Tekan gambar yang berwarna o-ren.	ejaan sebutan dari kamus	SEDIA
-06	4e741a3c2f.mp3	Tekan gambar yang berwarna putih.	Tekan gambar yang berwarna putih.		SEDIA
-06	28e68f60fa.mp3	Tekan gambar yang berwarna hitam.	Tekan gambar yang berwarna hitam.		SEDIA
-06	582c6d2756.mp3	Bobo sedang bermain.	Bobo sedang bermain.		SEDIA
-06	cedf7ad82d.mp3	Dino mengambil nasi yang terlalu banyak.	Dino mengambil nasi yang terlalu banyak.		SEDIA
-06	6006b3798d.mp3	Dino sudah kenyang.	Dino sudah kenyang.		SEDIA
-06	e8d81b0511.mp3	Apa yang terbaik untuk lain kali?	Apa yang terbaik untuk lain kali?		SEDIA
-06	9375dc0199.mp3	Ayah memanggil Lala dari dapur.	Ayah memanggil Lala dari dapur.		SEDIA
-06	5cee6109b3.mp3	Bagaimana Lala patut menjawab?	Bagaimana Lala patut menjawab?		SEDIA
-06	24b8874fb7.mp3	Mimi ada bola baharu.	Mimi ada bola baharu.		SEDIA
-06	fb6a910cc6.mp3	Coco juga mahu bermain.	Coco juga mahu bermain.		SEDIA
-06	05beef6cc9.mp3	Ada tabung derma di masjid.	Ada tabung derma di masjid.		SEDIA
-06	cd8cf46a12.mp3	Ibu memberi Coco sekeping syiling.	Ibu memberi Coco sekeping syiling.		SEDIA
-06	774307bc59.mp3	Apa yang Coco mahu buat?	Apa yang Coco mahu buat?		SEDIA
-06	c846a3841a.mp3	Bobo baru pulang dari bermain di luar.	Bobo baru pulang dari bermain di luar.		SEDIA
-06	3e0ade0ba0.mp3	Tangan Bobo kotor.	Tangan Bobo kotor.		SEDIA
-06	521172e11e.mp3	Apa yang Bobo buat sebelum makan?	Apa yang Bobo buat sebelum makan?		SEDIA
-06	b8af069e34.mp3	Dino sedang bermain buaian.	Dino sedang bermain buaian.		SEDIA
-06	246649da79.mp3	Lala juga mahu naik buaian.	Lala juga mahu naik buaian.		SEDIA
-06	f0ba89439d.mp3	Selamat datang ke Taman Akhlak!	Selamat datang ke Taman Akhlak!		SEDIA
-06	fca01b3e70.mp3	Jom pilih kebaikan, dan kebun kamu akan mekar.	Jom pilih kebaikan, dan kebun kamu akan mekar.		SEDIA
-06	1135da8c7e.mp3	Cuba cari warna biru.	Cuba cari warna biru.		SEDIA
-06	3c9623b05a.mp3	Cuba cari warna coklat.	Cuba cari warna coklat.		SEDIA
-06	6e96c26e32.mp3	Cuba cari warna hijau.	Cuba cari warna hijau.		SEDIA
-06	ae01db48ff.mp3	Cuba cari warna hitam.	Cuba cari warna hitam.		SEDIA
-06	c1e1bd769c.mp3	Cuba cari warna kuning.	Cuba cari warna kuning.		SEDIA
-06	b895de72bc.mp3	Cuba cari warna merah jambu.	Cuba cari warna merah jambu.		SEDIA
-06	385c879e3b.mp3	Cuba cari warna merah.	Cuba cari warna merah.		SEDIA
-06	dc1d70e776.mp3	Cuba cari warna oren.	Cuba cari warna o-ren.	ejaan sebutan dari kamus	SEDIA
-06	dc0aeb54bd.mp3	Cuba cari warna putih.	Cuba cari warna putih.		SEDIA
-06	7b25135c61.mp3	Cuba cari warna ungu.	Cuba cari warna ungu.		SEDIA
-06	36e025a9bd.mp3	Ini warna biru.	Ini warna biru.		SEDIA
-06	cf956fdafa.mp3	Ini warna hijau.	Ini warna hijau.		SEDIA
-06	5de31882ad.mp3	Ini warna hitam.	Ini warna hitam.		SEDIA
-06	21ef2417ae.mp3	Hmm, waktu solat sudah tiba.	Hmm, waktu solat sudah tiba.		SEDIA
-06	4f2f836948.mp3	Hmm, makanan jadi membazir.	Hmm, makanan jadi membazir.		SEDIA
-06	1ae0bc6d9c.mp3	Hmm, hari ini kita mahu bersedekah.	Hmm, hari ini kita mahu bersedekah.		SEDIA
-06	c9946d310d.mp3	Hmm, kuman boleh masuk ke perut.	Hmm, kuman boleh masuk ke perut.		SEDIA
-06	5d22d5f62d.mp3	Wisel	Wisel.		SEDIA
-06	e07a498b74.mp3	Feri	Feri.		SEDIA
-06	0c721751ab.mp3	Zho	Zho.		SEDIA
-06	0fcba03115.mp3	satu ringgit.	Satu ringgit.		SEDIA
-06	c9c28a229e.mp3	Betul, cukup-cukup!	Betul, cukup-cukup!		SEDIA
-06	5f18625682.mp3	Tepat sekali!	Tepat sekali!		SEDIA
-06	a2fef6d77d.mp3	dua ringgit.	Dua ringgit.		SEDIA
-06	df93d52cbf.mp3	tiga ringgit.	Tiga ringgit.		SEDIA
-06	e8cab75bfb.mp3	empat ringgit.	Empat ringgit.		SEDIA
-06	9fe4535f5c.mp3	lima ringgit.	Lima ringgit.		SEDIA
-06	8a7c452002.mp3	tujuh ringgit.	Tujuh ringgit.		SEDIA
-06	c17de8624d.mp3	enam ringgit.	Enam ringgit.		SEDIA
-06	b8268f630b.mp3	lapan ringgit.	Lapan ringgit.		SEDIA
-06	c43c4d9dc7.mp3	sembilan ringgit.	Sembilan ringgit.		SEDIA
-06	b6832a74e4.mp3	sepuluh ringgit.	Sepuluh ringgit.		SEDIA
-06	814412d366.mp3	dua belas ringgit.	Dua belas ringgit.		SEDIA
-06	4cc1edee75.mp3	tiga belas ringgit.	Tiga belas ringgit.		SEDIA
-06	7c7a9d9ba9.mp3	sebelas ringgit.	Sebelas ringgit.		SEDIA
-06	ac923f2459.mp3	lima belas ringgit.	Lima belas ringgit.		SEDIA
-06	bbe186fc38.mp3	enam belas ringgit.	Enam belas ringgit.		SEDIA
-06	6c99572608.mp3	empat belas ringgit.	Empat belas ringgit.		SEDIA
-06	5902dd9b99.mp3	Biru campur kuning, jadi hijau!	Biru campur kuning, jadi hijau!		SEDIA
-06	6f35110909.mp3	Merah campur kuning, jadi oren!	Merah campur kuning, jadi o-ren!	ejaan sebutan dari kamus	SEDIA
-06	bc004d4bd2.mp3	Merah campur biru, jadi ungu!	Merah campur biru, jadi ungu!		SEDIA
-06	7af5a1ab41.mp3	Merah campur putih, jadi merah jambu!	Merah campur putih, jadi merah jambu!		SEDIA
-06	2c0f7b434e.mp3	Kayu timbul di atas air!	Kayu timbul di atas air!		SEDIA
-06	179f57ad10.mp3	Kunci tenggelam ke dasar!	Kunci tenggelam ke dasar!		SEDIA
-06	d4cf91db10.mp3	Bola plastik timbul di atas air!	Bola plastik timbul di atas air!		SEDIA
-06	06fe7a3731.mp3	Sepana tenggelam ke dasar!	Sepana tenggelam ke dasar!		SEDIA
-06	ba5a669ece.mp3	Daun timbul di atas air!	Daun timbul di atas air!		SEDIA
-06	7651084f61.mp3	Kelapa timbul di atas air!	Kelapa timbul di atas air!		SEDIA
-06	0e58dc9ac5.mp3	Batu tenggelam ke dasar!	Batu tenggelam ke dasar!		SEDIA
-06	31f660bac3.mp3	Itik getah timbul di atas air!	Itik getah timbul di atas air!		SEDIA
-06	b7b168606f.mp3	Telur tenggelam ke dasar!	Telur tenggelam ke dasar!		SEDIA
-06	5a61dfa8ea.mp3	Botol plastik kosong timbul di atas air!	Botol plastik kosong timbul di atas air!		SEDIA
-06	0d58980d79.mp3	Gunting tenggelam ke dasar!	Gunting tenggelam ke dasar!		SEDIA
-06	998cdaad8b.mp3	Pensel timbul di atas air!	Pensel timbul di atas air!		SEDIA
-06	bd7345ffed.mp3	Tepat!	Tepat!		SEDIA
-06	1bfa0e7000.mp3	Daun dan itik getah timbul!	Daun dan itik getah timbul!		SEDIA
-07	29d5cc77f4.mp3	Bulu burung dan epal timbul!	Bulu burung dan epal timbul!		SEDIA
-07	1976601cf3.mp3	Span dan bulu burung timbul!	Span dan bulu burung timbul!		SEDIA
-07	aa8d42dafb.mp3	Kelapa timbul!	Kelapa timbul!		SEDIA
-07	fc9e26fedf.mp3	Epal timbul!	Epal timbul!		SEDIA
-07	ba4af462fd.mp3	Epal tidak melekat pada magnet.	Epal tidak melekat pada magnet.		SEDIA
-07	dfd4b09655.mp3	Peniti diperbuat daripada besi, jadi ia melekat pada magnet!	Peniti diperbuat daripada besi, jadi ia melekat pada magnet!		SEDIA
-07	297345935c.mp3	Kertas tidak melekat pada magnet.	Kertas tidak melekat pada magnet.		SEDIA
-07	820884288a.mp3	Gunting diperbuat daripada besi, jadi ia melekat pada magnet!	Gunting diperbuat daripada besi, jadi ia melekat pada magnet!		SEDIA
-07	8613702861.mp3	Itik getah tidak melekat pada magnet.	Itik getah tidak melekat pada magnet.		SEDIA
-07	56b8985d31.mp3	Gelas tidak melekat pada magnet.	Gelas tidak melekat pada magnet.		SEDIA
-07	87b53f6c3b.mp3	Paku diperbuat daripada besi, jadi ia melekat pada magnet!	Paku diperbuat daripada besi, jadi ia melekat pada magnet!		SEDIA
-07	965f90dc55.mp3	Klip kertas diperbuat daripada besi, jadi ia melekat pada magnet!	Klip kertas diperbuat daripada besi, jadi ia melekat pada magnet!		SEDIA
-07	7b92dcf012.mp3	Kayu tidak melekat pada magnet.	Kayu tidak melekat pada magnet.		SEDIA
-07	cb38d48690.mp3	Bola plastik tidak melekat pada magnet.	Bola plastik tidak melekat pada magnet.		SEDIA
-07	0d2893a2fe.mp3	Skru diperbuat daripada besi, jadi ia melekat pada magnet!	Skru diperbuat daripada besi, jadi ia melekat pada magnet!		SEDIA
-07	23312947e7.mp3	Pemadam tidak melekat pada magnet.	Pemadam tidak melekat pada magnet.		SEDIA
-07	e22c6b8939.mp3	Sepana melekat pada magnet!	Sepana melekat pada magnet!		SEDIA
-07	9435334bee.mp3	Paku melekat pada magnet!	Paku melekat pada magnet!		SEDIA
-07	e5a61d105c.mp3	Peniti dan klip kertas melekat pada magnet!	Peniti dan klip kertas melekat pada magnet!		SEDIA
-07	32f6ab14ca.mp3	Sepana dan skru melekat pada magnet!	Sepana dan skru melekat pada magnet!		SEDIA
-07	21b390277a.mp3	Klip kertas melekat pada magnet!	Klip kertas melekat pada magnet!		SEDIA
-07	3064fe224d.mp3	Tertib!	Tertib!		SEDIA
-07	0faa12206e.mp3	Semua langkah tersusun dengan betul.	Semua langkah tersusun dengan betul.		SEDIA
-07	22be5a8874.mp3	Selepas itu, basuh tapak tangan.	Selepas itu, basuh tapak tangan.		SEDIA
-07	9b65f974f7.mp3	Selepas itu, berkumur.	Selepas itu, berkumur.		SEDIA
-07	73f5020d8f.mp3	Selepas itu, basuh tangan kiri hingga siku.	Selepas itu, basuh tangan kiri hingga siku.		SEDIA
-07	4dd91be6c3.mp3	Selepas itu, sapu sebahagian kepala.	Selepas itu, sapu sebahagian kepala.		SEDIA
-07	dd127eb15d.mp3	Selepas itu, sapu telinga.	Selepas itu, sapu telinga.		SEDIA
-07	86975b24b5.mp3	Selepas itu, basuh tangan kanan hingga siku.	Selepas itu, basuh tangan kanan hingga siku.		SEDIA
-07	09eea55711.mp3	Selepas itu, baca doa selepas wuduk.	Selepas itu, baca doa selepas wuduk.		SEDIA
-07	b1f8545a2a.mp3	Selepas itu, basuh kaki kanan hingga buku lali.	Selepas itu, basuh kaki kanan hingga buku lali.		SEDIA
-07	fe139b48d7.mp3	Basuh kaki kiri hingga buku lali ialah rukun wuduk.	Basuh kaki kiri hingga buku lali ialah rukun wuduk.		SEDIA
-07	8d0139e15f.mp3	Basuh tangan kanan hingga siku ialah rukun wuduk.	Basuh tangan kanan hingga siku ialah rukun wuduk.		SEDIA
-07	b5d6ab1ab4.mp3	Basuh kaki kanan hingga buku lali ialah rukun wuduk.	Basuh kaki kanan hingga buku lali ialah rukun wuduk.		SEDIA
-07	76ef586764.mp3	Sapu sebahagian kepala ialah rukun wuduk.	Sapu sebahagian kepala ialah rukun wuduk.		SEDIA
-07	563e17c01f.mp3	Basuh tangan kiri hingga siku ialah rukun wuduk.	Basuh tangan kiri hingga siku ialah rukun wuduk.		SEDIA
-07	db8b6c3e36.mp3	Basuh muka dan berniat ialah rukun wuduk.	Basuh muka dan berniat ialah rukun wuduk.		SEDIA
-07	c03a531cd6.mp3	Checkpoint!	Checkpoint!		SEDIA
-07	4601d7b09b.mp3	Kalau jatuh, kamu mula semula di sini.	Kalau jatuh, kamu mula semula di sini.		SEDIA
-07	1123326757.mp3	Kamu sampai ke trofi!	Kamu sampai ke tro-fi!	ejaan sebutan dari kamus	SEDIA
-07	c747fbb7fc.mp3	Wah!	Wah!		SEDIA
-07	1d570b13a0.mp3	Jalan Batu kamu sama seperti pelan.	Jalan Batu kamu sama seperti pelan.		SEDIA
-07	85608a5efc.mp3	Arkitek hebat!	Arkitek hebat!		SEDIA
-07	4a01b7d64a.mp3	Huruf L kamu sama seperti pelan.	Huruf el kamu sama seperti pelan.	huruf L = "el"	SEDIA
-07	6cdaeee0ae.mp3	Pagar Kayu kamu sama seperti pelan.	Pagar Kayu kamu sama seperti pelan.		SEDIA
-07	649ecb9d8a.mp3	Bunga Merah kamu sama seperti pelan.	Bunga Merah kamu sama seperti pelan.		SEDIA
-07	c830110c22.mp3	Menara Batu kamu sama seperti pelan.	Menara Batu kamu sama seperti pelan.		SEDIA
-07	6dd2c99a23.mp3	Meja kamu sama seperti pelan.	Meja kamu sama seperti pelan.		SEDIA
-07	2485733b7f.mp3	Kerusi kamu sama seperti pelan.	Kerusi kamu sama seperti pelan.		SEDIA
-07	6dca535444.mp3	Pokok kamu sama seperti pelan.	Pokok kamu sama seperti pelan.		SEDIA
-07	c796db788a.mp3	Kereta kamu sama seperti pelan.	Kereta kamu sama seperti pelan.		SEDIA
-07	c669a7977d.mp3	Roket kamu sama seperti pelan.	Roket kamu sama seperti pelan.		SEDIA
-07	bf75ee18d5.mp3	Rumah Kecil kamu sama seperti pelan.	Rumah Kecil kamu sama seperti pelan.		SEDIA
-07	805979ea9c.mp3	Piramid kamu sama seperti pelan.	Piramid kamu sama seperti pelan.		SEDIA
-07	287188a7db.mp3	Lampu Isyarat kamu sama seperti pelan.	Lampu Isyarat kamu sama seperti pelan.		SEDIA
-07	9a916ef7de.mp3	Jambatan kamu sama seperti pelan.	Jambatan kamu sama seperti pelan.		SEDIA
-07	7f0a16e739.mp3	Kek Hari Jadi kamu sama seperti pelan.	Kek Hari Jadi kamu sama seperti pelan.		SEDIA
-07	21c963808c.mp3	Robot kamu sama seperti pelan.	Robot kamu sama seperti pelan.		SEDIA
-07	feaecdf4d1.mp3	Surau Kecil kamu sama seperti pelan.	Surau Kecil kamu sama seperti pelan.		SEDIA
-07	4621fe7cc9.mp3	Kapal kamu sama seperti pelan.	Kapal kamu sama seperti pelan.		SEDIA
-07	5e443ff2f9.mp3	Menara Jam kamu sama seperti pelan.	Menara Jam kamu sama seperti pelan.		SEDIA
-07	967cd572b8.mp3	Rumah Dua Tingkat kamu sama seperti pelan.	Rumah Dua Tingkat kamu sama seperti pelan.		SEDIA
-07	00c061c751.mp3	Rumah Kampung kamu sama seperti pelan.	Rumah Kampung kamu sama seperti pelan.		SEDIA
-07	983bab1cd8.mp3	Istana Kecil kamu sama seperti pelan.	Istana Kecil kamu sama seperti pelan.		SEDIA
-07	6e0d1e590a.mp3	Kereta Api kamu sama seperti pelan.	Kereta Api kamu sama seperti pelan.		SEDIA
-08	810907730d.mp3	Pokok Besar kamu sama seperti pelan.	Pokok Besar kamu sama seperti pelan.		SEDIA
-08	d14bdca86f.mp3	Roket Besar kamu sama seperti pelan.	Roket Besar kamu sama seperti pelan.		SEDIA
-08	20f1ea7d86.mp3	Piramid Tangga kamu sama seperti pelan.	Piramid Tangga kamu sama seperti pelan.		SEDIA
-08	18798dd0b9.mp3	Robot Besar kamu sama seperti pelan.	Robot Besar kamu sama seperti pelan.		SEDIA
-08	ffcbe136f9.mp3	Taman Bunga kamu sama seperti pelan.	Taman Bunga kamu sama seperti pelan.		SEDIA
-08	2df06ac7d9.mp3	Kapal Layar Besar kamu sama seperti pelan.	Kapal Layar Besar kamu sama seperti pelan.		SEDIA
-08	56b0ad12d0.mp3	Istana Mawar kamu sama seperti pelan.	Istana Mawar kamu sama seperti pelan.		SEDIA
-08	c2dfa3f0ef.mp3	Red!	Red!		SEDIA
-08	64e7c0b00d.mp3	Yellow!	Yellow!		SEDIA
-08	37166d1943.mp3	Green!	Green!		SEDIA
-08	fce90039a4.mp3	Blue!	Blue!		SEDIA
-08	663862c78d.mp3	Brown!	Brown!		SEDIA
-08	1195e9a2c7.mp3	Purple!	Purple!		SEDIA
-08	f566e156e5.mp3	Pink!	Pink!		SEDIA
-08	ccb80575cb.mp3	Orange!	Orange!		SEDIA
-08	652ffa75d1.mp3	Itu warna putih.	Itu warna putih.		SEDIA
-08	c862289926.mp3	White!	White!		SEDIA
-08	a9b37eb9e9.mp3	Itu warna hitam.	Itu warna hitam.		SEDIA
-08	5365f6e4b2.mp3	Black!	Black!		SEDIA
-08	259dd30792.mp3	Bola sampai ke penamat!	Bola sampai ke penamat!		SEDIA
-08	42f06975d5.mp3	Si Bulat sampai dengan selamat!	Si Bulat sampai dengan selamat!		SEDIA
-08	29f355aac3.mp3	Bobo solat bersama ayah.	Bobo solat bersama ayah.		SEDIA
-08	610a1e2078.mp3	Apabila azan, kita bersiap untuk solat.	Apabila azan, kita bersiap untuk solat.		SEDIA
-08	18c5975c3f.mp3	Tiada makanan dibazirkan.	Tiada makanan dibazirkan.		SEDIA
-08	644ec8e1a3.mp3	Ambil makanan secukupnya.	Ambil makanan secukupnya.		SEDIA
-08	3adb85ca91.mp3	Jangan membazir.	Jangan membazir.		SEDIA
-08	4f2472a8b2.mp3	Ayah gembira mendengar jawapan yang sopan.	Ayah gembira mendengar jawapan yang sopan.		SEDIA
-08	b2d4158e72.mp3	Kita bercakap dengan sopan kepada ibu bapa.	Kita bercakap dengan sopan kepada ibu bapa.		SEDIA
-08	a880625d0c.mp3	Main bersama lebih seronok!	Main bersama lebih seronok!		SEDIA
-08	c661e7b16a.mp3	Berkongsi mainan dengan kawan.	Berkongsi mainan dengan kawan.		SEDIA
-08	6a474c3aae.mp3	Sedekah membantu orang lain.	Sedekah membantu orang lain.		SEDIA
-08	2400630343.mp3	Bersedekah membantu orang yang memerlukan.	Bersedekah membantu orang yang memerlukan.		SEDIA
-08	5a8af9bd29.mp3	Tangan bersih, badan sihat!	Tangan bersih, badan sihat!		SEDIA
-08	d113c4efb4.mp3	Kebersihan sebahagian daripada iman.	Kebersihan sebahagian daripada iman.		SEDIA
-08	7d59eb3c96.mp3	Basuh tangan sebelum makan.	Basuh tangan sebelum makan.		SEDIA
-08	6596d6f2c6.mp3	Dino turun dan memberi giliran kepada Lala.	Dino turun dan memberi giliran kepada Lala.		SEDIA
-08	477defc54c.mp3	Bersabar menunggu giliran.	Bersabar menunggu giliran.		SEDIA
-08	4e75d2e1ac.mp3	Rekod baharu!	Rekod baharu!		SEDIA
-08	9c772a0288.mp3	Membasuh muka (dengan niat)	Membasuh muka (dengan niat).		SEDIA
-08	98a1f08d6e.mp3	Qof	Qof.		SEDIA
-08	22f83c8b74.mp3	Wau	Wau.		SEDIA
-08	02717bb53d.mp3	Maksudnya: Dengan nama Allah, aku bertawakal kepada Allah; tiada daya dan kekuatan melainkan dengan Allah.	Maksudnya: Dengan nama Allah, aku bertawakal kepada Allah; tiada daya dan kekuatan melainkan dengan Allah.		SEDIA
-08	dc3c19cd89.mp3	Maksudnya: Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami kembali.	Maksudnya: Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami kembali.		SEDIA
-08	0ce62af03f.mp3	Maksudnya: Wahai Tuhanku, ampunkanlah aku dan kedua ibu bapaku.	Maksudnya: Wahai Tuhanku, ampunkanlah aku dan kedua ibu bapaku.		SEDIA
-08	d841846cb2.mp3	Susun huruf hijaiyah mengikut urutan, bermula dengan Alif.	Susun huruf hi-jai-yah mengikut urutan, bermula dengan Alif.	ejaan sebutan dari kamus	SEDIA
-08	b5e16c49b1.mp3	Susun huruf hijaiyah mengikut urutan, bermula dengan Zho.	Susun huruf hi-jai-yah mengikut urutan, bermula dengan Zho.	ejaan sebutan dari kamus	SEDIA
-08	b8561f971c.mp3	Susun nama nabi mengikut urutan, bermula dengan Nabi Ismail.	Susun nama nabi mengikut urutan, bermula dengan Nabi Ismail.		SEDIA
-08	b329d1a7ae.mp3	Tho	Tho.		SEDIA
-08	e92fc4e26a.mp3	Ya	Ya.		SEDIA
-08	687c4c9b59.mp3	Apakah rukun Islam yang keempat?	Apakah rukun Islam yang keempat?		SEDIA
-08	1b9e7bdee1.mp3	Apakah rukun Islam yang kelima?	Apakah rukun Islam yang kelima?		SEDIA
-08	892c53bd62.mp3	Apakah rukun Islam yang ketiga?	Apakah rukun Islam yang ketiga?		SEDIA
-08	6b94923ae2.mp3	Maksudnya: Segala puji bagi Allah.	Maksudnya: Segala puji bagi Allah.		SEDIA
-08	70959c6f88.mp3	Maksudnya: Ya Allah, aku berlindung kepada-Mu daripada syaitan lelaki dan perempuan.	Maksudnya: Ya Allah, aku berlindung kepada-Mu daripada syaitan lelaki dan perempuan.		SEDIA
-08	a4610def5d.mp3	Huruf Zho	Huruf Zho.		SEDIA
-08	825c6fad86.mp3	Sijil pencapaian A, B, C Ceria untuk Abang.	Sijil pencapaian ei, bi, si Ceria untuk Abang.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
-08	6a63577f56.mp3	Sijil pencapaian Dunia Nombor untuk Abang.	Sijil pencapaian Dunia Nombor untuk Abang.		SEDIA
-08	9943bb74e1.mp3	Sijil pencapaian Warna dan Bentuk untuk Abang.	Sijil pencapaian Warna dan Bentuk untuk Abang.		SEDIA
-08	fdec853264.mp3	Sijil pencapaian Teka Bunyi untuk Abang.	Sijil pencapaian Teka Bunyi untuk Abang.		SEDIA
-08	da34b92e68.mp3	Sijil pencapaian Pazel Pintar untuk Abang.	Sijil pencapaian Pazel Pintar untuk Abang.		SEDIA
-08	d998a0beab.mp3	Sijil pencapaian Ingatan Hebat untuk Abang.	Sijil pencapaian Ingatan Hebat untuk Abang.		SEDIA
-08	4abadc815a.mp3	Sijil pencapaian Seni dan Mewarna untuk Abang.	Sijil pencapaian Seni dan Mewarna untuk Abang.		SEDIA
-08	9a1f260941.mp3	Sijil pencapaian Cari Bayang untuk Abang.	Sijil pencapaian Cari Bayang untuk Abang.		SEDIA
-08	6dd5922b0f.mp3	Sijil pencapaian Maze Pengembaraan untuk Abang.	Sijil pencapaian Maze Pengembaraan untuk Abang.		SEDIA
-08	c975df0929.mp3	Sijil pencapaian Kehidupan Harian untuk Abang.	Sijil pencapaian Kehidupan Harian untuk Abang.		SEDIA
-08	7f836d39ea.mp3	Sijil pencapaian Bijak Mengelaskan untuk Abang.	Sijil pencapaian Bijak Mengelaskan untuk Abang.		SEDIA
-08	daf0b037bb.mp3	Sijil pencapaian Si Cilik Soleh untuk Abang.	Sijil pencapaian Si Cilik Soleh untuk Abang.		SEDIA
-08	9d68a004ee.mp3	Sijil pencapaian Dunia Haiwan untuk Abang.	Sijil pencapaian Dunia Haiwan untuk Abang.		SEDIA
-08	9aa1a4daa6.mp3	Sijil pencapaian Asah Minda untuk Abang.	Sijil pencapaian Asah Minda untuk Abang.		SEDIA
-09	ff3b19249e.mp3	Sijil pencapaian Misi Pengembaraan untuk Abang.	Sijil pencapaian Misi Pengembaraan untuk Abang.		SEDIA
-09	b7842c589e.mp3	Sijil pencapaian A, B, C Ceria untuk Adik.	Sijil pencapaian ei, bi, si Ceria untuk Adik.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
-09	c08325e342.mp3	Sijil pencapaian Dunia Nombor untuk Adik.	Sijil pencapaian Dunia Nombor untuk Adik.		SEDIA
-09	8432f69a0f.mp3	Sijil pencapaian Warna dan Bentuk untuk Adik.	Sijil pencapaian Warna dan Bentuk untuk Adik.		SEDIA
-09	4740ede0db.mp3	Sijil pencapaian Teka Bunyi untuk Adik.	Sijil pencapaian Teka Bunyi untuk Adik.		SEDIA
-09	0283bfdfe2.mp3	Sijil pencapaian Pazel Pintar untuk Adik.	Sijil pencapaian Pazel Pintar untuk Adik.		SEDIA
-09	a73cc42c45.mp3	Sijil pencapaian Ingatan Hebat untuk Adik.	Sijil pencapaian Ingatan Hebat untuk Adik.		SEDIA
-09	cc51c5b416.mp3	Sijil pencapaian Seni dan Mewarna untuk Adik.	Sijil pencapaian Seni dan Mewarna untuk Adik.		SEDIA
-09	9a650cff0e.mp3	Sijil pencapaian Cari Bayang untuk Adik.	Sijil pencapaian Cari Bayang untuk Adik.		SEDIA
-09	5edcfc2248.mp3	Sijil pencapaian Maze Pengembaraan untuk Adik.	Sijil pencapaian Maze Pengembaraan untuk Adik.		SEDIA
-09	612e310888.mp3	Sijil pencapaian Kehidupan Harian untuk Adik.	Sijil pencapaian Kehidupan Harian untuk Adik.		SEDIA
-09	e59ef6ae72.mp3	Sijil pencapaian Bijak Mengelaskan untuk Adik.	Sijil pencapaian Bijak Mengelaskan untuk Adik.		SEDIA
-09	f9285b66e5.mp3	Sijil pencapaian Si Cilik Soleh untuk Adik.	Sijil pencapaian Si Cilik Soleh untuk Adik.		SEDIA
-09	9c6bf42ad7.mp3	Sijil pencapaian Dunia Haiwan untuk Adik.	Sijil pencapaian Dunia Haiwan untuk Adik.		SEDIA
-09	c685a40fd7.mp3	Sijil pencapaian Asah Minda untuk Adik.	Sijil pencapaian Asah Minda untuk Adik.		SEDIA
-09	6fa94a7f2f.mp3	Sijil pencapaian Misi Pengembaraan untuk Adik.	Sijil pencapaian Misi Pengembaraan untuk Adik.		SEDIA
-09	96736c2798.mp3	Sijil pencapaian A, B, C Ceria untuk Kakak.	Sijil pencapaian ei, bi, si Ceria untuk Kakak.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
-09	3798125fb5.mp3	Sijil pencapaian Dunia Nombor untuk Kakak.	Sijil pencapaian Dunia Nombor untuk Kakak.		SEDIA
-09	3a273a4e85.mp3	Sijil pencapaian Warna dan Bentuk untuk Kakak.	Sijil pencapaian Warna dan Bentuk untuk Kakak.		SEDIA
-09	934ca926ab.mp3	Sijil pencapaian Teka Bunyi untuk Kakak.	Sijil pencapaian Teka Bunyi untuk Kakak.		SEDIA
-09	88a9d13ec8.mp3	Sijil pencapaian Pazel Pintar untuk Kakak.	Sijil pencapaian Pazel Pintar untuk Kakak.		SEDIA
-09	ba1fa64587.mp3	Sijil pencapaian Ingatan Hebat untuk Kakak.	Sijil pencapaian Ingatan Hebat untuk Kakak.		SEDIA
-09	72fd85a28a.mp3	Sijil pencapaian Seni dan Mewarna untuk Kakak.	Sijil pencapaian Seni dan Mewarna untuk Kakak.		SEDIA
-09	2f22f3f9e9.mp3	Sijil pencapaian Cari Bayang untuk Kakak.	Sijil pencapaian Cari Bayang untuk Kakak.		SEDIA
-09	25621d0298.mp3	Sijil pencapaian Maze Pengembaraan untuk Kakak.	Sijil pencapaian Maze Pengembaraan untuk Kakak.		SEDIA
-09	9337e56317.mp3	Sijil pencapaian Kehidupan Harian untuk Kakak.	Sijil pencapaian Kehidupan Harian untuk Kakak.		SEDIA
-09	65a98e1058.mp3	Sijil pencapaian Bijak Mengelaskan untuk Kakak.	Sijil pencapaian Bijak Mengelaskan untuk Kakak.		SEDIA
-09	26246b6a81.mp3	Sijil pencapaian Si Cilik Soleh untuk Kakak.	Sijil pencapaian Si Cilik Soleh untuk Kakak.		SEDIA
-09	6d774a2560.mp3	Sijil pencapaian Dunia Haiwan untuk Kakak.	Sijil pencapaian Dunia Haiwan untuk Kakak.		SEDIA
-09	09a2af9a86.mp3	Sijil pencapaian Asah Minda untuk Kakak.	Sijil pencapaian Asah Minda untuk Kakak.		SEDIA
-09	ee9dd6b313.mp3	Sijil pencapaian Misi Pengembaraan untuk Kakak.	Sijil pencapaian Misi Pengembaraan untuk Kakak.		SEDIA
-09	1cc220aee5.mp3	Sijil pencapaian A, B, C Ceria untuk Beybi.	Sijil pencapaian ei, bi, si Ceria untuk Beybi.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
-09	66d40f90ba.mp3	Sijil pencapaian Dunia Nombor untuk Beybi.	Sijil pencapaian Dunia Nombor untuk Beybi.		SEDIA
-09	6c3f5e0394.mp3	Sijil pencapaian Warna dan Bentuk untuk Beybi.	Sijil pencapaian Warna dan Bentuk untuk Beybi.		SEDIA
-09	b85f1d089a.mp3	Sijil pencapaian Teka Bunyi untuk Beybi.	Sijil pencapaian Teka Bunyi untuk Beybi.		SEDIA
-09	dc157e6ac0.mp3	Sijil pencapaian Pazel Pintar untuk Beybi.	Sijil pencapaian Pazel Pintar untuk Beybi.		SEDIA
-09	3a0fb90f99.mp3	Sijil pencapaian Ingatan Hebat untuk Beybi.	Sijil pencapaian Ingatan Hebat untuk Beybi.		SEDIA
-09	b5c9e95d7c.mp3	Sijil pencapaian Seni dan Mewarna untuk Beybi.	Sijil pencapaian Seni dan Mewarna untuk Beybi.		SEDIA
-09	701b469a62.mp3	Sijil pencapaian Cari Bayang untuk Beybi.	Sijil pencapaian Cari Bayang untuk Beybi.		SEDIA
-09	259abfd79d.mp3	Sijil pencapaian Maze Pengembaraan untuk Beybi.	Sijil pencapaian Maze Pengembaraan untuk Beybi.		SEDIA
-09	01a351f9db.mp3	Sijil pencapaian Kehidupan Harian untuk Beybi.	Sijil pencapaian Kehidupan Harian untuk Beybi.		SEDIA
-09	7f5f1a832c.mp3	Sijil pencapaian Bijak Mengelaskan untuk Beybi.	Sijil pencapaian Bijak Mengelaskan untuk Beybi.		SEDIA
-09	02aab379bd.mp3	Sijil pencapaian Si Cilik Soleh untuk Beybi.	Sijil pencapaian Si Cilik Soleh untuk Beybi.		SEDIA
-09	63e1e4a9b1.mp3	Sijil pencapaian Dunia Haiwan untuk Beybi.	Sijil pencapaian Dunia Haiwan untuk Beybi.		SEDIA
-09	70f614a6b4.mp3	Sijil pencapaian Asah Minda untuk Beybi.	Sijil pencapaian Asah Minda untuk Beybi.		SEDIA
-09	44238cc5f8.mp3	Sijil pencapaian Misi Pengembaraan untuk Beybi.	Sijil pencapaian Misi Pengembaraan untuk Beybi.		SEDIA
-09	425db4f035.mp3	Sijil pencapaian A, B, C Ceria untuk Manja.	Sijil pencapaian ei, bi, si Ceria untuk Manja.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
-09	ce6fb30f11.mp3	Sijil pencapaian Dunia Nombor untuk Manja.	Sijil pencapaian Dunia Nombor untuk Manja.		SEDIA
-09	c351658963.mp3	Sijil pencapaian Warna dan Bentuk untuk Manja.	Sijil pencapaian Warna dan Bentuk untuk Manja.		SEDIA
-09	c5a0dcfb36.mp3	Sijil pencapaian Teka Bunyi untuk Manja.	Sijil pencapaian Teka Bunyi untuk Manja.		SEDIA
-09	2d38cc78f5.mp3	Sijil pencapaian Pazel Pintar untuk Manja.	Sijil pencapaian Pazel Pintar untuk Manja.		SEDIA
-09	6578390202.mp3	Sijil pencapaian Ingatan Hebat untuk Manja.	Sijil pencapaian Ingatan Hebat untuk Manja.		SEDIA
-09	43ecfe6b2c.mp3	Sijil pencapaian Seni dan Mewarna untuk Manja.	Sijil pencapaian Seni dan Mewarna untuk Manja.		SEDIA
-10	20aa288b61.mp3	Sijil pencapaian Cari Bayang untuk Manja.	Sijil pencapaian Cari Bayang untuk Manja.		SEDIA
-10	ce4fdcce74.mp3	Sijil pencapaian Maze Pengembaraan untuk Manja.	Sijil pencapaian Maze Pengembaraan untuk Manja.		SEDIA
-10	0de145eddd.mp3	Sijil pencapaian Kehidupan Harian untuk Manja.	Sijil pencapaian Kehidupan Harian untuk Manja.		SEDIA
-10	aa51fa2ff2.mp3	Sijil pencapaian Bijak Mengelaskan untuk Manja.	Sijil pencapaian Bijak Mengelaskan untuk Manja.		SEDIA
-10	c8e296e2dc.mp3	Sijil pencapaian Si Cilik Soleh untuk Manja.	Sijil pencapaian Si Cilik Soleh untuk Manja.		SEDIA
-10	22dd6479d3.mp3	Sijil pencapaian Dunia Haiwan untuk Manja.	Sijil pencapaian Dunia Haiwan untuk Manja.		SEDIA
-10	55a316e980.mp3	Sijil pencapaian Asah Minda untuk Manja.	Sijil pencapaian Asah Minda untuk Manja.		SEDIA
-10	623d0b4b41.mp3	Sijil pencapaian Misi Pengembaraan untuk Manja.	Sijil pencapaian Misi Pengembaraan untuk Manja.		SEDIA
-10	cf42cea39f.mp3	Sijil pencapaian A, B, C Ceria untuk Intan Payung.	Sijil pencapaian ei, bi, si Ceria untuk Intan Payung.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
-10	b943e2e129.mp3	Sijil pencapaian Dunia Nombor untuk Intan Payung.	Sijil pencapaian Dunia Nombor untuk Intan Payung.		SEDIA
-10	83935a5726.mp3	Sijil pencapaian Warna dan Bentuk untuk Intan Payung.	Sijil pencapaian Warna dan Bentuk untuk Intan Payung.		SEDIA
-10	50037cb610.mp3	Sijil pencapaian Teka Bunyi untuk Intan Payung.	Sijil pencapaian Teka Bunyi untuk Intan Payung.		SEDIA
-10	6ecf3f457f.mp3	Sijil pencapaian Pazel Pintar untuk Intan Payung.	Sijil pencapaian Pazel Pintar untuk Intan Payung.		SEDIA
-10	9fed3d7731.mp3	Sijil pencapaian Ingatan Hebat untuk Intan Payung.	Sijil pencapaian Ingatan Hebat untuk Intan Payung.		SEDIA
-10	329d8b934a.mp3	Sijil pencapaian Seni dan Mewarna untuk Intan Payung.	Sijil pencapaian Seni dan Mewarna untuk Intan Payung.		SEDIA
-10	815f8da656.mp3	Sijil pencapaian Cari Bayang untuk Intan Payung.	Sijil pencapaian Cari Bayang untuk Intan Payung.		SEDIA
-10	0257a3a6a3.mp3	Sijil pencapaian Maze Pengembaraan untuk Intan Payung.	Sijil pencapaian Maze Pengembaraan untuk Intan Payung.		SEDIA
-10	a3000ce7fc.mp3	Sijil pencapaian Kehidupan Harian untuk Intan Payung.	Sijil pencapaian Kehidupan Harian untuk Intan Payung.		SEDIA
-10	d53448f805.mp3	Sijil pencapaian Bijak Mengelaskan untuk Intan Payung.	Sijil pencapaian Bijak Mengelaskan untuk Intan Payung.		SEDIA
-10	a6377cfe59.mp3	Sijil pencapaian Si Cilik Soleh untuk Intan Payung.	Sijil pencapaian Si Cilik Soleh untuk Intan Payung.		SEDIA
-10	540f729c31.mp3	Sijil pencapaian Dunia Haiwan untuk Intan Payung.	Sijil pencapaian Dunia Haiwan untuk Intan Payung.		SEDIA
-10	c964143500.mp3	Sijil pencapaian Asah Minda untuk Intan Payung.	Sijil pencapaian Asah Minda untuk Intan Payung.		SEDIA
-10	0383ef71bc.mp3	Sijil pencapaian Misi Pengembaraan untuk Intan Payung.	Sijil pencapaian Misi Pengembaraan untuk Intan Payung.		SEDIA
+01	069a65b8b2.mp3	Gaul	Gaul.		SEDIA
+01	02da2dad23.mp3	Jom surih huruf A guna jari.	Jom surih huruf ei guna jari.	huruf A = "ei"	SEDIA
+01	372ef5aef5.mp3	Ngiau, ngiau!	Ngiau, ngiau!		SEDIA
+01	adc519a182.mp3	Ini aiskrim.	Ini aiskrim.		SEDIA
+01	07290b50a4.mp3	Ini epal.	Ini epal.		SEDIA
+01	10460f17f4.mp3	Ini feri.	Ini feri.		SEDIA
+01	773ed6243a.mp3	Aiskrim	Aiskrim.		SEDIA
+01	25ab16ee67.mp3	E untuk Epal	i untuk Epal.	huruf E = "i"	SEDIA
+01	70c2e67c17.mp3	Kemudian tekan Bayar!	Kemudian tekan Bayar!		SEDIA
+01	fce619873c.mp3	Lala mahu beli kuih satu ringgit.	Lala mahu beli kuih satu ringgit.		SEDIA
+01	2705f40ad9.mp3	Bayar dengan tepat!	Bayar dengan tepat!		SEDIA
+01	a2d92c07f4.mp3	Mimi mahu beli susu satu ringgit.	Mimi mahu beli susu satu ringgit.		SEDIA
+01	90b1a41cb7.mp3	Mimi mahu beli telur satu ringgit.	Mimi mahu beli telur satu ringgit.		SEDIA
+01	b7c8ab8f2d.mp3	Coco mahu beli jagung dua ringgit.	Coco mahu beli jagung dua ringgit.		SEDIA
+01	710ca5fa01.mp3	Bobo mahu beli mangga dua ringgit.	Bobo mahu beli mangga dua ringgit.		SEDIA
+01	9127a73c97.mp3	Lala mahu beli mi tiga ringgit.	Lala mahu beli mi tiga ringgit.		SEDIA
+01	97a86bf7a3.mp3	Bobo mahu beli oren tiga ringgit.	Bobo mahu beli o-ren tiga ringgit.	ejaan sebutan dari kamus	SEDIA
+01	9fc6394c32.mp3	Mimi mahu beli madu dua ringgit.	Mimi mahu beli madu dua ringgit.		SEDIA
+01	ac8b9fed8e.mp3	Coco mahu beli telur empat ringgit.	Coco mahu beli telur empat ringgit.		SEDIA
+01	cfd3ac2396.mp3	Lala mahu beli kuih lima ringgit.	Lala mahu beli kuih lima ringgit.		SEDIA
+01	1ebf9907f0.mp3	Dino mahu beli teh lima ringgit.	Dino mahu beli teh lima ringgit.		SEDIA
+01	5cd0c8ca17.mp3	Dino mahu beli lobak merah empat ringgit.	Dino mahu beli lobak merah empat ringgit.		SEDIA
+01	3f4fdc89fa.mp3	Coco mahu beli nanas empat ringgit.	Coco mahu beli nanas empat ringgit.		SEDIA
+01	42c5fc0aa4.mp3	Bobo mahu beli mangga lima ringgit.	Bobo mahu beli mangga lima ringgit.		SEDIA
+01	5a99546315.mp3	Dino mahu beli oren lima ringgit.	Dino mahu beli o-ren lima ringgit.	ejaan sebutan dari kamus	SEDIA
+01	57ec21da27.mp3	Mimi mahu beli madu lima ringgit.	Mimi mahu beli madu lima ringgit.		SEDIA
+01	05b23bee1c.mp3	Bobo mahu beli madu empat ringgit.	Bobo mahu beli madu empat ringgit.		SEDIA
+01	da613bcde6.mp3	Coco mahu beli telur tujuh ringgit.	Coco mahu beli telur tujuh ringgit.		SEDIA
+01	177dd078c6.mp3	Dino mahu beli oren enam ringgit.	Dino mahu beli o-ren enam ringgit.	ejaan sebutan dari kamus	SEDIA
+01	90adbbee61.mp3	Mimi mahu beli oren lapan ringgit.	Mimi mahu beli o-ren lapan ringgit.	ejaan sebutan dari kamus	SEDIA
+01	8ea44e7574.mp3	Dino mahu beli pisang tiga ringgit.	Dino mahu beli pisang tiga ringgit.		SEDIA
+01	6ca301c971.mp3	Lala mahu beli teh sembilan ringgit.	Lala mahu beli teh sembilan ringgit.		SEDIA
+01	bb60d6f467.mp3	Mimi mahu beli lobak merah tiga ringgit.	Mimi mahu beli lobak merah tiga ringgit.		SEDIA
+01	06c42b5578.mp3	Dino mahu beli tembikai tiga ringgit.	Dino mahu beli tembikai tiga ringgit.		SEDIA
+01	5ecbbc7954.mp3	Lala mahu beli beras empat ringgit.	Lala mahu beli beras empat ringgit.		SEDIA
+01	ee8d2da883.mp3	Bobo mahu beli lobak merah lima ringgit.	Bobo mahu beli lobak merah lima ringgit.		SEDIA
+01	7d2b9dd852.mp3	Mimi mahu beli roti lapan ringgit.	Mimi mahu beli roti lapan ringgit.		SEDIA
+01	418e3e55e6.mp3	Lala mahu beli kurma lapan ringgit.	Lala mahu beli kurma lapan ringgit.		SEDIA
+01	f95e85ceca.mp3	Coco mahu beli tembikai dua ringgit.	Coco mahu beli tembikai dua ringgit.		SEDIA
+01	f213dee652.mp3	Coco mahu beli kelapa sembilan ringgit.	Coco mahu beli kelapa sembilan ringgit.		SEDIA
+01	dee3039d89.mp3	Mimi mahu beli madu lapan ringgit.	Mimi mahu beli madu lapan ringgit.		SEDIA
+01	ac5ab118a1.mp3	Lala mahu beli lobak merah sepuluh ringgit.	Lala mahu beli lobak merah sepuluh ringgit.		SEDIA
+01	70fdaab3bb.mp3	Dino mahu beli jagung enam ringgit.	Dino mahu beli jagung enam ringgit.		SEDIA
+01	73645f0b81.mp3	Mimi mahu beli kuih sembilan ringgit.	Mimi mahu beli kuih sembilan ringgit.		SEDIA
+01	edf4a67165.mp3	Coco mahu beli tembikai enam ringgit.	Coco mahu beli tembikai enam ringgit.		SEDIA
+01	969e2109ce.mp3	Mimi mahu beli kek sepuluh ringgit.	Mimi mahu beli kek sepuluh ringgit.		SEDIA
+01	4c57d12d83.mp3	Lala mahu beli garam sepuluh ringgit.	Lala mahu beli garam sepuluh ringgit.		SEDIA
+01	c33ddabbee.mp3	Dino mahu beli tembikai sepuluh ringgit.	Dino mahu beli tembikai sepuluh ringgit.		SEDIA
+01	a4c1ad9781.mp3	Coco mahu beli kelapa sepuluh ringgit.	Coco mahu beli kelapa sepuluh ringgit.		SEDIA
+01	81037ea124.mp3	Coco mahu beli susu dua belas ringgit.	Coco mahu beli susu dua belas ringgit.		SEDIA
+01	3ef6c4a9a8.mp3	Mimi mahu beli anggur dua belas ringgit.	Mimi mahu beli anggur dua belas ringgit.		SEDIA
+01	fadad51a4b.mp3	Bobo mahu beli susu enam ringgit.	Bobo mahu beli susu enam ringgit.		SEDIA
+01	eae3cdb83a.mp3	Bobo mahu beli lobak merah tujuh ringgit.	Bobo mahu beli lobak merah tujuh ringgit.		SEDIA
+01	2fe958f7e1.mp3	Dino mahu beli oren tiga belas ringgit.	Dino mahu beli o-ren tiga belas ringgit.	ejaan sebutan dari kamus	SEDIA
+01	3e13ca2a71.mp3	Coco mahu beli kurma tujuh ringgit.	Coco mahu beli kurma tujuh ringgit.		SEDIA
+01	7ac936716d.mp3	Bobo mahu beli tembikai sebelas ringgit.	Bobo mahu beli tembikai sebelas ringgit.		SEDIA
+01	8eaf4e3f47.mp3	Coco mahu beli mangga sepuluh ringgit.	Coco mahu beli mangga sepuluh ringgit.		SEDIA
+02	0779a43578.mp3	Lala mahu beli susu lima belas ringgit.	Lala mahu beli susu lima belas ringgit.		SEDIA
+02	422c4f6759.mp3	Dino mahu beli gula lima belas ringgit.	Dino mahu beli gula lima belas ringgit.		SEDIA
+02	71d5891607.mp3	Lala mahu beli epal lima belas ringgit.	Lala mahu beli epal lima belas ringgit.		SEDIA
+02	9f3ecf2ed2.mp3	Coco mahu beli kuih sembilan ringgit.	Coco mahu beli kuih sembilan ringgit.		SEDIA
+02	bacb865127.mp3	Coco mahu beli garam enam belas ringgit.	Coco mahu beli garam enam belas ringgit.		SEDIA
+02	1d4b01becf.mp3	Bobo mahu beli nanas dua belas ringgit.	Bobo mahu beli nanas dua belas ringgit.		SEDIA
+02	c1b0c8e571.mp3	Lala mahu beli pisang lapan ringgit.	Lala mahu beli pisang lapan ringgit.		SEDIA
+02	597d9b4586.mp3	Coco mahu beli gula tujuh ringgit.	Coco mahu beli gula tujuh ringgit.		SEDIA
+02	55ed5b1797.mp3	Mimi mahu beli mi sembilan ringgit.	Mimi mahu beli mi sembilan ringgit.		SEDIA
+02	263b23f781.mp3	Lala mahu beli mangga lapan ringgit.	Lala mahu beli mangga lapan ringgit.		SEDIA
+02	fb415494b1.mp3	Coco mahu beli nanas tiga ringgit, dan lobak merah satu ringgit.	Coco mahu beli nanas tiga ringgit, dan lobak merah satu ringgit.		SEDIA
+02	c19c47194a.mp3	Berapa jumlahnya?	Berapa jumlahnya?		SEDIA
+02	2a7495f3b2.mp3	Bobo mahu beli ikan empat ringgit, dan kek dua ringgit.	Bobo mahu beli ikan empat ringgit, dan kek dua ringgit.		SEDIA
+02	7f0c470215.mp3	Mimi mahu beli mi empat ringgit, dan madu empat ringgit.	Mimi mahu beli mi empat ringgit, dan madu empat ringgit.		SEDIA
+02	32b0787bd8.mp3	Bobo mahu beli kelapa tiga ringgit, dan pisang lima ringgit.	Bobo mahu beli kelapa tiga ringgit, dan pisang lima ringgit.		SEDIA
+02	768b927a69.mp3	Mimi mahu beli oren empat ringgit, dan kurma dua ringgit.	Mimi mahu beli o-ren empat ringgit, dan kurma dua ringgit.	ejaan sebutan dari kamus	SEDIA
+02	3020512c37.mp3	Lala mahu beli telur empat ringgit, dan roti lima ringgit.	Lala mahu beli telur empat ringgit, dan roti lima ringgit.		SEDIA
+02	b973dc9fd7.mp3	Bobo mahu beli anggur dua ringgit, dan nanas dua ringgit.	Bobo mahu beli anggur dua ringgit, dan nanas dua ringgit.		SEDIA
+02	ad078f000e.mp3	Dino mahu beli kelapa satu ringgit, dan lobak merah empat ringgit.	Dino mahu beli kelapa satu ringgit, dan lobak merah empat ringgit.		SEDIA
+02	ce3aaf621b.mp3	Lala mahu beli susu tiga ringgit, dan mi tiga ringgit.	Lala mahu beli susu tiga ringgit, dan mi tiga ringgit.		SEDIA
+02	a87ebf394a.mp3	Coco mahu beli epal lima ringgit, dan kelapa satu ringgit.	Coco mahu beli epal lima ringgit, dan kelapa satu ringgit.		SEDIA
+02	5d914a056c.mp3	Lala mahu beli jagung dua ringgit, dan oren tiga ringgit.	Lala mahu beli jagung dua ringgit, dan o-ren tiga ringgit.	ejaan sebutan dari kamus	SEDIA
+02	a23b2c8123.mp3	Bobo mahu beli kelapa tiga ringgit, dan tembikai empat ringgit.	Bobo mahu beli kelapa tiga ringgit, dan tembikai empat ringgit.		SEDIA
+02	1a44027446.mp3	Bobo mahu beli mangga tiga ringgit, dan nanas lima ringgit.	Bobo mahu beli mangga tiga ringgit, dan nanas lima ringgit.		SEDIA
+02	aff323f4bb.mp3	Mimi mahu beli lobak merah satu ringgit, dan mi satu ringgit.	Mimi mahu beli lobak merah satu ringgit, dan mi satu ringgit.		SEDIA
+02	d1abae68e0.mp3	Dino mahu beli sayur lima ringgit, dan kuih empat ringgit.	Dino mahu beli sayur lima ringgit, dan kuih empat ringgit.		SEDIA
+02	4d2895feb1.mp3	Mimi mahu beli gula lima ringgit, dan madu lapan ringgit.	Mimi mahu beli gula lima ringgit, dan madu lapan ringgit.		SEDIA
+02	941be496cc.mp3	Dino mahu beli epal lima ringgit, dan telur sembilan ringgit.	Dino mahu beli epal lima ringgit, dan telur sembilan ringgit.		SEDIA
+02	b4743a05a9.mp3	Lala mahu beli mi tiga ringgit, dan nanas lima ringgit.	Lala mahu beli mi tiga ringgit, dan nanas lima ringgit.		SEDIA
+02	29535f354e.mp3	Mimi mahu beli oren enam ringgit, dan mi lapan ringgit.	Mimi mahu beli o-ren enam ringgit, dan mi lapan ringgit.	ejaan sebutan dari kamus	SEDIA
+02	83a1cd9e11.mp3	Lala mahu beli oren enam ringgit, dan beras enam ringgit.	Lala mahu beli o-ren enam ringgit, dan beras enam ringgit.	ejaan sebutan dari kamus	SEDIA
+02	e7e913ba01.mp3	Dino mahu beli madu lapan ringgit, dan telur tujuh ringgit.	Dino mahu beli madu lapan ringgit, dan telur tujuh ringgit.		SEDIA
+02	99629f37ee.mp3	Dino mahu beli anggur enam ringgit, dan tembikai tiga ringgit.	Dino mahu beli anggur enam ringgit, dan tembikai tiga ringgit.		SEDIA
+02	eb9b1ae380.mp3	Coco mahu beli roti tujuh ringgit, dan gula tiga ringgit.	Coco mahu beli roti tujuh ringgit, dan gula tiga ringgit.		SEDIA
+02	8784ef660d.mp3	Lala mahu beli teh satu ringgit, dan mangga lapan ringgit.	Lala mahu beli teh satu ringgit, dan mangga lapan ringgit.		SEDIA
+02	41c61dd364.mp3	Coco mahu beli kek empat ringgit, dan lobak merah empat ringgit.	Coco mahu beli kek empat ringgit, dan lobak merah empat ringgit.		SEDIA
+02	6bae19e308.mp3	Mimi mahu beli sayur tujuh ringgit, dan anggur dua ringgit.	Mimi mahu beli sayur tujuh ringgit, dan anggur dua ringgit.		SEDIA
+02	d0d84fdb92.mp3	Bobo mahu beli kuih dua ringgit, dan pisang tiga ringgit.	Bobo mahu beli kuih dua ringgit, dan pisang tiga ringgit.		SEDIA
+02	4e54c9ac9d.mp3	Lala mahu beli madu satu ringgit, dan sayur enam ringgit.	Lala mahu beli madu satu ringgit, dan sayur enam ringgit.		SEDIA
+02	8704ccf678.mp3	Dino mahu beli kurma lapan ringgit, dan mangga tujuh ringgit.	Dino mahu beli kurma lapan ringgit, dan mangga tujuh ringgit.		SEDIA
+02	0fd88a7685.mp3	Mimi mahu beli madu sembilan ringgit, dan gula dua ringgit.	Mimi mahu beli madu sembilan ringgit, dan gula dua ringgit.		SEDIA
+02	480e2b08fc.mp3	Jom jadi saintis!	Jom jadi saintis!		SEDIA
+02	9584a719a9.mp3	Buat warna hijau.	Buat warna hijau.		SEDIA
+02	85fcc9b233.mp3	Pilih dua cat untuk dicampur.	Pilih dua cat untuk dicampur.		SEDIA
+02	9fb6607831.mp3	Buat warna oren!	Buat warna o-ren!	ejaan sebutan dari kamus	SEDIA
+02	e0f968ecab.mp3	Pilih dua cat.	Pilih dua cat.		SEDIA
+02	e96dd6da81.mp3	Buat warna ungu!	Buat warna ungu!		SEDIA
+02	3f1286fab9.mp3	Buat warna merah jambu!	Buat warna merah jambu!		SEDIA
+02	a15e9b6354.mp3	Kayu.	Kayu.		SEDIA
+02	390699c605.mp3	Timbul atau tenggelam?	Timbul atau tenggelam?		SEDIA
+02	b64eb6838e.mp3	Cuba teka!	Cuba teka!		SEDIA
+02	a0fe45e6f1.mp3	Bola plastik.	Bola plastik.		SEDIA
+03	6305e034c9.mp3	Sepana.	Sepana.		SEDIA
+03	5f4cecc303.mp3	Batu.	Batu.		SEDIA
+03	7365a167a3.mp3	Itik getah.	Itik getah.		SEDIA
+03	0312189597.mp3	Botol plastik kosong.	Botol plastik kosong.		SEDIA
+03	e66a00d4fa.mp3	Gunting.	Gunting.		SEDIA
+03	5694c7df36.mp3	Benda mana yang akan timbul?	Benda mana yang akan timbul?		SEDIA
+03	af0b156ab5.mp3	Tekan semuanya, kemudian tekan Uji!	Tekan semuanya, kemudian tekan Uji!		SEDIA
+03	332a2fd2c5.mp3	Melekat pada magnet atau tidak?	Melekat pada magnet atau tidak?		SEDIA
+03	b60082bc22.mp3	Peniti.	Peniti.		SEDIA
+03	d3c569b67b.mp3	Kertas.	Kertas.		SEDIA
+03	35f878acd0.mp3	Paku.	Paku.		SEDIA
+03	3df73728a8.mp3	Klip kertas.	Klip kertas.		SEDIA
+03	cca5441a81.mp3	Skru.	Skru.		SEDIA
+03	78c4dab9fe.mp3	Pemadam.	Pemadam.		SEDIA
+03	3ff8cbe03f.mp3	Benda mana yang akan melekat pada magnet?	Benda mana yang akan melekat pada magnet?		SEDIA
+03	449bafeef2.mp3	Tertib ialah salah satu rukun wuduk.	Tertib ialah salah satu rukun wuduk.		SEDIA
+03	b01429ddc5.mp3	Susun tiga langkah ini ikut urutan yang betul!	Susun tiga langkah ini ikut urutan yang betul!		SEDIA
+03	96791f9fdd.mp3	Baca Bismillah	Baca Bismillah.		SEDIA
+03	d9b13fcdcc.mp3	Basuh tapak tangan	Basuh tapak tangan.		SEDIA
+03	91fb11161c.mp3	Satu lagi!	Satu lagi!		SEDIA
+03	dc59705641.mp3	Susun ikut tertib.	Susun ikut tertib.		SEDIA
+03	e3a6f42abf.mp3	Sapu telinga	Sapu telinga.		SEDIA
+03	64a4b07822.mp3	Basuh kaki kanan hingga buku lali	Basuh kaki kanan hingga buku lali.		SEDIA
+03	237ef61d00.mp3	Sapu sebahagian kepala	Sapu sebahagian kepala.		SEDIA
+03	2f6a466780.mp3	Susun empat langkah ini ikut urutan yang betul!	Susun empat langkah ini ikut urutan yang betul!		SEDIA
+03	e8a8464c2b.mp3	Basuh tangan kiri hingga siku	Basuh tangan kiri hingga siku.		SEDIA
+03	4f30c95ef2.mp3	Basuh muka dan berniat	Basuh muka dan berniat.		SEDIA
+03	06fe8922b3.mp3	Basuh tangan kanan hingga siku	Basuh tangan kanan hingga siku.		SEDIA
+03	b745b7c6a8.mp3	Basuh kaki kiri hingga buku lali	Basuh kaki kiri hingga buku lali.		SEDIA
+03	53c733ec71.mp3	Susun lima langkah ini ikut urutan yang betul!	Susun lima langkah ini ikut urutan yang betul!		SEDIA
+03	83308a6bde.mp3	Masukkan air ke hidung	Masukkan air ke hidung.		SEDIA
+03	132e5c812f.mp3	Berkumur	Berkumur.		SEDIA
+03	3a2ff91fb4.mp3	Susun enam langkah ini ikut urutan yang betul!	Susun enam langkah ini ikut urutan yang betul!		SEDIA
+03	4c3e050bd6.mp3	Susun tujuh langkah ini ikut urutan yang betul!	Susun tujuh langkah ini ikut urutan yang betul!		SEDIA
+03	608126eb55.mp3	Selepas baca bismillah, apa langkah seterusnya?	Selepas baca Bismillah, apa langkah seterusnya?	ejaan sebutan dari kamus	SEDIA
+03	383a492735.mp3	Selepas basuh tapak tangan, apa langkah seterusnya?	Selepas basuh tapak tangan, apa langkah seterusnya?		SEDIA
+03	f86448d683.mp3	Selepas basuh tangan kanan hingga siku, apa langkah seterusnya?	Selepas basuh tangan kanan hingga siku, apa langkah seterusnya?		SEDIA
+03	588fbcc99c.mp3	Selepas basuh tangan kiri hingga siku, apa langkah seterusnya?	Selepas basuh tangan kiri hingga siku, apa langkah seterusnya?		SEDIA
+03	b2984aaaff.mp3	Selepas sapu sebahagian kepala, apa langkah seterusnya?	Selepas sapu sebahagian kepala, apa langkah seterusnya?		SEDIA
+03	58ea01bb8b.mp3	Selepas basuh muka dan berniat, apa langkah seterusnya?	Selepas basuh muka dan berniat, apa langkah seterusnya?		SEDIA
+03	9e92a63adc.mp3	Selepas basuh kaki kiri hingga buku lali, apa langkah seterusnya?	Selepas basuh kaki kiri hingga buku lali, apa langkah seterusnya?		SEDIA
+03	de39075149.mp3	Selepas sapu telinga, apa langkah seterusnya?	Selepas sapu telinga, apa langkah seterusnya?		SEDIA
+03	191304c7b5.mp3	Antara tiga ini, yang mana wajib dalam wuduk?	Antara tiga ini, yang mana wajib dalam wuduk?		SEDIA
+03	f8ffafee2a.mp3	Bawa robot ke bintang.	Bawa robot ke bintang.		SEDIA
+03	0664e6dc12.mp3	Susun anak panah, kemudian tekan Jalan!	Susun anak panah, kemudian tekan Jalan!		SEDIA
+03	5def0c6d8d.mp3	Ada halangan di papan.	Ada halangan di papan.		SEDIA
+03	a75398d485.mp3	Susun anak panah supaya robot sampai ke bintang tanpa terlanggar!	Susun anak panah supaya robot sampai ke bintang tanpa terlanggar!		SEDIA
+03	7ab84f4018.mp3	Kutip semua bateri dahulu, kemudian bawa robot ke bintang.	Kutip semua bateri dahulu, kemudian bawa robot ke bintang.		SEDIA
+03	77584d828b.mp3	Lompat ke trofi!	Lompat ke tro-fi!	ejaan sebutan dari kamus	SEDIA
+03	22a2501e84.mp3	Kutip permata biru kalau boleh.	Kutip permata biru kalau boleh.		SEDIA
+03	4518f806bf.mp3	Blok retak akan runtuh.	Blok retak akan runtuh.		SEDIA
+03	804678f8b3.mp3	Jangan berhenti di atasnya, terus lompat!	Jangan berhenti di atasnya, terus lompat!		SEDIA
+03	afb2e436f5.mp3	Pulau Lava!	Pulau Lava!		SEDIA
+03	b767bed64b.mp3	Tunggu platform kayu datang dekat, lompat naik, kemudian lompat turun di blok seterusnya.	Tunggu platform kayu datang dekat, lompat naik, kemudian lompat turun di blok seterusnya.		SEDIA
+03	ec51e9218a.mp3	Hati-hati dengan duri dan lava!	Hati-hati dengan duri dan lava!		SEDIA
+03	ae02a7c004.mp3	Tunggu masa yang sesuai, baru lompat.	Tunggu masa yang sesuai, baru lompat.		SEDIA
+03	4814ec6dec.mp3	Pulau Awan!	Pulau Awan!		SEDIA
+03	be4de56143.mp3	Pijak spring merah untuk melompat jauh ke hadapan.	Pijak spring merah untuk melompat jauh ke hadapan.		SEDIA
+03	b97e6ce4f0.mp3	Cabaran terakhir!	Cabaran terakhir!		SEDIA
+03	300439d57a.mp3	Platform, duri, spring dan blok retak.	Platform, duri, spring dan blok retak.		SEDIA
+03	8e13c9a3fe.mp3	Bina Huruf L seperti pelan!	Bina Huruf el seperti pelan!	huruf L = "el"	SEDIA
+03	cdd2b08cf6.mp3	Bina Pagar Kayu!	Bina Pagar Kayu!		SEDIA
+03	5db297d7a1.mp3	Ada dua tingkat.	Ada dua tingkat.		SEDIA
+03	a8b40f8806.mp3	Tekan anak panah untuk naik tingkat.	Tekan anak panah untuk naik tingkat.		SEDIA
+03	ed34059a38.mp3	Bina Bunga Merah!	Bina Bunga Merah!		SEDIA
+03	0a5358da2a.mp3	Ada tiga tingkat.	Ada tiga tingkat.		SEDIA
+03	ebdf7a60d7.mp3	Bina Menara Batu!	Bina Menara Batu!		SEDIA
+03	75437dd8cc.mp3	Ada empat tingkat.	Ada empat tingkat.		SEDIA
+03	4b5d7b1d7c.mp3	Bina Meja!	Bina Meja!		SEDIA
+03	0d5190302e.mp3	Bina Kerusi!	Bina Kerusi!		SEDIA
+03	400ec16dc1.mp3	Bina Pokok!	Bina Pokok!		SEDIA
+03	79e4aaa44a.mp3	Bina Kereta!	Bina Kereta!		SEDIA
+03	2aa854669d.mp3	Bina Roket!	Bina Roket!		SEDIA
+03	2325d72f96.mp3	Sekarang tiada pelan tingkat.	Sekarang tiada pelan tingkat.		SEDIA
+03	02abfa5f3e.mp3	Lihat model 3D yang berputar, kemudian bina sama sepertinya!	Lihat model 3di yang berputar, kemudian bina sama sepertinya!	huruf D = "di"	SEDIA
+03	ff5d05e2bc.mp3	Lihat model 3D, kemudian bina Piramid!	Lihat model 3di, kemudian bina Piramid!	huruf D = "di"	SEDIA
+03	68c7ef6001.mp3	Lihat model 3D, kemudian bina Lampu Isyarat!	Lihat model 3di, kemudian bina Lampu Isyarat!	huruf D = "di"	SEDIA
+04	5660b57530.mp3	Lihat model 3D, kemudian bina Jambatan!	Lihat model 3di, kemudian bina Jambatan!	huruf D = "di"	SEDIA
+04	237dac39d7.mp3	Lihat model 3D, kemudian bina Kek Hari Jadi!	Lihat model 3di, kemudian bina Kek Hari Jadi!	huruf D = "di"	SEDIA
+04	45a0d94b3e.mp3	Lihat model 3D, kemudian bina Robot!	Lihat model 3di, kemudian bina Robot!	huruf D = "di"	SEDIA
+04	867ce1e49c.mp3	Lihat model 3D, kemudian bina Surau Kecil!	Lihat model 3di, kemudian bina Surau Kecil!	huruf D = "di"	SEDIA
+04	ad674e041d.mp3	Lihat model 3D, kemudian bina Kapal!	Lihat model 3di, kemudian bina Kapal!	huruf D = "di"	SEDIA
+04	24b71e4785.mp3	Lihat model 3D, kemudian bina Menara Jam!	Lihat model 3di, kemudian bina Menara Jam!	huruf D = "di"	SEDIA
+04	73acd440e4.mp3	Lihat model 3D, kemudian bina Rumah Dua Tingkat!	Lihat model 3di, kemudian bina Rumah Dua Tingkat!	huruf D = "di"	SEDIA
+04	85af07b69e.mp3	Cabaran Arkitek!	Cabaran Arkitek!		SEDIA
+04	f1a8d2af7b.mp3	Binaan lebih besar.	Binaan lebih besar.		SEDIA
+04	26e91ff54b.mp3	Putar paparan dan teliti setiap tingkat.	Putar paparan dan teliti setiap tingkat.		SEDIA
+04	4f7426a71b.mp3	Cabaran Arkitek: bina Istana Kecil!	Cabaran Arkitek: bina Istana Kecil!		SEDIA
+04	ebc756277f.mp3	Cabaran Arkitek: bina Kereta Api!	Cabaran Arkitek: bina Kereta Api!		SEDIA
+04	cf12f901d2.mp3	Cabaran Arkitek: bina Pokok Besar!	Cabaran Arkitek: bina Pokok Besar!		SEDIA
+04	dbda25e087.mp3	Cabaran Arkitek: bina Roket Besar!	Cabaran Arkitek: bina Roket Besar!		SEDIA
+04	486d44a5d0.mp3	Cabaran Arkitek: bina Piramid Tangga!	Cabaran Arkitek: bina Piramid Tangga!		SEDIA
+04	85a5611e19.mp3	Cabaran Arkitek: bina Robot Besar!	Cabaran Arkitek: bina Robot Besar!		SEDIA
+04	4dd5dc0ef8.mp3	Cabaran Arkitek: bina Taman Bunga!	Cabaran Arkitek: bina Taman Bunga!		SEDIA
+04	c79ee62ebf.mp3	Cabaran Arkitek: bina Kapal Layar Besar!	Cabaran Arkitek: bina Kapal Layar Besar!		SEDIA
+04	6e22b90518.mp3	Cabaran Arkitek: bina Istana Mawar!	Cabaran Arkitek: bina Istana Mawar!		SEDIA
+04	fec02bd12b.mp3	Tekan gambar yang berwarna merah.	Tekan gambar yang berwarna merah.		SEDIA
+04	c140a97d0d.mp3	Tekan gambar yang berwarna kuning.	Tekan gambar yang berwarna kuning.		SEDIA
+04	c345572e1f.mp3	Tekan gambar yang berwarna hijau.	Tekan gambar yang berwarna hijau.		SEDIA
+04	3e439aa0fb.mp3	Tekan gambar yang berwarna biru.	Tekan gambar yang berwarna biru.		SEDIA
+04	cb802eb3ee.mp3	Tekan gambar yang berwarna coklat.	Tekan gambar yang berwarna coklat.		SEDIA
+04	e551231426.mp3	Tekan gambar yang berwarna ungu.	Tekan gambar yang berwarna ungu.		SEDIA
+04	dd0564af0f.mp3	Tekan gambar yang berwarna merah jambu.	Tekan gambar yang berwarna merah jambu.		SEDIA
+04	57d6378480.mp3	Tekan gambar yang berwarna oren.	Tekan gambar yang berwarna o-ren.	ejaan sebutan dari kamus	SEDIA
+04	4e741a3c2f.mp3	Tekan gambar yang berwarna putih.	Tekan gambar yang berwarna putih.		SEDIA
+04	28e68f60fa.mp3	Tekan gambar yang berwarna hitam.	Tekan gambar yang berwarna hitam.		SEDIA
+04	582c6d2756.mp3	Bobo sedang bermain.	Bobo sedang bermain.		SEDIA
+04	cedf7ad82d.mp3	Dino mengambil nasi yang terlalu banyak.	Dino mengambil nasi yang terlalu banyak.		SEDIA
+04	6006b3798d.mp3	Dino sudah kenyang.	Dino sudah kenyang.		SEDIA
+04	e8d81b0511.mp3	Apa yang terbaik untuk lain kali?	Apa yang terbaik untuk lain kali?		SEDIA
+04	9375dc0199.mp3	Ayah memanggil Lala dari dapur.	Ayah memanggil Lala dari dapur.		SEDIA
+04	5cee6109b3.mp3	Bagaimana Lala patut menjawab?	Bagaimana Lala patut menjawab?		SEDIA
+04	24b8874fb7.mp3	Mimi ada bola baharu.	Mimi ada bola baharu.		SEDIA
+04	fb6a910cc6.mp3	Coco juga mahu bermain.	Coco juga mahu bermain.		SEDIA
+04	05beef6cc9.mp3	Ada tabung derma di masjid.	Ada tabung derma di masjid.		SEDIA
+04	cd8cf46a12.mp3	Ibu memberi Coco sekeping syiling.	Ibu memberi Coco sekeping syiling.		SEDIA
+04	774307bc59.mp3	Apa yang Coco mahu buat?	Apa yang Coco mahu buat?		SEDIA
+04	c846a3841a.mp3	Bobo baru pulang dari bermain di luar.	Bobo baru pulang dari bermain di luar.		SEDIA
+04	3e0ade0ba0.mp3	Tangan Bobo kotor.	Tangan Bobo kotor.		SEDIA
+04	521172e11e.mp3	Apa yang Bobo buat sebelum makan?	Apa yang Bobo buat sebelum makan?		SEDIA
+04	b8af069e34.mp3	Dino sedang bermain buaian.	Dino sedang bermain buaian.		SEDIA
+04	246649da79.mp3	Lala juga mahu naik buaian.	Lala juga mahu naik buaian.		SEDIA
+04	f0ba89439d.mp3	Selamat datang ke Taman Akhlak!	Selamat datang ke Taman Akhlak!		SEDIA
+04	fca01b3e70.mp3	Jom pilih kebaikan, dan kebun kamu akan mekar.	Jom pilih kebaikan, dan kebun kamu akan mekar.		SEDIA
+04	1135da8c7e.mp3	Cuba cari warna biru.	Cuba cari warna biru.		SEDIA
+04	3c9623b05a.mp3	Cuba cari warna coklat.	Cuba cari warna coklat.		SEDIA
+04	6e96c26e32.mp3	Cuba cari warna hijau.	Cuba cari warna hijau.		SEDIA
+04	ae01db48ff.mp3	Cuba cari warna hitam.	Cuba cari warna hitam.		SEDIA
+04	c1e1bd769c.mp3	Cuba cari warna kuning.	Cuba cari warna kuning.		SEDIA
+04	b895de72bc.mp3	Cuba cari warna merah jambu.	Cuba cari warna merah jambu.		SEDIA
+04	385c879e3b.mp3	Cuba cari warna merah.	Cuba cari warna merah.		SEDIA
+04	dc1d70e776.mp3	Cuba cari warna oren.	Cuba cari warna o-ren.	ejaan sebutan dari kamus	SEDIA
+04	dc0aeb54bd.mp3	Cuba cari warna putih.	Cuba cari warna putih.		SEDIA
+04	7b25135c61.mp3	Cuba cari warna ungu.	Cuba cari warna ungu.		SEDIA
+04	36e025a9bd.mp3	Ini warna biru.	Ini warna biru.		SEDIA
+04	cf956fdafa.mp3	Ini warna hijau.	Ini warna hijau.		SEDIA
+04	5de31882ad.mp3	Ini warna hitam.	Ini warna hitam.		SEDIA
+04	21ef2417ae.mp3	Hmm, waktu solat sudah tiba.	Hmm, waktu solat sudah tiba.		SEDIA
+04	4f2f836948.mp3	Hmm, makanan jadi membazir.	Hmm, makanan jadi membazir.		SEDIA
+04	1ae0bc6d9c.mp3	Hmm, hari ini kita mahu bersedekah.	Hmm, hari ini kita mahu bersedekah.		SEDIA
+04	c9946d310d.mp3	Hmm, kuman boleh masuk ke perut.	Hmm, kuman boleh masuk ke perut.		SEDIA
+04	5d22d5f62d.mp3	Wisel	Wisel.		SEDIA
+04	e07a498b74.mp3	Feri	Feri.		SEDIA
+04	0c721751ab.mp3	Zho	Zho.		SEDIA
+04	0fcba03115.mp3	satu ringgit.	Satu ringgit.		SEDIA
+04	c9c28a229e.mp3	Betul, cukup-cukup!	Betul, cukup-cukup!		SEDIA
+04	5f18625682.mp3	Tepat sekali!	Tepat sekali!		SEDIA
+04	a2fef6d77d.mp3	dua ringgit.	Dua ringgit.		SEDIA
+04	df93d52cbf.mp3	tiga ringgit.	Tiga ringgit.		SEDIA
+04	e8cab75bfb.mp3	empat ringgit.	Empat ringgit.		SEDIA
+04	9fe4535f5c.mp3	lima ringgit.	Lima ringgit.		SEDIA
+04	8a7c452002.mp3	tujuh ringgit.	Tujuh ringgit.		SEDIA
+04	c17de8624d.mp3	enam ringgit.	Enam ringgit.		SEDIA
+04	b8268f630b.mp3	lapan ringgit.	Lapan ringgit.		SEDIA
+04	c43c4d9dc7.mp3	sembilan ringgit.	Sembilan ringgit.		SEDIA
+04	b6832a74e4.mp3	sepuluh ringgit.	Sepuluh ringgit.		SEDIA
+04	814412d366.mp3	dua belas ringgit.	Dua belas ringgit.		SEDIA
+04	4cc1edee75.mp3	tiga belas ringgit.	Tiga belas ringgit.		SEDIA
+04	7c7a9d9ba9.mp3	sebelas ringgit.	Sebelas ringgit.		SEDIA
+04	ac923f2459.mp3	lima belas ringgit.	Lima belas ringgit.		SEDIA
+04	bbe186fc38.mp3	enam belas ringgit.	Enam belas ringgit.		SEDIA
+05	6c99572608.mp3	empat belas ringgit.	Empat belas ringgit.		SEDIA
+05	5902dd9b99.mp3	Biru campur kuning, jadi hijau!	Biru campur kuning, jadi hijau!		SEDIA
+05	6f35110909.mp3	Merah campur kuning, jadi oren!	Merah campur kuning, jadi o-ren!	ejaan sebutan dari kamus	SEDIA
+05	bc004d4bd2.mp3	Merah campur biru, jadi ungu!	Merah campur biru, jadi ungu!		SEDIA
+05	7af5a1ab41.mp3	Merah campur putih, jadi merah jambu!	Merah campur putih, jadi merah jambu!		SEDIA
+05	2c0f7b434e.mp3	Kayu timbul di atas air!	Kayu timbul di atas air!		SEDIA
+05	179f57ad10.mp3	Kunci tenggelam ke dasar!	Kunci tenggelam ke dasar!		SEDIA
+05	d4cf91db10.mp3	Bola plastik timbul di atas air!	Bola plastik timbul di atas air!		SEDIA
+05	06fe7a3731.mp3	Sepana tenggelam ke dasar!	Sepana tenggelam ke dasar!		SEDIA
+05	ba5a669ece.mp3	Daun timbul di atas air!	Daun timbul di atas air!		SEDIA
+05	7651084f61.mp3	Kelapa timbul di atas air!	Kelapa timbul di atas air!		SEDIA
+05	0e58dc9ac5.mp3	Batu tenggelam ke dasar!	Batu tenggelam ke dasar!		SEDIA
+05	31f660bac3.mp3	Itik getah timbul di atas air!	Itik getah timbul di atas air!		SEDIA
+05	b7b168606f.mp3	Telur tenggelam ke dasar!	Telur tenggelam ke dasar!		SEDIA
+05	5a61dfa8ea.mp3	Botol plastik kosong timbul di atas air!	Botol plastik kosong timbul di atas air!		SEDIA
+05	0d58980d79.mp3	Gunting tenggelam ke dasar!	Gunting tenggelam ke dasar!		SEDIA
+05	998cdaad8b.mp3	Pensel timbul di atas air!	Pensel timbul di atas air!		SEDIA
+05	bd7345ffed.mp3	Tepat!	Tepat!		SEDIA
+05	1bfa0e7000.mp3	Daun dan itik getah timbul!	Daun dan itik getah timbul!		SEDIA
+05	29d5cc77f4.mp3	Bulu burung dan epal timbul!	Bulu burung dan epal timbul!		SEDIA
+05	1976601cf3.mp3	Span dan bulu burung timbul!	Span dan bulu burung timbul!		SEDIA
+05	aa8d42dafb.mp3	Kelapa timbul!	Kelapa timbul!		SEDIA
+05	fc9e26fedf.mp3	Epal timbul!	Epal timbul!		SEDIA
+05	ba4af462fd.mp3	Epal tidak melekat pada magnet.	Epal tidak melekat pada magnet.		SEDIA
+05	dfd4b09655.mp3	Peniti diperbuat daripada besi, jadi ia melekat pada magnet!	Peniti diperbuat daripada besi, jadi ia melekat pada magnet!		SEDIA
+05	297345935c.mp3	Kertas tidak melekat pada magnet.	Kertas tidak melekat pada magnet.		SEDIA
+05	820884288a.mp3	Gunting diperbuat daripada besi, jadi ia melekat pada magnet!	Gunting diperbuat daripada besi, jadi ia melekat pada magnet!		SEDIA
+05	8613702861.mp3	Itik getah tidak melekat pada magnet.	Itik getah tidak melekat pada magnet.		SEDIA
+05	56b8985d31.mp3	Gelas tidak melekat pada magnet.	Gelas tidak melekat pada magnet.		SEDIA
+05	87b53f6c3b.mp3	Paku diperbuat daripada besi, jadi ia melekat pada magnet!	Paku diperbuat daripada besi, jadi ia melekat pada magnet!		SEDIA
+05	965f90dc55.mp3	Klip kertas diperbuat daripada besi, jadi ia melekat pada magnet!	Klip kertas diperbuat daripada besi, jadi ia melekat pada magnet!		SEDIA
+05	7b92dcf012.mp3	Kayu tidak melekat pada magnet.	Kayu tidak melekat pada magnet.		SEDIA
+05	cb38d48690.mp3	Bola plastik tidak melekat pada magnet.	Bola plastik tidak melekat pada magnet.		SEDIA
+05	0d2893a2fe.mp3	Skru diperbuat daripada besi, jadi ia melekat pada magnet!	Skru diperbuat daripada besi, jadi ia melekat pada magnet!		SEDIA
+05	23312947e7.mp3	Pemadam tidak melekat pada magnet.	Pemadam tidak melekat pada magnet.		SEDIA
+05	e22c6b8939.mp3	Sepana melekat pada magnet!	Sepana melekat pada magnet!		SEDIA
+05	9435334bee.mp3	Paku melekat pada magnet!	Paku melekat pada magnet!		SEDIA
+05	e5a61d105c.mp3	Peniti dan klip kertas melekat pada magnet!	Peniti dan klip kertas melekat pada magnet!		SEDIA
+05	32f6ab14ca.mp3	Sepana dan skru melekat pada magnet!	Sepana dan skru melekat pada magnet!		SEDIA
+05	21b390277a.mp3	Klip kertas melekat pada magnet!	Klip kertas melekat pada magnet!		SEDIA
+05	3064fe224d.mp3	Tertib!	Tertib!		SEDIA
+05	0faa12206e.mp3	Semua langkah tersusun dengan betul.	Semua langkah tersusun dengan betul.		SEDIA
+05	22be5a8874.mp3	Selepas itu, basuh tapak tangan.	Selepas itu, basuh tapak tangan.		SEDIA
+05	9b65f974f7.mp3	Selepas itu, berkumur.	Selepas itu, berkumur.		SEDIA
+05	73f5020d8f.mp3	Selepas itu, basuh tangan kiri hingga siku.	Selepas itu, basuh tangan kiri hingga siku.		SEDIA
+05	4dd91be6c3.mp3	Selepas itu, sapu sebahagian kepala.	Selepas itu, sapu sebahagian kepala.		SEDIA
+05	dd127eb15d.mp3	Selepas itu, sapu telinga.	Selepas itu, sapu telinga.		SEDIA
+05	86975b24b5.mp3	Selepas itu, basuh tangan kanan hingga siku.	Selepas itu, basuh tangan kanan hingga siku.		SEDIA
+05	09eea55711.mp3	Selepas itu, baca doa selepas wuduk.	Selepas itu, baca doa selepas wuduk.		SEDIA
+05	b1f8545a2a.mp3	Selepas itu, basuh kaki kanan hingga buku lali.	Selepas itu, basuh kaki kanan hingga buku lali.		SEDIA
+05	fe139b48d7.mp3	Basuh kaki kiri hingga buku lali ialah rukun wuduk.	Basuh kaki kiri hingga buku lali ialah rukun wuduk.		SEDIA
+05	8d0139e15f.mp3	Basuh tangan kanan hingga siku ialah rukun wuduk.	Basuh tangan kanan hingga siku ialah rukun wuduk.		SEDIA
+05	b5d6ab1ab4.mp3	Basuh kaki kanan hingga buku lali ialah rukun wuduk.	Basuh kaki kanan hingga buku lali ialah rukun wuduk.		SEDIA
+05	76ef586764.mp3	Sapu sebahagian kepala ialah rukun wuduk.	Sapu sebahagian kepala ialah rukun wuduk.		SEDIA
+05	563e17c01f.mp3	Basuh tangan kiri hingga siku ialah rukun wuduk.	Basuh tangan kiri hingga siku ialah rukun wuduk.		SEDIA
+05	db8b6c3e36.mp3	Basuh muka dan berniat ialah rukun wuduk.	Basuh muka dan berniat ialah rukun wuduk.		SEDIA
+05	c03a531cd6.mp3	Checkpoint!	Checkpoint!		SEDIA
+05	4601d7b09b.mp3	Kalau jatuh, kamu mula semula di sini.	Kalau jatuh, kamu mula semula di sini.		SEDIA
+05	1123326757.mp3	Kamu sampai ke trofi!	Kamu sampai ke tro-fi!	ejaan sebutan dari kamus	SEDIA
+05	c747fbb7fc.mp3	Wah!	Wah!		SEDIA
+05	1d570b13a0.mp3	Jalan Batu kamu sama seperti pelan.	Jalan Batu kamu sama seperti pelan.		SEDIA
+05	85608a5efc.mp3	Arkitek hebat!	Arkitek hebat!		SEDIA
+05	4a01b7d64a.mp3	Huruf L kamu sama seperti pelan.	Huruf el kamu sama seperti pelan.	huruf L = "el"	SEDIA
+05	6cdaeee0ae.mp3	Pagar Kayu kamu sama seperti pelan.	Pagar Kayu kamu sama seperti pelan.		SEDIA
+05	649ecb9d8a.mp3	Bunga Merah kamu sama seperti pelan.	Bunga Merah kamu sama seperti pelan.		SEDIA
+05	c830110c22.mp3	Menara Batu kamu sama seperti pelan.	Menara Batu kamu sama seperti pelan.		SEDIA
+05	6dd2c99a23.mp3	Meja kamu sama seperti pelan.	Meja kamu sama seperti pelan.		SEDIA
+05	2485733b7f.mp3	Kerusi kamu sama seperti pelan.	Kerusi kamu sama seperti pelan.		SEDIA
+05	6dca535444.mp3	Pokok kamu sama seperti pelan.	Pokok kamu sama seperti pelan.		SEDIA
+06	c796db788a.mp3	Kereta kamu sama seperti pelan.	Kereta kamu sama seperti pelan.		SEDIA
+06	c669a7977d.mp3	Roket kamu sama seperti pelan.	Roket kamu sama seperti pelan.		SEDIA
+06	bf75ee18d5.mp3	Rumah Kecil kamu sama seperti pelan.	Rumah Kecil kamu sama seperti pelan.		SEDIA
+06	805979ea9c.mp3	Piramid kamu sama seperti pelan.	Piramid kamu sama seperti pelan.		SEDIA
+06	287188a7db.mp3	Lampu Isyarat kamu sama seperti pelan.	Lampu Isyarat kamu sama seperti pelan.		SEDIA
+06	9a916ef7de.mp3	Jambatan kamu sama seperti pelan.	Jambatan kamu sama seperti pelan.		SEDIA
+06	7f0a16e739.mp3	Kek Hari Jadi kamu sama seperti pelan.	Kek Hari Jadi kamu sama seperti pelan.		SEDIA
+06	21c963808c.mp3	Robot kamu sama seperti pelan.	Robot kamu sama seperti pelan.		SEDIA
+06	feaecdf4d1.mp3	Surau Kecil kamu sama seperti pelan.	Surau Kecil kamu sama seperti pelan.		SEDIA
+06	4621fe7cc9.mp3	Kapal kamu sama seperti pelan.	Kapal kamu sama seperti pelan.		SEDIA
+06	5e443ff2f9.mp3	Menara Jam kamu sama seperti pelan.	Menara Jam kamu sama seperti pelan.		SEDIA
+06	967cd572b8.mp3	Rumah Dua Tingkat kamu sama seperti pelan.	Rumah Dua Tingkat kamu sama seperti pelan.		SEDIA
+06	00c061c751.mp3	Rumah Kampung kamu sama seperti pelan.	Rumah Kampung kamu sama seperti pelan.		SEDIA
+06	983bab1cd8.mp3	Istana Kecil kamu sama seperti pelan.	Istana Kecil kamu sama seperti pelan.		SEDIA
+06	6e0d1e590a.mp3	Kereta Api kamu sama seperti pelan.	Kereta Api kamu sama seperti pelan.		SEDIA
+06	810907730d.mp3	Pokok Besar kamu sama seperti pelan.	Pokok Besar kamu sama seperti pelan.		SEDIA
+06	d14bdca86f.mp3	Roket Besar kamu sama seperti pelan.	Roket Besar kamu sama seperti pelan.		SEDIA
+06	20f1ea7d86.mp3	Piramid Tangga kamu sama seperti pelan.	Piramid Tangga kamu sama seperti pelan.		SEDIA
+06	18798dd0b9.mp3	Robot Besar kamu sama seperti pelan.	Robot Besar kamu sama seperti pelan.		SEDIA
+06	ffcbe136f9.mp3	Taman Bunga kamu sama seperti pelan.	Taman Bunga kamu sama seperti pelan.		SEDIA
+06	2df06ac7d9.mp3	Kapal Layar Besar kamu sama seperti pelan.	Kapal Layar Besar kamu sama seperti pelan.		SEDIA
+06	56b0ad12d0.mp3	Istana Mawar kamu sama seperti pelan.	Istana Mawar kamu sama seperti pelan.		SEDIA
+06	c2dfa3f0ef.mp3	Red!	Red!		SEDIA
+06	64e7c0b00d.mp3	Yellow!	Yellow!		SEDIA
+06	37166d1943.mp3	Green!	Green!		SEDIA
+06	fce90039a4.mp3	Blue!	Blue!		SEDIA
+06	663862c78d.mp3	Brown!	Brown!		SEDIA
+06	1195e9a2c7.mp3	Purple!	Purple!		SEDIA
+06	f566e156e5.mp3	Pink!	Pink!		SEDIA
+06	ccb80575cb.mp3	Orange!	Orange!		SEDIA
+06	652ffa75d1.mp3	Itu warna putih.	Itu warna putih.		SEDIA
+06	c862289926.mp3	White!	White!		SEDIA
+06	a9b37eb9e9.mp3	Itu warna hitam.	Itu warna hitam.		SEDIA
+06	5365f6e4b2.mp3	Black!	Black!		SEDIA
+06	259dd30792.mp3	Bola sampai ke penamat!	Bola sampai ke penamat!		SEDIA
+06	42f06975d5.mp3	Si Bulat sampai dengan selamat!	Si Bulat sampai dengan selamat!		SEDIA
+06	29f355aac3.mp3	Bobo solat bersama ayah.	Bobo solat bersama ayah.		SEDIA
+06	610a1e2078.mp3	Apabila azan, kita bersiap untuk solat.	Apabila azan, kita bersiap untuk solat.		SEDIA
+06	18c5975c3f.mp3	Tiada makanan dibazirkan.	Tiada makanan dibazirkan.		SEDIA
+06	644ec8e1a3.mp3	Ambil makanan secukupnya.	Ambil makanan secukupnya.		SEDIA
+06	3adb85ca91.mp3	Jangan membazir.	Jangan membazir.		SEDIA
+06	4f2472a8b2.mp3	Ayah gembira mendengar jawapan yang sopan.	Ayah gembira mendengar jawapan yang sopan.		SEDIA
+06	b2d4158e72.mp3	Kita bercakap dengan sopan kepada ibu bapa.	Kita bercakap dengan sopan kepada ibu bapa.		SEDIA
+06	a880625d0c.mp3	Main bersama lebih seronok!	Main bersama lebih seronok!		SEDIA
+06	c661e7b16a.mp3	Berkongsi mainan dengan kawan.	Berkongsi mainan dengan kawan.		SEDIA
+06	6a474c3aae.mp3	Sedekah membantu orang lain.	Sedekah membantu orang lain.		SEDIA
+06	2400630343.mp3	Bersedekah membantu orang yang memerlukan.	Bersedekah membantu orang yang memerlukan.		SEDIA
+06	5a8af9bd29.mp3	Tangan bersih, badan sihat!	Tangan bersih, badan sihat!		SEDIA
+06	d113c4efb4.mp3	Kebersihan sebahagian daripada iman.	Kebersihan sebahagian daripada iman.		SEDIA
+06	7d59eb3c96.mp3	Basuh tangan sebelum makan.	Basuh tangan sebelum makan.		SEDIA
+06	6596d6f2c6.mp3	Dino turun dan memberi giliran kepada Lala.	Dino turun dan memberi giliran kepada Lala.		SEDIA
+06	477defc54c.mp3	Bersabar menunggu giliran.	Bersabar menunggu giliran.		SEDIA
+06	4e75d2e1ac.mp3	Rekod baharu!	Rekod baharu!		SEDIA
+06	9c772a0288.mp3	Membasuh muka (dengan niat)	Membasuh muka (dengan niat).		SEDIA
+06	98a1f08d6e.mp3	Qof	Qof.		SEDIA
+06	22f83c8b74.mp3	Wau	Wau.		SEDIA
+06	02717bb53d.mp3	Maksudnya: Dengan nama Allah, aku bertawakal kepada Allah; tiada daya dan kekuatan melainkan dengan Allah.	Maksudnya: Dengan nama Allah, aku bertawakal kepada Allah; tiada daya dan kekuatan melainkan dengan Allah.		SEDIA
+06	dc3c19cd89.mp3	Maksudnya: Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami kembali.	Maksudnya: Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami kembali.		SEDIA
+06	0ce62af03f.mp3	Maksudnya: Wahai Tuhanku, ampunkanlah aku dan kedua ibu bapaku.	Maksudnya: Wahai Tuhanku, ampunkanlah aku dan kedua ibu bapaku.		SEDIA
+06	d841846cb2.mp3	Susun huruf hijaiyah mengikut urutan, bermula dengan Alif.	Susun huruf hi-jai-yah mengikut urutan, bermula dengan Alif.	ejaan sebutan dari kamus	SEDIA
+06	b5e16c49b1.mp3	Susun huruf hijaiyah mengikut urutan, bermula dengan Zho.	Susun huruf hi-jai-yah mengikut urutan, bermula dengan Zho.	ejaan sebutan dari kamus	SEDIA
+06	b8561f971c.mp3	Susun nama nabi mengikut urutan, bermula dengan Nabi Ismail.	Susun nama nabi mengikut urutan, bermula dengan Nabi Ismail.		SEDIA
+06	b329d1a7ae.mp3	Tho	Tho.		SEDIA
+06	e92fc4e26a.mp3	Ya	Ya.		SEDIA
+06	687c4c9b59.mp3	Apakah rukun Islam yang keempat?	Apakah rukun Islam yang keempat?		SEDIA
+06	1b9e7bdee1.mp3	Apakah rukun Islam yang kelima?	Apakah rukun Islam yang kelima?		SEDIA
+06	892c53bd62.mp3	Apakah rukun Islam yang ketiga?	Apakah rukun Islam yang ketiga?		SEDIA
+06	6b94923ae2.mp3	Maksudnya: Segala puji bagi Allah.	Maksudnya: Segala puji bagi Allah.		SEDIA
+06	70959c6f88.mp3	Maksudnya: Ya Allah, aku berlindung kepada-Mu daripada syaitan lelaki dan perempuan.	Maksudnya: Ya Allah, aku berlindung kepada-Mu daripada syaitan lelaki dan perempuan.		SEDIA
+06	a4610def5d.mp3	Huruf Zho	Huruf Zho.		SEDIA
+06	825c6fad86.mp3	Sijil pencapaian A, B, C Ceria untuk Abang.	Sijil pencapaian ei, bi, si Ceria untuk Abang.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
+06	6a63577f56.mp3	Sijil pencapaian Dunia Nombor untuk Abang.	Sijil pencapaian Dunia Nombor untuk Abang.		SEDIA
+07	9943bb74e1.mp3	Sijil pencapaian Warna dan Bentuk untuk Abang.	Sijil pencapaian Warna dan Bentuk untuk Abang.		SEDIA
+07	fdec853264.mp3	Sijil pencapaian Teka Bunyi untuk Abang.	Sijil pencapaian Teka Bunyi untuk Abang.		SEDIA
+07	da34b92e68.mp3	Sijil pencapaian Pazel Pintar untuk Abang.	Sijil pencapaian Pazel Pintar untuk Abang.		SEDIA
+07	d998a0beab.mp3	Sijil pencapaian Ingatan Hebat untuk Abang.	Sijil pencapaian Ingatan Hebat untuk Abang.		SEDIA
+07	4abadc815a.mp3	Sijil pencapaian Seni dan Mewarna untuk Abang.	Sijil pencapaian Seni dan Mewarna untuk Abang.		SEDIA
+07	9a1f260941.mp3	Sijil pencapaian Cari Bayang untuk Abang.	Sijil pencapaian Cari Bayang untuk Abang.		SEDIA
+07	6dd5922b0f.mp3	Sijil pencapaian Maze Pengembaraan untuk Abang.	Sijil pencapaian Maze Pengembaraan untuk Abang.		SEDIA
+07	c975df0929.mp3	Sijil pencapaian Kehidupan Harian untuk Abang.	Sijil pencapaian Kehidupan Harian untuk Abang.		SEDIA
+07	7f836d39ea.mp3	Sijil pencapaian Bijak Mengelaskan untuk Abang.	Sijil pencapaian Bijak Mengelaskan untuk Abang.		SEDIA
+07	daf0b037bb.mp3	Sijil pencapaian Si Cilik Soleh untuk Abang.	Sijil pencapaian Si Cilik Soleh untuk Abang.		SEDIA
+07	9d68a004ee.mp3	Sijil pencapaian Dunia Haiwan untuk Abang.	Sijil pencapaian Dunia Haiwan untuk Abang.		SEDIA
+07	9aa1a4daa6.mp3	Sijil pencapaian Asah Minda untuk Abang.	Sijil pencapaian Asah Minda untuk Abang.		SEDIA
+07	ff3b19249e.mp3	Sijil pencapaian Misi Pengembaraan untuk Abang.	Sijil pencapaian Misi Pengembaraan untuk Abang.		SEDIA
+07	b7842c589e.mp3	Sijil pencapaian A, B, C Ceria untuk Adik.	Sijil pencapaian ei, bi, si Ceria untuk Adik.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
+07	c08325e342.mp3	Sijil pencapaian Dunia Nombor untuk Adik.	Sijil pencapaian Dunia Nombor untuk Adik.		SEDIA
+07	8432f69a0f.mp3	Sijil pencapaian Warna dan Bentuk untuk Adik.	Sijil pencapaian Warna dan Bentuk untuk Adik.		SEDIA
+07	4740ede0db.mp3	Sijil pencapaian Teka Bunyi untuk Adik.	Sijil pencapaian Teka Bunyi untuk Adik.		SEDIA
+07	0283bfdfe2.mp3	Sijil pencapaian Pazel Pintar untuk Adik.	Sijil pencapaian Pazel Pintar untuk Adik.		SEDIA
+07	a73cc42c45.mp3	Sijil pencapaian Ingatan Hebat untuk Adik.	Sijil pencapaian Ingatan Hebat untuk Adik.		SEDIA
+07	cc51c5b416.mp3	Sijil pencapaian Seni dan Mewarna untuk Adik.	Sijil pencapaian Seni dan Mewarna untuk Adik.		SEDIA
+07	9a650cff0e.mp3	Sijil pencapaian Cari Bayang untuk Adik.	Sijil pencapaian Cari Bayang untuk Adik.		SEDIA
+07	5edcfc2248.mp3	Sijil pencapaian Maze Pengembaraan untuk Adik.	Sijil pencapaian Maze Pengembaraan untuk Adik.		SEDIA
+07	612e310888.mp3	Sijil pencapaian Kehidupan Harian untuk Adik.	Sijil pencapaian Kehidupan Harian untuk Adik.		SEDIA
+07	e59ef6ae72.mp3	Sijil pencapaian Bijak Mengelaskan untuk Adik.	Sijil pencapaian Bijak Mengelaskan untuk Adik.		SEDIA
+07	f9285b66e5.mp3	Sijil pencapaian Si Cilik Soleh untuk Adik.	Sijil pencapaian Si Cilik Soleh untuk Adik.		SEDIA
+07	9c6bf42ad7.mp3	Sijil pencapaian Dunia Haiwan untuk Adik.	Sijil pencapaian Dunia Haiwan untuk Adik.		SEDIA
+07	c685a40fd7.mp3	Sijil pencapaian Asah Minda untuk Adik.	Sijil pencapaian Asah Minda untuk Adik.		SEDIA
+07	6fa94a7f2f.mp3	Sijil pencapaian Misi Pengembaraan untuk Adik.	Sijil pencapaian Misi Pengembaraan untuk Adik.		SEDIA
+07	96736c2798.mp3	Sijil pencapaian A, B, C Ceria untuk Kakak.	Sijil pencapaian ei, bi, si Ceria untuk Kakak.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
+07	3798125fb5.mp3	Sijil pencapaian Dunia Nombor untuk Kakak.	Sijil pencapaian Dunia Nombor untuk Kakak.		SEDIA
+07	3a273a4e85.mp3	Sijil pencapaian Warna dan Bentuk untuk Kakak.	Sijil pencapaian Warna dan Bentuk untuk Kakak.		SEDIA
+07	934ca926ab.mp3	Sijil pencapaian Teka Bunyi untuk Kakak.	Sijil pencapaian Teka Bunyi untuk Kakak.		SEDIA
+07	88a9d13ec8.mp3	Sijil pencapaian Pazel Pintar untuk Kakak.	Sijil pencapaian Pazel Pintar untuk Kakak.		SEDIA
+07	ba1fa64587.mp3	Sijil pencapaian Ingatan Hebat untuk Kakak.	Sijil pencapaian Ingatan Hebat untuk Kakak.		SEDIA
+07	72fd85a28a.mp3	Sijil pencapaian Seni dan Mewarna untuk Kakak.	Sijil pencapaian Seni dan Mewarna untuk Kakak.		SEDIA
+07	2f22f3f9e9.mp3	Sijil pencapaian Cari Bayang untuk Kakak.	Sijil pencapaian Cari Bayang untuk Kakak.		SEDIA
+07	25621d0298.mp3	Sijil pencapaian Maze Pengembaraan untuk Kakak.	Sijil pencapaian Maze Pengembaraan untuk Kakak.		SEDIA
+07	9337e56317.mp3	Sijil pencapaian Kehidupan Harian untuk Kakak.	Sijil pencapaian Kehidupan Harian untuk Kakak.		SEDIA
+07	65a98e1058.mp3	Sijil pencapaian Bijak Mengelaskan untuk Kakak.	Sijil pencapaian Bijak Mengelaskan untuk Kakak.		SEDIA
+07	26246b6a81.mp3	Sijil pencapaian Si Cilik Soleh untuk Kakak.	Sijil pencapaian Si Cilik Soleh untuk Kakak.		SEDIA
+07	6d774a2560.mp3	Sijil pencapaian Dunia Haiwan untuk Kakak.	Sijil pencapaian Dunia Haiwan untuk Kakak.		SEDIA
+07	09a2af9a86.mp3	Sijil pencapaian Asah Minda untuk Kakak.	Sijil pencapaian Asah Minda untuk Kakak.		SEDIA
+07	ee9dd6b313.mp3	Sijil pencapaian Misi Pengembaraan untuk Kakak.	Sijil pencapaian Misi Pengembaraan untuk Kakak.		SEDIA
+07	1cc220aee5.mp3	Sijil pencapaian A, B, C Ceria untuk Beybi.	Sijil pencapaian ei, bi, si Ceria untuk Beybi.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
+07	66d40f90ba.mp3	Sijil pencapaian Dunia Nombor untuk Beybi.	Sijil pencapaian Dunia Nombor untuk Beybi.		SEDIA
+07	6c3f5e0394.mp3	Sijil pencapaian Warna dan Bentuk untuk Beybi.	Sijil pencapaian Warna dan Bentuk untuk Beybi.		SEDIA
+07	b85f1d089a.mp3	Sijil pencapaian Teka Bunyi untuk Beybi.	Sijil pencapaian Teka Bunyi untuk Beybi.		SEDIA
+07	dc157e6ac0.mp3	Sijil pencapaian Pazel Pintar untuk Beybi.	Sijil pencapaian Pazel Pintar untuk Beybi.		SEDIA
+07	3a0fb90f99.mp3	Sijil pencapaian Ingatan Hebat untuk Beybi.	Sijil pencapaian Ingatan Hebat untuk Beybi.		SEDIA
+07	b5c9e95d7c.mp3	Sijil pencapaian Seni dan Mewarna untuk Beybi.	Sijil pencapaian Seni dan Mewarna untuk Beybi.		SEDIA
+07	701b469a62.mp3	Sijil pencapaian Cari Bayang untuk Beybi.	Sijil pencapaian Cari Bayang untuk Beybi.		SEDIA
+07	259abfd79d.mp3	Sijil pencapaian Maze Pengembaraan untuk Beybi.	Sijil pencapaian Maze Pengembaraan untuk Beybi.		SEDIA
+07	01a351f9db.mp3	Sijil pencapaian Kehidupan Harian untuk Beybi.	Sijil pencapaian Kehidupan Harian untuk Beybi.		SEDIA
+08	7f5f1a832c.mp3	Sijil pencapaian Bijak Mengelaskan untuk Beybi.	Sijil pencapaian Bijak Mengelaskan untuk Beybi.		SEDIA
+08	02aab379bd.mp3	Sijil pencapaian Si Cilik Soleh untuk Beybi.	Sijil pencapaian Si Cilik Soleh untuk Beybi.		SEDIA
+08	63e1e4a9b1.mp3	Sijil pencapaian Dunia Haiwan untuk Beybi.	Sijil pencapaian Dunia Haiwan untuk Beybi.		SEDIA
+08	70f614a6b4.mp3	Sijil pencapaian Asah Minda untuk Beybi.	Sijil pencapaian Asah Minda untuk Beybi.		SEDIA
+08	44238cc5f8.mp3	Sijil pencapaian Misi Pengembaraan untuk Beybi.	Sijil pencapaian Misi Pengembaraan untuk Beybi.		SEDIA
+08	425db4f035.mp3	Sijil pencapaian A, B, C Ceria untuk Manja.	Sijil pencapaian ei, bi, si Ceria untuk Manja.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
+08	ce6fb30f11.mp3	Sijil pencapaian Dunia Nombor untuk Manja.	Sijil pencapaian Dunia Nombor untuk Manja.		SEDIA
+08	c351658963.mp3	Sijil pencapaian Warna dan Bentuk untuk Manja.	Sijil pencapaian Warna dan Bentuk untuk Manja.		SEDIA
+08	c5a0dcfb36.mp3	Sijil pencapaian Teka Bunyi untuk Manja.	Sijil pencapaian Teka Bunyi untuk Manja.		SEDIA
+08	2d38cc78f5.mp3	Sijil pencapaian Pazel Pintar untuk Manja.	Sijil pencapaian Pazel Pintar untuk Manja.		SEDIA
+08	6578390202.mp3	Sijil pencapaian Ingatan Hebat untuk Manja.	Sijil pencapaian Ingatan Hebat untuk Manja.		SEDIA
+08	43ecfe6b2c.mp3	Sijil pencapaian Seni dan Mewarna untuk Manja.	Sijil pencapaian Seni dan Mewarna untuk Manja.		SEDIA
+08	20aa288b61.mp3	Sijil pencapaian Cari Bayang untuk Manja.	Sijil pencapaian Cari Bayang untuk Manja.		SEDIA
+08	ce4fdcce74.mp3	Sijil pencapaian Maze Pengembaraan untuk Manja.	Sijil pencapaian Maze Pengembaraan untuk Manja.		SEDIA
+08	0de145eddd.mp3	Sijil pencapaian Kehidupan Harian untuk Manja.	Sijil pencapaian Kehidupan Harian untuk Manja.		SEDIA
+08	aa51fa2ff2.mp3	Sijil pencapaian Bijak Mengelaskan untuk Manja.	Sijil pencapaian Bijak Mengelaskan untuk Manja.		SEDIA
+08	c8e296e2dc.mp3	Sijil pencapaian Si Cilik Soleh untuk Manja.	Sijil pencapaian Si Cilik Soleh untuk Manja.		SEDIA
+08	22dd6479d3.mp3	Sijil pencapaian Dunia Haiwan untuk Manja.	Sijil pencapaian Dunia Haiwan untuk Manja.		SEDIA
+08	55a316e980.mp3	Sijil pencapaian Asah Minda untuk Manja.	Sijil pencapaian Asah Minda untuk Manja.		SEDIA
+08	623d0b4b41.mp3	Sijil pencapaian Misi Pengembaraan untuk Manja.	Sijil pencapaian Misi Pengembaraan untuk Manja.		SEDIA
+08	cf42cea39f.mp3	Sijil pencapaian A, B, C Ceria untuk Intan Payung.	Sijil pencapaian ei, bi, si Ceria untuk Intan Payung.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
+08	b943e2e129.mp3	Sijil pencapaian Dunia Nombor untuk Intan Payung.	Sijil pencapaian Dunia Nombor untuk Intan Payung.		SEDIA
+08	83935a5726.mp3	Sijil pencapaian Warna dan Bentuk untuk Intan Payung.	Sijil pencapaian Warna dan Bentuk untuk Intan Payung.		SEDIA
+08	50037cb610.mp3	Sijil pencapaian Teka Bunyi untuk Intan Payung.	Sijil pencapaian Teka Bunyi untuk Intan Payung.		SEDIA
+08	6ecf3f457f.mp3	Sijil pencapaian Pazel Pintar untuk Intan Payung.	Sijil pencapaian Pazel Pintar untuk Intan Payung.		SEDIA
+08	9fed3d7731.mp3	Sijil pencapaian Ingatan Hebat untuk Intan Payung.	Sijil pencapaian Ingatan Hebat untuk Intan Payung.		SEDIA
+08	329d8b934a.mp3	Sijil pencapaian Seni dan Mewarna untuk Intan Payung.	Sijil pencapaian Seni dan Mewarna untuk Intan Payung.		SEDIA
+08	815f8da656.mp3	Sijil pencapaian Cari Bayang untuk Intan Payung.	Sijil pencapaian Cari Bayang untuk Intan Payung.		SEDIA
+08	0257a3a6a3.mp3	Sijil pencapaian Maze Pengembaraan untuk Intan Payung.	Sijil pencapaian Maze Pengembaraan untuk Intan Payung.		SEDIA
+08	a3000ce7fc.mp3	Sijil pencapaian Kehidupan Harian untuk Intan Payung.	Sijil pencapaian Kehidupan Harian untuk Intan Payung.		SEDIA
+08	d53448f805.mp3	Sijil pencapaian Bijak Mengelaskan untuk Intan Payung.	Sijil pencapaian Bijak Mengelaskan untuk Intan Payung.		SEDIA
+08	a6377cfe59.mp3	Sijil pencapaian Si Cilik Soleh untuk Intan Payung.	Sijil pencapaian Si Cilik Soleh untuk Intan Payung.		SEDIA
+08	540f729c31.mp3	Sijil pencapaian Dunia Haiwan untuk Intan Payung.	Sijil pencapaian Dunia Haiwan untuk Intan Payung.		SEDIA
+08	c964143500.mp3	Sijil pencapaian Asah Minda untuk Intan Payung.	Sijil pencapaian Asah Minda untuk Intan Payung.		SEDIA
+08	0383ef71bc.mp3	Sijil pencapaian Misi Pengembaraan untuk Intan Payung.	Sijil pencapaian Misi Pengembaraan untuk Intan Payung.		SEDIA

@@ -1,2 +1,11 @@
-25/25 ayat diletakkan (25 sepadan terus, 0 diisi antara jiran); 0 tiada dalam audio
+43/50 ayat diletakkan (41 sepadan terus, 2 diisi antara jiran); 7 tiada dalam audio
 
+ISI    0.55  skrip: Priiit!  |  didengar: Preet!
+ISI    0.29  skrip: Wuuu,.  |  didengar: Woo!
+TOLAK  0.00  skrip: Gaul.  |  didengar: 
+TOLAK  0.00  skrip: Ngiau, ngiau!  |  didengar: 
+TOLAK  0.00  skrip: Ini aiskrim.  |  didengar: 
+TOLAK  0.00  skrip: Ini epal.  |  didengar: 
+TOLAK  0.00  skrip: Ini feri.  |  didengar: 
+TOLAK  0.00  skrip: Aiskrim.  |  didengar: 
+TOLAK  0.00  skrip: i untuk Epal.  |  didengar: 

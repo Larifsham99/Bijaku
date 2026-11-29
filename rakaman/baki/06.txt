@@ -1,262 +1,214 @@
-[warmly] Cabaran Arkitek: bina Robot Besar!
+[cheerfully] Kereta kamu sama seperti pelan.
 
 
-Cabaran Arkitek: bina Taman Bunga!
+Roket kamu sama seperti pelan.
 
 
-Cabaran Arkitek: bina Kapal Layar Besar!
+Rumah Kecil kamu sama seperti pelan.
 
 
-Cabaran Arkitek: bina Istana Mawar!
+Piramid kamu sama seperti pelan.
 
 
-Tekan gambar yang berwarna merah.
+Lampu Isyarat kamu sama seperti pelan.
 
 
-Tekan gambar yang berwarna kuning.
+Jambatan kamu sama seperti pelan.
 
 
-Tekan gambar yang berwarna hijau.
+Kek Hari Jadi kamu sama seperti pelan.
 
 
-Tekan gambar yang berwarna biru.
+Robot kamu sama seperti pelan.
 
 
-Tekan gambar yang berwarna coklat.
+Surau Kecil kamu sama seperti pelan.
 
 
-Tekan gambar yang berwarna ungu.
+Kapal kamu sama seperti pelan.
 
 
-Tekan gambar yang berwarna merah jambu.
+Menara Jam kamu sama seperti pelan.
 
 
-Tekan gambar yang berwarna o-ren.
+Rumah Dua Tingkat kamu sama seperti pelan.
 
 
-Tekan gambar yang berwarna putih.
+Rumah Kampung kamu sama seperti pelan.
 
 
-Tekan gambar yang berwarna hitam.
+Istana Kecil kamu sama seperti pelan.
 
 
-Bobo sedang bermain.
+Kereta Api kamu sama seperti pelan.
 
 
-Dino mengambil nasi yang terlalu banyak.
+Pokok Besar kamu sama seperti pelan.
 
 
-Dino sudah kenyang.
+Roket Besar kamu sama seperti pelan.
 
 
-Apa yang terbaik untuk lain kali?
+Piramid Tangga kamu sama seperti pelan.
 
 
-Ayah memanggil Lala dari dapur.
+Robot Besar kamu sama seperti pelan.
 
 
-Bagaimana Lala patut menjawab?
+Taman Bunga kamu sama seperti pelan.
 
 
-Mimi ada bola baharu.
+Kapal Layar Besar kamu sama seperti pelan.
 
 
-Coco juga mahu bermain.
+Istana Mawar kamu sama seperti pelan.
 
 
-Ada tabung derma di masjid.
+Red!
 
 
-Ibu memberi Coco sekeping syiling.
+Yellow!
 
 
-Apa yang Coco mahu buat?
+Green!
 
 
-Bobo baru pulang dari bermain di luar.
+Blue!
 
 
-Tangan Bobo kotor.
+Brown!
 
 
-Apa yang Bobo buat sebelum makan?
+Purple!
 
 
-Dino sedang bermain buaian.
+Pink!
 
 
-Lala juga mahu naik buaian.
+Orange!
 
 
-Selamat datang ke Taman Akhlak!
+Itu warna putih.
 
 
-Jom pilih kebaikan, dan kebun kamu akan mekar.
+White!
 
 
-[gently] Cuba cari warna biru.
+Itu warna hitam.
 
 
-Cuba cari warna coklat.
+Black!
 
 
-Cuba cari warna hijau.
+Bola sampai ke penamat!
 
 
-Cuba cari warna hitam.
+Si Bulat sampai dengan selamat!
 
 
-Cuba cari warna kuning.
+Bobo solat bersama ayah.
 
 
-Cuba cari warna merah jambu.
+Apabila azan, kita bersiap untuk solat.
 
 
-Cuba cari warna merah.
+Tiada makanan dibazirkan.
 
 
-Cuba cari warna o-ren.
+Ambil makanan secukupnya.
 
 
-Cuba cari warna putih.
+Jangan membazir.
 
 
-Cuba cari warna ungu.
+Ayah gembira mendengar jawapan yang sopan.
 
 
-Ini warna biru.
+Kita bercakap dengan sopan kepada ibu bapa.
 
 
-Ini warna hijau.
+Main bersama lebih seronok!
 
 
-Ini warna hitam.
+Berkongsi mainan dengan kawan.
 
 
-Hmm, waktu solat sudah tiba.
+Sedekah membantu orang lain.
 
 
-Hmm, makanan jadi membazir.
+Bersedekah membantu orang yang memerlukan.
 
 
-Hmm, hari ini kita mahu bersedekah.
+Tangan bersih, badan sihat!
 
 
-Hmm, kuman boleh masuk ke perut.
+Kebersihan sebahagian daripada iman.
 
 
-[cheerfully] Wisel.
+Basuh tangan sebelum makan.
 
 
-Feri.
+Dino turun dan memberi giliran kepada Lala.
 
 
-Zho.
+Bersabar menunggu giliran.
 
 
-Satu ringgit.
+Rekod baharu!
 
 
-Betul, cukup-cukup!
+[softly] Membasuh muka (dengan niat).
 
 
-Tepat sekali!
+Qof.
 
 
-Dua ringgit.
+Wau.
 
 
-Tiga ringgit.
+Maksudnya: Dengan nama Allah, aku bertawakal kepada Allah; tiada daya dan kekuatan melainkan dengan Allah.
 
 
-Empat ringgit.
+Maksudnya: Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami kembali.
 
 
-Lima ringgit.
+Maksudnya: Wahai Tuhanku, ampunkanlah aku dan kedua ibu bapaku.
 
 
-Tujuh ringgit.
+Susun huruf hi-jai-yah mengikut urutan, bermula dengan Alif.
 
 
-Enam ringgit.
+Susun huruf hi-jai-yah mengikut urutan, bermula dengan Zho.
 
 
-Lapan ringgit.
+Susun nama nabi mengikut urutan, bermula dengan Nabi Ismail.
 
 
-Sembilan ringgit.
+Tho.
 
 
-Sepuluh ringgit.
+Ya.
 
 
-Dua belas ringgit.
+Apakah rukun Islam yang keempat?
 
 
-Tiga belas ringgit.
+Apakah rukun Islam yang kelima?
 
 
-Sebelas ringgit.
+Apakah rukun Islam yang ketiga?
 
 
-Lima belas ringgit.
+Maksudnya: Segala puji bagi Allah.
 
 
-Enam belas ringgit.
+Maksudnya: Ya Allah, aku berlindung kepada-Mu daripada syaitan lelaki dan perempuan.
 
 
-Empat belas ringgit.
+Huruf Zho.
 
 
-Biru campur kuning, jadi hijau!
+[cheerfully] Sijil pencapaian ei, bi, si Ceria untuk Abang.
 
 
-Merah campur kuning, jadi o-ren!
-
-
-Merah campur biru, jadi ungu!
-
-
-Merah campur putih, jadi merah jambu!
-
-
-Kayu timbul di atas air!
-
-
-Kunci tenggelam ke dasar!
-
-
-Bola plastik timbul di atas air!
-
-
-Sepana tenggelam ke dasar!
-
-
-Daun timbul di atas air!
-
-
-Kelapa timbul di atas air!
-
-
-Batu tenggelam ke dasar!
-
-
-Itik getah timbul di atas air!
-
-
-Telur tenggelam ke dasar!
-
-
-Botol plastik kosong timbul di atas air!
-
-
-Gunting tenggelam ke dasar!
-
-
-Pensel timbul di atas air!
-
-
-Tepat!
-
-
-Daun dan itik getah timbul!
+Sijil pencapaian Dunia Nombor untuk Abang.

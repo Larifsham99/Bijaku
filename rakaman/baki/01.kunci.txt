@@ -1,96 +1,74 @@
-Pandainya, Abang!
-Terbaik, Abang!
-Pandainya, Adik!
-Terbaik, Adik!
-Pandainya, Kakak!
-Terbaik, Kakak!
-Pandainya, Beybi!
-Terbaik, Beybi!
-Pandainya, Manja!
-Terbaik, Manja!
-Pandainya, Intan Payung!
-Terbaik, Intan Payung!
-Huruf H kecil
-Jom cari huruf A!
-Ini huruf H.
 Teksi
-Gambar mana yang bermula dengan H?
-Tangan terbuka
-Unta tinggal di mana, ya?
-Level juara!
-Cari huruf E!
-Jom eja wau.
-Jom eja oren.
-Selesaikan sepuluh level di Litar Kampung dahulu, ya.
 Cari epal!
-Bangunan mainan, lampu isyarat dan jalan pelangi.
-Selesaikan sepuluh level di Bandar Warna dahulu, ya.
-Kutip dua segi tiga!
-Angkasawan naik apa ke angkasa?
 Negeri Gula-gula, level dua puluh lima.
 Negeri Gula-gula, level dua puluh enam.
 Negeri Gula-gula, level dua puluh tujuh.
 Negeri Gula-gula, level dua puluh lapan.
-Negeri Gula-gula, level dua puluh sembilan.
-Negeri Gula-gula, level tiga puluh.
 Berapa epal?
 Tapak Binaan Cilik, level dua puluh enam.
 Tapak Binaan Cilik, level dua puluh tujuh.
 Tapak Binaan Cilik, level dua puluh lapan.
 Tapak Binaan Cilik, level dua puluh sembilan.
-Ada sembilan kereta.
-Tapak Binaan Cilik, level tiga puluh.
-Tapak Binaan Cilik, level tiga puluh dua.
-Garaj
-Koleksi
-Selamat pagi, Abang!
-Selamat tengah hari, Abang!
-Selamat petang, Abang!
-Selamat malam, Abang!
-Ini Laluan Bijak, Abang!
-Selamat pagi, Adik!
-Selamat tengah hari, Adik!
-Selamat petang, Adik!
-Selamat malam, Adik!
-Selamat pagi, Kakak!
-Selamat tengah hari, Kakak!
-Selamat petang, Kakak!
-Selamat malam, Kakak!
-Ini Laluan Bijak, Kakak!
-Selamat pagi, Beybi!
-Selamat tengah hari, Beybi!
-Selamat petang, Beybi!
-Selamat malam, Beybi!
-Ini Laluan Bijak, Beybi!
-Selamat pagi, Manja!
-Selamat tengah hari, Manja!
-Selamat petang, Manja!
-Selamat malam, Manja!
-Ini Laluan Bijak, Manja!
-Selamat pagi, Intan Payung!
-Selamat tengah hari, Intan Payung!
-Selamat petang, Intan Payung!
-Selamat malam, Intan Payung!
-Ini Laluan Bijak, Intan Payung!
-Itu H.
-Itu A.
 Itu Aiskrim.
 Itu Pic.
-Cari huruf H.
-Jom rehatkan mata, Abang!
-Jom rehatkan mata, Adik!
-Jom rehatkan mata, Beybi!
-Jom rehatkan mata, Manja!
-Jom rehatkan mata, Intan Payung!
-Jim
 Tsa
 Ain
-Huruf A kecil
 Dhod
-Api!
-E
-Jip Hutan
-Pelekat wau
-Bila kita baca doa ini?
 Kho
-Terus tidur
+Gaul
+Jom surih huruf A guna jari.
+Ngiau, ngiau!
+Ini aiskrim.
+Ini epal.
+Ini feri.
+Aiskrim
+E untuk Epal
+Kemudian tekan Bayar!
+Lala mahu beli kuih satu ringgit.
+Bayar dengan tepat!
+Mimi mahu beli susu satu ringgit.
+Mimi mahu beli telur satu ringgit.
+Coco mahu beli jagung dua ringgit.
+Bobo mahu beli mangga dua ringgit.
+Lala mahu beli mi tiga ringgit.
+Bobo mahu beli oren tiga ringgit.
+Mimi mahu beli madu dua ringgit.
+Coco mahu beli telur empat ringgit.
+Lala mahu beli kuih lima ringgit.
+Dino mahu beli teh lima ringgit.
+Dino mahu beli lobak merah empat ringgit.
+Coco mahu beli nanas empat ringgit.
+Bobo mahu beli mangga lima ringgit.
+Dino mahu beli oren lima ringgit.
+Mimi mahu beli madu lima ringgit.
+Bobo mahu beli madu empat ringgit.
+Coco mahu beli telur tujuh ringgit.
+Dino mahu beli oren enam ringgit.
+Mimi mahu beli oren lapan ringgit.
+Dino mahu beli pisang tiga ringgit.
+Lala mahu beli teh sembilan ringgit.
+Mimi mahu beli lobak merah tiga ringgit.
+Dino mahu beli tembikai tiga ringgit.
+Lala mahu beli beras empat ringgit.
+Bobo mahu beli lobak merah lima ringgit.
+Mimi mahu beli roti lapan ringgit.
+Lala mahu beli kurma lapan ringgit.
+Coco mahu beli tembikai dua ringgit.
+Coco mahu beli kelapa sembilan ringgit.
+Mimi mahu beli madu lapan ringgit.
+Lala mahu beli lobak merah sepuluh ringgit.
+Dino mahu beli jagung enam ringgit.
+Mimi mahu beli kuih sembilan ringgit.
+Coco mahu beli tembikai enam ringgit.
+Mimi mahu beli kek sepuluh ringgit.
+Lala mahu beli garam sepuluh ringgit.
+Dino mahu beli tembikai sepuluh ringgit.
+Coco mahu beli kelapa sepuluh ringgit.
+Coco mahu beli susu dua belas ringgit.
+Mimi mahu beli anggur dua belas ringgit.
+Bobo mahu beli susu enam ringgit.
+Bobo mahu beli lobak merah tujuh ringgit.
+Dino mahu beli oren tiga belas ringgit.
+Coco mahu beli kurma tujuh ringgit.
+Bobo mahu beli tembikai sebelas ringgit.
+Coco mahu beli mangga sepuluh ringgit.

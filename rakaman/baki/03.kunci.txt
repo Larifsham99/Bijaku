@@ -1,63 +1,77 @@
-Kemudian tekan Bayar!
-Lala mahu beli kuih satu ringgit.
-Bayar dengan tepat!
-Mimi mahu beli susu satu ringgit.
-Mimi mahu beli telur satu ringgit.
-Coco mahu beli jagung dua ringgit.
-Bobo mahu beli mangga dua ringgit.
-Lala mahu beli mi tiga ringgit.
-Bobo mahu beli oren tiga ringgit.
-Mimi mahu beli madu dua ringgit.
-Coco mahu beli telur empat ringgit.
-Lala mahu beli kuih lima ringgit.
-Dino mahu beli teh lima ringgit.
-Dino mahu beli lobak merah empat ringgit.
-Coco mahu beli nanas empat ringgit.
-Bobo mahu beli mangga lima ringgit.
-Dino mahu beli oren lima ringgit.
-Mimi mahu beli madu lima ringgit.
-Bobo mahu beli madu empat ringgit.
-Coco mahu beli telur tujuh ringgit.
-Dino mahu beli oren enam ringgit.
-Mimi mahu beli oren lapan ringgit.
-Dino mahu beli pisang tiga ringgit.
-Lala mahu beli teh sembilan ringgit.
-Mimi mahu beli lobak merah tiga ringgit.
-Dino mahu beli tembikai tiga ringgit.
-Lala mahu beli beras empat ringgit.
-Bobo mahu beli lobak merah lima ringgit.
-Mimi mahu beli roti lapan ringgit.
-Lala mahu beli kurma lapan ringgit.
-Coco mahu beli tembikai dua ringgit.
-Coco mahu beli kelapa sembilan ringgit.
-Mimi mahu beli madu lapan ringgit.
-Lala mahu beli lobak merah sepuluh ringgit.
-Dino mahu beli jagung enam ringgit.
-Mimi mahu beli kuih sembilan ringgit.
-Coco mahu beli tembikai enam ringgit.
-Mimi mahu beli kek sepuluh ringgit.
-Lala mahu beli garam sepuluh ringgit.
-Dino mahu beli tembikai sepuluh ringgit.
-Coco mahu beli kelapa sepuluh ringgit.
-Coco mahu beli susu dua belas ringgit.
-Mimi mahu beli anggur dua belas ringgit.
-Bobo mahu beli susu enam ringgit.
-Bobo mahu beli lobak merah tujuh ringgit.
-Dino mahu beli oren tiga belas ringgit.
-Coco mahu beli kurma tujuh ringgit.
-Bobo mahu beli tembikai sebelas ringgit.
-Coco mahu beli mangga sepuluh ringgit.
-Lala mahu beli susu lima belas ringgit.
-Dino mahu beli gula lima belas ringgit.
-Lala mahu beli epal lima belas ringgit.
-Coco mahu beli kuih sembilan ringgit.
-Coco mahu beli garam enam belas ringgit.
-Bobo mahu beli nanas dua belas ringgit.
-Lala mahu beli pisang lapan ringgit.
-Coco mahu beli gula tujuh ringgit.
-Mimi mahu beli mi sembilan ringgit.
-Lala mahu beli mangga lapan ringgit.
-Coco mahu beli nanas tiga ringgit, dan lobak merah satu ringgit.
-Berapa jumlahnya?
-Bobo mahu beli ikan empat ringgit, dan kek dua ringgit.
-Mimi mahu beli mi empat ringgit, dan madu empat ringgit.
+Sepana.
+Batu.
+Itik getah.
+Botol plastik kosong.
+Gunting.
+Benda mana yang akan timbul?
+Tekan semuanya, kemudian tekan Uji!
+Melekat pada magnet atau tidak?
+Peniti.
+Kertas.
+Paku.
+Klip kertas.
+Skru.
+Pemadam.
+Benda mana yang akan melekat pada magnet?
+Tertib ialah salah satu rukun wuduk.
+Susun tiga langkah ini ikut urutan yang betul!
+Baca Bismillah
+Basuh tapak tangan
+Satu lagi!
+Susun ikut tertib.
+Sapu telinga
+Basuh kaki kanan hingga buku lali
+Sapu sebahagian kepala
+Susun empat langkah ini ikut urutan yang betul!
+Basuh tangan kiri hingga siku
+Basuh muka dan berniat
+Basuh tangan kanan hingga siku
+Basuh kaki kiri hingga buku lali
+Susun lima langkah ini ikut urutan yang betul!
+Masukkan air ke hidung
+Berkumur
+Susun enam langkah ini ikut urutan yang betul!
+Susun tujuh langkah ini ikut urutan yang betul!
+Selepas baca bismillah, apa langkah seterusnya?
+Selepas basuh tapak tangan, apa langkah seterusnya?
+Selepas basuh tangan kanan hingga siku, apa langkah seterusnya?
+Selepas basuh tangan kiri hingga siku, apa langkah seterusnya?
+Selepas sapu sebahagian kepala, apa langkah seterusnya?
+Selepas basuh muka dan berniat, apa langkah seterusnya?
+Selepas basuh kaki kiri hingga buku lali, apa langkah seterusnya?
+Selepas sapu telinga, apa langkah seterusnya?
+Antara tiga ini, yang mana wajib dalam wuduk?
+Bawa robot ke bintang.
+Susun anak panah, kemudian tekan Jalan!
+Ada halangan di papan.
+Susun anak panah supaya robot sampai ke bintang tanpa terlanggar!
+Kutip semua bateri dahulu, kemudian bawa robot ke bintang.
+Lompat ke trofi!
+Kutip permata biru kalau boleh.
+Blok retak akan runtuh.
+Jangan berhenti di atasnya, terus lompat!
+Pulau Lava!
+Tunggu platform kayu datang dekat, lompat naik, kemudian lompat turun di blok seterusnya.
+Hati-hati dengan duri dan lava!
+Tunggu masa yang sesuai, baru lompat.
+Pulau Awan!
+Pijak spring merah untuk melompat jauh ke hadapan.
+Cabaran terakhir!
+Platform, duri, spring dan blok retak.
+Bina Huruf L seperti pelan!
+Bina Pagar Kayu!
+Ada dua tingkat.
+Tekan anak panah untuk naik tingkat.
+Bina Bunga Merah!
+Ada tiga tingkat.
+Bina Menara Batu!
+Ada empat tingkat.
+Bina Meja!
+Bina Kerusi!
+Bina Pokok!
+Bina Kereta!
+Bina Roket!
+Sekarang tiada pelan tingkat.
+Lihat model 3D yang berputar, kemudian bina sama sepertinya!
+Lihat model 3D, kemudian bina Piramid!
+Lihat model 3D, kemudian bina Lampu Isyarat!
