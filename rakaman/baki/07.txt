@@ -1,190 +1,4 @@
-[cheerfully] Basuh tangan kanan hingga siku ialah rukun wuduk.
-
-
-Basuh kaki kanan hingga buku lali ialah rukun wuduk.
-
-
-Sapu sebahagian kepala ialah rukun wuduk.
-
-
-Basuh tangan kiri hingga siku ialah rukun wuduk.
-
-
-Basuh muka dan berniat ialah rukun wuduk.
-
-
-Checkpoint!
-
-
-Kalau jatuh, kamu mula semula di sini.
-
-
-Kamu sampai ke trofi!
-
-
-Wah!
-
-
-Jalan Batu kamu sama seperti pelan.
-
-
-Arkitek hebat!
-
-
-Huruf el kamu sama seperti pelan.
-
-
-Pagar Kayu kamu sama seperti pelan.
-
-
-Bunga Merah kamu sama seperti pelan.
-
-
-Menara Batu kamu sama seperti pelan.
-
-
-Meja kamu sama seperti pelan.
-
-
-Kerusi kamu sama seperti pelan.
-
-
-Pokok kamu sama seperti pelan.
-
-
-Kereta kamu sama seperti pelan.
-
-
-Roket kamu sama seperti pelan.
-
-
-Rumah Kecil kamu sama seperti pelan.
-
-
-Piramid kamu sama seperti pelan.
-
-
-Lampu Isyarat kamu sama seperti pelan.
-
-
-Jambatan kamu sama seperti pelan.
-
-
-Kek Hari Jadi kamu sama seperti pelan.
-
-
-Robot kamu sama seperti pelan.
-
-
-Surau Kecil kamu sama seperti pelan.
-
-
-Kapal kamu sama seperti pelan.
-
-
-Menara Jam kamu sama seperti pelan.
-
-
-Rumah Dua Tingkat kamu sama seperti pelan.
-
-
-Rumah Kampung kamu sama seperti pelan.
-
-
-Istana Kecil kamu sama seperti pelan.
-
-
-Kereta Api kamu sama seperti pelan.
-
-
-Pokok Besar kamu sama seperti pelan.
-
-
-Roket Besar kamu sama seperti pelan.
-
-
-Piramid Tangga kamu sama seperti pelan.
-
-
-Robot Besar kamu sama seperti pelan.
-
-
-Taman Bunga kamu sama seperti pelan.
-
-
-Kapal Layar Besar kamu sama seperti pelan.
-
-
-Istana Mawar kamu sama seperti pelan.
-
-
-Red!
-
-
-Yellow!
-
-
-Green!
-
-
-Blue!
-
-
-Brown!
-
-
-Purple!
-
-
-Pink!
-
-
-Orange!
-
-
-Itu warna putih.
-
-
-White!
-
-
-Itu warna hitam.
-
-
-Black!
-
-
-Bola sampai ke penamat!
-
-
-Si Bulat sampai dengan selamat!
-
-
-Bobo solat bersama ayah.
-
-
-Apabila azan, kita bersiap untuk solat.
-
-
-Tiada makanan dibazirkan.
-
-
-Ambil makanan secukupnya.
-
-
-Jangan membazir.
-
-
-Ayah gembira mendengar jawapan yang sopan.
-
-
-Kita bercakap dengan sopan kepada ibu bapa.
-
-
-Main bersama lebih seronok!
-
-
-Berkongsi mainan dengan kawan.
+[cheerfully] Berkongsi mainan dengan kawan.
 
 
 Sedekah membantu orang lain.
@@ -221,3 +35,132 @@ Wau.
 
 
 Maksudnya: Dengan nama Allah, aku bertawakal kepada Allah; tiada daya dan kekuatan melainkan dengan Allah.
+
+
+Maksudnya: Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami kembali.
+
+
+Maksudnya: Wahai Tuhanku, ampunkanlah aku dan kedua ibu bapaku.
+
+
+Susun nama nabi mengikut urutan, bermula dengan Nabi Ismail.
+
+
+Tho.
+
+
+Ya.
+
+
+Apakah rukun Islam yang keempat?
+
+
+Apakah rukun Islam yang kelima?
+
+
+Apakah rukun Islam yang ketiga?
+
+
+Maksudnya: Segala puji bagi Allah.
+
+
+Maksudnya: Ya Allah, aku berlindung kepada-Mu daripada syaitan lelaki dan perempuan.
+
+
+Huruf Zho.
+
+
+[cheerfully] Sijil pencapaian ei, bi, si Ceria untuk Abang.
+
+
+Sijil pencapaian Warna dan Bentuk untuk Abang.
+
+
+Sijil pencapaian Teka Bunyi untuk Abang.
+
+
+Sijil pencapaian Pazel Pintar untuk Abang.
+
+
+Sijil pencapaian Ingatan Hebat untuk Abang.
+
+
+Sijil pencapaian Seni dan Mewarna untuk Abang.
+
+
+Sijil pencapaian Cari Bayang untuk Abang.
+
+
+Sijil pencapaian Maze Pengembaraan untuk Abang.
+
+
+Sijil pencapaian Kehidupan Harian untuk Abang.
+
+
+Sijil pencapaian Bijak Mengelaskan untuk Abang.
+
+
+Sijil pencapaian Si Cilik Soleh untuk Abang.
+
+
+Sijil pencapaian Dunia Haiwan untuk Abang.
+
+
+Sijil pencapaian Asah Minda untuk Abang.
+
+
+Sijil pencapaian Misi Pengembaraan untuk Abang.
+
+
+Sijil pencapaian ei, bi, si Ceria untuk Adik.
+
+
+Sijil pencapaian Warna dan Bentuk untuk Adik.
+
+
+Sijil pencapaian Teka Bunyi untuk Adik.
+
+
+Sijil pencapaian Pazel Pintar untuk Adik.
+
+
+Sijil pencapaian Ingatan Hebat untuk Adik.
+
+
+Sijil pencapaian Seni dan Mewarna untuk Adik.
+
+
+Sijil pencapaian Cari Bayang untuk Adik.
+
+
+Sijil pencapaian Maze Pengembaraan untuk Adik.
+
+
+Sijil pencapaian Kehidupan Harian untuk Adik.
+
+
+Sijil pencapaian Bijak Mengelaskan untuk Adik.
+
+
+Sijil pencapaian Si Cilik Soleh untuk Adik.
+
+
+Sijil pencapaian Dunia Haiwan untuk Adik.
+
+
+Sijil pencapaian Asah Minda untuk Adik.
+
+
+Sijil pencapaian Misi Pengembaraan untuk Adik.
+
+
+Sijil pencapaian ei, bi, si Ceria untuk Kakak.
+
+
+Sijil pencapaian Warna dan Bentuk untuk Kakak.
+
+
+Sijil pencapaian Teka Bunyi untuk Kakak.
+
+
+Sijil pencapaian Pazel Pintar untuk Kakak.

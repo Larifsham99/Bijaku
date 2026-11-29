@@ -11,16 +11,15 @@ Terbaik, Manja!
 Pandainya, Intan Payung!
 Terbaik, Intan Payung!
 Huruf H kecil
+Jom cari huruf A!
 Ini huruf H.
-Teksi
 Gambar mana yang bermula dengan H?
 Tangan terbuka
 Unta tinggal di mana, ya?
 Level juara!
+Cari huruf E!
 Jom eja wau.
-Jom eja oren.
 Selesaikan sepuluh level di Litar Kampung dahulu, ya.
-Cari epal!
 Bangunan mainan, lampu isyarat dan jalan pelangi.
 Selesaikan sepuluh level di Bandar Warna dahulu, ya.
 Kutip dua segi tiga!
@@ -31,7 +30,6 @@ Negeri Gula-gula, level dua puluh tujuh.
 Negeri Gula-gula, level dua puluh lapan.
 Negeri Gula-gula, level dua puluh sembilan.
 Negeri Gula-gula, level tiga puluh.
-Berapa epal?
 Tapak Binaan Cilik, level dua puluh enam.
 Tapak Binaan Cilik, level dua puluh tujuh.
 Tapak Binaan Cilik, level dua puluh lapan.
@@ -71,6 +69,7 @@ Selamat petang, Intan Payung!
 Selamat malam, Intan Payung!
 Ini Laluan Bijak, Intan Payung!
 Itu H.
+Itu A.
 Itu Aiskrim.
 Itu Pic.
 Cari huruf H.
@@ -82,11 +81,10 @@ Jom rehatkan mata, Intan Payung!
 Jim
 Tsa
 Ain
+Huruf A kecil
 Dhod
 Api!
 E
-Jip Hutan
-Pelekat wau
 Bila kita baca doa ini?
 Kho
 Terus tidur

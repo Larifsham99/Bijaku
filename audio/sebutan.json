@@ -15,8 +15,8 @@
  "huruf": {
   "A": {
    "teks_sebutan": "ei",
-   "status": "PERLU PENGESAHAN",
-   "nota": "Rakaman lama \"ei\" kadang-kadang disebut seperti E. Dengar & sahkan.",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna selepas semakan studio/semak-huruf.html (2026-11-29). 5 klip lama yang tersalah sebut sudah dikeluarkan; dengar semula ayat huruf A selepas dijana.",
    "calon_sebutan": [
     "ei",
     "ey",
@@ -40,8 +40,8 @@
   },
   "E": {
    "teks_sebutan": "i",
-   "status": "PERLU PENGESAHAN",
-   "nota": "Satu rakaman \"Cari huruf E!\" disebut seperti A. Dengar & sahkan.",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna selepas semakan studio/semak-huruf.html (2026-11-29). 5 klip lama yang tersalah sebut sudah dikeluarkan; dengar semula ayat huruf E selepas dijana.",
    "calon_sebutan": [
     "i",
     "ii",

@@ -1,118 +1,4 @@
-[warmly] Hati-hati dengan duri dan lava!
-
-
-Tunggu masa yang sesuai, baru lompat.
-
-
-Pulau Awan!
-
-
-Pijak spring merah untuk melompat jauh ke hadapan.
-
-
-Cabaran terakhir!
-
-
-Platform, duri, spring dan blok retak.
-
-
-Bina Huruf el seperti pelan!
-
-
-Bina Pagar Kayu!
-
-
-Ada dua tingkat.
-
-
-Tekan anak panah untuk naik tingkat.
-
-
-Bina Bunga Merah!
-
-
-Ada tiga tingkat.
-
-
-Bina Menara Batu!
-
-
-Ada empat tingkat.
-
-
-Bina Meja!
-
-
-Bina Kerusi!
-
-
-Bina Pokok!
-
-
-Bina Kereta!
-
-
-Bina Roket!
-
-
-Sekarang tiada pelan tingkat.
-
-
-Lihat model 3di yang berputar, kemudian bina sama sepertinya!
-
-
-Lihat model 3di, kemudian bina Piramid!
-
-
-Lihat model 3di, kemudian bina Lampu Isyarat!
-
-
-Lihat model 3di, kemudian bina Jambatan!
-
-
-Lihat model 3di, kemudian bina Kek Hari Jadi!
-
-
-Lihat model 3di, kemudian bina Robot!
-
-
-Lihat model 3di, kemudian bina Surau Kecil!
-
-
-Lihat model 3di, kemudian bina Kapal!
-
-
-Lihat model 3di, kemudian bina Menara Jam!
-
-
-Lihat model 3di, kemudian bina Rumah Dua Tingkat!
-
-
-Cabaran Arkitek!
-
-
-Binaan lebih besar.
-
-
-Putar paparan dan teliti setiap tingkat.
-
-
-Cabaran Arkitek: bina Istana Kecil!
-
-
-Cabaran Arkitek: bina Kereta Api!
-
-
-Cabaran Arkitek: bina Pokok Besar!
-
-
-Cabaran Arkitek: bina Roket Besar!
-
-
-Cabaran Arkitek: bina Piramid Tangga!
-
-
-Cabaran Arkitek: bina Robot Besar!
+[warmly] Cabaran Arkitek: bina Robot Besar!
 
 
 Cabaran Arkitek: bina Taman Bunga!
@@ -136,16 +22,10 @@ Tekan gambar yang berwarna hijau.
 Tekan gambar yang berwarna biru.
 
 
-Tekan gambar yang berwarna coklat.
-
-
 Tekan gambar yang berwarna ungu.
 
 
 Tekan gambar yang berwarna merah jambu.
-
-
-Tekan gambar yang berwarna oren.
 
 
 Tekan gambar yang berwarna putih.
@@ -211,9 +91,6 @@ Jom pilih kebaikan, dan kebun kamu akan mekar.
 [gently] Cuba cari warna biru.
 
 
-Cuba cari warna coklat.
-
-
 Cuba cari warna hijau.
 
 
@@ -224,3 +101,159 @@ Cuba cari warna kuning.
 
 
 Cuba cari warna merah jambu.
+
+
+Cuba cari warna merah.
+
+
+Cuba cari warna putih.
+
+
+Cuba cari warna ungu.
+
+
+Ini warna biru.
+
+
+Ini warna hijau.
+
+
+Ini warna hitam.
+
+
+Hmm, waktu solat sudah tiba.
+
+
+Hmm, makanan jadi membazir.
+
+
+Hmm, hari ini kita mahu bersedekah.
+
+
+Hmm, kuman boleh masuk ke perut.
+
+
+[cheerfully] Wisel.
+
+
+Feri.
+
+
+Zho.
+
+
+Satu ringgit.
+
+
+Betul, cukup-cukup!
+
+
+Tepat sekali!
+
+
+Dua ringgit.
+
+
+Tiga ringgit.
+
+
+Empat ringgit.
+
+
+Lima ringgit.
+
+
+Tujuh ringgit.
+
+
+Enam ringgit.
+
+
+Lapan ringgit.
+
+
+Sembilan ringgit.
+
+
+Sepuluh ringgit.
+
+
+Dua belas ringgit.
+
+
+Tiga belas ringgit.
+
+
+Sebelas ringgit.
+
+
+Lima belas ringgit.
+
+
+Enam belas ringgit.
+
+
+Empat belas ringgit.
+
+
+Biru campur kuning, jadi hijau!
+
+
+Merah campur biru, jadi ungu!
+
+
+Merah campur putih, jadi merah jambu!
+
+
+Kayu timbul di atas air!
+
+
+Kunci tenggelam ke dasar!
+
+
+Bola plastik timbul di atas air!
+
+
+Sepana tenggelam ke dasar!
+
+
+Daun timbul di atas air!
+
+
+Kelapa timbul di atas air!
+
+
+Batu tenggelam ke dasar!
+
+
+Itik getah timbul di atas air!
+
+
+Telur tenggelam ke dasar!
+
+
+Botol plastik kosong timbul di atas air!
+
+
+Gunting tenggelam ke dasar!
+
+
+Tepat!
+
+
+Daun dan itik getah timbul!
+
+
+Span dan bulu burung timbul!
+
+
+Kelapa timbul!
+
+
+Peniti diperbuat daripada besi, jadi ia melekat pada magnet!
+
+
+Kertas tidak melekat pada magnet.
+
+
+Gunting diperbuat daripada besi, jadi ia melekat pada magnet!

@@ -9,6 +9,7 @@
 //  ElevenLabs menyebutnya dengan betul; fail .kunci.txt menyimpan ayat asal.
 // =====================================================================
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { normalizeMalay, splitSentences, clipKey } from '../js/malay-text.js';
 import { RC_WORLDS, CARS, PAINTS, STICKERS_RC, RIMS, MEDALS } from '../js/racing/data.js';
 import { buildLevel } from '../js/racing/levels.js';
@@ -126,8 +127,22 @@ const pages = parts.map((p, i) => {
   return { id, n: p.length, chars: txt.length, txt };
 });
 
-// ---------- halaman salin ----------
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// ---------- jadual: | ID Audio | Teks paparan | Skrip VO | Nota sebutan | Status | ----------
+const idAudio = (t) => createHash('sha1').update(clipKey(t)).digest('hex').slice(0, 10) + '.mp3';
+const nota = (it) => {
+  const n = [];
+  for (const m of it.text.matchAll(/(^|[^A-Za-z'’-])([A-Za-z])(?=$|[^A-Za-z'’-])/g)) n.push(`huruf ${m[2].toUpperCase()} = "${LETTER[m[2].toUpperCase()]}"`);
+  if (sebutan(it.text).teks !== it.text) n.push('ejaan sebutan dari kamus');
+  return [...new Set(n)].join('; ');
+};
+const rowsOf = (p, id) => p.map((it) => ({ bah: id, id: idAudio(it.text), papar: it.text, vo: it.line, nota: nota(it), status: 'SEDIA' }));
+const jadual = parts.flatMap((p, i) => rowsOf(p, String(i + 1).padStart(2, '0')));
+const tahanRows = tahan.map((it) => ({ bah: '-', id: idAudio(it.text), papar: it.text, vo: '-', nota: `tunggu ujian sebutan: ${sebutan(it.text).tahan.join(', ')}`, status: 'PERLU PENGESAHAN' }));
+writeFileSync(`${outDir}/jadual.tsv`, ['Bahagian\tID Audio\tTeks paparan\tSkrip VO\tNota sebutan\tStatus', ...[...jadual, ...tahanRows].map((r) => [r.bah, r.id, r.papar, r.vo, r.nota, r.status].join('\t'))].join('\n') + '\n');
+const tbl = (rows) => `<table><tr><th>ID Audio</th><th>Teks paparan</th><th>Skrip VO</th><th>Nota sebutan</th><th>Status</th></tr>${rows.map((r) => `<tr><td>${r.id}</td><td>${esc(r.papar)}</td><td>${esc(r.vo)}</td><td>${esc(r.nota)}</td><td>${r.status}</td></tr>`).join('')}</table>`;
+
+// ---------- halaman salin ----------
 writeFileSync('studio/skrip.html', `<!doctype html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skrip ElevenLabs · Dunia Cilik</title>
@@ -138,15 +153,18 @@ main{max-width:900px;margin:0 auto;padding:12px 16px 60px;display:grid;gap:10px}
 .part{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 2px 0 rgba(43,35,80,.08);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .part.done{opacity:.55}.part b{font-size:20px;min-width:110px}.part span{flex:1;color:#6b628c;font-size:14px}
 button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:9px 14px;cursor:pointer}.copy{background:#2f9e6a;color:#fff}.see{background:#ece6fa;color:var(--ink)}.tick{background:#fff;border:2px solid #d9d3ea}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;display:none}.part.tbl table,.held table{display:table}td,th{border-bottom:1px solid #eee;padding:4px;text-align:left;vertical-align:top}th{background:#f8f6ff}.held{background:#fff;border-radius:18px;padding:12px 14px}.held h2{margin:0;font-size:18px;color:#b4572e}
 pre{width:100%;white-space:pre-wrap;background:#f8f6ff;border-radius:12px;padding:10px;max-height:260px;overflow:auto;display:none;margin:6px 0 0;font-size:13px}.part.open pre{display:block}
 </style></head><body>
 <header><div style="display:inline-block;background:#2f9e6a;color:#fff;font-weight:800;padding:4px 12px;border-radius:99px;margin-bottom:6px">VERSI ${VERSI} · ${parts.length} bahagian · H = "${LETTER.H}"</div><h1>Skrip ElevenLabs: baki ${list.length} ayat</h1><p>${parts.length} bahagian · ${total.toLocaleString('ms')} aksara (± kredit). Tekan "Salin", paste ke ElevenLabs v3, jana, muat turun MP3. Penting: namakan setiap fail MP3 ikut nombor bahagian (cth. 07.mp3) supaya klip dipadankan dengan betul. Tanda ✓ selepas siap.</p></header>
-<main>${pages.map((p) => `<div class="part" data-id="${p.id}"><b>Bahagian ${p.id}</b><span>${p.n} ayat · ${p.chars} aksara</span><button class="copy" type="button">Salin</button><button class="see" type="button">Lihat</button><button class="tick" type="button">✓</button><pre>${esc(p.txt)}</pre></div>`).join('\n')}</main>
+<main>${pages.map((p) => `<div class="part" data-id="${p.id}"><b>Bahagian ${p.id}</b><span>${p.n} ayat · ${p.chars} aksara</span><button class="copy" type="button">Salin</button><button class="see" type="button">Lihat</button><button class="tbtn see" type="button">Jadual</button><button class="tick" type="button">✓</button><pre>${esc(p.txt)}</pre>${tbl(rowsOf(parts[+p.id - 1], p.id))}</div>`).join('\n')}
+<section class="held"><h2>Ditahan: ${tahan.length} ayat PERLU PENGESAHAN sebutan (jangan jana dahulu)</h2><p>Siapkan studio/ujian-sebutan.html dahulu. Selepas perkataan disahkan dalam kamus, jana semula skrip ini.</p>${tbl(tahanRows)}</section></main>
 <script>
 const done=new Set(JSON.parse(localStorage.getItem('dc-skrip-siap-${VERSI}')||'[]'));
 document.querySelectorAll('.part').forEach((el)=>{const id=el.dataset.id;const txt=el.querySelector('pre').textContent;el.classList.toggle('done',done.has(id));
 el.querySelector('.copy').onclick=async(e)=>{try{await navigator.clipboard.writeText(txt);e.target.textContent='Disalin ✓';}catch{el.classList.add('open');const r=document.createRange();r.selectNodeContents(el.querySelector('pre'));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent='Pilih & salin';}setTimeout(()=>{e.target.textContent='Salin'},1600)};
 el.querySelector('.see').onclick=()=>el.classList.toggle('open');
+el.querySelector('.tbtn').onclick=()=>el.classList.toggle('tbl');
 el.querySelector('.tick').onclick=()=>{done.has(id)?done.delete(id):done.add(id);el.classList.toggle('done',done.has(id));try{localStorage.setItem('dc-skrip-siap-${VERSI}',JSON.stringify([...done]))}catch{}};});
 </script></body></html>
 `);

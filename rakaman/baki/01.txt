@@ -28,19 +28,19 @@ Pandainya, Manja!
 Terbaik, Manja!
 
 
-Pandainya, Intan Payung!
+Pandainya, Intan payung!
 
 
-Terbaik, Intan Payung!
+Terbaik, Intan payung!
 
 
 [warmly] Huruf Heish kecil.
 
 
+Jom cari huruf ei!
+
+
 Ini huruf Heish.
-
-
-Teksi.
 
 
 Gambar mana yang bermula dengan Heish?
@@ -55,16 +55,13 @@ Unta tinggal di mana, ya?
 Level juara!
 
 
+Cari huruf i!
+
+
 Jom eja wau.
 
 
-Jom eja oren.
-
-
 Selesaikan sepuluh level di Litar Kampung dahulu, ya.
-
-
-Cari epal!
 
 
 Bangunan mainan, lampu isyarat dan jalan pelangi.
@@ -95,9 +92,6 @@ Negeri Gula-gula, level dua puluh sembilan.
 
 
 Negeri Gula-gula, level tiga puluh.
-
-
-Berapa epal?
 
 
 Tapak Binaan Cilik, level dua puluh enam.
@@ -199,22 +193,25 @@ Selamat malam, Manja!
 Ini Laluan Bijak, Manja!
 
 
-Selamat pagi, Intan Payung!
+Selamat pagi, Intan payung!
 
 
-Selamat tengah hari, Intan Payung!
+Selamat tengah hari, Intan payung!
 
 
-Selamat petang, Intan Payung!
+Selamat petang, Intan payung!
 
 
-Selamat malam, Intan Payung!
+Selamat malam, Intan payung!
 
 
-Ini Laluan Bijak, Intan Payung!
+Ini Laluan Bijak, Intan payung!
 
 
 [gently] Itu Heish.
+
+
+Itu ei.
 
 
 Itu Aiskrim.
@@ -238,7 +235,7 @@ Jom rehatkan mata, Beybi!
 Jom rehatkan mata, Manja!
 
 
-Jom rehatkan mata, Intan Payung!
+Jom rehatkan mata, Intan payung!
 
 
 [cheerfully] Jim.
@@ -250,6 +247,9 @@ Tsa.
 Ain.
 
 
+Huruf ei kecil.
+
+
 Dhod.
 
 
@@ -257,12 +257,6 @@ Api!
 
 
 i.
-
-
-Jip Hutan.
-
-
-Pelekat wau.
 
 
 [softly] Bila kita baca doa ini?
