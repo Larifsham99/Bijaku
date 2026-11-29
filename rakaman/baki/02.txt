@@ -1,4 +1,82 @@
-[warmly] i untuk Epal.
+[warmly] Tapak Binaan Cilik, level tiga puluh tujuh.
+
+
+Pulau Juara, level dua puluh lima.
+
+
+Pulau Juara, level tiga puluh tujuh.
+
+
+Pulau Juara, level empat puluh dua.
+
+
+Pulau Juara, level empat puluh enam.
+
+
+Pulau Juara, level empat puluh sembilan.
+
+
+[gently] Itu Aiskrim.
+
+
+Itu Pic.
+
+
+[cheerfully] Tsa.
+
+
+Ain.
+
+
+Dua puluh lima.
+
+
+Dhod.
+
+
+Tomato Turbo.
+
+
+[softly] Kho.
+
+
+[warmly] Jom surih huruf ei guna jari.
+
+
+Ngiau, ngiau!
+
+
+Ini aiskrim.
+
+
+Ini epal.
+
+
+Ini feri.
+
+
+Jom warnakan strawberi!
+
+
+Nombor apa selepas tiga belas?
+
+
+Aiskrim.
+
+
+Buuuu!
+
+
+Cuu, cuu!
+
+
+i untuk Epal.
+
+
+Warnakan badan bot dulu, ya.
+
+
+Wuuu,.
 
 
 Coco mahu beli kelapa sembilan ringgit.
@@ -7,19 +85,52 @@ Coco mahu beli kelapa sembilan ringgit.
 Buat warna o-ren!
 
 
+Cuba teka!
+
+
+Skru.
+
+
+Pemadam.
+
+
 Ada dua tingkat.
 
 
 Ada tiga tingkat.
 
 
-[cheerfully] Dua belas ringgit.
+[cheerfully] Wisel.
+
+
+Feri.
+
+
+Zho.
+
+
+Dua ringgit.
+
+
+Tiga ringgit.
+
+
+Dua belas ringgit.
 
 
 Tiga belas ringgit.
 
 
 Enam belas ringgit.
+
+
+Merah campur kuning, jadi o-ren!
+
+
+Epal timbul!
+
+
+Tertib!
 
 
 Pagar Kayu kamu sama seperti pelan.
@@ -59,6 +170,21 @@ Itu warna putih.
 
 
 [softly] Membasuh muka (dengan niat).
+
+
+Tonton televisyen.
+
+
+Qof.
+
+
+Wau.
+
+
+Tho.
+
+
+Tiga puluh.
 
 
 [cheerfully] Sijil pencapaian ei, bi, si Ceria untuk Beybi.

@@ -70,6 +70,36 @@ def load_db(audio):
     rms = np.sqrt(np.mean(x[: n * hop].reshape(n, hop) ** 2, axis=1) + 1e-12)
     return 20 * np.log10(rms + 1e-9)
 
+def quiet(db, t0, t1):
+    """Titik paling senyap (tengah larian senyap terpanjang) dalam [t0, t1] saat."""
+    f0, f1 = max(0, int(t0 * 100)), min(len(db) - 1, int(t1 * 100))
+    if f1 <= f0: return (t0 + t1) / 2
+    seg = np.convolve(db[f0:f1 + 1], np.ones(3) / 3, mode='same')
+    thr = seg.min() + 6
+    best, run, bi = (0, f0), 0, f0
+    for k, v in enumerate(seg):
+        if v <= thr:
+            if run == 0: bi = f0 + k
+            run += 1
+            if run > best[0]: best = (run, bi)
+        else: run = 0
+    return (best[1] + best[0] / 2) / 100
+
+def boundaries(db, good):
+    """Titik potong di tengah senyap antara ayat jiran (Whisper selalu menamatkan perkataan terlalu awal)."""
+    end = len(db) / 100
+    for q, r in enumerate(good):
+        if q == 0: r['cut'] = [quiet(db, max(0, r['a'] - 0.35), r['a'] + 0.05), None]
+        if q + 1 < len(good):
+            n = good[q + 1]
+            lo, hi = r['b'] - 0.05, max(r['b'] + 0.05, min(n['a'] + 0.3, n.get('a1', n['a'] + 0.3) - 0.05))
+            c = quiet(db, lo, hi)
+            r['cut'][1] = c; n['cut'] = [c, None]
+        else:
+            j = int(r['b'] * 100)
+            while j < min(len(db) - 1, int((r['b'] + 0.8) * 100)) and db[j] > -45: j += 1
+            r['cut'][1] = min(end, j / 100 + 0.08)
+
 def snap(db, a, b, lo, hi, thr=-42):
     # gerakan mula ke belakang & akhir ke hadapan ke tepi bunyi (tanpa melepasi jiran)
     fa, fb = int(a * 100), int(b * 100)
@@ -234,12 +264,9 @@ def main():
     # titik potong akhir
     db = load_db(audio)
     good = sorted([r for r in res if r['ok']], key=lambda r: r['a'])  # jiran ikut masa dalam audio
-    for q, r in enumerate(good):
-        lo = good[q - 1]['b'] + 0.02 if q else 0
-        hi = good[q + 1]['a'] - 0.02 if q + 1 < len(good) else len(db) / 100
-        # jika ada perkataan Whisper (tidak dipadankan) di antara, jangan melepasinya
-        a, b = snap(db, r['a'], r['b'], lo, hi)
-        r['cut'] = [max(lo, a - 0.05), min(hi, b + 0.08)]
+    for r in good: r['a1'] = W[r['i']][1]  # akhir perkataan pertama: had carian titik potong sebelum ayat ini
+    boundaries(db, good)
+    for r in good:
         if r['cut'][1] - r['cut'][0] < 0.15: r['ok'] = False; r['why'] = 'bertindih'  # tidak sah: jangan potong
     nok = sum(1 for r in res if r['ok'])
     nfill = sum(1 for r in res if r.get('filled'))

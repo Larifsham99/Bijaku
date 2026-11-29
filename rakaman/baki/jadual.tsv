@@ -1,64 +1,140 @@
 Bahagian	ID Audio	Teks paparan	Skrip VO	Nota sebutan	Status
+01	a56fb25d48.mp3	Mana telinga?	Mana telinga?		SEDIA
 01	854aaf27a3.mp3	Teksi	Teksi.		SEDIA
+01	abd32baee5.mp3	Litar Kampung, level dua puluh sembilan.	Litar Kampung, level dua puluh sembilan.		SEDIA
+01	54d97d9261.mp3	Litar Kampung, level tiga puluh tujuh.	Litar Kampung, level tiga puluh tujuh.		SEDIA
+01	e3eaf84c8f.mp3	Litar Kampung, level tiga puluh sembilan.	Litar Kampung, level tiga puluh sembilan.		SEDIA
 01	2a9e6fbccb.mp3	Cari epal!	Cari epal!		SEDIA
+01	ed4bd381dc.mp3	Lembah Buah, level tujuh belas.	Lembah Buah, level tujuh belas.		SEDIA
+01	6cae48214c.mp3	Lembah Buah, level tiga puluh.	Lembah Buah, level tiga puluh.		SEDIA
+01	3b46b8352b.mp3	Lembah Buah, level empat puluh lima.	Lembah Buah, level empat puluh lima.		SEDIA
+01	fe6a44f73f.mp3	Lembah Buah, level empat puluh sembilan.	Lembah Buah, level empat puluh sembilan.		SEDIA
+01	43611a0e40.mp3	Siapa ibunya?	Siapa ibunya?		SEDIA
+01	1ea6197438.mp3	Hutan Haiwan, level tujuh belas.	Hutan Haiwan, level tujuh belas.		SEDIA
+01	c17aa28497.mp3	Hutan Haiwan, level dua puluh enam.	Hutan Haiwan, level dua puluh enam.		SEDIA
+01	bbbaa233a3.mp3	Hutan Haiwan, level dua puluh tujuh.	Hutan Haiwan, level dua puluh tujuh.		SEDIA
+01	fbee7361ee.mp3	Hutan Haiwan, level tiga puluh tujuh.	Hutan Haiwan, level tiga puluh tujuh.		SEDIA
+01	195bf3c3e7.mp3	Cari benda berwarna oren!	Cari benda berwarna o-ren!	ejaan sebutan dari kamus	SEDIA
+01	62403152ee.mp3	Bandar Warna, level tiga belas.	Bandar Warna, level tiga belas.		SEDIA
+01	c699ebf80d.mp3	Bandar Warna, level tujuh belas.	Bandar Warna, level tujuh belas.		SEDIA
+01	ca28978c22.mp3	Bandar Warna, level dua puluh enam.	Bandar Warna, level dua puluh enam.		SEDIA
+01	0067324302.mp3	Bandar Warna, level dua puluh tujuh.	Bandar Warna, level dua puluh tujuh.		SEDIA
+01	64ce5c8693.mp3	Bandar Warna, level tiga puluh.	Bandar Warna, level tiga puluh.		SEDIA
+01	8011d73878.mp3	Bandar Warna, level tiga puluh dua.	Bandar Warna, level tiga puluh dua.		SEDIA
+01	15eccf7dbc.mp3	Bandar Warna, level tiga puluh tiga.	Bandar Warna, level tiga puluh tiga.		SEDIA
+01	e763dd4195.mp3	Bandar Warna, level tiga puluh lima.	Bandar Warna, level tiga puluh lima.		SEDIA
+01	831fbffe17.mp3	Bandar Warna, level tiga puluh tujuh.	Bandar Warna, level tiga puluh tujuh.		SEDIA
+01	309a84445b.mp3	Bandar Warna, level empat puluh dua.	Bandar Warna, level empat puluh dua.		SEDIA
+01	f7903a7ecf.mp3	Bandar Warna, level empat puluh tiga.	Bandar Warna, level empat puluh tiga.		SEDIA
+01	f87fdd301a.mp3	Bandar Warna, level empat puluh lima.	Bandar Warna, level empat puluh lima.		SEDIA
+01	3e82de5c79.mp3	Bandar Warna, level empat puluh enam.	Bandar Warna, level empat puluh enam.		SEDIA
+01	ccdb252580.mp3	Cari nombor sepuluh!	Cari nombor sepuluh!		SEDIA
+01	16102cfeb0.mp3	Taman Dinosor, level dua puluh dua.	Taman Dinosor, level dua puluh dua.		SEDIA
+01	18f4b0b15d.mp3	Taman Dinosor, level dua puluh sembilan.	Taman Dinosor, level dua puluh sembilan.		SEDIA
+01	977d6ec091.mp3	Taman Dinosor, level empat puluh dua.	Taman Dinosor, level empat puluh dua.		SEDIA
+01	24a9253946.mp3	Pulau Ombak, level sembilan belas.	Pulau Ombak, level sembilan belas.		SEDIA
+01	3b32cd81fe.mp3	Pulau Ombak, level tiga puluh tiga.	Pulau Ombak, level tiga puluh tiga.		SEDIA
+01	0e6b7563b6.mp3	Pulau Ombak, level empat puluh dua.	Pulau Ombak, level empat puluh dua.		SEDIA
+01	6c7568e639.mp3	Pulau Ombak, level empat puluh tiga.	Pulau Ombak, level empat puluh tiga.		SEDIA
+01	f47a34a9a6.mp3	Pulau Ombak, level empat puluh lima.	Pulau Ombak, level empat puluh lima.		SEDIA
+01	3bc4e513e7.mp3	Pulau Ombak, level empat puluh enam.	Pulau Ombak, level empat puluh enam.		SEDIA
+01	0aa096949c.mp3	Pulau Ombak, level empat puluh tujuh.	Pulau Ombak, level empat puluh tujuh.		SEDIA
+01	f3794a5f66.mp3	Angkasa Ria, level tiga belas.	Angkasa Ria, level tiga belas.		SEDIA
+01	01879342ac.mp3	Angkasa Ria, level empat belas.	Angkasa Ria, level empat belas.		SEDIA
+01	300dbdbdb7.mp3	Angkasa Ria, level lima belas.	Angkasa Ria, level lima belas.		SEDIA
+01	8de69a4a32.mp3	Angkasa Ria, level tujuh belas.	Angkasa Ria, level tujuh belas.		SEDIA
+01	0a8a2a004c.mp3	Angkasa Ria, level sembilan belas.	Angkasa Ria, level sembilan belas.		SEDIA
+01	9b9414b7c8.mp3	Angkasa Ria, level dua puluh.	Angkasa Ria, level dua puluh.		SEDIA
+01	0dab4cbaf3.mp3	Angkasa Ria, level dua puluh dua.	Angkasa Ria, level dua puluh dua.		SEDIA
+01	ba493bf9d3.mp3	Angkasa Ria, level dua puluh lima.	Angkasa Ria, level dua puluh lima.		SEDIA
+01	c98044ea84.mp3	Angkasa Ria, level dua puluh enam.	Angkasa Ria, level dua puluh enam.		SEDIA
+01	9ddf807e2c.mp3	Angkasa Ria, level dua puluh sembilan.	Angkasa Ria, level dua puluh sembilan.		SEDIA
+01	899de08b97.mp3	Angkasa Ria, level tiga puluh lima.	Angkasa Ria, level tiga puluh lima.		SEDIA
+01	74a6e9c7f4.mp3	Angkasa Ria, level empat puluh satu.	Angkasa Ria, level empat puluh satu.		SEDIA
+01	e6c17d1e77.mp3	Angkasa Ria, level empat puluh dua.	Angkasa Ria, level empat puluh dua.		SEDIA
+01	7c3e8a0138.mp3	Angkasa Ria, level empat puluh lima.	Angkasa Ria, level empat puluh lima.		SEDIA
+01	e93f3cb244.mp3	Angkasa Ria, level empat puluh tujuh.	Angkasa Ria, level empat puluh tujuh.		SEDIA
 01	9ea360b1d4.mp3	Negeri Gula-gula, level dua puluh tujuh.	Negeri Gula-gula, level dua puluh tujuh.		SEDIA
 01	4d86d55aef.mp3	Negeri Gula-gula, level dua puluh lapan.	Negeri Gula-gula, level dua puluh lapan.		SEDIA
+01	4e6e6e71a1.mp3	Negeri Gula-gula, level tiga puluh dua.	Negeri Gula-gula, level tiga puluh dua.		SEDIA
 01	c530b38e44.mp3	Berapa epal?	Berapa epal?		SEDIA
+01	72eaaf4cae.mp3	Tapak Binaan Cilik, level dua belas.	Tapak Binaan Cilik, level dua belas.		SEDIA
+01	6feddb4b4c.mp3	Tapak Binaan Cilik, level tiga belas.	Tapak Binaan Cilik, level tiga belas.		SEDIA
+01	990991a8df.mp3	Tapak Binaan Cilik, level lima belas.	Tapak Binaan Cilik, level lima belas.		SEDIA
+01	fe08fb78fd.mp3	Tapak Binaan Cilik, level tujuh belas.	Tapak Binaan Cilik, level tujuh belas.		SEDIA
 01	6695494857.mp3	Tapak Binaan Cilik, level dua puluh enam.	Tapak Binaan Cilik, level dua puluh enam.		SEDIA
 01	c2160ef49e.mp3	Tapak Binaan Cilik, level dua puluh tujuh.	Tapak Binaan Cilik, level dua puluh tujuh.		SEDIA
 01	214c8857ac.mp3	Tapak Binaan Cilik, level dua puluh lapan.	Tapak Binaan Cilik, level dua puluh lapan.		SEDIA
-01	649528387c.mp3	Itu Aiskrim.	Itu Aiskrim.		SEDIA
-01	91db431411.mp3	Itu Pic.	Itu Pic.		SEDIA
-01	d9b0fe4040.mp3	Tsa	Tsa.		SEDIA
-01	bf4db86a46.mp3	Ain	Ain.		SEDIA
-01	f4109467db.mp3	Dhod	Dhod.		SEDIA
-01	282e14a497.mp3	Kho	Kho.		SEDIA
-01	02da2dad23.mp3	Jom surih huruf A guna jari.	Jom surih huruf ei guna jari.	huruf A = "ei"	SEDIA
-01	372ef5aef5.mp3	Ngiau, ngiau!	Ngiau, ngiau!		SEDIA
-01	adc519a182.mp3	Ini aiskrim.	Ini aiskrim.		SEDIA
-01	07290b50a4.mp3	Ini epal.	Ini epal.		SEDIA
-01	10460f17f4.mp3	Ini feri.	Ini feri.		SEDIA
-01	773ed6243a.mp3	Aiskrim	Aiskrim.		SEDIA
-01	25ab16ee67.mp3	E untuk Epal	i untuk Epal.	huruf E = "i"	SEDIA
-01	f213dee652.mp3	Coco mahu beli kelapa sembilan ringgit.	Coco mahu beli kelapa sembilan ringgit.		SEDIA
-01	9fb6607831.mp3	Buat warna oren!	Buat warna o-ren!	ejaan sebutan dari kamus	SEDIA
-01	b64eb6838e.mp3	Cuba teka!	Cuba teka!		SEDIA
-01	cca5441a81.mp3	Skru.	Skru.		SEDIA
-01	78c4dab9fe.mp3	Pemadam.	Pemadam.		SEDIA
-01	5db297d7a1.mp3	Ada dua tingkat.	Ada dua tingkat.		SEDIA
-01	0a5358da2a.mp3	Ada tiga tingkat.	Ada tiga tingkat.		SEDIA
-01	5d22d5f62d.mp3	Wisel	Wisel.		SEDIA
-01	e07a498b74.mp3	Feri	Feri.		SEDIA
-01	0c721751ab.mp3	Zho	Zho.		SEDIA
-01	a2fef6d77d.mp3	dua ringgit.	Dua ringgit.		SEDIA
-01	df93d52cbf.mp3	tiga ringgit.	Tiga ringgit.		SEDIA
-01	814412d366.mp3	dua belas ringgit.	Dua belas ringgit.		SEDIA
-01	4cc1edee75.mp3	tiga belas ringgit.	Tiga belas ringgit.		SEDIA
-01	bbe186fc38.mp3	enam belas ringgit.	Enam belas ringgit.		SEDIA
-01	fc9e26fedf.mp3	Epal timbul!	Epal timbul!		SEDIA
-01	3064fe224d.mp3	Tertib!	Tertib!		SEDIA
-01	6cdaeee0ae.mp3	Pagar Kayu kamu sama seperti pelan.	Pagar Kayu kamu sama seperti pelan.		SEDIA
-01	649ecb9d8a.mp3	Bunga Merah kamu sama seperti pelan.	Bunga Merah kamu sama seperti pelan.		SEDIA
-01	c830110c22.mp3	Menara Batu kamu sama seperti pelan.	Menara Batu kamu sama seperti pelan.		SEDIA
-01	6dd2c99a23.mp3	Meja kamu sama seperti pelan.	Meja kamu sama seperti pelan.		SEDIA
-01	2485733b7f.mp3	Kerusi kamu sama seperti pelan.	Kerusi kamu sama seperti pelan.		SEDIA
-01	6dca535444.mp3	Pokok kamu sama seperti pelan.	Pokok kamu sama seperti pelan.		SEDIA
-01	c796db788a.mp3	Kereta kamu sama seperti pelan.	Kereta kamu sama seperti pelan.		SEDIA
-01	c669a7977d.mp3	Roket kamu sama seperti pelan.	Roket kamu sama seperti pelan.		SEDIA
-01	bf75ee18d5.mp3	Rumah Kecil kamu sama seperti pelan.	Rumah Kecil kamu sama seperti pelan.		SEDIA
-01	805979ea9c.mp3	Piramid kamu sama seperti pelan.	Piramid kamu sama seperti pelan.		SEDIA
-01	287188a7db.mp3	Lampu Isyarat kamu sama seperti pelan.	Lampu Isyarat kamu sama seperti pelan.		SEDIA
-01	652ffa75d1.mp3	Itu warna putih.	Itu warna putih.		SEDIA
-01	9c772a0288.mp3	Membasuh muka (dengan niat)	Membasuh muka (dengan niat).		SEDIA
-01	98a1f08d6e.mp3	Qof	Qof.		SEDIA
-01	22f83c8b74.mp3	Wau	Wau.		SEDIA
-01	b329d1a7ae.mp3	Tho	Tho.		SEDIA
-01	1cc220aee5.mp3	Sijil pencapaian A, B, C Ceria untuk Beybi.	Sijil pencapaian ei, bi, si Ceria untuk Beybi.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
-01	66d40f90ba.mp3	Sijil pencapaian Dunia Nombor untuk Beybi.	Sijil pencapaian Dunia Nombor untuk Beybi.		SEDIA
-01	6c3f5e0394.mp3	Sijil pencapaian Warna dan Bentuk untuk Beybi.	Sijil pencapaian Warna dan Bentuk untuk Beybi.		SEDIA
-01	b85f1d089a.mp3	Sijil pencapaian Teka Bunyi untuk Beybi.	Sijil pencapaian Teka Bunyi untuk Beybi.		SEDIA
-01	dc157e6ac0.mp3	Sijil pencapaian Pazel Pintar untuk Beybi.	Sijil pencapaian Pazel Pintar untuk Beybi.		SEDIA
-01	3a0fb90f99.mp3	Sijil pencapaian Ingatan Hebat untuk Beybi.	Sijil pencapaian Ingatan Hebat untuk Beybi.		SEDIA
-01	b5c9e95d7c.mp3	Sijil pencapaian Seni dan Mewarna untuk Beybi.	Sijil pencapaian Seni dan Mewarna untuk Beybi.		SEDIA
-01	701b469a62.mp3	Sijil pencapaian Cari Bayang untuk Beybi.	Sijil pencapaian Cari Bayang untuk Beybi.		SEDIA
-01	259abfd79d.mp3	Sijil pencapaian Maze Pengembaraan untuk Beybi.	Sijil pencapaian Maze Pengembaraan untuk Beybi.		SEDIA
+01	4a430248e9.mp3	Tapak Binaan Cilik, level tiga puluh lima.	Tapak Binaan Cilik, level tiga puluh lima.		SEDIA
+02	a3c355c7f9.mp3	Tapak Binaan Cilik, level tiga puluh tujuh.	Tapak Binaan Cilik, level tiga puluh tujuh.		SEDIA
+02	c6a646eb1f.mp3	Pulau Juara, level dua puluh lima.	Pulau Juara, level dua puluh lima.		SEDIA
+02	27304181e7.mp3	Pulau Juara, level tiga puluh tujuh.	Pulau Juara, level tiga puluh tujuh.		SEDIA
+02	2aefaf7604.mp3	Pulau Juara, level empat puluh dua.	Pulau Juara, level empat puluh dua.		SEDIA
+02	35cc54d7f8.mp3	Pulau Juara, level empat puluh enam.	Pulau Juara, level empat puluh enam.		SEDIA
+02	88938b0e3c.mp3	Pulau Juara, level empat puluh sembilan.	Pulau Juara, level empat puluh sembilan.		SEDIA
+02	649528387c.mp3	Itu Aiskrim.	Itu Aiskrim.		SEDIA
+02	91db431411.mp3	Itu Pic.	Itu Pic.		SEDIA
+02	d9b0fe4040.mp3	Tsa	Tsa.		SEDIA
+02	bf4db86a46.mp3	Ain	Ain.		SEDIA
+02	f9cb7759a0.mp3	dua puluh lima	Dua puluh lima.		SEDIA
+02	f4109467db.mp3	Dhod	Dhod.		SEDIA
+02	1f5ff75691.mp3	Tomato Turbo	Tomato Turbo.		SEDIA
+02	282e14a497.mp3	Kho	Kho.		SEDIA
+02	02da2dad23.mp3	Jom surih huruf A guna jari.	Jom surih huruf ei guna jari.	huruf A = "ei"	SEDIA
+02	372ef5aef5.mp3	Ngiau, ngiau!	Ngiau, ngiau!		SEDIA
+02	adc519a182.mp3	Ini aiskrim.	Ini aiskrim.		SEDIA
+02	07290b50a4.mp3	Ini epal.	Ini epal.		SEDIA
+02	10460f17f4.mp3	Ini feri.	Ini feri.		SEDIA
+02	a029e7f1ac.mp3	Jom warnakan strawberi!	Jom warnakan strawberi!		SEDIA
+02	97d31c3aea.mp3	Nombor apa selepas tiga belas?	Nombor apa selepas tiga belas?		SEDIA
+02	773ed6243a.mp3	Aiskrim	Aiskrim.		SEDIA
+02	5b7c247081.mp3	Buuuu!	Buuuu!		SEDIA
+02	2845e29560.mp3	Cuu, cuu!	Cuu, cuu!		SEDIA
+02	25ab16ee67.mp3	E untuk Epal	i untuk Epal.	huruf E = "i"	SEDIA
+02	a99aefeef1.mp3	Warnakan badan bot dulu, ya.	Warnakan badan bot dulu, ya.		SEDIA
+02	9aaf4c5a38.mp3	Wuuu,	Wuuu,.		SEDIA
+02	f213dee652.mp3	Coco mahu beli kelapa sembilan ringgit.	Coco mahu beli kelapa sembilan ringgit.		SEDIA
+02	9fb6607831.mp3	Buat warna oren!	Buat warna o-ren!	ejaan sebutan dari kamus	SEDIA
+02	b64eb6838e.mp3	Cuba teka!	Cuba teka!		SEDIA
+02	cca5441a81.mp3	Skru.	Skru.		SEDIA
+02	78c4dab9fe.mp3	Pemadam.	Pemadam.		SEDIA
+02	5db297d7a1.mp3	Ada dua tingkat.	Ada dua tingkat.		SEDIA
+02	0a5358da2a.mp3	Ada tiga tingkat.	Ada tiga tingkat.		SEDIA
+02	5d22d5f62d.mp3	Wisel	Wisel.		SEDIA
+02	e07a498b74.mp3	Feri	Feri.		SEDIA
+02	0c721751ab.mp3	Zho	Zho.		SEDIA
+02	a2fef6d77d.mp3	dua ringgit.	Dua ringgit.		SEDIA
+02	df93d52cbf.mp3	tiga ringgit.	Tiga ringgit.		SEDIA
+02	814412d366.mp3	dua belas ringgit.	Dua belas ringgit.		SEDIA
+02	4cc1edee75.mp3	tiga belas ringgit.	Tiga belas ringgit.		SEDIA
+02	bbe186fc38.mp3	enam belas ringgit.	Enam belas ringgit.		SEDIA
+02	6f35110909.mp3	Merah campur kuning, jadi oren!	Merah campur kuning, jadi o-ren!	ejaan sebutan dari kamus	SEDIA
+02	fc9e26fedf.mp3	Epal timbul!	Epal timbul!		SEDIA
+02	3064fe224d.mp3	Tertib!	Tertib!		SEDIA
+02	6cdaeee0ae.mp3	Pagar Kayu kamu sama seperti pelan.	Pagar Kayu kamu sama seperti pelan.		SEDIA
+02	649ecb9d8a.mp3	Bunga Merah kamu sama seperti pelan.	Bunga Merah kamu sama seperti pelan.		SEDIA
+02	c830110c22.mp3	Menara Batu kamu sama seperti pelan.	Menara Batu kamu sama seperti pelan.		SEDIA
+02	6dd2c99a23.mp3	Meja kamu sama seperti pelan.	Meja kamu sama seperti pelan.		SEDIA
+02	2485733b7f.mp3	Kerusi kamu sama seperti pelan.	Kerusi kamu sama seperti pelan.		SEDIA
+02	6dca535444.mp3	Pokok kamu sama seperti pelan.	Pokok kamu sama seperti pelan.		SEDIA
+02	c796db788a.mp3	Kereta kamu sama seperti pelan.	Kereta kamu sama seperti pelan.		SEDIA
+02	c669a7977d.mp3	Roket kamu sama seperti pelan.	Roket kamu sama seperti pelan.		SEDIA
+02	bf75ee18d5.mp3	Rumah Kecil kamu sama seperti pelan.	Rumah Kecil kamu sama seperti pelan.		SEDIA
+02	805979ea9c.mp3	Piramid kamu sama seperti pelan.	Piramid kamu sama seperti pelan.		SEDIA
+02	287188a7db.mp3	Lampu Isyarat kamu sama seperti pelan.	Lampu Isyarat kamu sama seperti pelan.		SEDIA
+02	652ffa75d1.mp3	Itu warna putih.	Itu warna putih.		SEDIA
+02	9c772a0288.mp3	Membasuh muka (dengan niat)	Membasuh muka (dengan niat).		SEDIA
+02	4f0b11dba1.mp3	Tonton televisyen	Tonton televisyen.		SEDIA
+02	98a1f08d6e.mp3	Qof	Qof.		SEDIA
+02	22f83c8b74.mp3	Wau	Wau.		SEDIA
+02	b329d1a7ae.mp3	Tho	Tho.		SEDIA
+02	4315eaec57.mp3	tiga puluh	Tiga puluh.		SEDIA
+02	1cc220aee5.mp3	Sijil pencapaian A, B, C Ceria untuk Beybi.	Sijil pencapaian ei, bi, si Ceria untuk Beybi.	huruf A = "ei"; huruf B = "bi"; huruf C = "si"	SEDIA
+02	66d40f90ba.mp3	Sijil pencapaian Dunia Nombor untuk Beybi.	Sijil pencapaian Dunia Nombor untuk Beybi.		SEDIA
+02	6c3f5e0394.mp3	Sijil pencapaian Warna dan Bentuk untuk Beybi.	Sijil pencapaian Warna dan Bentuk untuk Beybi.		SEDIA
+02	b85f1d089a.mp3	Sijil pencapaian Teka Bunyi untuk Beybi.	Sijil pencapaian Teka Bunyi untuk Beybi.		SEDIA
+02	dc157e6ac0.mp3	Sijil pencapaian Pazel Pintar untuk Beybi.	Sijil pencapaian Pazel Pintar untuk Beybi.		SEDIA
+02	3a0fb90f99.mp3	Sijil pencapaian Ingatan Hebat untuk Beybi.	Sijil pencapaian Ingatan Hebat untuk Beybi.		SEDIA
+02	b5c9e95d7c.mp3	Sijil pencapaian Seni dan Mewarna untuk Beybi.	Sijil pencapaian Seni dan Mewarna untuk Beybi.		SEDIA
+02	701b469a62.mp3	Sijil pencapaian Cari Bayang untuk Beybi.	Sijil pencapaian Cari Bayang untuk Beybi.		SEDIA
+02	259abfd79d.mp3	Sijil pencapaian Maze Pengembaraan untuk Beybi.	Sijil pencapaian Maze Pengembaraan untuk Beybi.		SEDIA
