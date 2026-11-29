@@ -76,7 +76,14 @@
 @keyframes akWin { 40% { transform: scale(1.08); } }
 @keyframes akShake { 20%, 60% { transform: translateX(-8px) rotate(-2deg); } 40%, 80% { transform: translateX(8px) rotate(2deg); } }
 .ak-lesson { display: none; }
-.ak-lesson.show { display: block; margin-top: 14px; }
+/* pengajaran: lapisan di tengah skrin, sentiasa muat; bar tindakan melekat di bawah */
+.ak-lesson.show { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 12px; background: rgba(28, 23, 71, .45); backdrop-filter: blur(3px); animation: fadeIn .3s ease; }
+.ak-lesson-box { position: relative; width: min(460px, 100%); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: hidden auto; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 14px 12px; border-radius: 30px; border: 5px solid #fff; background: linear-gradient(180deg, #fffdf6, #eefbf0); box-shadow: 0 10px 0 rgba(47, 158, 106, .25), 0 24px 50px rgba(0, 0, 0, .25); }
+.ak-lesson-box .bj-ribbon { max-width: 100%; }
+.ak-lesson-box .bj-rb-burst { display: none; }
+.ak-lesson-box .ak-lesson-card { width: 100%; }
+.ak-lesson-box .bj-winbar { background: linear-gradient(180deg, rgba(238, 251, 240, 0), #eefbf0 14px); }
+@media (max-height: 700px) { .ak-lesson-box .ak-seed { display: none; } .ak-lesson-box .ak-lesson-card { grid-template-columns: 1fr; } }
 .ak-lesson-card { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; padding: 14px 16px; border-radius: 26px; border: 4px solid #fff; background: linear-gradient(135deg, #fff9db, #d3f9d8); box-shadow: 0 8px 0 rgba(47, 158, 106, .25); animation: akIn .5s ease both; }
 .ak-lesson-card small { display: block; color: #2f9e6a; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
 .ak-lesson-card b { font-size: 19px; }
@@ -120,3 +127,6 @@
 .ak-deed.pop { animation: akWin .6s ease; }
 @media (prefers-reduced-motion: reduce) { .ak-char, .ak-plant .sway, .ak-fly, .ak-bird, .ak-twinkle, .ak-emote::before { animation: none !important; } }
 .ak-actor.guest { height: 86%; }
+/* selepas jawapan betul: pilihan dikunci (tiada tekanan berganda) tanpa nampak "kelabu" */
+.ak-choices.locked { pointer-events: none; }
+.ak-choice:disabled { color: var(--ink); cursor: default; }

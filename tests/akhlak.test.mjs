@@ -42,7 +42,9 @@ const server = spawn('python3', ['-m', 'http.server', String(PORT)], { stdio: 'i
 await new Promise((r) => setTimeout(r, 800));
 const errors = [];
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 412, height: 860 }, hasTouch: true });
+// reducedMotion: butang "Kisah seterusnya" (.bj-next) berdenyut tanpa henti; aplikasi mematikan animasi itu
+// di bawah prefers-reduced-motion, jadi Playwright boleh mengkliknya sebagai elemen yang stabil.
+const ctx = await browser.newContext({ viewport: { width: 412, height: 860 }, hasTouch: true, reducedMotion: 'reduce' });
 await ctx.addInitScript(() => { globalThis.__dcTimeScale = 0.05; });
 const page = await ctx.newPage();
 page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));

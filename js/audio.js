@@ -178,8 +178,11 @@ function playClip(file, { rate, id }) {
       a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
       a.playbackRate = Math.min(1.25, Math.max(0.75, rate));
       let done = false;
-      const fin = () => { if (!done) { done = true; resolve(); } };
-      a.onended = fin; a.onerror = fin;
+      const fin = () => { if (!done) { done = true; clearTimeout(guard); if (currentAudio === a) currentAudio = null; resolve(); } };
+      // jaga-jaga: sesetengah peranti tidak menghantar 'ended' -> giliran tidak boleh tersekat
+      let guard = setTimeout(fin, 20000);
+      a.onloadedmetadata = () => { if (isFinite(a.duration)) { clearTimeout(guard); guard = setTimeout(fin, (a.duration / a.playbackRate) * 1000 + 1500); } };
+      a.onended = fin; a.onerror = fin; a.onpause = () => { if (id !== speakSeq) fin(); };
       a.play().catch(fin);
     }).catch(() => resolve(false));
   });
@@ -220,10 +223,19 @@ function sayOne(text, { lang, rate, pitch, id }) {
   });
 }
 // mood: 'arahan' | 'pujian' | 'galakan' | 'tenang'
+// ---- BARIS GILIR SUARA ----
+// interrupt: true  -> hentikan suara semasa & kosongkan giliran, kemudian main (keutamaan tinggi)
+// interrupt: false -> tunggu giliran: dimainkan SELEPAS suara semasa selesai (tiada pertindihan)
+// Ayat sama yang dicetuskan dua kali dalam 400 ms (satu event berganda) diabaikan.
+let speechTail = Promise.resolve();
+let lastReq = { text: '', at: 0 };
 export function speak(text, { lang, rate, interrupt = true, mood = 'arahan' } = {}) {
   const s = prefs();
   if (!s.voice || !text) return Promise.resolve();
   try {
+    const now = Date.now();
+    if (lastReq.text === String(text) && now - lastReq.at < 400) return speechTail;
+    lastReq = { text: String(text), at: now };
     if (interrupt) stopSpeak();
     const id = speakSeq;
     const vp = voiceParams(mood);
@@ -231,7 +243,7 @@ export function speak(text, { lang, rate, interrupt = true, mood = 'arahan' } = 
     // kunci rakaman guna huruf asal; suara peranti guna nama huruf (A -> ei, H -> heish)
     const parts = lang === 'en' ? [String(text)] : splitSentences(normalizeMalay(text, { letters: false }));
     if (globalThis.__dcCapture && lang !== 'en') parts.forEach((p) => globalThis.__dcCapture.push({ text: p, mood }));
-    return parts.reduce((p, part, i) => p.then(async () => {
+    const run = () => parts.reduce((p, part, i) => p.then(async () => {
       if (id !== speakSeq) return;
       if (i > 0) await new Promise((res) => setTimeout(res, 160)); // jeda semula jadi antara ayat
       const file = lang !== 'en' && usePack() ? findClip(part) : null;
@@ -243,10 +255,14 @@ export function speak(text, { lang, rate, interrupt = true, mood = 'arahan' } = 
       if (recOnly()) { await readPause(part, id); return; } // tiada rakaman: senyap + masa membaca
       if (typeof speechSynthesis !== 'undefined') await sayOne(lang === 'en' ? part : letterize(part), { lang, rate: r, pitch: vp.pitch, id });
     }), Promise.resolve()).catch(() => {});
+    const done = interrupt ? run() : speechTail.then(() => (id === speakSeq ? run() : undefined));
+    speechTail = done.catch(() => {});
+    return done;
   } catch { return Promise.resolve(); }
 }
 export function stopSpeak() {
   speakSeq++;
+  speechTail = Promise.resolve(); lastReq = { text: '', at: 0 };
   try { if (currentAudio) { currentAudio.pause(); currentAudio = null; } } catch { /* */ }
   try { speechSynthesis.cancel(); } catch { /* */ }
 }

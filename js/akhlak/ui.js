@@ -2,7 +2,7 @@
 //  TAMAN AKHLAK — skrin (kelas berawalan .ak-)
 // =====================================================================
 import { h, clear } from '../ui.js';
-import { ribbon, selfieButton } from '../cheer.js';
+import { ribbon, selfieButton, winBar } from '../cheer.js';
 import { go } from '../nav.js';
 import { lockNotice } from '../notice.js';
 import { profile, save, addActivity, callOf } from '../store.js';
@@ -47,7 +47,7 @@ export function hubScreen() {
     card('c-kisah', 'buku', 'Kisah Pilihan', `${done} daripada ${STORIES.length} kisah`, '/akhlak/kisah', h('span', { class: 'ak-bar' }, h('i', { style: { width: `${(done / STORIES.length) * 100}%` } }))),
     card('c-amal', 'tolong', 'Amal Hari Ini', `${today} kebaikan hari ini`, '/akhlak/amal'),
     card('c-kebun', 'bunga', 'Kebun Saya', `${a.plants.length} bunga · ${a.deedsTotal} buah`, '/akhlak/kebun')));
-  later(() => speak(a.plants.length ? `Selamat datang ke Taman Akhlak! Kebun kamu ada ${a.plants.length} bunga.` : 'Selamat datang ke Taman Akhlak! Jom pilih kebaikan, dan kebun kamu akan mekar.'), 300);
+  later(() => scr.isConnected && speak(a.plants.length ? `Selamat datang ke Taman Akhlak! Kebun kamu ada ${a.plants.length} bunga.` : 'Selamat datang ke Taman Akhlak! Jom pilih kebaikan, dan kebun kamu akan mekar.'), 300);
   return scr;
 }
 
@@ -98,13 +98,19 @@ export function storyScreen(id, onClean) {
   const lessonEl = h('div', { class: 'ak-lesson' });
   scr.append(stage, bubble, choicesEl, lessonEl);
   const emote = stage.querySelector('.ak-emote');
-  let lastSay = '', lastMood = 'arahan';
-  const say = (t, mood = 'arahan') => { lastSay = t; lastMood = mood; bubble.querySelector('.ak-bubble-txt').textContent = t; bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop'); return speak(t, { mood }); };
-  bubble.addEventListener('click', () => { sfx.tap(); if (lastSay) speak(lastSay, { mood: lastMood }); });
+  let lastSay = '', lastMood = 'arahan', replay = null;
+  const say = (t, mood = 'arahan', opts = {}) => { lastSay = t; lastMood = mood; bubble.querySelector('.ak-bubble-txt').textContent = t; bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop'); return speak(t, { mood, ...opts }); };
+  // ulang ayat semasa; penceritaan menunggu ulangan ini selesai (tidak melompat ke baris seterusnya)
+  bubble.addEventListener('click', () => { sfx.tap(); if (lastSay) replay = speak(lastSay, { mood: lastMood }); });
   const setMood = (m) => { stage.dataset.mood = m; emote.className = `ak-emote ${m}`; };
 
   async function intro() {
-    for (const line of st.lines) { if (!alive) return; await say(line); await new Promise((r) => later(r, 350)); }
+    for (const line of st.lines) {
+      if (!alive) return;
+      await say(line);
+      while (replay && alive) { const r = replay; replay = null; await r; }
+      await new Promise((r) => later(r, 350));
+    }
     if (!alive) return;
     showChoices();
     say(st.q);
@@ -120,35 +126,48 @@ export function storyScreen(id, onClean) {
     choicesEl.classList.add('show');
     later(() => { if (alive) choicesEl.querySelectorAll('.ak-choice').forEach((b, i) => b.style.setProperty('--i', i)); }, 0);
   }
-  let finished = false;
+  let finished = false, busy = null;
   async function choose(c, btn) {
-    if (finished) return;
+    if (finished || busy === btn) return; // satu tekanan = satu maklum balas
     haptic(10);
     if (c.good) {
       finished = true; sfx.correct(); setMood('happy');
-      btn.classList.add('ok'); choicesEl.querySelectorAll('.ak-choice').forEach((x) => { if (x !== btn) x.classList.add('fade'); });
-      // pengajaran muncul tanpa menunggu suara habis (maks. 1.8 saat)
-      await Promise.race([say(c.r, 'pujian'), new Promise((r) => later(r, 1800))]);
+      choicesEl.classList.add('locked');
+      choicesEl.querySelectorAll('.ak-choice').forEach((x) => { x.disabled = true; if (x !== btn) x.classList.add('fade'); });
+      btn.classList.add('ok');
+      // 1) suara tahniah dimainkan sehingga selesai (had keselamatan 8 s)
+      await Promise.race([say(c.r, 'pujian'), new Promise((r) => later(r, 8000))]);
       if (!alive) return;
       const res = S.completeStory(a, st);
-      lessonEl.append(
+      const nextSt = STORIES[idx + 1];
+      lessonEl.append(h('div', { class: 'ak-lesson-box' },
         ribbon(['Syabas!', 'Hebat!', 'Terbaik!', 'Tahniah!'][idx % 4], { sub: 'Pilihan yang baik!' }),
         h('div', { class: 'ak-lesson-card' },
           h('span', { class: 'ak-seed', html: '<svg viewBox="-20 -40 40 46" width="64" height="72"><ellipse cx="0" cy="2" rx="16" ry="4" fill="#8a5d36"/><path d="M0 0V-22" stroke="#2f9e6a" stroke-width="3"/>' + [0, 72, 144, 216, 288].map((r) => `<ellipse cx="0" cy="-30" rx="5" ry="8" fill="${PLANTS[CATS[st.cat].plant].c}" transform="rotate(${r} 0 -24)" stroke="#fff" stroke-width=".6"/>`).join('') + '<circle cy="-24" r="3" fill="#ffd43b"/></svg>' }),
           h('div', {}, h('small', {}, 'Pengajaran'), h('b', {}, st.lesson), res.first ? h('span', { class: 'ak-planted' }, `${PLANTS[CATS[st.cat].plant].n} ditanam di kebun!`) : null),
           h('div', { class: 'ak-lesson-btns' },
             selfieButton(`Taman Akhlak · ${st.n}`),
-            h('button', { class: 'ak-btn', type: 'button', onclick: () => { sfx.tap(); go('/akhlak/kebun'); } }, 'Lihat kebun'),
-            STORIES[idx + 1] ? h('button', { class: 'ak-btn go', type: 'button', onclick: () => { sfx.tap(); go(`/akhlak/kisah/${STORIES[idx + 1].id}`); } }, 'Kisah seterusnya', icon('next')) : null)));
+            h('button', { class: 'ak-btn', type: 'button', onclick: () => { sfx.tap(); go('/akhlak/kebun'); } }, 'Lihat kebun'))),
+        // bar tindakan standard: "Kisah seterusnya" besar & sentiasa kelihatan; lain-lain kecil
+        winBar({
+          next: nextSt ? () => { stopSpeak(); go(`/akhlak/kisah/${nextSt.id}`); } : null,
+          nextLabel: 'Kisah seterusnya',
+          replay: () => { stopSpeak(); go(`/akhlak/kisah/${st.id}`); },
+          map: () => { stopSpeak(); go(nextSt ? '/akhlak/kisah' : '/akhlak/kebun'); },
+          mapLabel: nextSt ? 'Senarai kisah' : 'Lihat kebun',
+        })));
       lessonEl.classList.add('show');
       sfx.reward();
       save();
-      later(() => alive && speak(`${st.lesson} ${res.first ? `${PLANTS[CATS[st.cat].plant].n} ditanam di kebun kamu!` : ''}${res.milestone ? ` ${res.milestone.n}` : ''}`, { mood: 'pujian', interrupt: false }), 0);
+      // 2) suara pengajaran & ganjaran: masuk giliran selepas suara tahniah (tiada pertindihan)
+      if (alive) speak(`${st.lesson} ${res.first ? `${PLANTS[CATS[st.cat].plant].n} ditanam di kebun kamu!` : ''}${res.milestone ? ` ${res.milestone.n}` : ''}`, { mood: 'pujian', interrupt: false });
       if (p && overLimit(p)) later(() => go('/'), 4000);
     } else {
+      busy = btn;
       sfx.wrong(); setMood('sad'); btn.classList.add('no');
       btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
       await say(c.r, 'galakan');
+      if (busy === btn) busy = null;
       if (alive && !finished) setMood('');
     }
   }
@@ -207,6 +226,6 @@ export function deedsScreen() {
     grid.appendChild(b);
   });
   scr.appendChild(grid);
-  later(() => speak('Kebaikan apa yang kamu buat hari ini?'), 300);
+  later(() => scr.isConnected && speak('Kebaikan apa yang kamu buat hari ini?'), 300);
   return scr;
 }
