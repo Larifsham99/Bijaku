@@ -1,0 +1,14 @@
+kereta
+ambulans
+polis
+bomba
+keretaapi
+kapalterbang
+helikopter
+motosikal
+basikal
+kapal
+hujan
+guruh
+angin
+ombak
