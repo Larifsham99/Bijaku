@@ -1,0 +1,61 @@
+dinosor | calon 1: di-no-sor | sasaran: di.no.sor (o bundar, bukan "dainasor")
+dinosor | calon 2: dinosor. | sasaran: di.no.sor (o bundar, bukan "dainasor")
+nombor | calon 1: nom-bor | sasaran: nom.bor (bunyi m jelas; Whisper dengar "nomor")
+nombor | calon 2: nombor | sasaran: nom.bor (bunyi m jelas; Whisper dengar "nomor")
+warnakan | calon 1: warna-kan | sasaran: war.na.kan (a, bukan "warnekan")
+warnakan | calon 2: warnakan | sasaran: war.na.kan (a, bukan "warnekan")
+strawberi | calon 1: stro-be-ri | sasaran: stro.bə.ri
+strawberi | calon 2: strawberi | sasaran: stro.bə.ri
+epal | calon 1: é-pal | sasaran: e.pal (E taling)
+epal | calon 2: eh-pal | sasaran: e.pal (E taling)
+epal | calon 3: epal | sasaran: e.pal (E taling)
+elang | calon 1: e-lang | sasaran: ə.laŋ (E pepet)
+elang | calon 2: elang | sasaran: ə.laŋ (E pepet)
+pensel | calon 1: pen-sel | sasaran: pen.sel (e taling kedua-dua)
+pensel | calon 2: pensel | sasaran: pen.sel (e taling kedua-dua)
+coklat | calon 1: cok-lat | sasaran: tʃok.lat
+coklat | calon 2: coklat | sasaran: tʃok.lat
+roket | calon 1: ro-ket | sasaran: ro.ket (e taling)
+roket | calon 2: roket | sasaran: ro.ket (e taling)
+jip | calon 1: jip | sasaran: dʒip
+jip | calon 2: jiip | sasaran: dʒip
+bomba | calon 1: bom-ba | sasaran: bom.ba
+bomba | calon 2: bomba | sasaran: bom.ba
+surih | calon 1: su-rih | sasaran: su.rih
+surih | calon 2: surih | sasaran: su.rih
+sengetkan | calon 1: se-nget-kan | sasaran: sə.ŋet.kan (e pertama pepet, kedua taling)
+sengetkan | calon 2: sengetkan | sasaran: sə.ŋet.kan (e pertama pepet, kedua taling)
+senget | calon 1: se-nget | sasaran: sə.ŋet
+senget | calon 2: senget | sasaran: sə.ŋet
+pelekat | calon 1: pe-le-kat | sasaran: pə.lə.kat (kedua-dua e pepet)
+pelekat | calon 2: pelekat | sasaran: pə.lə.kat (kedua-dua e pepet)
+oren | calon 1: o-ren | sasaran: o.ren (e taling)
+oren | calon 2: oren | sasaran: o.ren (e taling)
+kuntum | calon 1: kun-tum | sasaran: kun.tum
+kuntum | calon 2: kuntum | sasaran: kun.tum
+teksi | calon 1: tek-si | sasaran: tek.si (e taling)
+teksi | calon 2: teksi | sasaran: tek.si (e taling)
+lebah | calon 1: le-bah | sasaran: lə.bah (e pepet)
+lebah | calon 2: lebah | sasaran: lə.bah (e pepet)
+helikopter | calon 1: he-li-kop-ter | sasaran: he.li.kop.tər
+helikopter | calon 2: helikopter | sasaran: he.li.kop.tər
+zirafah | calon 1: zi-ra-fah | sasaran: zi.ra.fah (z, bukan j)
+zirafah | calon 2: zirafah | sasaran: zi.ra.fah (z, bukan j)
+wuduk | calon 1: wu-duk | sasaran: wu.ḍuʔ
+wuduk | calon 2: wuduk | sasaran: wu.ḍuʔ
+Bismillah | calon 1: Bis-mil-lah | sasaran: bis.mil.lāh
+Bismillah | calon 2: Bismillah | sasaran: bis.mil.lāh
+Alhamdulillah | calon 1: Al-ham-du-lil-lah | sasaran: al.ḥam.du.lil.lāh
+Alhamdulillah | calon 2: Alhamdulillah | sasaran: al.ḥam.du.lil.lāh
+Assalamualaikum | calon 1: As-sa-la-mu-a-lai-kum | sasaran: as.sa.lā.mu.ʿa.lai.kum
+Assalamualaikum | calon 2: Assalamualaikum | sasaran: as.sa.lā.mu.ʿa.lai.kum
+hijaiyah | calon 1: hi-jai-yah | sasaran: hi.dʒai.jah
+hijaiyah | calon 2: hijaiyah | sasaran: hi.dʒai.jah
+Bijaku | calon 1: Bi-ja-ku | sasaran: bi.dʒa.ku
+Bijaku | calon 2: Bijaku | sasaran: bi.dʒa.ku
+trofi | calon 1: tro-fi | sasaran: tro.fi
+trofi | calon 2: trofi | sasaran: tro.fi
+ekor | calon 1: e-kor | sasaran: e.kor (e taling)
+ekor | calon 2: ekor | sasaran: e.kor (e taling)
+Yarhamukallah | calon 1: Yar-ha-mu-kal-lah | sasaran: yar.ḥa.mu.kal.lāh
+Yarhamukallah | calon 2: Yarhamukallah | sasaran: yar.ḥa.mu.kal.lāh

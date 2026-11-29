@@ -1,0 +1,553 @@
+{
+ "_tentang": "KAMUS SEBUTAN VO BIJAKU. Teks paparan TIDAK diubah. 'teks_sebutan' hanya dipakai dalam skrip TTS apabila status DISAHKAN. Ayat yang mengandungi perkataan berstatus PERLU PENGESAHAN ditahan daripada skrip akhir (rakaman/*/perlu-pengesahan.txt). Untuk mengesahkan: dengar ujian sebutan (studio/ujian-sebutan.html), isi teks_sebutan dengan calon yang betul, isi rujukan_audio, tukar status kepada DISAHKAN.",
+ "_status": [
+  "DISAHKAN",
+  "PERLU PENGESAHAN"
+ ],
+ "_keputusan": {
+  "nama_huruf": "Kekal nama huruf gaya lagu ABC (E = 'i', H = 'heish'). Bunyi huruf (fonik) dibezakan daripada nama huruf dan tidak digunakan dalam skrip nama huruf.",
+  "huruf_E": "Contoh Epal (E taling) dan Elang (E pepet) dikekalkan; sebutan setiap satu dicatat dalam kamus.",
+  "level_tahap": "Kekal 'level' (sudah dirakam meluas).",
+  "pazel": "Kekal 'Puzzle Pintar' sebagai nama jenama permainan.",
+  "tak_tidak": "Arahan guna 'tidak/sudah'; pujian dan galakan santai boleh guna 'tak/dah'.",
+  "payung": "Kedua-dua sebutan baku diterima."
+ },
+ "huruf": {
+  "A": {
+   "teks_sebutan": "ei",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "B": {
+   "teks_sebutan": "bi",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "C": {
+   "teks_sebutan": "si",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "D": {
+   "teks_sebutan": "di",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "E": {
+   "teks_sebutan": "i",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "F": {
+   "teks_sebutan": "ef",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "G": {
+   "teks_sebutan": "ji",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "H": {
+   "teks_sebutan": "Heish",
+   "status": "DISAHKAN",
+   "nota": "nama huruf (diluluskan pengguna)"
+  },
+  "I": {
+   "teks_sebutan": "ai",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "J": {
+   "teks_sebutan": "jei",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "K": {
+   "teks_sebutan": "kei",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "L": {
+   "teks_sebutan": "el",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "M": {
+   "teks_sebutan": "em",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "N": {
+   "teks_sebutan": "en",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "O": {
+   "teks_sebutan": "o",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "P": {
+   "teks_sebutan": "pi",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "Q": {
+   "teks_sebutan": "kiu",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "R": {
+   "teks_sebutan": "ar",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "S": {
+   "teks_sebutan": "es",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "T": {
+   "teks_sebutan": "ti",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "U": {
+   "teks_sebutan": "yu",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "V": {
+   "teks_sebutan": "vi",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "W": {
+   "teks_sebutan": "dabel yu",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "X": {
+   "teks_sebutan": "eks",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "Y": {
+   "teks_sebutan": "wai",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  },
+  "Z": {
+   "teks_sebutan": "zed",
+   "status": "DISAHKAN",
+   "nota": "nama huruf"
+  }
+ },
+ "perkataan": [
+  {
+   "ejaan": "dinosor",
+   "konteks": "Haiwan; Teka Silang, ABC",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "di-no-sor",
+    "dinosor."
+   ],
+   "sebutan_sasaran": "di.no.sor (o bundar, bukan \"dainasor\")",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "nombor",
+   "konteks": "Arahan nombor di banyak permainan",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "nom-bor",
+    "nombor"
+   ],
+   "sebutan_sasaran": "nom.bor (bunyi m jelas; Whisper dengar \"nomor\")",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "warnakan",
+   "konteks": "Mewarna",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "warna-kan",
+    "warnakan"
+   ],
+   "sebutan_sasaran": "war.na.kan (a, bukan \"warnekan\")",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "strawberi",
+   "konteks": "Buah",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "stro-be-ri",
+    "strawberi"
+   ],
+   "sebutan_sasaran": "stro.bə.ri",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "epal",
+   "konteks": "Buah; contoh huruf E",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "é-pal",
+    "eh-pal",
+    "epal"
+   ],
+   "sebutan_sasaran": "e.pal (E taling)",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "elang",
+   "konteks": "Burung; contoh huruf E",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "e-lang",
+    "elang"
+   ],
+   "sebutan_sasaran": "ə.laŋ (E pepet)",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "pensel",
+   "konteks": "Alat tulis",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "pen-sel",
+    "pensel"
+   ],
+   "sebutan_sasaran": "pen.sel (e taling kedua-dua)",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "coklat",
+   "konteks": "Makanan / warna",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "cok-lat",
+    "coklat"
+   ],
+   "sebutan_sasaran": "tʃok.lat",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "roket",
+   "konteks": "Kenderaan angkasa",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "ro-ket",
+    "roket"
+   ],
+   "sebutan_sasaran": "ro.ket (e taling)",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "jip",
+   "konteks": "Kenderaan",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "jip",
+    "jiip"
+   ],
+   "sebutan_sasaran": "dʒip",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "bomba",
+   "konteks": "Kenderaan / kerjaya",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "bom-ba",
+    "bomba"
+   ],
+   "sebutan_sasaran": "bom.ba",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "surih",
+   "konteks": "Arahan menulis huruf",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "su-rih",
+    "surih"
+   ],
+   "sebutan_sasaran": "su.rih",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "sengetkan",
+   "konteks": "Arahan permainan senget",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "se-nget-kan",
+    "sengetkan"
+   ],
+   "sebutan_sasaran": "sə.ŋet.kan (e pertama pepet, kedua taling)",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "senget",
+   "konteks": "Permainan senget",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "se-nget",
+    "senget"
+   ],
+   "sebutan_sasaran": "sə.ŋet",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "pelekat",
+   "konteks": "Ganjaran",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "pe-le-kat",
+    "pelekat"
+   ],
+   "sebutan_sasaran": "pə.lə.kat (kedua-dua e pepet)",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "oren",
+   "konteks": "Warna / buah",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "o-ren",
+    "oren"
+   ],
+   "sebutan_sasaran": "o.ren (e taling)",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "payung",
+   "konteks": "Benda",
+   "teks_sebutan": "payung",
+   "calon_sebutan": [
+    "pa-yung",
+    "payung"
+   ],
+   "sebutan_sasaran": "pa.juŋ; norma: kedua-dua sebutan baku diterima",
+   "rujukan_audio": null,
+   "status": "DISAHKAN",
+   "nota": "Keputusan langkah 1: kedua-dua sebutan baku diterima"
+  },
+  {
+   "ejaan": "kuntum",
+   "konteks": "Penjodoh bilangan bunga",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "kun-tum",
+    "kuntum"
+   ],
+   "sebutan_sasaran": "kun.tum",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "teksi",
+   "konteks": "Kenderaan",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "tek-si",
+    "teksi"
+   ],
+   "sebutan_sasaran": "tek.si (e taling)",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "lebah",
+   "konteks": "Haiwan",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "le-bah",
+    "lebah"
+   ],
+   "sebutan_sasaran": "lə.bah (e pepet)",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "helikopter",
+   "konteks": "Kenderaan",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "he-li-kop-ter",
+    "helikopter"
+   ],
+   "sebutan_sasaran": "he.li.kop.tər",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "zirafah",
+   "konteks": "Haiwan",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "zi-ra-fah",
+    "zirafah"
+   ],
+   "sebutan_sasaran": "zi.ra.fah (z, bukan j)",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "wuduk",
+   "konteks": "Jom Berwuduk",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "wu-duk",
+    "wuduk"
+   ],
+   "sebutan_sasaran": "wu.ḍuʔ",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": "Istilah Arab: perlu semakan pakar"
+  },
+  {
+   "ejaan": "Bismillah",
+   "konteks": "Doa, Wuduk",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "Bis-mil-lah",
+    "Bismillah"
+   ],
+   "sebutan_sasaran": "bis.mil.lāh",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": "Istilah Arab: perlu semakan pakar"
+  },
+  {
+   "ejaan": "Alhamdulillah",
+   "konteks": "Pujian, Wuduk",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "Al-ham-du-lil-lah",
+    "Alhamdulillah"
+   ],
+   "sebutan_sasaran": "al.ḥam.du.lil.lāh",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": "Istilah Arab: perlu semakan pakar"
+  },
+  {
+   "ejaan": "Assalamualaikum",
+   "konteks": "Salam",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "As-sa-la-mu-a-lai-kum",
+    "Assalamualaikum"
+   ],
+   "sebutan_sasaran": "as.sa.lā.mu.ʿa.lai.kum",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": "Istilah Arab: perlu semakan pakar"
+  },
+  {
+   "ejaan": "hijaiyah",
+   "konteks": "Huruf hijaiyah",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "hi-jai-yah",
+    "hijaiyah"
+   ],
+   "sebutan_sasaran": "hi.dʒai.jah",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": "Istilah Arab: perlu semakan pakar"
+  },
+  {
+   "ejaan": "Bijaku",
+   "konteks": "Nama aplikasi",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "Bi-ja-ku",
+    "Bijaku"
+   ],
+   "sebutan_sasaran": "bi.dʒa.ku",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "trofi",
+   "konteks": "Racing / ganjaran",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "tro-fi",
+    "trofi"
+   ],
+   "sebutan_sasaran": "tro.fi",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "ekor",
+   "konteks": "Penjodoh bilangan haiwan",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "e-kor",
+    "ekor"
+   ],
+   "sebutan_sasaran": "e.kor (e taling)",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": ""
+  },
+  {
+   "ejaan": "Yarhamukallah",
+   "konteks": "Taman Akhlak: kisah bersin",
+   "teks_sebutan": null,
+   "calon_sebutan": [
+    "Yar-ha-mu-kal-lah",
+    "Yarhamukallah"
+   ],
+   "sebutan_sasaran": "yar.ḥa.mu.kal.lāh",
+   "rujukan_audio": null,
+   "status": "PERLU PENGESAHAN",
+   "nota": "Istilah Arab: perlu semakan pakar"
+  }
+ ]
+}

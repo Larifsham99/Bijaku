@@ -17,7 +17,7 @@ globalThis.localStorage ||= { d: {}, getItem(k) { return this.d[k] ?? null; }, s
 
 const VERSI = new Date().toISOString().slice(0, 16).replace('T', ' ');
 const MAX = 2500; // aksara setiap bahagian (paling stabil untuk Eleven v3; < had 3,000 sekali jana)
-const LETTER = { A: 'ei', B: 'bi', C: 'si', D: 'di', E: 'i', F: 'ef', G: 'ji', H: 'Heish', I: 'ai', J: 'jei', K: 'kei', L: 'el', M: 'em', N: 'en', O: 'o', P: 'pi', Q: 'kiu', R: 'ar', S: 'es', T: 'ti', U: 'yu', V: 'vi', W: 'dabel yu', X: 'eks', Y: 'wai', Z: 'zed' };
+import { LETTER, sebutan } from './sebutan.mjs'; // kamus sebutan pusat: audio/sebutan.json
 const TAG = { arahan: '[warmly]', pujian: '[cheerfully]', galakan: '[gently]', tenang: '[softly]' };
 const base = (s) => clipKey(s).replace(/[.!?,]+$/, '');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -90,7 +90,7 @@ if (existsSync('audio/ms-MY/modul-capture.json')) {
 
 // ---------- tukar ke ejaan sebutan ----------
 const speakable = (t) => {
-  let s = t.replace(/\s*\/\s*/g, ', atau ');
+  let s = sebutan(t).teks.replace(/\s*\/\s*/g, ', atau ');
   s = s.replace(/(^|[^A-Za-z'’-])([A-Za-z])(?=$|[^A-Za-z'’-])/g, (m, pre, ch) => pre + (LETTER[ch.toUpperCase()] || ch));
   if (!/^[a-z]\b/.test(s)) s = cap(s); // huruf tunggal (cth. "h") kekal huruf kecil
   if (!/[.!?]$/.test(s)) s += '.';
@@ -98,7 +98,8 @@ const speakable = (t) => {
 };
 
 // ---------- susun & bahagikan ----------
-const list = [...items.values()].sort((a, b) => a.pri - b.pri || a.mood.localeCompare(b.mood) || a.order - b.order);
+const tahan = [...items.values()].filter((it) => sebutan(it.text).tahan.length);
+const list = [...items.values()].filter((it) => !sebutan(it.text).tahan.length).sort((a, b) => a.pri - b.pri || a.mood.localeCompare(b.mood) || a.order - b.order);
 const parts = [];
 let cur = [], len = 0;
 for (const it of list) {
@@ -113,6 +114,8 @@ const outDir = 'rakaman/baki';
 if (existsSync(outDir)) rmSync(outDir, { recursive: true });
 mkdirSync(outDir, { recursive: true });
 let total = 0;
+writeFileSync(`${outDir}/perlu-pengesahan.txt`, tahan.map((it) => `${it.text}\t[${sebutan(it.text).tahan.join(', ')}]`).join('\n') + '\n');
+console.log(`${tahan.length} ayat ditahan (PERLU PENGESAHAN sebutan) -> ${outDir}/perlu-pengesahan.txt`);
 const pages = parts.map((p, i) => {
   const id = String(i + 1).padStart(2, '0');
   let prev = null;

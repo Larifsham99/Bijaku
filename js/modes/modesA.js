@@ -186,7 +186,7 @@ export const nombor = {
       const k = L < 35 ? 3 : 4;
       const ns = r.sample([1, 2, 3, 4, 5, 6, 7, 8, 9], k);
       const it = r.pick(C.COUNTABLES);
-      return memoryRound({ skill: 'nombor.padan', say: 'Buka kad, cari nombor dengan gambar yang sama banyak.', pairs: ns.map((n) => [N(n), { html: groupHtml(it.e, n, 14) }]), rng: r, peek: 1500 });
+      return memoryRound({ skill: 'nombor.padan', say: 'Buka kad. Cari nombor yang sama dengan bilangan gambar.', pairs: ns.map((n) => [N(n), { html: groupHtml(it.e, n, 14) }]), rng: r, peek: 1500 });
     },
   },
   tiers: [
@@ -284,7 +284,7 @@ export const warna = {
       const next = unit[seqLen % unit.length];
       const opts = r.shuffle(cs.slice(0, Math.max(2, new Set(unit).size + (L > 20 ? 1 : 0))).map((c) => ({ ...mk(c), id: c.id })));
       if (!opts.find((o) => o.id === next.id)) opts[0] = { ...mk(next), id: next.id };
-      return choiceRound({ skill: 'corak.warna', say: 'Lepas ini, apa pula yang datang?', show: { k: 'strip', items: [...seq.map(mk), '?'] }, options: opts, answer: opts.find((o) => o.id === next.id) });
+      return choiceRound({ skill: 'corak.warna', say: 'Lihat corak ini. Apa yang datang seterusnya?', show: { k: 'strip', items: [...seq.map(mk), '?'] }, options: opts, answer: opts.find((o) => o.id === next.id) });
     },
   },
   tiers: [
@@ -316,13 +316,13 @@ export const bunyi = {
     sebutan(r, L) {
       const pool = sndPool(L).filter((s) => s.cat === 'haiwan');
       const s = r.pick(pool);
-      return choiceRound({ skill: 'bunyi.haiwan', say: `Siapa yang berbunyi, ${s.ono}`, show: { k: 'big', e: '🗣️', say: s.ono }, options: options(r, pool.map(sndFace), sndFace(s), nOpts(L) + 1), answer: sndFace(s) });
+      return choiceRound({ skill: 'bunyi.haiwan', say: `${/[.!?]$/.test(s.ono) ? s.ono : s.ono + '!'} Siapa yang berbunyi begitu?`, show: { k: 'big', e: '🗣️', say: s.ono }, options: options(r, pool.map(sndFace), sndFace(s), nOpts(L) + 1), answer: sndFace(s) });
     },
     jenis(r, L) {
       const s = r.pick(C.SOUNDS);
       const cats = [{ id: 'haiwan', e: '🐾', lbl: 'Haiwan' }, { id: 'kenderaan', e: '🚗', lbl: 'Kenderaan' }, { id: 'alam', e: '🌦️', lbl: 'Alam' }, { id: 'rumah', e: '🏠', lbl: 'Sekeliling' }];
       const use = L < 35 ? cats.filter((c) => ['haiwan', 'kenderaan'].includes(c.id) || c.id === s.cat) : cats;
-      return choiceRound({ skill: 'bunyi.padan', say: 'Ini bunyi haiwan, kenderaan, alam atau benda di sekeliling?', show: { k: 'sound', id: s.id, ono: s.ono, withOno: false }, options: use, answer: use.find((c) => c.id === s.cat), sayOnTap: true });
+      return choiceRound({ skill: 'bunyi.padan', say: 'Dengar bunyi ini. Bunyi ini dari kumpulan mana?', show: { k: 'sound', id: s.id, ono: s.ono, withOno: false }, options: use, answer: use.find((c) => c.id === s.cat), sayOnTap: true });
     },
     padan(r, L) {
       const k = L < 35 ? 2 : 3;
@@ -511,7 +511,7 @@ export const bayang = {
       const diffs = r.sample([...Array(cells).keys()], nd);
       const spare = SIL_POOL.map((x) => x.e).filter((e) => !base.includes(e));
       diffs.forEach((d, i) => { right[d] = spare[(i + r.int(0, 5)) % spare.length]; });
-      return { type: 'diff', skill: 'bayang.beza', say: nd === 1 ? 'Cuba cari satu benda yang tak sama dalam dua gambar ini.' : `Cuba cari ${C.NUM_WORDS[nd]} benda yang tak sama dalam dua gambar ini.`, cols, left: base, right, diffs };
+      return { type: 'diff', skill: 'bayang.beza', say: nd === 1 ? 'Cari satu benda yang tidak sama dalam dua gambar ini.' : `Cari ${C.NUM_WORDS[nd]} benda yang tidak sama dalam dua gambar ini.`, cols, left: base, right, diffs };
     },
     lainSendiri(r, L) {
       const a = r.pick(SIL_POOL);
@@ -519,7 +519,7 @@ export const bayang = {
       const variant = L <= 20 ? 'other' : r.pick(['flip', 'other', 'rot']);
       const odd = variant === 'other' ? { e: r.pick(SIL_POOL.filter((x) => x.e !== a.e)).e, id: 'odd' } : variant === 'flip' ? { e: a.e, flip: true, id: 'odd' } : { e: a.e, rot: 90, id: 'odd' };
       const opts = r.shuffle([odd, ...Array.from({ length: n - 1 }, (_, i) => ({ e: a.e, id: 's' + i }))]);
-      return { type: 'choice', skill: 'bayang.beza', say: variant === 'other' ? 'Yang mana satu lain sendiri?' : 'Tengok betul-betul. Yang mana satu lain sendiri?', options: opts.map((o) => ({ ...o, sil: L > 30 })), answer: 'odd' };
+      return { type: 'choice', skill: 'bayang.beza', say: variant === 'other' ? 'Pilih gambar yang berbeza.' : variant === 'flip' ? 'Satu gambar menghadap arah lain. Cari gambar itu.' : 'Satu gambar terbaring. Cari gambar itu.', options: opts.map((o) => ({ ...o, sil: L > 30 })), answer: 'odd' };
     },
   },
   tiers: [

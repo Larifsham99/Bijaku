@@ -304,3 +304,17 @@ Dilindungi soalan darab yang sukar dijawab oleh kanak-kanak.
 4. **Ujian hanya dijalankan dalam Chrome.** Perlu diuji pada iPhone dan iPad sebenar.
 5. **Pautan ToyyibPay belum dimasukkan**, dan cara penghantaran akses kepada pembeli belum ditetapkan.
 6. **Kandungan agama** perlu disemak oleh pihak bertauliah.
+
+## Keputusan bahasa & sebutan VO (2026-11)
+- **Teks paparan ≠ teks sebutan.** Ejaan paparan tidak diubah untuk mempengaruhi TTS. Ejaan sebutan hanya dalam
+  kamus pusat `audio/sebutan.json` (dibaca oleh `tools/sebutan.mjs`, dipakai `tools/skrip-elevenlabs.mjs` & `tools/skrip-kredit.mjs`).
+- Setiap entri kamus: ejaan asal, konteks, teks sebutan TTS, sebutan sasaran, rujukan audio, status (`DISAHKAN` / `PERLU PENGESAHAN`).
+  Ayat yang mengandungi perkataan `PERLU PENGESAHAN` ditahan daripada skrip akhir (`rakaman/*/perlu-pengesahan.txt`).
+- Ujian sebutan: `node tools/ujian-sebutan.mjs` → `studio/ujian-sebutan.html` (dijana & didengar sendiri di ElevenLabs).
+- Format skrip VO akan datang: | ID Audio | Teks paparan | Skrip VO | Nota sebutan | Status |. ID audio asal dikekalkan.
+- Nama huruf kekal gaya lagu ABC (E = "i", H = "heish"); bunyi huruf (fonik) dibezakan daripada nama huruf.
+- Contoh huruf E: Epal (E taling) & Elang (E pepet) dikekalkan, sebutan dicatat dalam kamus.
+- Kekal "level" (bukan "tahap") dan nama "Puzzle Pintar".
+- Arahan guna "tidak/sudah"; pujian/galakan santai boleh guna "tak/dah".
+- "payung": kedua-dua sebutan baku diterima.
+- Istilah Arab (wuduk, Bismillah, Alhamdulillah, Assalamualaikum, hijaiyah, Yarhamukallah) perlu semakan pakar.

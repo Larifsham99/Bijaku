@@ -94,7 +94,7 @@ export const harian = {
     kelasMakanan(r, L) {
       const k = L <= 30 ? 3 : 4;
       const items = [...r.sample(C.HEALTHY, k).map((x) => ({ e: x.e, lbl: x.n, bin: 'ya' })), ...r.sample(C.UNHEALTHY, k - 1).map((x) => ({ e: x.e, lbl: x.n, bin: 'tidak' }))];
-      return sortRound({ skill: 'harian.makanan', say: 'Asingkan makanan. Yang berkhasiat, dan yang kurang berkhasiat.', bins: [{ id: 'ya', e: '💪', n: 'Berkhasiat' }, { id: 'tidak', e: '🍬', n: 'Kurang berkhasiat' }], items, rng: r });
+      return sortRound({ skill: 'harian.makanan', say: 'Asingkan makanan yang baik untuk badan dan yang kurang baik.', bins: [{ id: 'ya', e: '💪', n: 'Berkhasiat' }, { id: 'tidak', e: '🍬', n: 'Kurang berkhasiat' }], items, rng: r });
     },
     rutin(r, L) {
       const rt = r.pick(C.ROUTINES);
@@ -235,7 +235,7 @@ export const soleh = {
       const pool = hjPool(L);
       const st = r.int(0, pool.length - k);
       const seq = pool.slice(st, st + k);
-      return slotsRound({ skill: 'soleh.hijaiyah', say: `Susun huruf hijaiyah mengikut urutan, bermula dengan ${seq[0].n}. Mula dari kanan.`, items: seq.map((x) => ({ ...HJ(x), v: x.n })), text: true, rng: r, given: [0], sep: '10px' });
+      return slotsRound({ skill: 'soleh.hijaiyah', say: `Susun huruf hijaiyah dari kanan. Mula dengan ${seq[0].n}.`, items: seq.map((x) => ({ ...HJ(x), v: x.n })), text: true, rng: r, given: [0], sep: '10px' });
     },
     hijaiyahMemori(r, L) {
       const k = L <= 35 ? 3 : 4;
@@ -370,7 +370,7 @@ export const haiwan = {
       const bins = [{ id: 'darat', e: '🌳', n: 'Darat' }, { id: 'air', e: '🌊', n: 'Air' }, { id: 'udara', e: '☁️', n: 'Udara' }].slice(0, L <= 25 ? 2 : 3);
       const k = L <= 30 ? 2 : 3;
       const items = bins.flatMap((b) => r.sample(C.ANIMALS.filter((a) => a.hab === b.id && !['penguin', 'kurakura', 'katak', 'itik'].includes(a.id)), k).map((a) => ({ e: a.e, lbl: a.n, bin: b.id })));
-      return sortRound({ skill: 'haiwan.kelas', say: 'Kelaskan haiwan mengikut tempat tinggal.', bins, items, rng: r });
+      return sortRound({ skill: 'haiwan.kelas', say: 'Asingkan haiwan ikut tempat tinggalnya.', bins, items, rng: r });
     },
     terbang(r, L) {
       const yes = r.sample(C.ANIMALS.filter((a) => a.hab === 'udara'), 2);
@@ -409,7 +409,7 @@ export const minda = {
       const n = L <= 10 ? 3 : L <= 30 ? 4 : 5;
       const same = r.sample(c.items, n - 1);
       const odd = r.pick(o.items);
-      return choiceRound({ skill: 'minda.beza', say: 'Yang mana satu tak sama kumpulan?', options: r.shuffle([...same, odd]).map((e) => ({ e })), answer: { e: odd } });
+      return choiceRound({ skill: 'minda.beza', say: 'Satu gambar bukan dari kumpulan yang sama. Pilih gambar itu.', options: r.shuffle([...same, odd]).map((e) => ({ e })), answer: { e: odd } });
     },
     corak(r, L) {
       const kinds = L <= 10 ? ['AB'] : L <= 25 ? ['AB', 'AAB', 'ABB'] : ['ABC', 'AAB', 'ABB', 'AABB', 'ABC'];
@@ -455,7 +455,7 @@ export const minda = {
       const odd = r.pick(PAT_POOL.filter((x) => x !== e));
       const pos = r.int(0, k - 1);
       const opts = Array.from({ length: k }, (_, i) => ({ id: 'o' + i, html: groupHtml(i === pos ? odd : e, 3, 22) }));
-      return { type: 'choice', skill: 'minda.beza', say: 'Kumpulan mana yang lain sendiri?', options: opts, answer: 'o' + pos, cols: k === 4 ? 2 : 3 };
+      return { type: 'choice', skill: 'minda.beza', say: 'Satu kumpulan tidak sama dengan yang lain. Pilih kumpulan itu.', options: opts, answer: 'o' + pos, cols: k === 4 ? 2 : 3 };
     },
   },
   tiers: [
@@ -518,7 +518,7 @@ export const misi = {
       const opts = options(r, others.map((e) => ({ e })), { e: need }, k);
       if (n === 1) return choiceRound({ skill: 'misi.bantu', say: `Kawan kita, ${fN}, perlukan ${needN}. Jom tolong bagi!`, show: { k: 'big', e: f }, options: opts, answer: { e: need } });
       const items = [{ e: need, id: 'n1' }, { e: need, id: 'n2' }, ...r.sample(others, k - 1).map((e, i) => ({ e, id: 'x' + i }))];
-      return { type: 'choice', multi: true, skill: 'misi.bantu', say: `Kawan kita, ${fN}, perlukan dua ${needN}. Pilih dua-dua, ya!`, show: { k: 'big', e: f }, options: r.shuffle(items), answers: ['n1', 'n2'] };
+      return { type: 'choice', multi: true, skill: 'misi.bantu', say: `Kawan kita, ${fN}, perlukan dua ${needN}. Pilih dua ${needN}, ya!`, show: { k: 'big', e: f }, options: r.shuffle(items), answers: ['n1', 'n2'] };
     },
     gambar(r, L, ctx) {
       const w = ctx.world;

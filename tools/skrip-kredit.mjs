@@ -13,7 +13,7 @@ const { PANGGILAN } = await import('../js/store.js');
 
 const BUDGET = +(process.argv[2] || 7000);
 const PART = 2400;
-const LETTER = { A: 'ei', B: 'bi', C: 'si', D: 'di', E: 'i', F: 'ef', G: 'ji', H: 'Heish', I: 'ai', J: 'jei', K: 'kei', L: 'el', M: 'em', N: 'en', O: 'o', P: 'pi', Q: 'kiu', R: 'ar', S: 'es', T: 'ti', U: 'yu', V: 'vi', W: 'dabel yu', X: 'eks', Y: 'wai', Z: 'zed' };
+import { LETTER, sebutan } from './sebutan.mjs'; // kamus sebutan pusat: audio/sebutan.json
 const TAG = { arahan: '[warmly]', pujian: '[cheerfully]', galakan: '[gently]', tenang: '[softly]' };
 const base = (s) => clipKey(s).replace(/[.!?,]+$/, '');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -22,11 +22,13 @@ const have = new Set(Object.keys(man).map(base));
 
 const groups = [];
 const items = new Map();
+const held = []; // ayat dengan perkataan PERLU PENGESAHAN: tidak dijana
 let group = '';
 const add = (text, mood = 'arahan') => {
   for (const s of splitSentences(normalizeMalay(String(text), { letters: false }))) {
     const t = s.trim(); const k = base(t);
     if (!t || !k || have.has(k) || items.has(k)) continue;
+    if (sebutan(t).tahan.length) { held.push(`${t}\t[${sebutan(t).tahan.join(', ')}]`); continue; }
     items.set(k, { text: t, mood, group });
   }
 };
@@ -64,7 +66,7 @@ for (const st of STORIES) {
 }
 add('Selamat datang ke Taman Akhlak! Jom pilih kebaikan, dan kebun kamu akan mekar.');
 const speakable = (t) => {
-  let s = t.replace(/(^|[^A-Za-z'’-])([A-Za-z])(?=$|[^A-Za-z'’-])/g, (m, pre, ch) => pre + (LETTER[ch.toUpperCase()] || ch));
+  let s = sebutan(t).teks.replace(/(^|[^A-Za-z'’-])([A-Za-z])(?=$|[^A-Za-z'’-])/g, (m, pre, ch) => pre + (LETTER[ch.toUpperCase()] || ch));
   s = cap(s); if (!/[.!?]$/.test(s)) s += '.';
   return s;
 };
@@ -91,6 +93,8 @@ parts.forEach((p, i) => {
   writeFileSync(`${dir}/${id}.txt`, p.map((it) => { const t = (it.mood !== prev ? TAG[it.mood] + ' ' : '') + it.line; prev = it.mood; return t; }).join('\n\n\n') + '\n');
   writeFileSync(`${dir}/${id}.kunci.txt`, p.map((it) => it.text).join('\n') + '\n');
 });
+writeFileSync(`${dir}/perlu-pengesahan.txt`, held.join('\n') + '\n');
+console.log(`${held.length} ayat ditahan (PERLU PENGESAHAN sebutan)`);
 const byGroup = {}; chosen.forEach((c) => { byGroup[c.group] = (byGroup[c.group] || 0) + 1; });
 console.log(`${chosen.length} ayat, ${used} aksara, ${parts.length} bahagian`, byGroup, Object.keys(skipped).length ? { tidak_muat: skipped } : '');
 execSync(`node tools/skrip-html.mjs ${dir} studio/skrip-kredit.html "Skrip VO keutamaan (bajet ${BUDGET.toLocaleString('ms')} kredit)"`, { stdio: 'inherit' });

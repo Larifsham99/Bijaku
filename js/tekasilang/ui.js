@@ -227,7 +227,7 @@ export function playScreen(ci, n, onClean) {
     cheer('done', { perfect: mistakes === 0 });
     const box = h('div', { class: `ts-win ${level.master ? 'master' : ''}` },
       h('div', { class: 'ts-rays' }),
-      ribbon(level.master ? 'Tahniah!' : st === 3 ? 'Hebat!' : st === 2 ? 'Syabas!' : 'Bagus!', { sub: level.master ? 'Chapter Selesai!' : 'Tahap Selesai!' }),
+      ribbon(level.master ? 'Tahniah!' : st === 3 ? 'Hebat!' : st === 2 ? 'Syabas!' : 'Bagus!', { sub: level.master ? 'Bab Selesai!' : 'Level Selesai!' }),
       selfieButton(`Teka Silang · ${c.n}`),
       level.master ? h('div', { class: 'ts-win-sticker' }, art(c.icon, 120), h('span', { class: 'ts-medal big' }, icon('medal'))) : h('div', { class: 'ts-win-board' }, ...level.words.slice(0, 3).map((w) => h('span', { class: 'ts-win-word' }, ...[...w].map((ch, i) => tile(ch, { cls: 'mini', attrs: { style: `--tc:${tileColor(ch)};animation-delay:${0.2 + i * 0.05}s` } }))))),
       h('div', { class: 'ts-win-stars' }, ...[1, 2, 3].map((k) => h('span', { class: `ts-bigstar ${k <= st ? 'on' : ''}`, style: { animationDelay: `${0.3 + k * 0.25}s` } }, icon('star')))),
