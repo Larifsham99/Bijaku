@@ -1,0 +1,15 @@
+kucing
+anjing
+lembu
+kambing
+biri
+ayam
+itik
+kuda
+singa
+katak
+burung
+burunghantu
+lebah
+gajah
+monyet

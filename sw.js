@@ -1,5 +1,5 @@
 // Service worker: sokongan luar talian (cache-first) untuk semua kandungan aplikasi
-const VERSION = 'dunia-cilik-2b0496b8c8';
+const VERSION = 'dunia-cilik-a0ba2e3be7';
 // Cache audio berasingan: TIDAK dipadam ketika versi aplikasi bertukar (deploy), supaya VO luar talian kekal.
 const AUDIO = 'dc-audio-v1';
 const ASSETS = [
@@ -154,13 +154,13 @@ self.addEventListener('fetch', (e) => {
   // Halaman jualan & demo sentiasa diambil terus dari rangkaian (tidak di-cache)
   if (url.pathname.includes('/jualan/') || url.pathname.includes('/studio/') || url.searchParams.has('demo')) return;
   // Manifest pakej suara: rangkaian dahulu (supaya pakej baharu dikesan), cache sebagai sandaran luar talian
-  if (url.pathname.endsWith('/audio/ms-MY/manifest.json') || url.pathname.endsWith('/audio/ms-MY/rev.json')) {
+  if (url.pathname.endsWith('/audio/ms-MY/manifest.json') || url.pathname.endsWith('/audio/ms-MY/rev.json') || url.pathname.endsWith('/audio/sfx/index.json')) {
     e.respondWith(fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(AUDIO).then((c) => c.put(url.pathname, copy)); } return res; })
       .catch(() => caches.match(url.pathname, { cacheName: AUDIO }).then((hit) => hit || caches.match(req))));
     return;
   }
   // Klip VO (?v=hash): cache audio kekal; versi baharu menggantikan versi lama bagi fail yang sama
-  if (url.pathname.includes('/audio/ms-MY/') && url.pathname.endsWith('.mp3')) {
+  if ((url.pathname.includes('/audio/ms-MY/') || url.pathname.includes('/audio/sfx/')) && url.pathname.endsWith('.mp3')) {
     e.respondWith(caches.open(AUDIO).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res.ok && res.status === 200) {
         const copy = res.clone();

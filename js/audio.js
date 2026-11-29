@@ -446,11 +446,36 @@ const SYN = {
   wisel() { tone({ type: 'sine', f: 2400, dur: 0.9, vol: 0.18, vib: { rate: 28, depth: 120 } }); return 1.0; },
 };
 export const hasSound = (id) => !!SYN[id];
+// Bunyi sebenar (audio/sfx/<id>.mp3, disenaraikan dalam index.json { id: hash }) mengatasi sintesis;
+// jika tiada fail / gagal dimainkan (cth. luar talian & belum dimuat turun), sintesis digunakan.
+let sfxIndex = null;
+const sfxReady = fetch('audio/sfx/index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((m) => { sfxIndex = m || {}; });
+const sfxBlob = new Map();
+async function playRealSound(id) {
+  await sfxReady;
+  const v = sfxIndex?.[id];
+  if (!v) return false;
+  try {
+    let url = sfxBlob.get(id);
+    if (!url) {
+      const res = await fetch(`audio/sfx/${id}.mp3?v=${v}`);
+      const blob = res.ok ? await res.blob() : null;
+      if (!blob || !blob.size) return false;
+      url = URL.createObjectURL(blob); sfxBlob.set(id, url);
+    }
+    const a = new Audio(url); a.volume = 0.9;
+    await new Promise((resolve, reject) => { a.onended = resolve; a.onerror = reject; a.play().catch(reject); setTimeout(resolve, 6000); });
+    return true;
+  } catch { return false; }
+}
 export async function playSound(id, { withOno = false, ono = '' } = {}) {
   const c = ac();
-  if (!c || !SYN[id]) return;
-  const dur = SYN[id]();
-  await new Promise((r) => setTimeout(r, dur * 1000 + 150));
+  if (!SYN[id]) return;
+  if (!(await playRealSound(id))) {
+    if (!c) return;
+    const dur = SYN[id]();
+    await new Promise((r) => setTimeout(r, dur * 1000 + 150));
+  } else await new Promise((r) => setTimeout(r, 150));
   if (withOno && ono) await speak(ono, { interrupt: false });
 }
 
