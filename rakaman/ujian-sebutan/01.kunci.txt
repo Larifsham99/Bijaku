@@ -1,3 +1,9 @@
+huruf A | calon 1: Huruf ei | sasaran: Rakaman lama "ei" kadang-kadang disebut seperti E. Dengar & sahkan.
+huruf A | calon 2: Huruf ey | sasaran: Rakaman lama "ei" kadang-kadang disebut seperti E. Dengar & sahkan.
+huruf A | calon 3: Huruf eiy | sasaran: Rakaman lama "ei" kadang-kadang disebut seperti E. Dengar & sahkan.
+huruf E | calon 1: Huruf i | sasaran: Satu rakaman "Cari huruf E!" disebut seperti A. Dengar & sahkan.
+huruf E | calon 2: Huruf ii | sasaran: Satu rakaman "Cari huruf E!" disebut seperti A. Dengar & sahkan.
+huruf E | calon 3: Huruf iy | sasaran: Satu rakaman "Cari huruf E!" disebut seperti A. Dengar & sahkan.
 dinosor | calon 1: di-no-sor | sasaran: di.no.sor (o bundar, bukan "dainasor")
 dinosor | calon 2: dinosor. | sasaran: di.no.sor (o bundar, bukan "dainasor")
 nombor | calon 1: nom-bor | sasaran: nom.bor (bunyi m jelas; Whisper dengar "nomor")

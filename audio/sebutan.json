@@ -15,8 +15,13 @@
  "huruf": {
   "A": {
    "teks_sebutan": "ei",
-   "status": "DISAHKAN",
-   "nota": "nama huruf"
+   "status": "PERLU PENGESAHAN",
+   "nota": "Rakaman lama \"ei\" kadang-kadang disebut seperti E. Dengar & sahkan.",
+   "calon_sebutan": [
+    "ei",
+    "ey",
+    "eiy"
+   ]
   },
   "B": {
    "teks_sebutan": "bi",
@@ -35,8 +40,13 @@
   },
   "E": {
    "teks_sebutan": "i",
-   "status": "DISAHKAN",
-   "nota": "nama huruf"
+   "status": "PERLU PENGESAHAN",
+   "nota": "Satu rakaman \"Cari huruf E!\" disebut seperti A. Dengar & sahkan.",
+   "calon_sebutan": [
+    "i",
+    "ii",
+    "iy"
+   ]
   },
   "F": {
    "teks_sebutan": "ef",

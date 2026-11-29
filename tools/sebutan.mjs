@@ -8,6 +8,7 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const rx = (w) => new RegExp(`(^|[^\\p{L}'’-])(${esc(w)})((?:nya|lah|kah)?)(?=$|[^\\p{L}'’-])`, 'giu');
 const ENTRI = K.perkataan.map((e) => ({ ...e, re: rx(e.ejaan) }));
 export const KAMUS = K;
+const HURUF_TAHAN = Object.entries(K.huruf).filter(([, v]) => v.status !== 'DISAHKAN').map(([k]) => k);
 // -> { teks, tahan: [ejaan...] }
 export function sebutan(teks) {
   let s = teks; const tahan = [];
@@ -17,5 +18,6 @@ export function sebutan(teks) {
     if (e.status === 'DISAHKAN' && e.teks_sebutan) s = s.replace(e.re, (m, pre, w, suf) => pre + e.teks_sebutan + suf);
     else tahan.push(e.ejaan);
   }
+  for (const L of HURUF_TAHAN) if (new RegExp(`(^|[^A-Za-z'’-])${L}(?=$|[^A-Za-z'’-])`, 'i').test(teks)) tahan.push(`huruf ${L}`);
   return { teks: s, tahan };
 }

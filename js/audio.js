@@ -138,9 +138,9 @@ const usePack = () => pack && prefs().voiceEngine !== 'peranti';
 // Ibu bapa boleh pilih 'peranti' di Tetapan untuk suara telefon.
 const recOnly = () => prefs().voiceEngine !== 'peranti';
 // Ayat tanpa rakaman: senyap, tetapi tunggu tempoh bacaan supaya cerita/pujian/peralihan
-// tidak meluru (anak & ibu bapa sempat membaca teks di skrin). ~75 ms setiap aksara.
+// tidak meluru (anak & ibu bapa sempat membaca teks di skrin). ~55 ms setiap aksara, min 0.6 s.
 async function readPause(text, id) {
-  const ms = Math.max(1200, String(text).length * 75) * (globalThis.__dcTimeScale || 1);
+  const ms = Math.max(600, String(text).length * 55) * (globalThis.__dcTimeScale || 1);
   const end = Date.now() + ms;
   while (Date.now() < end) {
     if (id !== speakSeq) return; // diganggu oleh ucapan baharu
@@ -152,8 +152,13 @@ export function hasClip(text) {
   if (!pack) return false;
   return splitSentences(normalizeMalay(String(text), { letters: false })).every((s) => !!findClip(s));
 }
-async function clipUrl(file) {
-  if (clipCache.has(file)) return clipCache.get(file);
+const clipPending = new Map(); // muat turun sedang berjalan (muat awal & main serentak berkongsi satu fetch)
+function clipUrl(file) {
+  if (clipCache.has(file)) return Promise.resolve(clipCache.get(file));
+  if (!clipPending.has(file)) clipPending.set(file, loadClip(file).finally(() => clipPending.delete(file)));
+  return clipPending.get(file);
+}
+async function loadClip(file) {
   const v = pack.rev?.[file];
   const res = await fetch(pack.base + file + (v ? `?v=${v}` : '')); // fetch penuh (bukan julat) supaya boleh di-cache untuk luar talian
   const blob = res.ok ? await res.blob() : null;
@@ -247,9 +252,12 @@ export function speak(text, { lang, rate, interrupt = true, mood = 'arahan' } = 
     // kunci rakaman guna huruf asal; suara peranti guna nama huruf (A -> ei, H -> heish)
     const parts = lang === 'en' ? [String(text)] : splitSentences(normalizeMalay(text, { letters: false }));
     if (globalThis.__dcCapture && lang !== 'en') parts.forEach((p) => globalThis.__dcCapture.push({ text: p, mood }));
-    const run = () => parts.reduce((p, part, i) => p.then(async () => {
+    const run = () => {
+      // muat awal semua klip ayat ini supaya tiada senyap menunggu muat turun antara ayat
+      if (lang !== 'en' && usePack()) parts.forEach((pt) => { const f = findClip(pt); if (f) clipUrl(f).catch(() => {}); });
+      return parts.reduce((p, part, i) => p.then(async () => {
       if (id !== speakSeq) return;
-      if (i > 0) await new Promise((res) => setTimeout(res, 160)); // jeda semula jadi antara ayat
+      if (i > 0) await new Promise((res) => setTimeout(res, 60)); // jeda pendek antara ayat (klip sudah ada senyap semula jadi)
       const file = lang !== 'en' && usePack() ? findClip(part) : null;
       if (file) {
         // klip neural sudah mengandungi ekspresi; hanya kelajuan pilihan ibu bapa digunakan
@@ -259,6 +267,7 @@ export function speak(text, { lang, rate, interrupt = true, mood = 'arahan' } = 
       if (recOnly()) { await readPause(part, id); return; } // tiada rakaman: senyap + masa membaca
       if (typeof speechSynthesis !== 'undefined') await sayOne(lang === 'en' ? part : letterize(part), { lang, rate: r, pitch: vp.pitch, id });
     }), Promise.resolve()).catch(() => {});
+    };
     const done = interrupt ? run() : speechTail.then(() => (id === speakSeq ? run() : undefined));
     speechTail = done.catch(() => {});
     return done;
