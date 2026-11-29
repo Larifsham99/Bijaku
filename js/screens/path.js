@@ -239,7 +239,7 @@ export function pathScreen() {
       road.querySelector(`.lp-node[data-i="${ci}"]`)?.classList.add('just');
       sfx.correct(); confetti(18);
       if (st.todayCount === st.goal) { setTimeout(() => { sfx.reward(); speak('Syabas! Matlamat hari ini tercapai. Kamu memang rajin!', { mood: 'pujian' }); }, 600); }
-      else { cheer('good'); setTimeout(() => speak(st.todayCount < st.goal ? `Lagi ${st.goal - st.todayCount} langkah untuk capai matlamat hari ini!` : 'Jom sambung langkah seterusnya!'), 1300); }
+      else { cheer('good'); setTimeout(() => speak(st.todayCount < st.goal ? `Lagi ${st.goal - st.todayCount} langkah untuk capai matlamat hari ini!` : 'Jom sambung langkah seterusnya!', { interrupt: false }), 1300); }
     } else if (!Object.values(s.seen).some((d) => d !== 'awal') && cur === 0) {
       speak(`Ini Laluan Bijak, ${callOf(p)}! Setiap hari, ikut ${st.goal} langkah. Tekan bulatan yang bersinar untuk mula.`);
     } else speak(st.todayCount >= st.goal ? 'Matlamat hari ini sudah tercapai. Hebat!' : `Jom! ${gameName(st.node?.g || 'abc')} sedang menunggu.`);
