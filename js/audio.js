@@ -126,7 +126,9 @@ export async function loadVoicePack(base = 'audio/ms-MY/') {
     if (!r.ok) return null;
     const m = await r.json();
     if (!m || !m.clips || !Object.keys(m.clips).length) return null;
-    pack = { base, voice: m.voice, clips: m.clips, count: Object.keys(m.clips).length };
+    // versi klip (pilihan): rakaman semula dengan nama fail sama dimuat turun semula, bukan salinan lama dalam cache
+    const rev = await fetch(base + 'rev.json', { cache: 'no-cache' }).then((x) => (x.ok ? x.json() : {})).catch(() => ({}));
+    pack = { base, voice: m.voice, clips: m.clips, rev: rev || {}, count: Object.keys(m.clips).length };
     return pack;
   } catch { return null; }
 }
@@ -152,9 +154,11 @@ export function hasClip(text) {
 }
 async function clipUrl(file) {
   if (clipCache.has(file)) return clipCache.get(file);
-  const res = await fetch(pack.base + file); // fetch penuh (bukan julat) supaya boleh di-cache untuk luar talian
-  if (!res.ok) throw new Error('klip tiada');
-  const url = URL.createObjectURL(await res.blob());
+  const v = pack.rev?.[file];
+  const res = await fetch(pack.base + file + (v ? `?v=${v}` : '')); // fetch penuh (bukan julat) supaya boleh di-cache untuk luar talian
+  const blob = res.ok ? await res.blob() : null;
+  if (!blob || !blob.size) throw new Error('klip tiada'); // 204 luar talian: tidak disimpan, cuba semula bila dalam talian
+  const url = URL.createObjectURL(blob);
   clipCache.set(file, url);
   if (clipCache.size > 80) { const [k, u] = clipCache.entries().next().value; URL.revokeObjectURL(u); clipCache.delete(k); }
   return url;
@@ -235,8 +239,8 @@ export function speak(text, { lang, rate, interrupt = true, mood = 'arahan' } = 
   try {
     const now = Date.now();
     if (lastReq.text === String(text) && now - lastReq.at < 400) return speechTail;
-    lastReq = { text: String(text), at: now };
     if (interrupt) stopSpeak();
+    lastReq = { text: String(text), at: now }; // selepas stopSpeak (yang menetapkan semula) supaya tekan berganda turut ditapis
     const id = speakSeq;
     const vp = voiceParams(mood);
     const r = rate || vp.rate;

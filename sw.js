@@ -1,5 +1,7 @@
 // Service worker: sokongan luar talian (cache-first) untuk semua kandungan aplikasi
-const VERSION = 'dunia-cilik-44e74c5179';
+const VERSION = 'dunia-cilik-1cae86c086';
+// Cache audio berasingan: TIDAK dipadam ketika versi aplikasi bertukar (deploy), supaya VO luar talian kekal.
+const AUDIO = 'dc-audio-v1';
 const ASSETS = [
   './',
   './index.html',
@@ -143,7 +145,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== AUDIO).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;
@@ -152,8 +154,20 @@ self.addEventListener('fetch', (e) => {
   // Halaman jualan & demo sentiasa diambil terus dari rangkaian (tidak di-cache)
   if (url.pathname.includes('/jualan/') || url.pathname.includes('/studio/') || url.searchParams.has('demo')) return;
   // Manifest pakej suara: rangkaian dahulu (supaya pakej baharu dikesan), cache sebagai sandaran luar talian
-  if (url.pathname.endsWith('/audio/ms-MY/manifest.json')) {
-    e.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); return res; }).catch(() => caches.match(req)));
+  if (url.pathname.endsWith('/audio/ms-MY/manifest.json') || url.pathname.endsWith('/audio/ms-MY/rev.json')) {
+    e.respondWith(fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(AUDIO).then((c) => c.put(url.pathname, copy)); } return res; })
+      .catch(() => caches.match(url.pathname, { cacheName: AUDIO }).then((hit) => hit || caches.match(req))));
+    return;
+  }
+  // Klip VO (?v=hash): cache audio kekal; versi baharu menggantikan versi lama bagi fail yang sama
+  if (url.pathname.includes('/audio/ms-MY/') && url.pathname.endsWith('.mp3')) {
+    e.respondWith(caches.open(AUDIO).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
+      if (res.ok && res.status === 200) {
+        const copy = res.clone();
+        c.keys().then((ks) => Promise.all(ks.filter((k) => new URL(k.url).pathname === url.pathname && k.url !== req.url).map((k) => c.delete(k)))).then(() => c.put(req, copy));
+      }
+      return res;
+    }).catch(() => c.match(req, { ignoreSearch: true }).then((old) => old || new Response(null, { status: 204 })))))); // luar talian & belum dimuat turun: kosong (aplikasi senyap)
     return;
   }
   // Katalog hanya untuk alat pembangunan
