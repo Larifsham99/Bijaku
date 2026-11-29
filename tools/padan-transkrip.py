@@ -265,7 +265,6 @@ def main():
     db = load_db(audio)
     good = sorted([r for r in res if r['ok']], key=lambda r: r['a'])  # jiran ikut masa dalam audio
     for r in good: r['a1'] = W[r['i']][1]  # akhir perkataan pertama: had carian titik potong sebelum ayat ini
-    boundaries(db, good)
     # ayat yang Whisper tidak tulis (perkataan sangat pendek: "Tsa.", "Teksi."): cari pulau bunyi di antara
     # dua ayat jiran ikut susunan skrip; diterima hanya jika bilangan pulau = bilangan ayat yang hilang
     byk = {r['k']: r for r in res}; ks = sorted(byk); q = 0
@@ -274,7 +273,7 @@ def main():
         e = q
         while e < len(ks) and not byk[ks[e]]['ok']: e += 1
         if q > 0 and e < len(ks):
-            t0, t1 = byk[ks[q - 1]]['cut'][1], byk[ks[e]]['cut'][0]
+            t0, t1 = byk[ks[q - 1]]['b'] + 0.05, byk[ks[e]]['a'] - 0.05
             f0 = int(t0 * 100); on = db[f0:int(t1 * 100)] > -38; isl = []; i = 0
             while i < len(on):
                 if on[i]:
@@ -286,10 +285,11 @@ def main():
             isl = [x for x in isl if x[1] - x[0] >= 12]
             if len(isl) == e - q:
                 for n, kk in enumerate(ks[q:e]):
-                    lo = (f0 + isl[n - 1][1]) / 100 if n else t0; hi = (f0 + isl[n + 1][0]) / 100 if n + 1 < len(isl) else t1
-                    byk[kk].update({'ok': True, 'filled': True, 'island': True, 'score': 0.0, 'heard': '(pulau bunyi)',
-                                    'cut': [max(lo, (f0 + isl[n][0]) / 100 - 0.12), min(hi, (f0 + isl[n][1]) / 100 + 0.15)]})
+                    a, b = (f0 + isl[n][0]) / 100, (f0 + isl[n][1]) / 100
+                    byk[kk].update({'ok': True, 'filled': True, 'island': True, 'score': 0.0, 'heard': '(pulau bunyi)', 'a': a, 'b': b, 'a1': min(b, a + 0.3)})
         q = e
+    good = sorted([r for r in res if r['ok']], key=lambda r: r['a'])
+    boundaries(db, good)
     for r in good:
         if r['cut'][1] - r['cut'][0] < 0.15: r['ok'] = False; r['why'] = 'bertindih'  # tidak sah: jangan potong
     nok = sum(1 for r in res if r['ok'])
