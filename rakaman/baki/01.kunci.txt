@@ -1,9 +1,7 @@
 Mana telinga?
-Teksi
 Litar Kampung, level dua puluh sembilan.
 Litar Kampung, level tiga puluh tujuh.
 Litar Kampung, level tiga puluh sembilan.
-Cari epal!
 Lembah Buah, level tujuh belas.
 Lembah Buah, level tiga puluh.
 Lembah Buah, level empat puluh lima.
@@ -56,7 +54,6 @@ Angkasa Ria, level empat puluh tujuh.
 Negeri Gula-gula, level dua puluh tujuh.
 Negeri Gula-gula, level dua puluh lapan.
 Negeri Gula-gula, level tiga puluh dua.
-Berapa epal?
 Tapak Binaan Cilik, level dua belas.
 Tapak Binaan Cilik, level tiga belas.
 Tapak Binaan Cilik, level lima belas.
@@ -65,3 +62,4 @@ Tapak Binaan Cilik, level dua puluh enam.
 Tapak Binaan Cilik, level dua puluh tujuh.
 Tapak Binaan Cilik, level dua puluh lapan.
 Tapak Binaan Cilik, level tiga puluh lima.
+Tapak Binaan Cilik, level tiga puluh tujuh.

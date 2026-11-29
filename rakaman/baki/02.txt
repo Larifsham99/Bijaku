@@ -1,7 +1,4 @@
-[warmly] Tapak Binaan Cilik, level tiga puluh tujuh.
-
-
-Pulau Juara, level dua puluh lima.
+[warmly] Pulau Juara, level dua puluh lima.
 
 
 Pulau Juara, level tiga puluh tujuh.
@@ -16,52 +13,22 @@ Pulau Juara, level empat puluh enam.
 Pulau Juara, level empat puluh sembilan.
 
 
-[gently] Itu Aiskrim.
+[gently] Itu Pic.
 
 
-Itu Pic.
-
-
-[cheerfully] Tsa.
-
-
-Ain.
-
-
-Dua puluh lima.
-
-
-Dhod.
+[cheerfully] Dua puluh lima.
 
 
 Tomato Turbo.
 
 
-[softly] Kho.
-
-
 [warmly] Jom surih huruf ei guna jari.
-
-
-Ngiau, ngiau!
-
-
-Ini aiskrim.
-
-
-Ini epal.
-
-
-Ini feri.
 
 
 Jom warnakan strawberi!
 
 
 Nombor apa selepas tiga belas?
-
-
-Aiskrim.
 
 
 Buuuu!
@@ -100,16 +67,7 @@ Ada dua tingkat.
 Ada tiga tingkat.
 
 
-[cheerfully] Wisel.
-
-
-Feri.
-
-
-Zho.
-
-
-Dua ringgit.
+[cheerfully] Dua ringgit.
 
 
 Tiga ringgit.
@@ -125,9 +83,6 @@ Enam belas ringgit.
 
 
 Merah campur kuning, jadi o-ren!
-
-
-Epal timbul!
 
 
 Tertib!
@@ -173,15 +128,6 @@ Itu warna putih.
 
 
 Tonton televisyen.
-
-
-Qof.
-
-
-Wau.
-
-
-Tho.
 
 
 Tiga puluh.
