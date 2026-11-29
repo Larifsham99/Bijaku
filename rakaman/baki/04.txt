@@ -1,4 +1,58 @@
-[warmly] Dino mahu beli anggur enam ringgit, dan tembikai tiga ringgit.
+[warmly] Bobo mahu beli kelapa tiga ringgit, dan pisang lima ringgit.
+
+
+Mimi mahu beli o-ren empat ringgit, dan kurma dua ringgit.
+
+
+Lala mahu beli telur empat ringgit, dan roti lima ringgit.
+
+
+Bobo mahu beli anggur dua ringgit, dan nanas dua ringgit.
+
+
+Dino mahu beli kelapa satu ringgit, dan lobak merah empat ringgit.
+
+
+Lala mahu beli susu tiga ringgit, dan mi tiga ringgit.
+
+
+Coco mahu beli epal lima ringgit, dan kelapa satu ringgit.
+
+
+Lala mahu beli jagung dua ringgit, dan o-ren tiga ringgit.
+
+
+Bobo mahu beli kelapa tiga ringgit, dan tembikai empat ringgit.
+
+
+Bobo mahu beli mangga tiga ringgit, dan nanas lima ringgit.
+
+
+Mimi mahu beli lobak merah satu ringgit, dan mi satu ringgit.
+
+
+Dino mahu beli sayur lima ringgit, dan kuih empat ringgit.
+
+
+Mimi mahu beli gula lima ringgit, dan madu lapan ringgit.
+
+
+Dino mahu beli epal lima ringgit, dan telur sembilan ringgit.
+
+
+Lala mahu beli mi tiga ringgit, dan nanas lima ringgit.
+
+
+Mimi mahu beli o-ren enam ringgit, dan mi lapan ringgit.
+
+
+Lala mahu beli o-ren enam ringgit, dan beras enam ringgit.
+
+
+Dino mahu beli madu lapan ringgit, dan telur tujuh ringgit.
+
+
+Dino mahu beli anggur enam ringgit, dan tembikai tiga ringgit.
 
 
 Coco mahu beli roti tujuh ringgit, dan gula tiga ringgit.
@@ -134,78 +188,3 @@ Susun empat langkah ini ikut urutan yang betul!
 
 
 Basuh tangan kiri hingga siku.
-
-
-Basuh muka dan berniat.
-
-
-Basuh tangan kanan hingga siku.
-
-
-Basuh kaki kiri hingga buku lali.
-
-
-Susun lima langkah ini ikut urutan yang betul!
-
-
-Masukkan air ke hidung.
-
-
-Berkumur.
-
-
-Susun enam langkah ini ikut urutan yang betul!
-
-
-Susun tujuh langkah ini ikut urutan yang betul!
-
-
-Selepas baca Bismillah, apa langkah seterusnya?
-
-
-Selepas basuh tapak tangan, apa langkah seterusnya?
-
-
-Selepas basuh tangan kanan hingga siku, apa langkah seterusnya?
-
-
-Selepas basuh tangan kiri hingga siku, apa langkah seterusnya?
-
-
-Selepas sapu sebahagian kepala, apa langkah seterusnya?
-
-
-Selepas basuh muka dan berniat, apa langkah seterusnya?
-
-
-Selepas basuh kaki kiri hingga buku lali, apa langkah seterusnya?
-
-
-Selepas sapu telinga, apa langkah seterusnya?
-
-
-Antara tiga ini, yang mana wajib dalam wuduk?
-
-
-Bawa robot ke bintang.
-
-
-Susun anak panah, kemudian tekan Jalan!
-
-
-Ada halangan di papan.
-
-
-Susun anak panah supaya robot sampai ke bintang tanpa terlanggar!
-
-
-Kutip semua bateri dahulu, kemudian bawa robot ke bintang.
-
-
-Lompat ke tro-fi!
-
-
-Kutip permata biru kalau boleh.
-
-
-Blok retak akan runtuh.

@@ -101,15 +101,20 @@ const speakable = (t) => {
 // ---------- susun & bahagikan ----------
 const tahan = [...items.values()].filter((it) => sebutan(it.text).tahan.length);
 const list = [...items.values()].filter((it) => !sebutan(it.text).tahan.length).sort((a, b) => a.pri - b.pri || a.mood.localeCompare(b.mood) || a.order - b.order);
+// --bajet N: bahagian awal dihadkan kepada N aksara (kredit) keseluruhan; ayat paling penting dahulu
+const ai = process.argv.indexOf('--bajet');
+const BAJET = ai > 0 ? +process.argv[ai + 1] : 0;
 const parts = [];
-let cur = [], len = 0;
+let cur = [], len = 0, used = 0, bajetParts = 0, inBajet = BAJET > 0;
 for (const it of list) {
   const line = speakable(it.text);
   const cost = line.length + 3 + (cur.length && cur[cur.length - 1].mood === it.mood ? 0 : TAG[it.mood].length + 1);
+  if (inBajet && used + cost > BAJET) { if (cur.length) parts.push(cur); bajetParts = parts.length; cur = []; len = 0; inBajet = false; }
   if (len + cost > MAX && cur.length) { parts.push(cur); cur = []; len = 0; }
-  cur.push({ ...it, line }); len += cost;
+  cur.push({ ...it, line }); len += cost; if (inBajet) used += cost;
 }
 if (cur.length) parts.push(cur);
+if (inBajet) bajetParts = parts.length;
 
 const outDir = 'rakaman/baki';
 if (existsSync(outDir)) rmSync(outDir, { recursive: true });
@@ -156,7 +161,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:9px 14px
 table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;display:none}.part.tbl table,.held table{display:table}td,th{border-bottom:1px solid #eee;padding:4px;text-align:left;vertical-align:top}th{background:#f8f6ff}.held{background:#fff;border-radius:18px;padding:12px 14px}.held h2{margin:0;font-size:18px;color:#b4572e}
 pre{width:100%;white-space:pre-wrap;background:#f8f6ff;border-radius:12px;padding:10px;max-height:260px;overflow:auto;display:none;margin:6px 0 0;font-size:13px}.part.open pre{display:block}
 </style></head><body>
-<header><div style="display:inline-block;background:#2f9e6a;color:#fff;font-weight:800;padding:4px 12px;border-radius:99px;margin-bottom:6px">VERSI ${VERSI} · ${parts.length} bahagian · H = "${LETTER.H}"</div><h1>Skrip ElevenLabs: baki ${list.length} ayat</h1><p>${parts.length} bahagian · ${total.toLocaleString('ms')} aksara (± kredit). Tekan "Salin", paste ke ElevenLabs v3, jana, muat turun MP3. Penting: namakan setiap fail MP3 ikut nombor bahagian (cth. 07.mp3) supaya klip dipadankan dengan betul. Tanda ✓ selepas siap.</p></header>
+<header><div style="display:inline-block;background:#2f9e6a;color:#fff;font-weight:800;padding:4px 12px;border-radius:99px;margin-bottom:6px">VERSI ${VERSI} · ${parts.length} bahagian · H = "${LETTER.H}"</div><h1>Skrip ElevenLabs: baki ${list.length} ayat</h1>${BAJET ? `<p style="background:#fff3c4;color:#5b4300;padding:6px 10px;border-radius:10px;font-weight:700">Bajet ${BAJET.toLocaleString('ms')} kredit = bahagian 01${bajetParts > 1 ? '–' + String(bajetParts).padStart(2, '0') : ''} (${pages.slice(0, bajetParts).reduce((s, p) => s + p.chars, 0).toLocaleString('ms')} aksara). Jana ini dahulu.</p>` : ''}<p>${parts.length} bahagian · ${total.toLocaleString('ms')} aksara (± kredit). Tekan "Salin", paste ke ElevenLabs v3, jana, muat turun MP3. Penting: namakan setiap fail MP3 ikut nombor bahagian (cth. 07.mp3) supaya klip dipadankan dengan betul. Tanda ✓ selepas siap.</p></header>
 <main>${pages.map((p) => `<div class="part" data-id="${p.id}"><b>Bahagian ${p.id}</b><span>${p.n} ayat · ${p.chars} aksara</span><button class="copy" type="button">Salin</button><button class="see" type="button">Lihat</button><button class="tbtn see" type="button">Jadual</button><button class="tick" type="button">✓</button><pre>${esc(p.txt)}</pre>${tbl(rowsOf(parts[+p.id - 1], p.id))}</div>`).join('\n')}
 <section class="held"><h2>Ditahan: ${tahan.length} ayat PERLU PENGESAHAN sebutan (jangan jana dahulu)</h2><p>Siapkan studio/ujian-sebutan.html dahulu. Selepas perkataan disahkan dalam kamus, jana semula skrip ini.</p>${tbl(tahanRows)}</section></main>
 <script>
