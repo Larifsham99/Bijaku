@@ -99,6 +99,12 @@ def boundaries(db, good):
             j = int(r['b'] * 100)
             while j < min(len(db) - 1, int((r['b'] + 0.8) * 100)) and db[j] > -45: j += 1
             r['cut'][1] = min(end, j / 100 + 0.08)
+    # had keselamatan: klip tidak boleh melebihi ayatnya sendiri (jiran yang jauh / kawasan tidak dipadankan)
+    for r in good:
+        r['cut'][0] = max(r['cut'][0], r['a'] - 0.5)
+        j = int(r['b'] * 100)
+        while j < min(len(db) - 1, int((r['b'] + 0.8) * 100)) and db[j] > -45: j += 1
+        r['cut'][1] = min(r['cut'][1], j / 100 + 0.1)
 
 def snap(db, a, b, lo, hi, thr=-42):
     # gerakan mula ke belakang & akhir ke hadapan ke tepi bunyi (tanpa melepasi jiran)
