@@ -15,7 +15,7 @@ export function sebutan(teks) {
   for (const e of ENTRI) {
     e.re.lastIndex = 0;
     if (!e.re.test(s)) continue;
-    if (e.status === 'DISAHKAN' && e.teks_sebutan) s = s.replace(e.re, (m, pre, w, suf) => pre + e.teks_sebutan + suf);
+    if (e.status === 'DISAHKAN' && e.teks_sebutan) s = s.replace(e.re, (m, pre, w, suf) => pre + (/^\p{Lu}/u.test(w) ? e.teks_sebutan.charAt(0).toUpperCase() + e.teks_sebutan.slice(1) : e.teks_sebutan) + suf); // kekal huruf besar awal
     else tahan.push(e.ejaan);
   }
   for (const L of HURUF_TAHAN) if (new RegExp(`(^|[^A-Za-z'’-])${L}(?=$|[^A-Za-z'’-])`, 'i').test(teks)) tahan.push(`huruf ${L}`);

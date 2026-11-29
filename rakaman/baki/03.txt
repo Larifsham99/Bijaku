@@ -1,10 +1,64 @@
-[warmly] Coco mahu beli mangga sepuluh ringgit.
+[warmly] Coco mahu beli kelapa sembilan ringgit.
+
+
+Mimi mahu beli madu lapan ringgit.
+
+
+Lala mahu beli lobak merah sepuluh ringgit.
+
+
+Dino mahu beli jagung enam ringgit.
+
+
+Mimi mahu beli kuih sembilan ringgit.
+
+
+Coco mahu beli tembikai enam ringgit.
+
+
+Mimi mahu beli kek sepuluh ringgit.
+
+
+Lala mahu beli garam sepuluh ringgit.
+
+
+Dino mahu beli tembikai sepuluh ringgit.
+
+
+Coco mahu beli kelapa sepuluh ringgit.
+
+
+Coco mahu beli susu dua belas ringgit.
+
+
+Mimi mahu beli anggur dua belas ringgit.
+
+
+Bobo mahu beli susu enam ringgit.
+
+
+Bobo mahu beli lobak merah tujuh ringgit.
+
+
+Dino mahu beli o-ren tiga belas ringgit.
+
+
+Coco mahu beli kurma tujuh ringgit.
+
+
+Bobo mahu beli tembikai sebelas ringgit.
+
+
+Coco mahu beli mangga sepuluh ringgit.
 
 
 Lala mahu beli susu lima belas ringgit.
 
 
 Dino mahu beli gula lima belas ringgit.
+
+
+Lala mahu beli epal lima belas ringgit.
 
 
 Coco mahu beli kuih sembilan ringgit.
@@ -43,6 +97,9 @@ Mimi mahu beli mi empat ringgit, dan madu empat ringgit.
 Bobo mahu beli kelapa tiga ringgit, dan pisang lima ringgit.
 
 
+Mimi mahu beli o-ren empat ringgit, dan kurma dua ringgit.
+
+
 Lala mahu beli telur empat ringgit, dan roti lima ringgit.
 
 
@@ -53,6 +110,12 @@ Dino mahu beli kelapa satu ringgit, dan lobak merah empat ringgit.
 
 
 Lala mahu beli susu tiga ringgit, dan mi tiga ringgit.
+
+
+Coco mahu beli epal lima ringgit, dan kelapa satu ringgit.
+
+
+Lala mahu beli jagung dua ringgit, dan o-ren tiga ringgit.
 
 
 Bobo mahu beli kelapa tiga ringgit, dan tembikai empat ringgit.
@@ -70,121 +133,16 @@ Dino mahu beli sayur lima ringgit, dan kuih empat ringgit.
 Mimi mahu beli gula lima ringgit, dan madu lapan ringgit.
 
 
+Dino mahu beli epal lima ringgit, dan telur sembilan ringgit.
+
+
 Lala mahu beli mi tiga ringgit, dan nanas lima ringgit.
 
 
+Mimi mahu beli o-ren enam ringgit, dan mi lapan ringgit.
+
+
+Lala mahu beli o-ren enam ringgit, dan beras enam ringgit.
+
+
 Dino mahu beli madu lapan ringgit, dan telur tujuh ringgit.
-
-
-Dino mahu beli anggur enam ringgit, dan tembikai tiga ringgit.
-
-
-Coco mahu beli roti tujuh ringgit, dan gula tiga ringgit.
-
-
-Lala mahu beli teh satu ringgit, dan mangga lapan ringgit.
-
-
-Coco mahu beli kek empat ringgit, dan lobak merah empat ringgit.
-
-
-Mimi mahu beli sayur tujuh ringgit, dan anggur dua ringgit.
-
-
-Bobo mahu beli kuih dua ringgit, dan pisang tiga ringgit.
-
-
-Lala mahu beli madu satu ringgit, dan sayur enam ringgit.
-
-
-Dino mahu beli kurma lapan ringgit, dan mangga tujuh ringgit.
-
-
-Mimi mahu beli madu sembilan ringgit, dan gula dua ringgit.
-
-
-Jom jadi saintis!
-
-
-Buat warna hijau.
-
-
-Pilih dua cat untuk dicampur.
-
-
-Pilih dua cat.
-
-
-Buat warna ungu!
-
-
-Buat warna merah jambu!
-
-
-Kayu.
-
-
-Timbul atau tenggelam?
-
-
-Cuba teka!
-
-
-Bola plastik.
-
-
-Sepana.
-
-
-Batu.
-
-
-Itik getah.
-
-
-Botol plastik kosong.
-
-
-Gunting.
-
-
-Benda mana yang akan timbul?
-
-
-Tekan semuanya, kemudian tekan Uji!
-
-
-Melekat pada magnet atau tidak?
-
-
-Peniti.
-
-
-Kertas.
-
-
-Paku.
-
-
-Klip kertas.
-
-
-Skru.
-
-
-Pemadam.
-
-
-Benda mana yang akan melekat pada magnet?
-
-
-Susun tiga langkah ini ikut urutan yang betul!
-
-
-Basuh tapak tangan.
-
-
-Satu lagi!
-
-
-Susun ikut tertib.

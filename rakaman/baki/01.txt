@@ -28,10 +28,10 @@ Pandainya, Manja!
 Terbaik, Manja!
 
 
-Pandainya, Intan payung!
+Pandainya, Intan Payung!
 
 
-Terbaik, Intan payung!
+Terbaik, Intan Payung!
 
 
 [warmly] Huruf Heish kecil.
@@ -41,6 +41,9 @@ Jom cari huruf ei!
 
 
 Ini huruf Heish.
+
+
+Teksi.
 
 
 Gambar mana yang bermula dengan Heish?
@@ -61,7 +64,13 @@ Cari huruf i!
 Jom eja wau.
 
 
+Jom eja o-ren.
+
+
 Selesaikan sepuluh level di Litar Kampung dahulu, ya.
+
+
+Cari epal!
 
 
 Bangunan mainan, lampu isyarat dan jalan pelangi.
@@ -92,6 +101,9 @@ Negeri Gula-gula, level dua puluh sembilan.
 
 
 Negeri Gula-gula, level tiga puluh.
+
+
+Berapa epal?
 
 
 Tapak Binaan Cilik, level dua puluh enam.
@@ -193,19 +205,19 @@ Selamat malam, Manja!
 Ini Laluan Bijak, Manja!
 
 
-Selamat pagi, Intan payung!
+Selamat pagi, Intan Payung!
 
 
-Selamat tengah hari, Intan payung!
+Selamat tengah hari, Intan Payung!
 
 
-Selamat petang, Intan payung!
+Selamat petang, Intan Payung!
 
 
-Selamat malam, Intan payung!
+Selamat malam, Intan Payung!
 
 
-Ini Laluan Bijak, Intan payung!
+Ini Laluan Bijak, Intan Payung!
 
 
 [gently] Itu Heish.
@@ -235,7 +247,7 @@ Jom rehatkan mata, Beybi!
 Jom rehatkan mata, Manja!
 
 
-Jom rehatkan mata, Intan payung!
+Jom rehatkan mata, Intan Payung!
 
 
 [cheerfully] Jim.
@@ -259,6 +271,12 @@ Api!
 i.
 
 
+Jiip Hutan.
+
+
+Pelekat wau.
+
+
 [softly] Bila kita baca doa ini?
 
 
@@ -266,9 +284,3 @@ Kho.
 
 
 Terus tidur.
-
-
-Maksudnya: Wahai Tuhanku, tambahkanlah ilmuku.
-
-
-Maksudnya: Aku memohon keampunan-Mu.

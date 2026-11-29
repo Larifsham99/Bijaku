@@ -16,12 +16,13 @@
   "A": {
    "teks_sebutan": "ei",
    "status": "DISAHKAN",
-   "nota": "Disahkan pengguna selepas semakan studio/semak-huruf.html (2026-11-29). 5 klip lama yang tersalah sebut sudah dikeluarkan; dengar semula ayat huruf A selepas dijana.",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)",
    "calon_sebutan": [
     "ei",
     "ey",
     "eiy"
-   ]
+   ],
+   "rujukan_audio": "studio/ujian-sebutan/01.mp3"
   },
   "B": {
    "teks_sebutan": "bi",
@@ -41,12 +42,13 @@
   "E": {
    "teks_sebutan": "i",
    "status": "DISAHKAN",
-   "nota": "Disahkan pengguna selepas semakan studio/semak-huruf.html (2026-11-29). 5 klip lama yang tersalah sebut sudah dikeluarkan; dengar semula ayat huruf E selepas dijana.",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)",
    "calon_sebutan": [
     "i",
     "ii",
     "iy"
-   ]
+   ],
+   "rujukan_audio": "studio/ujian-sebutan/04.mp3"
   },
   "F": {
    "teks_sebutan": "ef",
@@ -158,211 +160,211 @@
   {
    "ejaan": "dinosor",
    "konteks": "Haiwan; Teka Silang, ABC",
-   "teks_sebutan": null,
+   "teks_sebutan": "dinosor",
    "calon_sebutan": [
     "di-no-sor",
     "dinosor."
    ],
    "sebutan_sasaran": "di.no.sor (o bundar, bukan \"dainasor\")",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/08.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "nombor",
    "konteks": "Arahan nombor di banyak permainan",
-   "teks_sebutan": null,
+   "teks_sebutan": "nombor",
    "calon_sebutan": [
     "nom-bor",
     "nombor"
    ],
    "sebutan_sasaran": "nom.bor (bunyi m jelas; Whisper dengar \"nomor\")",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/10.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "warnakan",
    "konteks": "Mewarna",
-   "teks_sebutan": null,
+   "teks_sebutan": "warnakan",
    "calon_sebutan": [
     "warna-kan",
     "warnakan"
    ],
    "sebutan_sasaran": "war.na.kan (a, bukan \"warnekan\")",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/12.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "strawberi",
    "konteks": "Buah",
-   "teks_sebutan": null,
+   "teks_sebutan": "strawberi",
    "calon_sebutan": [
     "stro-be-ri",
     "strawberi"
    ],
    "sebutan_sasaran": "stro.bə.ri",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/14.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "epal",
    "konteks": "Buah; contoh huruf E",
-   "teks_sebutan": null,
+   "teks_sebutan": "epal",
    "calon_sebutan": [
     "é-pal",
     "eh-pal",
     "epal"
    ],
    "sebutan_sasaran": "e.pal (E taling)",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/17.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "elang",
    "konteks": "Burung; contoh huruf E",
-   "teks_sebutan": null,
+   "teks_sebutan": "elang",
    "calon_sebutan": [
     "e-lang",
     "elang"
    ],
    "sebutan_sasaran": "ə.laŋ (E pepet)",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/19.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "pensel",
    "konteks": "Alat tulis",
-   "teks_sebutan": null,
+   "teks_sebutan": "pensel",
    "calon_sebutan": [
     "pen-sel",
     "pensel"
    ],
    "sebutan_sasaran": "pen.sel (e taling kedua-dua)",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/21.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "coklat",
    "konteks": "Makanan / warna",
-   "teks_sebutan": null,
+   "teks_sebutan": "coklat",
    "calon_sebutan": [
     "cok-lat",
     "coklat"
    ],
    "sebutan_sasaran": "tʃok.lat",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/23.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "roket",
    "konteks": "Kenderaan angkasa",
-   "teks_sebutan": null,
+   "teks_sebutan": "roket",
    "calon_sebutan": [
     "ro-ket",
     "roket"
    ],
    "sebutan_sasaran": "ro.ket (e taling)",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/25.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "jip",
    "konteks": "Kenderaan",
-   "teks_sebutan": null,
+   "teks_sebutan": "jiip",
    "calon_sebutan": [
     "jip",
     "jiip"
    ],
    "sebutan_sasaran": "dʒip",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/27.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "bomba",
    "konteks": "Kenderaan / kerjaya",
-   "teks_sebutan": null,
+   "teks_sebutan": "bomba",
    "calon_sebutan": [
     "bom-ba",
     "bomba"
    ],
    "sebutan_sasaran": "bom.ba",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/29.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "surih",
    "konteks": "Arahan menulis huruf",
-   "teks_sebutan": null,
+   "teks_sebutan": "surih",
    "calon_sebutan": [
     "su-rih",
     "surih"
    ],
    "sebutan_sasaran": "su.rih",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/31.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "sengetkan",
    "konteks": "Arahan permainan senget",
-   "teks_sebutan": null,
+   "teks_sebutan": "sengetkan",
    "calon_sebutan": [
     "se-nget-kan",
     "sengetkan"
    ],
    "sebutan_sasaran": "sə.ŋet.kan (e pertama pepet, kedua taling)",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/33.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "senget",
    "konteks": "Permainan senget",
-   "teks_sebutan": null,
+   "teks_sebutan": "senget",
    "calon_sebutan": [
     "se-nget",
     "senget"
    ],
    "sebutan_sasaran": "sə.ŋet",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/35.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "pelekat",
    "konteks": "Ganjaran",
-   "teks_sebutan": null,
+   "teks_sebutan": "pelekat",
    "calon_sebutan": [
     "pe-le-kat",
     "pelekat"
    ],
    "sebutan_sasaran": "pə.lə.kat (kedua-dua e pepet)",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/37.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "oren",
    "konteks": "Warna / buah",
-   "teks_sebutan": null,
+   "teks_sebutan": "o-ren",
    "calon_sebutan": [
     "o-ren",
     "oren"
    ],
    "sebutan_sasaran": "o.ren (e taling)",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/38.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "payung",
@@ -380,184 +382,184 @@
   {
    "ejaan": "kuntum",
    "konteks": "Penjodoh bilangan bunga",
-   "teks_sebutan": null,
+   "teks_sebutan": "kuntum",
    "calon_sebutan": [
     "kun-tum",
     "kuntum"
    ],
    "sebutan_sasaran": "kun.tum",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/41.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "teksi",
    "konteks": "Kenderaan",
-   "teks_sebutan": null,
+   "teks_sebutan": "teksi",
    "calon_sebutan": [
     "tek-si",
     "teksi"
    ],
    "sebutan_sasaran": "tek.si (e taling)",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/43.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "lebah",
    "konteks": "Haiwan",
-   "teks_sebutan": null,
+   "teks_sebutan": "le-bah",
    "calon_sebutan": [
     "le-bah",
     "lebah"
    ],
    "sebutan_sasaran": "lə.bah (e pepet)",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/44.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "helikopter",
    "konteks": "Kenderaan",
-   "teks_sebutan": null,
+   "teks_sebutan": "helikopter",
    "calon_sebutan": [
     "he-li-kop-ter",
     "helikopter"
    ],
    "sebutan_sasaran": "he.li.kop.tər",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/47.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "zirafah",
    "konteks": "Haiwan",
-   "teks_sebutan": null,
+   "teks_sebutan": "zirafah",
    "calon_sebutan": [
     "zi-ra-fah",
     "zirafah"
    ],
    "sebutan_sasaran": "zi.ra.fah (z, bukan j)",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/49.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "wuduk",
    "konteks": "Jom Berwuduk",
-   "teks_sebutan": null,
+   "teks_sebutan": "wuduk",
    "calon_sebutan": [
     "wu-duk",
     "wuduk"
    ],
    "sebutan_sasaran": "wu.ḍuʔ",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": "Istilah Arab: perlu semakan pakar"
+   "rujukan_audio": "studio/ujian-sebutan/51.mp3",
+   "status": "DISAHKAN",
+   "nota": "Istilah Arab: perlu semakan pakar; Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "Bismillah",
    "konteks": "Doa, Wuduk",
-   "teks_sebutan": null,
+   "teks_sebutan": "Bismillah",
    "calon_sebutan": [
     "Bis-mil-lah",
     "Bismillah"
    ],
    "sebutan_sasaran": "bis.mil.lāh",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": "Istilah Arab: perlu semakan pakar"
+   "rujukan_audio": "studio/ujian-sebutan/53.mp3",
+   "status": "DISAHKAN",
+   "nota": "Istilah Arab: perlu semakan pakar; Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "Alhamdulillah",
    "konteks": "Pujian, Wuduk",
-   "teks_sebutan": null,
+   "teks_sebutan": "Al-ham-du-lil-lah",
    "calon_sebutan": [
     "Al-ham-du-lil-lah",
     "Alhamdulillah"
    ],
    "sebutan_sasaran": "al.ḥam.du.lil.lāh",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": "Istilah Arab: perlu semakan pakar"
+   "rujukan_audio": "studio/ujian-sebutan/54.mp3",
+   "status": "DISAHKAN",
+   "nota": "Istilah Arab: perlu semakan pakar; Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "Assalamualaikum",
    "konteks": "Salam",
-   "teks_sebutan": null,
+   "teks_sebutan": "As-sa-la-mu-a-lai-kum",
    "calon_sebutan": [
     "As-sa-la-mu-a-lai-kum",
     "Assalamualaikum"
    ],
    "sebutan_sasaran": "as.sa.lā.mu.ʿa.lai.kum",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": "Istilah Arab: perlu semakan pakar"
+   "rujukan_audio": "studio/ujian-sebutan/56.mp3",
+   "status": "DISAHKAN",
+   "nota": "Istilah Arab: perlu semakan pakar; Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "hijaiyah",
    "konteks": "Huruf hijaiyah",
-   "teks_sebutan": null,
+   "teks_sebutan": "hi-jai-yah",
    "calon_sebutan": [
     "hi-jai-yah",
     "hijaiyah"
    ],
    "sebutan_sasaran": "hi.dʒai.jah",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": "Istilah Arab: perlu semakan pakar"
+   "rujukan_audio": "studio/ujian-sebutan/58.mp3",
+   "status": "DISAHKAN",
+   "nota": "Istilah Arab: perlu semakan pakar; Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "Bijaku",
    "konteks": "Nama aplikasi",
-   "teks_sebutan": null,
+   "teks_sebutan": "Bi-ja-ku",
    "calon_sebutan": [
     "Bi-ja-ku",
     "Bijaku"
    ],
    "sebutan_sasaran": "bi.dʒa.ku",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/60.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "trofi",
    "konteks": "Racing / ganjaran",
-   "teks_sebutan": null,
+   "teks_sebutan": "tro-fi",
    "calon_sebutan": [
     "tro-fi",
     "trofi"
    ],
    "sebutan_sasaran": "tro.fi",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/62.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "ekor",
    "konteks": "Penjodoh bilangan haiwan",
-   "teks_sebutan": null,
+   "teks_sebutan": "e-kor",
    "calon_sebutan": [
     "e-kor",
     "ekor"
    ],
    "sebutan_sasaran": "e.kor (e taling)",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": ""
+   "rujukan_audio": "studio/ujian-sebutan/64.mp3",
+   "status": "DISAHKAN",
+   "nota": "Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   },
   {
    "ejaan": "Yarhamukallah",
    "konteks": "Taman Akhlak: kisah bersin",
-   "teks_sebutan": null,
+   "teks_sebutan": "Yarhamukallah",
    "calon_sebutan": [
     "Yar-ha-mu-kal-lah",
     "Yarhamukallah"
    ],
    "sebutan_sasaran": "yar.ḥa.mu.kal.lāh",
-   "rujukan_audio": null,
-   "status": "PERLU PENGESAHAN",
-   "nota": "Istilah Arab: perlu semakan pakar"
+   "rujukan_audio": "studio/ujian-sebutan/67.mp3",
+   "status": "DISAHKAN",
+   "nota": "Istilah Arab: perlu semakan pakar; Disahkan pengguna melalui ujian sebutan (2026-11-29)"
   }
  ]
 }

@@ -1,4 +1,196 @@
-[cheerfully] Itik getah tidak melekat pada magnet.
+[gently] Cuba cari warna biru.
+
+
+Cuba cari warna coklat.
+
+
+Cuba cari warna hijau.
+
+
+Cuba cari warna hitam.
+
+
+Cuba cari warna kuning.
+
+
+Cuba cari warna merah jambu.
+
+
+Cuba cari warna merah.
+
+
+Cuba cari warna o-ren.
+
+
+Cuba cari warna putih.
+
+
+Cuba cari warna ungu.
+
+
+Ini warna biru.
+
+
+Ini warna hijau.
+
+
+Ini warna hitam.
+
+
+Hmm, waktu solat sudah tiba.
+
+
+Hmm, makanan jadi membazir.
+
+
+Hmm, hari ini kita mahu bersedekah.
+
+
+Hmm, kuman boleh masuk ke perut.
+
+
+[cheerfully] Wisel.
+
+
+Feri.
+
+
+Zho.
+
+
+Satu ringgit.
+
+
+Betul, cukup-cukup!
+
+
+Tepat sekali!
+
+
+Dua ringgit.
+
+
+Tiga ringgit.
+
+
+Empat ringgit.
+
+
+Lima ringgit.
+
+
+Tujuh ringgit.
+
+
+Enam ringgit.
+
+
+Lapan ringgit.
+
+
+Sembilan ringgit.
+
+
+Sepuluh ringgit.
+
+
+Dua belas ringgit.
+
+
+Tiga belas ringgit.
+
+
+Sebelas ringgit.
+
+
+Lima belas ringgit.
+
+
+Enam belas ringgit.
+
+
+Empat belas ringgit.
+
+
+Biru campur kuning, jadi hijau!
+
+
+Merah campur kuning, jadi o-ren!
+
+
+Merah campur biru, jadi ungu!
+
+
+Merah campur putih, jadi merah jambu!
+
+
+Kayu timbul di atas air!
+
+
+Kunci tenggelam ke dasar!
+
+
+Bola plastik timbul di atas air!
+
+
+Sepana tenggelam ke dasar!
+
+
+Daun timbul di atas air!
+
+
+Kelapa timbul di atas air!
+
+
+Batu tenggelam ke dasar!
+
+
+Itik getah timbul di atas air!
+
+
+Telur tenggelam ke dasar!
+
+
+Botol plastik kosong timbul di atas air!
+
+
+Gunting tenggelam ke dasar!
+
+
+Pensel timbul di atas air!
+
+
+Tepat!
+
+
+Daun dan itik getah timbul!
+
+
+Bulu burung dan epal timbul!
+
+
+Span dan bulu burung timbul!
+
+
+Kelapa timbul!
+
+
+Epal timbul!
+
+
+Epal tidak melekat pada magnet.
+
+
+Peniti diperbuat daripada besi, jadi ia melekat pada magnet!
+
+
+Kertas tidak melekat pada magnet.
+
+
+Gunting diperbuat daripada besi, jadi ia melekat pada magnet!
+
+
+Itik getah tidak melekat pada magnet.
 
 
 Gelas tidak melekat pada magnet.
@@ -59,168 +251,3 @@ Selepas itu, sapu telinga.
 
 
 Selepas itu, basuh tangan kanan hingga siku.
-
-
-Selepas itu, basuh kaki kanan hingga buku lali.
-
-
-Checkpoint!
-
-
-Kalau jatuh, kamu mula semula di sini.
-
-
-Wah!
-
-
-Jalan Batu kamu sama seperti pelan.
-
-
-Arkitek hebat!
-
-
-Huruf el kamu sama seperti pelan.
-
-
-Pagar Kayu kamu sama seperti pelan.
-
-
-Bunga Merah kamu sama seperti pelan.
-
-
-Menara Batu kamu sama seperti pelan.
-
-
-Meja kamu sama seperti pelan.
-
-
-Kerusi kamu sama seperti pelan.
-
-
-Pokok kamu sama seperti pelan.
-
-
-Kereta kamu sama seperti pelan.
-
-
-Rumah Kecil kamu sama seperti pelan.
-
-
-Piramid kamu sama seperti pelan.
-
-
-Lampu Isyarat kamu sama seperti pelan.
-
-
-Jambatan kamu sama seperti pelan.
-
-
-Kek Hari Jadi kamu sama seperti pelan.
-
-
-Robot kamu sama seperti pelan.
-
-
-Surau Kecil kamu sama seperti pelan.
-
-
-Kapal kamu sama seperti pelan.
-
-
-Menara Jam kamu sama seperti pelan.
-
-
-Rumah Dua Tingkat kamu sama seperti pelan.
-
-
-Rumah Kampung kamu sama seperti pelan.
-
-
-Istana Kecil kamu sama seperti pelan.
-
-
-Kereta Api kamu sama seperti pelan.
-
-
-Pokok Besar kamu sama seperti pelan.
-
-
-Piramid Tangga kamu sama seperti pelan.
-
-
-Robot Besar kamu sama seperti pelan.
-
-
-Taman Bunga kamu sama seperti pelan.
-
-
-Kapal Layar Besar kamu sama seperti pelan.
-
-
-Istana Mawar kamu sama seperti pelan.
-
-
-Red!
-
-
-Yellow!
-
-
-Green!
-
-
-Blue!
-
-
-Brown!
-
-
-Purple!
-
-
-Pink!
-
-
-Orange!
-
-
-Itu warna putih.
-
-
-White!
-
-
-Itu warna hitam.
-
-
-Black!
-
-
-Bola sampai ke penamat!
-
-
-Si Bulat sampai dengan selamat!
-
-
-Bobo solat bersama ayah.
-
-
-Apabila azan, kita bersiap untuk solat.
-
-
-Tiada makanan dibazirkan.
-
-
-Ambil makanan secukupnya.
-
-
-Jangan membazir.
-
-
-Ayah gembira mendengar jawapan yang sopan.
-
-
-Kita bercakap dengan sopan kepada ibu bapa.
-
-
-Main bersama lebih seronok!

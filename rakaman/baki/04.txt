@@ -1,4 +1,127 @@
-[warmly] Sapu telinga.
+[warmly] Dino mahu beli anggur enam ringgit, dan tembikai tiga ringgit.
+
+
+Coco mahu beli roti tujuh ringgit, dan gula tiga ringgit.
+
+
+Lala mahu beli teh satu ringgit, dan mangga lapan ringgit.
+
+
+Coco mahu beli kek empat ringgit, dan lobak merah empat ringgit.
+
+
+Mimi mahu beli sayur tujuh ringgit, dan anggur dua ringgit.
+
+
+Bobo mahu beli kuih dua ringgit, dan pisang tiga ringgit.
+
+
+Lala mahu beli madu satu ringgit, dan sayur enam ringgit.
+
+
+Dino mahu beli kurma lapan ringgit, dan mangga tujuh ringgit.
+
+
+Mimi mahu beli madu sembilan ringgit, dan gula dua ringgit.
+
+
+Jom jadi saintis!
+
+
+Buat warna hijau.
+
+
+Pilih dua cat untuk dicampur.
+
+
+Buat warna o-ren!
+
+
+Pilih dua cat.
+
+
+Buat warna ungu!
+
+
+Buat warna merah jambu!
+
+
+Kayu.
+
+
+Timbul atau tenggelam?
+
+
+Cuba teka!
+
+
+Bola plastik.
+
+
+Sepana.
+
+
+Batu.
+
+
+Itik getah.
+
+
+Botol plastik kosong.
+
+
+Gunting.
+
+
+Benda mana yang akan timbul?
+
+
+Tekan semuanya, kemudian tekan Uji!
+
+
+Melekat pada magnet atau tidak?
+
+
+Peniti.
+
+
+Kertas.
+
+
+Paku.
+
+
+Klip kertas.
+
+
+Skru.
+
+
+Pemadam.
+
+
+Benda mana yang akan melekat pada magnet?
+
+
+Tertib ialah salah satu rukun wuduk.
+
+
+Susun tiga langkah ini ikut urutan yang betul!
+
+
+Baca Bismillah.
+
+
+Basuh tapak tangan.
+
+
+Satu lagi!
+
+
+Susun ikut tertib.
+
+
+Sapu telinga.
 
 
 Basuh kaki kanan hingga buku lali.
@@ -37,6 +160,9 @@ Susun enam langkah ini ikut urutan yang betul!
 Susun tujuh langkah ini ikut urutan yang betul!
 
 
+Selepas baca Bismillah, apa langkah seterusnya?
+
+
 Selepas basuh tapak tangan, apa langkah seterusnya?
 
 
@@ -58,6 +184,9 @@ Selepas basuh kaki kiri hingga buku lali, apa langkah seterusnya?
 Selepas sapu telinga, apa langkah seterusnya?
 
 
+Antara tiga ini, yang mana wajib dalam wuduk?
+
+
 Bawa robot ke bintang.
 
 
@@ -73,124 +202,10 @@ Susun anak panah supaya robot sampai ke bintang tanpa terlanggar!
 Kutip semua bateri dahulu, kemudian bawa robot ke bintang.
 
 
+Lompat ke tro-fi!
+
+
 Kutip permata biru kalau boleh.
 
 
 Blok retak akan runtuh.
-
-
-Jangan berhenti di atasnya, terus lompat!
-
-
-Pulau Lava!
-
-
-Tunggu platform kayu datang dekat, lompat naik, kemudian lompat turun di blok seterusnya.
-
-
-Hati-hati dengan duri dan lava!
-
-
-Tunggu masa yang sesuai, baru lompat.
-
-
-Pulau Awan!
-
-
-Pijak spring merah untuk melompat jauh ke hadapan.
-
-
-Cabaran terakhir!
-
-
-Platform, duri, spring dan blok retak.
-
-
-Bina Huruf el seperti pelan!
-
-
-Bina Pagar Kayu!
-
-
-Ada dua tingkat.
-
-
-Tekan anak panah untuk naik tingkat.
-
-
-Bina Bunga Merah!
-
-
-Ada tiga tingkat.
-
-
-Bina Menara Batu!
-
-
-Ada empat tingkat.
-
-
-Bina Meja!
-
-
-Bina Kerusi!
-
-
-Bina Pokok!
-
-
-Bina Kereta!
-
-
-Sekarang tiada pelan tingkat.
-
-
-Lihat model 3di yang berputar, kemudian bina sama sepertinya!
-
-
-Lihat model 3di, kemudian bina Piramid!
-
-
-Lihat model 3di, kemudian bina Lampu Isyarat!
-
-
-Lihat model 3di, kemudian bina Jambatan!
-
-
-Lihat model 3di, kemudian bina Kek Hari Jadi!
-
-
-Lihat model 3di, kemudian bina Robot!
-
-
-Lihat model 3di, kemudian bina Surau Kecil!
-
-
-Lihat model 3di, kemudian bina Kapal!
-
-
-Lihat model 3di, kemudian bina Menara Jam!
-
-
-Lihat model 3di, kemudian bina Rumah Dua Tingkat!
-
-
-Cabaran Arkitek!
-
-
-Binaan lebih besar.
-
-
-Putar paparan dan teliti setiap tingkat.
-
-
-Cabaran Arkitek: bina Istana Kecil!
-
-
-Cabaran Arkitek: bina Kereta Api!
-
-
-Cabaran Arkitek: bina Pokok Besar!
-
-
-Cabaran Arkitek: bina Piramid Tangga!
