@@ -11,24 +11,14 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:9px 14px
 table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;display:none}.part.tbl table,.held table{display:table}td,th{border-bottom:1px solid #eee;padding:4px;text-align:left;vertical-align:top}th{background:#f8f6ff}.held{background:#fff;border-radius:18px;padding:12px 14px}.held h2{margin:0;font-size:18px;color:#b4572e}
 pre{width:100%;white-space:pre-wrap;background:#f8f6ff;border-radius:12px;padding:10px;max-height:260px;overflow:auto;display:none;margin:6px 0 0;font-size:13px}.part.open pre{display:block}
 </style></head><body>
-<header><div style="display:inline-block;background:#2f9e6a;color:#fff;font-weight:800;padding:4px 12px;border-radius:99px;margin-bottom:6px">VERSI 2026-11-29 12:13 · 1 bahagian · H = "Heish"</div><h1>Skrip ElevenLabs: baki 4 ayat</h1><p>1 bahagian · 92 aksara (± kredit). Tekan "Salin", paste ke ElevenLabs v3, jana, muat turun MP3. Penting: namakan setiap fail MP3 ikut nombor bahagian (cth. 07.mp3) supaya klip dipadankan dengan betul. Tanda ✓ selepas siap.</p></header>
-<main><div class="part" data-id="01"><b>Bahagian 01</b><span>4 ayat · 92 aksara</span><button class="copy" type="button">Salin</button><button class="see" type="button">Lihat</button><button class="tbtn see" type="button">Jadual</button><button class="tick" type="button">✓</button><pre>[warmly] Buuuu!
-
-
-Cuba teka!
-
-
-[cheerfully] Tertib!
-
-
-[softly] Membasuh muka (dengan niat).
-</pre><table><tr><th>ID Audio</th><th>Teks paparan</th><th>Skrip VO</th><th>Nota sebutan</th><th>Status</th></tr><tr><td>5b7c247081.mp3</td><td>Buuuu!</td><td>Buuuu!</td><td></td><td>SEDIA</td></tr><tr><td>b64eb6838e.mp3</td><td>Cuba teka!</td><td>Cuba teka!</td><td></td><td>SEDIA</td></tr><tr><td>3064fe224d.mp3</td><td>Tertib!</td><td>Tertib!</td><td></td><td>SEDIA</td></tr><tr><td>9c772a0288.mp3</td><td>Membasuh muka (dengan niat)</td><td>Membasuh muka (dengan niat).</td><td></td><td>SEDIA</td></tr></table></div>
+<header><div style="display:inline-block;background:#2f9e6a;color:#fff;font-weight:800;padding:4px 12px;border-radius:99px;margin-bottom:6px">VERSI 2026-11-29 12:23 · 0 bahagian · H = "Heish"</div><h1>Skrip ElevenLabs: baki 0 ayat</h1><p>0 bahagian · 0 aksara (± kredit). Tekan "Salin", paste ke ElevenLabs v3, jana, muat turun MP3. Penting: namakan setiap fail MP3 ikut nombor bahagian (cth. 07.mp3) supaya klip dipadankan dengan betul. Tanda ✓ selepas siap.</p></header>
+<main>
 <section class="held"><h2>Ditahan: 0 ayat PERLU PENGESAHAN sebutan (jangan jana dahulu)</h2><p>Siapkan studio/ujian-sebutan.html dahulu. Selepas perkataan disahkan dalam kamus, jana semula skrip ini.</p><table><tr><th>ID Audio</th><th>Teks paparan</th><th>Skrip VO</th><th>Nota sebutan</th><th>Status</th></tr></table></section></main>
 <script>
-const done=new Set(JSON.parse(localStorage.getItem('dc-skrip-siap-2026-11-29 12:13')||'[]'));
+const done=new Set(JSON.parse(localStorage.getItem('dc-skrip-siap-2026-11-29 12:23')||'[]'));
 document.querySelectorAll('.part').forEach((el)=>{const id=el.dataset.id;const txt=el.querySelector('pre').textContent;el.classList.toggle('done',done.has(id));
 el.querySelector('.copy').onclick=async(e)=>{try{await navigator.clipboard.writeText(txt);e.target.textContent='Disalin ✓';}catch{el.classList.add('open');const r=document.createRange();r.selectNodeContents(el.querySelector('pre'));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent='Pilih & salin';}setTimeout(()=>{e.target.textContent='Salin'},1600)};
 el.querySelector('.see').onclick=()=>el.classList.toggle('open');
 el.querySelector('.tbtn').onclick=()=>el.classList.toggle('tbl');
-el.querySelector('.tick').onclick=()=>{done.has(id)?done.delete(id):done.add(id);el.classList.toggle('done',done.has(id));try{localStorage.setItem('dc-skrip-siap-2026-11-29 12:13',JSON.stringify([...done]))}catch{}};});
+el.querySelector('.tick').onclick=()=>{done.has(id)?done.delete(id):done.add(id);el.classList.toggle('done',done.has(id));try{localStorage.setItem('dc-skrip-siap-2026-11-29 12:23',JSON.stringify([...done]))}catch{}};});
 </script></body></html>
