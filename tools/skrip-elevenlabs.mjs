@@ -17,6 +17,8 @@ import { NUM_WORDS } from '../js/data/content.js';
 globalThis.localStorage ||= { d: {}, getItem(k) { return this.d[k] ?? null; }, setItem(k, v) { this.d[k] = String(v); }, removeItem(k) { delete this.d[k]; } };
 
 const VERSI = new Date().toISOString().slice(0, 16).replace('T', ' ');
+// jeda panjang antara ayat: ElevenLabs tidak menyambung ayat, potongan klip tepat di tengah senyap
+const JEDA = '\n\n[long pause]\n\n';
 const MAX = 2500; // aksara setiap bahagian (paling stabil untuk Eleven v3; < had 3,000 sekali jana)
 import { LETTER, sebutan } from './sebutan.mjs'; // kamus sebutan pusat: audio/sebutan.json
 const TAG = { arahan: '[warmly]', pujian: '[cheerfully]', galakan: '[gently]', tenang: '[softly]' };
@@ -108,7 +110,7 @@ const parts = [];
 let cur = [], len = 0, used = 0, bajetParts = 0, inBajet = BAJET > 0;
 for (const it of list) {
   const line = speakable(it.text);
-  const cost = line.length + 3 + (cur.length && cur[cur.length - 1].mood === it.mood ? 0 : TAG[it.mood].length + 1);
+  const cost = line.length + JEDA.length + (cur.length && cur[cur.length - 1].mood === it.mood ? 0 : TAG[it.mood].length + 1);
   if (inBajet && used + cost > BAJET) { if (cur.length) parts.push(cur); bajetParts = parts.length; cur = []; len = 0; inBajet = false; }
   if (len + cost > MAX && cur.length) { parts.push(cur); cur = []; len = 0; }
   cur.push({ ...it, line }); len += cost; if (inBajet) used += cost;
@@ -125,7 +127,7 @@ console.log(`${tahan.length} ayat ditahan (PERLU PENGESAHAN sebutan) -> ${outDir
 const pages = parts.map((p, i) => {
   const id = String(i + 1).padStart(2, '0');
   let prev = null;
-  const txt = p.map((it) => { const t = (it.mood !== prev ? TAG[it.mood] + ' ' : '') + it.line; prev = it.mood; return t; }).join('\n\n\n') + '\n';
+  const txt = p.map((it) => { const t = (it.mood !== prev ? TAG[it.mood] + ' ' : '') + it.line; prev = it.mood; return t; }).join(JEDA) + '\n';
   writeFileSync(`${outDir}/${id}.txt`, txt);
   writeFileSync(`${outDir}/${id}.kunci.txt`, p.map((it) => it.text).join('\n') + '\n');
   total += txt.length;
