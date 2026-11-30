@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><title>Iklan BIJAKU 1</title>
+<style>
+@font-face{font-family:Baloo;src:url(../../fonts/baloo2-latin.woff2) format('woff2');font-weight:400 800}
+:root{--ink:#2b2350}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1d1546;font-family:Baloo,system-ui,sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,#7b4dff 0,transparent 45%),radial-gradient(circle at 85% 80%,#ff7a59 0,transparent 45%),linear-gradient(160deg,#3a1f8f,#1d1546 60%,#2a1460);}
+.blob{position:absolute;border-radius:50%;opacity:.35;filter:blur(2px);animation:fl 7s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(-60px) rotate(25deg)}}
+.flt{position:absolute;font-size:70px;font-weight:800;opacity:.22;color:#fff;animation:fl 6s ease-in-out infinite alternate}
+#phone{position:absolute;left:180px;top:330px;width:720px;height:1495px;border-radius:70px;background:#111;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px #ffffff22;transition:transform .7s cubic-bezier(.2,.9,.2,1.2),opacity .5s}
+#phone .scr{width:100%;height:100%;border-radius:54px;overflow:hidden;position:relative;background:#fff}
+#app{position:absolute;left:0;top:0;width:412px;height:855px;border:0;transform-origin:0 0;transform:scale(1.6505)}
+#cap{position:absolute;left:60px;right:60px;top:110px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+.c1{font-size:62px;font-weight:800;line-height:1.05;text-shadow:0 6px 0 #0005}
+.c2{font-size:40px;font-weight:700;opacity:.95;margin-top:8px}
+.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.hl{background:#ffd23f;color:#2b2350;padding:0 16px;border-radius:18px;display:inline-block;transform:rotate(-2deg)}
+#finger{position:absolute;width:120px;height:120px;left:0;top:0;pointer-events:none;opacity:0;transition:left .55s cubic-bezier(.3,.8,.3,1),top .55s cubic-bezier(.3,.8,.3,1),opacity .3s;z-index:5}
+#finger .h{position:absolute;left:30px;top:26px;font-size:96px;filter:drop-shadow(0 6px 8px #0006)}
+#finger .r{position:absolute;left:0;top:0;width:90px;height:90px;border-radius:50%;border:8px solid #fff;opacity:0}
+#finger.tap .r{animation:rip .6s ease-out}
+@keyframes rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+#tag{position:absolute;left:50%;top:1580px;transform:translateX(-50%);background:#fff;color:var(--ink);font-size:46px;font-weight:800;padding:10px 34px;border-radius:999px;box-shadow:0 10px 30px #0006;opacity:0;transition:opacity .3s;z-index:4;white-space:nowrap}
+#ticks{position:absolute;left:110px;right:110px;top:640px;display:flex;flex-direction:column;gap:34px;z-index:6}
+.tk{background:#fff;color:var(--ink);font-size:58px;font-weight:800;padding:26px 36px;border-radius:36px;box-shadow:0 16px 40px #0007;display:flex;align-items:center;gap:22px}
+.tk b{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:#2ec27e;color:#fff;font-size:50px;flex:none}
+#dim{position:absolute;inset:0;background:#1d1546cc;opacity:0;transition:opacity .4s;z-index:5}
+#end{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .5s;background:radial-gradient(circle at 50% 35%,#7b4dff,#2a1460 70%)}
+.word{display:flex;gap:14px}
+.word i{font-style:normal;width:140px;height:160px;border-radius:32px;display:grid;place-items:center;font-size:118px;font-weight:800;color:#fff;background:var(--c);box-shadow:inset 0 -12px 0 #0003,0 14px 0 #0004;transform:rotate(var(--r));animation:drop .6s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--d)}
+@keyframes drop{from{transform:translateY(-500px) rotate(0)}}
+.by{margin-top:44px;color:#fff;font-size:52px;font-weight:700;display:flex;align-items:center;gap:16px}
+.age{margin-top:22px;color:#ffd23f;font-size:46px;font-weight:800}
+.cta{margin-top:90px;background:#fff;color:#2b2350;font-size:64px;font-weight:800;padding:26px 60px;border-radius:999px;box-shadow:0 16px 0 #0004;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.07)}}
+.arrow{margin-top:40px;font-size:120px;animation:bob .6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(30px)}}
+.chip{display:inline-block;background:#ffffff26;border:3px solid #ffffff55;border-radius:999px;padding:4px 22px;margin:6px;font-size:38px}
+</style></head><body>
+<div id="bg"></div>
+<div id="deco"></div>
+<div id="cap"></div>
+<div id="phone"><div class="scr"><iframe id="app" src="../../index.html"></iframe></div></div>
+<div id="tag"></div>
+<div id="finger"><div class="r"></div><div class="h">👆</div></div>
+<div id="dim"></div><div id="ticks"></div>
+<div id="end">
+  <div class="word"><i style="--c:#ff5d5d;--r:-6deg;--d:0s">B</i><i style="--c:#ffb020;--r:4deg;--d:.07s">I</i><i style="--c:#2ec27e;--r:-3deg;--d:.14s">J</i><i style="--c:#3d8bff;--r:5deg;--d:.21s">A</i><i style="--c:#9b5cff;--r:-4deg;--d:.28s">K</i><i style="--c:#ff5fa2;--r:6deg;--d:.35s">U</i></div>
+  <div class="by">🌹 oleh Mawar Ikhlas Digital</div>
+  <div class="age">Aplikasi belajar anak 3–6 tahun</div>
+  <div class="cta">Tekan Learn More</div>
+  <div class="arrow">👇</div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const deco = $('#deco');
+[['#ffb020', 160, 60, 1500], ['#2ec27e', 120, 900, 220], ['#ff5fa2', 140, 40, 300], ['#3d8bff', 110, 930, 1650]].forEach(([c, s, x, y], i) => { const d = document.createElement('div'); d.className = 'blob'; Object.assign(d.style, { background: c, width: s + 'px', height: s + 'px', left: x + 'px', top: y + 'px', animationDelay: i * 0.7 + 's' }); deco.appendChild(d); });
+['A', 'B', 'C', '1', '2', '3', '★', '♪'].forEach((ch, i) => { const d = document.createElement('div'); d.className = 'flt'; d.textContent = ch; Object.assign(d.style, { left: [40, 950, 60, 960, 30, 970, 500, 520][i] + 'px', top: [420, 520, 900, 1100, 1400, 1300, 1850, 60][i] + 'px', animationDelay: i * 0.5 + 's' }); deco.appendChild(d); });
+const SC = 1.6505, PX = 198, PY = 348; // kedudukan skrin aplikasi dalam halaman
+const W = () => $('#app').contentWindow, D = () => $('#app').contentDocument;
+window.LOG = [];
+let t0 = 0;
+const now = () => (performance.now() - t0) / 1000;
+const until = (t) => new Promise((r) => { const f = () => (now() >= t ? r() : setTimeout(f, 10)); f(); });
+function cap(a, b) { $('#cap').innerHTML = a ? `<div class="c1 pop">${a}</div>${b ? `<div class="c2 pop" style="animation-delay:.12s">${b}</div>` : ''}` : ''; }
+function tag(t) { const e = $('#tag'); if (!t) { e.style.opacity = 0; return; } e.textContent = t; e.style.opacity = 1; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }
+function fingerTo(el, show = true) {
+  const f = $('#finger'); if (!el) { f.style.opacity = 0; return; }
+  const r = el.getBoundingClientRect();
+  f.style.left = PX + (r.left + r.width / 2) * SC - 45 + 'px'; f.style.top = PY + (r.top + r.height / 2) * SC - 45 + 'px'; f.style.opacity = show ? 1 : 0;
+}
+async function tap(el) { fingerTo(el); await new Promise((r) => setTimeout(r, 600)); const f = $('#finger'); f.classList.remove('tap'); void f.offsetWidth; f.classList.add('tap'); }
+const go = (p) => W().__dc.go(p);
+function scrollApp(y, ms = 1500) { const se = D().scrollingElement; const s0 = se.scrollTop, st = performance.now(); const f = () => { const k = Math.min(1, (performance.now() - st) / ms); se.scrollTop = s0 + (y - s0) * (1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(f); }; f(); }
+function correctBtn() {
+  const d = D(); const stage = d.querySelector('.stage') || d;
+  const big = [...stage.querySelectorAll('[class*="big"]')].map((e) => e.textContent.trim()).find((t) => t.length === 1);
+  const btns = [...stage.querySelectorAll('button')].filter((b) => b.textContent.trim().length === 1);
+  return btns.find((b) => b.textContent.trim() === big) || null;
+}
+window.start = async (T) => {
+  W().__dcCapture = { push: (x) => LOG.push({ t: now(), text: x.text }) };
+  t0 = performance.now();
+  // salam + hook
+  go('/');
+  cap('🔊 Dengar suara aplikasi ni…');
+  await until(T.n1 - 0.15); cap('Eh… aplikasi ni panggil anak aku <span class="hl">"Kakak"</span> 😭');
+  // perkenalan
+  await until(T.n2 - 0.15); cap('Ini <span class="hl">BIJAKU</span>', 'Aplikasi belajar anak 3–6 tahun'); scrollApp(560, 2600);
+  await until(T.n2 + 2.9); scrollApp(1150, 1600);
+  // ABC Ceria
+  await until(T.n2_end - 0.2); go('/main/abc/1'); tag('ABC Ceria'); cap('');
+  await until(T.tap - 0.65); { const b = correctBtn(); if (b) await tap(b); await W().__dc.session()?.solveRound(); }
+  await until(T.n3 - 0.15); cap('🔊 Semua arahan <span class="hl">BERSUARA</span>', 'Belum pandai membaca pun boleh main sendiri');
+  await until(T.n3 + 0.4); fingerTo(null);
+  await until(T.n3 + 2.6); { const b = correctBtn(); if (b) await tap(b); await W().__dc.session()?.solveRound(); }
+  await until(T.n3 + 4.2); fingerTo(null);
+  // Teka Bunyi + montaj
+  await until(T.n3_end - 0.1); go('/main/bunyi/1'); tag('Teka Bunyi'); cap('🐐 Bunyi haiwan sebenar');
+  await until(T.n4 - 0.15); cap('🎮 Lebih <span class="hl">20</span> permainan');
+  const cuts = [[1.2, '/lumba', 'Cilik Racing'], [2.4, '/main/puzzle/1', 'Puzzle Pintar'], [3.6, '/main/seni/1', 'Seni & Mewarna'], [4.8, '/silang', 'Teka Silang Cilik']];
+  for (const [d, p, n] of cuts) { await until(T.n4 + d); go(p); tag(n); }
+  // adab & ibadah
+  await until(T.n5 - 0.15); go('/akhlak/kisah/salam'); tag('Taman Akhlak'); cap('🤲 Adab • Doa • Wuduk');
+  await until(T.n5 + 2.0); go('/g/wuduk/1'); tag('Jom Berwuduk');
+  // jaminan ibu bapa
+  await until(T.n6 - 0.25); go('/'); tag(''); cap(''); $('#dim').style.opacity = 1;
+  const tk = (t) => { const e = document.createElement('div'); e.className = 'tk pop'; e.innerHTML = `<b>✓</b>${t}`; $('#ticks').appendChild(e); };
+  await until(T.n6 + 0.05); tk('Tiada iklan');
+  await until(T.n6 + 1.3); tk('Boleh main tanpa internet');
+  await until(T.n6 + 2.9); tk('Had masa oleh ibu ayah');
+  await until(T.rehat - 0.1); cap('💤 Ada peringatan rehat mata');
+  // penutup
+  await until(T.n7 - 0.45); $('#end').style.opacity = 1; $('#ticks').innerHTML = ''; cap('');
+  await until(T.end);
+  return LOG;
+};
+</script></body></html>
