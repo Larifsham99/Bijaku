@@ -16,7 +16,7 @@ import { guide, confirmBox } from './shared.js';
 import { overLimit } from './timeout.js';
 import { todayKey } from '../ui.js';
 import { dailySet, DAILY_REWARD } from './daily.js';
-import { demoLocked } from '../demo.js';
+import { demoLocked, demoDone } from '../demo.js';
 import { demoUpgrade } from './shared.js';
 import { autoFit } from '../fit.js';
 
@@ -253,6 +253,7 @@ export function playScreen(modeId, level) {
 }
 
 function showLevelDone({ p, mode, level, stars, rewards, totalMistakes, special }) {
+  demoDone(mode.id, stars);
   sfx.win();
   confetti(40);
   const big = rewards.filter((r) => r.big);

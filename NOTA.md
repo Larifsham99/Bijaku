@@ -5,7 +5,7 @@
 - Repo: `Larifsham99/Bijaku` (dahulu `Kid-Kuiz`)
 - Cawangan kerja: `claude/dunia-cilik-educational-app-lizim0`
 - Laman live (GitHub Pages): `https://larifsham99.github.io/Bijaku/`. Pautan lama `/Kid-Kuiz/` mungkin tidak dialihkan selepas repo ditukar nama, jadi sahkan pautan sebenar.
-- Harga jualan: RM29, bayar sekali.
+- Harga jualan: **RM29 harga biasa, RM19 promosi pelancaran** (harga coret di laman jualan), bayar sekali.
 
 ---
 
@@ -17,10 +17,12 @@
 - Panggilan anak (Abang, Kakak, Adik, Manja, Intan Payung, Baby), profil berasingan, ganjaran, trofi dan kostum.
 - Ruang ibu bapa: had masa bermain, kunci permainan, kemajuan anak, dan pengesahan Amal Hari Ini.
 - Boleh dimainkan luar talian (Service Worker).
+- Penjenamaan penuh "BIJAKU oleh Mawar Ikhlas Digital" dalam aplikasi, manifest, laman jualan dan studio iklan (`js/brand.js`).
+- Skrin utama hanya memainkan salam. Arahan "Tekan butang Mula untuk memulakan Laluan Bijak!" sudah dibuang.
 - **Cache audio kekal selepas deploy** (`dc-audio-v1`). Setiap klip ada versi dalam `audio/ms-MY/rev.json`, jadi klip yang dirakam semula dimuat turun semula.
 
 ### Suara (VO)
-- **3,872 klip suara ElevenLabs** (suara "Aisyah"). Dalam mod lalai, aplikasi hanya memainkan rakaman, jadi ayat yang belum dirakam akan senyap.
+- **3,928 klip suara ElevenLabs** (suara "Aisyah"). Dalam mod lalai, aplikasi hanya memainkan rakaman, jadi ayat yang belum dirakam akan senyap.
 - Baris gilir suara: tiada lagi suara bertindih. Salam di skrin utama tidak lagi dipotong oleh arahan lain.
 - Tempo: jeda 60 ms antara ayat, dan klip seterusnya dimuat awal.
 - Semakan penuh semua klip dengan Whisper sudah dibuat. Klip yang salah sebut, salah nombor, bercampur dengan ayat lain atau terpotong sudah dibaiki atau dirakam semula.
@@ -32,6 +34,15 @@
 ### Bahasa
 - Pembetulan arahan B-01 hingga B-19 sudah dibuat, dan keputusan bahasa dicatat dalam `docs/KONSEP.md`.
 
+### Laman jualan (`jualan/index.html`)
+- **4 stesen demo** diselang-seli sepanjang laman, iaitu aplikasi sebenar dalam bingkai telefon tanpa install: ABC Ceria, Teka Bunyi, Makmal Cilik dan Jom Berwuduk.
+  - Poster (`jualan/img/demo-*.jpg`) dipaparkan dahulu. Aplikasi hanya dimuatkan bila poster ditekan.
+  - Hanya satu demo berjalan pada satu masa, dan demo berhenti sendiri bila ditatal keluar.
+  - Mod SOLO (`index.html?demo&solo=abc#/demo/abc`, dalam `js/demo.js` dan `js/screens/demosplash.js`) membuka skrin sambutan comel: maskot, arahan bersuara dan butang "Jom Main!".
+  - Bila level selesai, aplikasi menghantar `postMessage` kepada laman jualan, dan pelawat mendapat pelekat (penjejak "🏅 n/4" di penjuru atas). Kumpul 4/4 untuk jadi "Juara Demo".
+  - Ujian: `npm run test:demo`.
+- Laman diringkaskan daripada kira-kira 22,000 px kepada 15,600 px di telefon. Galeri mockup dan bahagian tema dibuang, manakala ciri, keselamatan dan senarai permainan (kini grid 2 baris yang boleh dileret) dipadatkan.
+
 ### Pengiklanan
 - **Iklan #1 siap**: `iklan/bijaku-iklan-01.mp4` (9:16, 1080×1920, kira-kira 50 saat).
   - Tema: "Eh, aplikasi ni panggil anak aku Kakak?"
@@ -42,16 +53,16 @@
 
 ## ⏳ Belum siap
 
-1. **56 ayat VO yang masih senyap.** Ini ialah teks yang diubah semasa pembetulan bahasa.
-   - Skrip sudah sedia di `studio/skrip.html` (dengan `[long pause]` antara ayat).
-   - Jana, kemudian potong ikut jeda dan semak setiap klip. Selepas itu, jalankan `node tools/semak-senyap.mjs` semula.
+1. ~~Ayat VO yang senyap~~: **siap**. Semua 56 ayat sudah dirakam. "Mula dengan Tho." dirakam semula dengan ejaan "Toh" dalam skrip supaya bunyi "t" betul (ElevenLabs menyebut "Tho" seperti "thaw").
+1b. **14 ayat VO sambutan demo** (skrin "Jom Main!" di laman jualan) belum dirakam, jadi skrin itu senyap buat masa ini. Skrip sudah sedia di `studio/skrip.html` dan `rakaman/baki/01.txt`.
 2. **6 bunyi sekeliling masih sintesis**: jam, loceng, telefon, dram, tepuk tangan dan wisel. Bunyi aplikasi (betul, salah, tekan) dan muzik latar juga masih sintesis.
 3. **119 klip lama yang hujungnya sedikit rapat.** Semuanya masih jelas, jadi rakam semula jika ada aduan sahaja.
 4. **Iklan #2 hingga #20.** Gunakan struktur iklan #1. Senarai tema ada dalam cadangan siri iklan, contohnya "Tak pandai membaca pun boleh main", Taman Akhlak, Wuduk, Teka Bunyi, "Tiada iklan" dan "Luar talian".
 5. **Pautan Learn More**: sahkan URL laman jualan selepas repo ditukar nama.
+   - **Pautan pembayaran**: tampal pautan ToyyibPay dalam `PAYMENT_URL` (bahagian `<script>` di hujung `jualan/index.html`). Semua butang beli (`data-buy`) akan menggunakannya secara automatik.
+   - Studio iklan (`studio/iklan.html`) sudah dikemas kini kepada RM29 coret RM19. Teks skrin dan kapsyen guna coretan Unicode "R̶M̶2̶9̶ RM19" supaya kekal bercoret bila ditampal ke TikTok, IG atau FB. Skrip suara menyebut "sembilan belas ringgit, dari dua puluh sembilan", dan tempohnya masih muat dalam video.
 6. Item audit lain yang belum dimulakan:
    - Kod akses dan pembayaran
-   - Penjenamaan penuh "Mawar Ikhlas Digital" dalam aplikasi (`js/brand.js` masih tertulis "Mawar Ikhlas")
    - Mod dwibahasa
    - Domain sendiri
    - Dasar privasi
@@ -88,6 +99,8 @@
 ---
 
 ## 🔁 Aliran kerja VO (yang terbukti berkesan)
+
+> Semakan Whisper perlukan `pip install faster-whisper`. Hos Hugging Face (`huggingface.co`, `us.aws.cdn.hf.co`) sudah dibenarkan dalam persekitaran "Bijaku". Jalankan dengan `HF_HUB_DISABLE_XET=1`, dan nyahkod audio dengan ffmpeg kepada numpy, kerana versi `av` yang terpasang tidak serasi.
 
 1. `node tools/skrip-elevenlabs.mjs` → salin skrip dari `studio/skrip.html`. Skrip ada `[long pause]` antara ayat.
 2. Jana di ElevenLabs v3, dan namakan fail ikut nombor bahagian (`01.mp3` …).

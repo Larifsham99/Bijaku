@@ -24,6 +24,7 @@ await pg.goto('http://localhost:8811/index.html');
 await pg.fill('input[aria-label="Nama pemain"]', 'Ali');
 await pg.click('text=Seterusnya'); await pg.click('text=Seterusnya'); await pg.click('text=Jom Mula!');
 await pg.waitForSelector('.mode-card');
+await pg.waitForTimeout(1500); // biar salam skrin utama (400 ms) selesai dulu supaya tidak masuk ke log ujian
 const sentence = man.clips[keys[0]] && keys[0];
 const run = async (text) => pg.evaluate(async (t) => { window.__log = []; await window.__dc.speak(t); return window.__log; }, text);
 let log = await run(`${sentence} Ini ayat tanpa rakaman.`);

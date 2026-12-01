@@ -98,6 +98,12 @@ if (existsSync('audio/ms-MY/modul-capture.json')) {
   }
 }
 
+// 5) sambutan demo halaman jualan (skrin "Jom Main!" bagi setiap permainan demo)
+{
+  const { DEMO_GAMES } = await import('../js/demo.js');
+  for (const g of Object.values(DEMO_GAMES)) add(`${g.hi} ${g.say}`, 'pujian', 1);
+}
+
 // ---------- tukar ke ejaan sebutan ----------
 const speakable = (t) => {
   let s = sebutan(t).teks.replace(/\s*\/\s*/g, ', atau ');

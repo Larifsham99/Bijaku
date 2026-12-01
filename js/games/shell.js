@@ -8,7 +8,7 @@ import { profile, save, addActivity } from '../store.js';
 import { icon } from '../icons.js';
 import { speak, sfx, haptic, stopSpeak } from '../audio.js';
 import { overLimit } from '../screens/timeout.js';
-import { DEMO, DEMO_MAX } from '../demo.js';
+import { DEMO, DEMO_MAX, demoDone } from '../demo.js';
 import { demoUpgrade } from '../screens/shared.js';
 import { makeRng } from '../rng.js';
 import { cheer, ribbon, flashRibbon, RIBBON_WORDS, selfieButton, breakStreak, winBar } from '../cheer.js';
@@ -123,6 +123,7 @@ export async function playScreen(id, n, onClean) {
     const res = S.record(gp, n, st);
     if (p) { addActivity(p, { levels: 1, rounds: 1 }); save(); }
     if (p && overLimit(p)) { go('/'); return; }
+    demoDone(id, st);
     if (mod.celebrate) mod.celebrate(); else sfx.win();
     later(() => cheer('done', { perfect: misses === 0 }), mod.celebrate ? 1200 : 0);
     const nextN = n < GAME_LEVELS ? n + 1 : null;

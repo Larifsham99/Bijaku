@@ -545,3 +545,21 @@ html:has(.lp-screen) body { background: #e9f8ff; }
 .bj-exit-toast { position: fixed; left: 50%; bottom: max(90px, calc(env(safe-area-inset-bottom) + 80px)); z-index: 2600; transform: translateX(-50%); white-space: nowrap; display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 99px; background: rgba(28, 23, 71, .9); color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 8px 20px rgba(0, 0, 0, .3); animation: bjToastIn .25s ease, bjToastOut .4s ease 2.1s forwards; pointer-events: none; }
 @keyframes bjToastIn { from { opacity: 0; transform: translate(-50%, 16px); } }
 @keyframes bjToastOut { to { opacity: 0; transform: translate(-50%, 10px); } }
+
+/* ---- Skrin sambutan demo SOLO (halaman jualan) ---- */
+.ds-screen { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 24px 18px; position: relative; overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, #fff 0, color-mix(in srgb, var(--c) 22%, #fff) 45%, color-mix(in srgb, var(--c) 45%, #fff) 100%); }
+.ds-title { font-family: "Baloo 2", var(--font, sans-serif); font-weight: 800; font-size: 26px; color: #fff; background: var(--c); padding: 4px 18px; border-radius: 99px; box-shadow: 0 4px 0 rgba(0,0,0,.12); animation: pop .5s ease-out both; }
+.ds-char { font-family: var(--emoji); font-size: 118px; line-height: 1; background: #fff; width: 168px; height: 168px; border-radius: 50%; border: 6px solid var(--c); box-shadow: 0 10px 0 rgba(0,0,0,.08), 0 16px 34px rgba(61,50,86,.18); display: grid; place-items: center; cursor: pointer; padding: 0; animation: ds-hop 1.6s ease-in-out infinite; }
+.ds-bubble { position: relative; background: #fff; border-radius: 26px; padding: 14px 18px; max-width: 290px; font-weight: 700; font-size: 18px; line-height: 1.35; color: var(--ink, #3d3256); box-shadow: 0 5px 0 rgba(0,0,0,.06), 0 10px 24px rgba(61,50,86,.12); animation: pop .5s .15s ease-out both; }
+.ds-bubble::before { content: ""; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); border: 14px solid transparent; border-bottom-color: #fff; border-top: 0; }
+.ds-bubble b { display: block; font-size: 21px; color: var(--c); filter: brightness(.8); margin-bottom: 2px; }
+.ds-go { font-size: 26px !important; padding: 16px 38px !important; animation: pulse 1.3s ease-in-out infinite; }
+.ds-hint { font-size: 14px; font-weight: 700; color: #6b628c; }
+.ds-sparkles { position: absolute; inset: 0; pointer-events: none; }
+.ds-sparkles > * { position: absolute; font-size: 26px; animation: float 3s ease-in-out infinite; opacity: .85; }
+.ds-sparkles > :nth-child(1) { left: 8%; top: 10%; } .ds-sparkles > :nth-child(2) { right: 10%; top: 16%; animation-delay: -1s; }
+.ds-sparkles > :nth-child(3) { left: 10%; bottom: 18%; animation-delay: -2s; } .ds-sparkles > :nth-child(4) { right: 12%; bottom: 26%; animation-delay: -.5s; }
+.ds-sparkles > :nth-child(5) { left: 50%; top: 4%; animation-delay: -1.5s; }
+@keyframes ds-hop { 0%,100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-14px) rotate(-5deg); } 60% { transform: translateY(0) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .ds-char, .ds-go, .ds-sparkles > * { animation: none; } }

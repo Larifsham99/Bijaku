@@ -1,6 +1,41 @@
 // Mod demo (dibuka dengan ?demo dalam URL) — digunakan oleh halaman jualan.
 // Demo menggunakan storan berasingan dan hanya membuka beberapa level pertama setiap mod.
-export const DEMO = typeof location !== 'undefined' && new URLSearchParams(location.search).has('demo');
+const Q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
+export const DEMO = Q.has('demo');
 export const DEMO_MAX = 3;
 export const SALES_URL = 'jualan/#harga';
 export const demoLocked = (level) => DEMO && level > DEMO_MAX;
+
+// ---- Demo SOLO: satu permainan dalam bingkai telefon di halaman jualan ----
+//   index.html?demo&solo=abc#/demo/abc
+// Skrin sambutan comel (maskot + arahan bersuara) -> "Jom Main!" -> level 1.
+// Apabila level selesai, halaman jualan dimaklumkan (postMessage) untuk memberi pelekat.
+export const SOLO = DEMO ? Q.get('solo') : null;
+export const DEMO_GAMES = {
+  abc: {
+    n: 'ABC Ceria', char: 'mimi', c: '#ff6b6b', route: '/main/abc/1',
+    hi: 'Hai, kawan comel! Saya Mimi.',
+    say: 'Jom cari huruf sama-sama. Dengar baik-baik, kemudian tekan huruf yang betul, ya!',
+  },
+  bunyi: {
+    n: 'Teka Bunyi', char: 'coco', c: '#48dbfb', route: '/main/bunyi/1',
+    hi: 'Hai, saya Coco!',
+    say: 'Telinga sudah sedia? Dengar bunyinya, kemudian teka siapa yang berbunyi, ya!',
+  },
+  makmal: {
+    n: 'Makmal Cilik', char: 'dino', c: '#18b7c9', route: '/g/makmal/1',
+    hi: 'Wah, hari ini kita jadi saintis cilik!',
+    say: 'Saya Dino. Campur dua warna cat, dan lihat warna baharu muncul. Ajaib!',
+  },
+  wuduk: {
+    n: 'Jom Berwuduk', char: 'bobo', c: '#2f9eea', route: '/g/wuduk/1',
+    hi: 'Assalamualaikum, kawan! Saya Bobo.',
+    say: 'Jom kita berwuduk sama-sama, ikut langkah satu demi satu, ya!',
+  },
+};
+
+// Maklumkan halaman jualan bahawa satu level demo selesai (hanya dalam bingkai demo)
+export function demoDone(game, stars = 3) {
+  if (!DEMO) return;
+  try { if (window.parent !== window) window.parent.postMessage({ bijakuDemo: 'done', game, solo: SOLO, stars }, '*'); } catch { /* */ }
+}
