@@ -1,7 +1,1 @@
-Kebaikan apa yang kamu buat hari ini?	/akhlak/amal
-Lihat corak ini.	/main/warna/1
-Siapa yang berbunyi begitu?	/main/bunyi/1
-Pilih gambar yang berbeza.	/main/bayang/1
-Satu gambar bukan dari kumpulan yang sama.	/main/minda
-Pilih gambar itu.	/main/minda
-Kita mahu buka pintu yang berkunci.	/main/minda/1
+
