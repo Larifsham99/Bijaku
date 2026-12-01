@@ -5,7 +5,7 @@
 - Repo: `Larifsham99/Bijaku` (dahulu `Kid-Kuiz`)
 - Cawangan kerja: `claude/dunia-cilik-educational-app-lizim0`
 - Laman live (GitHub Pages): `https://larifsham99.github.io/Bijaku/`. Pautan lama `/Kid-Kuiz/` mungkin tidak dialihkan selepas repo ditukar nama, jadi sahkan pautan sebenar.
-- Harga jualan: RM29, bayar sekali.
+- Harga jualan: **RM29 harga biasa, RM19 promosi pelancaran** (harga coret di laman jualan), bayar sekali.
 
 ---
 
@@ -22,7 +22,7 @@
 - **Cache audio kekal selepas deploy** (`dc-audio-v1`). Setiap klip ada versi dalam `audio/ms-MY/rev.json`, jadi klip yang dirakam semula dimuat turun semula.
 
 ### Suara (VO)
-- **3,927 klip suara ElevenLabs** (suara "Aisyah"). Dalam mod lalai, aplikasi hanya memainkan rakaman, jadi ayat yang belum dirakam akan senyap.
+- **3,928 klip suara ElevenLabs** (suara "Aisyah"). Dalam mod lalai, aplikasi hanya memainkan rakaman, jadi ayat yang belum dirakam akan senyap.
 - Baris gilir suara: tiada lagi suara bertindih. Salam di skrin utama tidak lagi dipotong oleh arahan lain.
 - Tempo: jeda 60 ms antara ayat, dan klip seterusnya dimuat awal.
 - Semakan penuh semua klip dengan Whisper sudah dibuat. Klip yang salah sebut, salah nombor, bercampur dengan ayat lain atau terpotong sudah dibaiki atau dirakam semula.
@@ -44,14 +44,13 @@
 
 ## ⏳ Belum siap
 
-1. **1 ayat VO yang masih senyap: "Mula dengan Tho."** (1 Disember 2026: 55 daripada 56 ayat sudah dirakam, dipotong dan disemak).
-   - Klip "Tho" ditolak kerana ElevenLabs menyebutnya seperti "thaw" dalam bahasa Inggeris, iaitu bunyi geseran "th" dan bukan letupan "t". Klip "Tho" lama yang betul berbunyi "Toh".
-   - Cadangan: rakam semula dengan ejaan "Toh" dalam skrip, tetapi sahkan dahulu melalui ujian sebutan sebelum dimasukkan ke dalam `audio/sebutan.json`.
+1. ~~Ayat VO yang senyap~~: **siap**. Semua 56 ayat sudah dirakam. "Mula dengan Tho." dirakam semula dengan ejaan "Toh" dalam skrip supaya bunyi "t" betul (ElevenLabs menyebut "Tho" seperti "thaw").
 2. **6 bunyi sekeliling masih sintesis**: jam, loceng, telefon, dram, tepuk tangan dan wisel. Bunyi aplikasi (betul, salah, tekan) dan muzik latar juga masih sintesis.
 3. **119 klip lama yang hujungnya sedikit rapat.** Semuanya masih jelas, jadi rakam semula jika ada aduan sahaja.
 4. **Iklan #2 hingga #20.** Gunakan struktur iklan #1. Senarai tema ada dalam cadangan siri iklan, contohnya "Tak pandai membaca pun boleh main", Taman Akhlak, Wuduk, Teka Bunyi, "Tiada iklan" dan "Luar talian".
 5. **Pautan Learn More**: sahkan URL laman jualan selepas repo ditukar nama.
-   - **Harga tidak sepadan**: nota ini menyatakan RM29, tetapi `jualan/index.html` dan `studio/iklan.html` masih menulis RM19. Sahkan harga yang betul.
+   - **Pautan pembayaran**: tampal pautan ToyyibPay dalam `PAYMENT_URL` (bahagian `<script>` di hujung `jualan/index.html`). Semua butang beli (`data-buy`) akan menggunakannya secara automatik.
+   - `studio/iklan.html` (skrip iklan lama) masih menulis "RM19 sekali bayar". Kemas kini kepada "RM29 coret RM19" bila iklan baharu dibuat.
 6. Item audit lain yang belum dimulakan:
    - Kod akses dan pembayaran
    - Mod dwibahasa

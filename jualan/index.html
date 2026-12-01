@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BIJAKU oleh Mawar Ikhlas Digital — Aplikasi Belajar Sambil Bermain untuk Anak 4–6 Tahun</title>
 <meta name="author" content="Mawar Ikhlas Digital">
-<meta name="description" content="27 permainan pendidikan, 2,000 level, suara Bahasa Melayu, tanpa iklan dan boleh dimainkan tanpa internet. Sekali bayar RM19.">
+<meta name="description" content="27 permainan pendidikan, 2,000 level, suara Bahasa Melayu, tanpa iklan dan boleh dimainkan tanpa internet. Harga promosi pelancaran RM19 (harga biasa RM29), sekali bayar.">
 <meta name="theme-color" content="#8fd3ff">
 <meta property="og:title" content="BIJAKU oleh Mawar Ikhlas Digital — Belajar Sambil Bermain, Bijak Sambil Meneroka">
-<meta property="og:description" content="27 permainan · 2,000 level · Bahasa Melayu · Tanpa iklan · Sekali bayar RM19">
+<meta property="og:description" content="27 permainan · 2,000 level · Bahasa Melayu · Tanpa iklan · Promosi RM19 (biasa RM29), sekali bayar">
 <meta property="og:image" content="img/home.jpg">
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,6 +41,8 @@
   .btn-buy:active { box-shadow: 0 3px 0 #158048; }
   .btn-ghost { background: #fff; color: var(--ink); box-shadow: 0 6px 0 #e3dcf3; }
   .btn-big { font-size: 24px; padding: 20px 40px; }
+  .btn-buy { flex-wrap: wrap; row-gap: 0; }
+  .btn .bp { white-space: nowrap; background: rgba(255,255,255,.18); border-radius: 999px; padding: 0 12px; }
   .btn small { font-family: Nunito; font-size: 14px; opacity: .9; }
   .cta-note { font-size: 14px; color: var(--soft); margin-top: 10px; }
 
@@ -160,6 +162,10 @@
   .price-amt { font-family: "Baloo 2"; font-weight: 800; font-size: 76px; line-height: 1; margin: 6px 0 2px; }
   .price-amt sup { font-size: 30px; vertical-align: top; position: relative; top: 14px; }
   .price-sub { font-weight: 800; }
+  .promo-tag { display: inline-block; background: #e03131; color: #fff; font-weight: 800; font-size: 14px; letter-spacing: .02em; border-radius: 999px; padding: 5px 14px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(224,49,49,.3); }
+  .price-was { font-weight: 800; font-size: 18px; color: #7a4a00; margin-top: 4px; }
+  .price-was s, s.was { text-decoration-thickness: 2px; text-decoration-color: #e03131; }
+  s.was { opacity: .75; font-weight: 700; font-size: .85em; margin-right: 2px; }
   .price-body { padding: 26px 30px 30px; }
   .price-body .ticks { margin: 0 0 24px; }
   .price-body .btn { width: 100%; }
@@ -238,7 +244,7 @@
   <div class="wrap">
     <nav class="nav">
       <a class="brand" href="#"><img src="../icons/icon-192.png" alt=""><span class="brand-t">BIJAKU<small>oleh Mawar Ikhlas Digital</small></span></a>
-      <a class="btn btn-buy" data-buy href="#harga">Dapatkan · RM19</a>
+      <a class="btn btn-buy" data-buy href="#harga"><span>Dapatkan</span><span class="bp"><s class="was">RM29</s> RM19</span></a>
     </nav>
     <div class="hero-grid">
       <div>
@@ -248,7 +254,7 @@
           <li>🎮 27 permainan</li><li>⭐ 2,000 level</li><li>🗣️ Suara Bahasa Melayu</li><li>📴 Boleh main tanpa internet</li><li>🚫 Tiada iklan</li>
         </ul>
         <div class="hero-cta">
-          <a class="btn btn-buy btn-big" data-buy href="#harga">Dapatkan Sekarang — RM19</a>
+          <a class="btn btn-buy btn-big" data-buy href="#harga"><span>Dapatkan Sekarang</span><span class="bp"><s class="was">RM29</s> RM19</span></a>
           <a class="btn btn-ghost" href="#demo">▶ Cuba demo percuma</a>
         </div>
         <div class="cta-note">Sekali bayar · Telefon &amp; tablet · Bayaran FPX selamat melalui ToyyibPay</div>
@@ -495,9 +501,11 @@
   <div class="wrap">
     <div class="price-card reveal">
       <div class="price-head">
+        <div class="promo-tag">🎉 Promosi Pelancaran</div>
         <h3>BIJAKU · Akses Penuh</h3>
+        <div class="price-was">Harga biasa <s>RM29</s></div>
         <div class="price-amt"><sup>RM</sup>19</div>
-        <div class="price-sub">sekali bayar</div>
+        <div class="price-sub">sekali bayar · jimat RM10</div>
       </div>
       <div class="price-body">
         <ul class="ticks">
@@ -512,7 +520,7 @@
           <li>Boleh dimainkan <b>tanpa internet</b>, tanpa iklan</li>
           <li>Telefon &amp; tablet Android, iPhone &amp; iPad</li>
         </ul>
-        <a class="btn btn-buy btn-big" data-buy href="#harga">Beli Sekarang — RM19</a>
+        <a class="btn btn-buy btn-big" data-buy href="#harga"><span>Beli Sekarang</span><span class="bp"><s class="was">RM29</s> RM19</span></a>
         <div class="pay-icons"><span>FPX</span><span>Perbankan dalam talian</span><span>ToyyibPay</span></div>
         <div class="per-level">RM19 ÷ 2,000 level = lebih kurang <b>1 sen</b> setiap level 🎉</div>
       </div>
@@ -540,7 +548,7 @@
     <details class="reveal"><summary>Suaranya dalam Bahasa Melayu?</summary><p>Ya. Arahan dibacakan menggunakan suara pada telefon atau tablet anda. Untuk sebutan terbaik, pastikan suara Bahasa Melayu (atau Bahasa Indonesia) dipasang dalam tetapan “Teks ke pertuturan” peranti. Semua arahan juga dipaparkan sebagai teks.</p></details>
     <details class="reveal"><summary>Boleh guna untuk lebih daripada seorang anak?</summary><p>Boleh. Tambah profil untuk setiap anak dalam Ruang Ibu Bapa. Setiap anak ada bintang, level dan laporan masing-masing.</p></details>
     <details class="reveal"><summary>Kalau tukar telefon, kemajuan anak hilang?</summary><p>Kemajuan disimpan dalam peranti untuk menjaga privasi. Sebelum tukar telefon, gunakan “Simpan sandaran” dalam Ruang Ibu Bapa, kemudian “Pulihkan sandaran” pada telefon baharu.</p></details>
-    <details class="reveal"><summary>Ada bayaran tersembunyi atau langganan?</summary><p>Tiada. RM19 sekali bayar. Tiada iklan dan tiada pembelian dalam aplikasi. Syiling dalam permainan hanya dikumpul dengan bermain.</p></details>
+    <details class="reveal"><summary>Ada bayaran tersembunyi atau langganan?</summary><p>Tiada. Sekali bayar sahaja: RM19 semasa promosi pelancaran (harga biasa RM29). Tiada iklan dan tiada pembelian dalam aplikasi. Syiling dalam permainan hanya dikumpul dengan bermain.</p></details>
     <details class="reveal"><summary>Bagaimana kandungan agama disemak?</summary><p>Doa harian hanya menggunakan lafaz daripada al-Quran dan hadis sahih, dan sumbernya dipaparkan bersama setiap doa. Suara sintetik tidak membacakan teks Arab, supaya tiada sebutan yang salah.</p></details>
   </div>
 </section>
@@ -551,7 +559,7 @@
     <div style="font-size:clamp(40px,11vw,60px)">🐱🐻🐰🦖🐼</div>
     <h2 class="h2">Mimi, Bobo, Coco, Dino &amp; Lala sedang menunggu!</h2>
     <p class="lead">Beri anak anda masa skrin yang membina, hari ini.</p>
-    <a class="btn btn-buy btn-big" data-buy href="#harga">Dapatkan BIJAKU — RM19</a>
+    <a class="btn btn-buy btn-big" data-buy href="#harga"><span>Dapatkan BIJAKU</span><span class="bp"><s class="was">RM29</s> RM19</span></a>
     <div class="cta-note" style="color:#e9e3ff">Sekali bayar · Tanpa iklan · Bahasa Melayu</div>
   </div>
 </section>
@@ -561,7 +569,7 @@
 </footer>
 
 <div class="sticky" id="sticky">
-  <div class="p">BIJAKU<br><b>RM19</b></div>
+  <div class="p">BIJAKU<br><s class="was">RM29</s> <b>RM19</b></div>
   <a class="btn btn-buy" data-buy href="#harga">Beli Sekarang</a>
 </div>
 
