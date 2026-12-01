@@ -22,7 +22,7 @@
 - **Cache audio kekal selepas deploy** (`dc-audio-v1`). Setiap klip ada versi dalam `audio/ms-MY/rev.json`, jadi klip yang dirakam semula dimuat turun semula.
 
 ### Suara (VO)
-- **3,872 klip suara ElevenLabs** (suara "Aisyah"). Dalam mod lalai, aplikasi hanya memainkan rakaman, jadi ayat yang belum dirakam akan senyap.
+- **3,927 klip suara ElevenLabs** (suara "Aisyah"). Dalam mod lalai, aplikasi hanya memainkan rakaman, jadi ayat yang belum dirakam akan senyap.
 - Baris gilir suara: tiada lagi suara bertindih. Salam di skrin utama tidak lagi dipotong oleh arahan lain.
 - Tempo: jeda 60 ms antara ayat, dan klip seterusnya dimuat awal.
 - Semakan penuh semua klip dengan Whisper sudah dibuat. Klip yang salah sebut, salah nombor, bercampur dengan ayat lain atau terpotong sudah dibaiki atau dirakam semula.
@@ -44,9 +44,9 @@
 
 ## ⏳ Belum siap
 
-1. **56 ayat VO yang masih senyap.** Ini ialah teks yang diubah semasa pembetulan bahasa.
-   - Skrip sudah sedia di `studio/skrip.html` (dengan `[long pause]` antara ayat).
-   - Jana, kemudian potong ikut jeda dan semak setiap klip. Selepas itu, jalankan `node tools/semak-senyap.mjs` semula.
+1. **1 ayat VO yang masih senyap: "Mula dengan Tho."** (1 Disember 2026: 55 daripada 56 ayat sudah dirakam, dipotong dan disemak).
+   - Klip "Tho" ditolak kerana ElevenLabs menyebutnya seperti "thaw" dalam bahasa Inggeris, iaitu bunyi geseran "th" dan bukan letupan "t". Klip "Tho" lama yang betul berbunyi "Toh".
+   - Cadangan: rakam semula dengan ejaan "Toh" dalam skrip, tetapi sahkan dahulu melalui ujian sebutan sebelum dimasukkan ke dalam `audio/sebutan.json`.
 2. **6 bunyi sekeliling masih sintesis**: jam, loceng, telefon, dram, tepuk tangan dan wisel. Bunyi aplikasi (betul, salah, tekan) dan muzik latar juga masih sintesis.
 3. **119 klip lama yang hujungnya sedikit rapat.** Semuanya masih jelas, jadi rakam semula jika ada aduan sahaja.
 4. **Iklan #2 hingga #20.** Gunakan struktur iklan #1. Senarai tema ada dalam cadangan siri iklan, contohnya "Tak pandai membaca pun boleh main", Taman Akhlak, Wuduk, Teka Bunyi, "Tiada iklan" dan "Luar talian".
@@ -90,6 +90,8 @@
 ---
 
 ## 🔁 Aliran kerja VO (yang terbukti berkesan)
+
+> Semakan Whisper perlukan `pip install faster-whisper`. Hos Hugging Face (`huggingface.co`, `us.aws.cdn.hf.co`) sudah dibenarkan dalam persekitaran "Bijaku". Jalankan dengan `HF_HUB_DISABLE_XET=1`, dan nyahkod audio dengan ffmpeg kepada numpy, kerana versi `av` yang terpasang tidak serasi.
 
 1. `node tools/skrip-elevenlabs.mjs` → salin skrip dari `studio/skrip.html`. Skrip ada `[long pause]` antara ayat.
 2. Jana di ElevenLabs v3, dan namakan fail ikut nombor bahagian (`01.mp3` …).
