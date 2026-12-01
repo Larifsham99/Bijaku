@@ -9,7 +9,7 @@ const W = (w, art, cat) => ({ w, art, cat });
 
 export const CHAPTERS = [
   {
-    id: 'allah', n: 'Allah Tuhan Kita', c: '#2f9e6a', c2: '#bff0d4', icon: 'telunjuk',
+    id: 'allah', n: 'Allah Tuhan Kita', c: '#2f9e6a', c2: '#bff0d4', icon: 'ciptaan',
     words: [W('ALLAH', 'plat', 'iman'), W('TUHAN', 'plat', 'iman'), W('ESA', 'satu', 'iman'), W('ISLAM', 'bulanbintang', 'iman'), W('IMAN', 'hatisinar', 'iman'), W('MUSLIM', 'muslim', 'iman'), W('DOA', 'tadah', 'iman'), W('ZIKIR', 'tasbih', 'iman'), W('SYUKUR', 'syukur', 'iman'), W('NIKMAT', 'hadiah', 'iman'), W('PAHALA', 'pahala', 'iman'), W('RAHMAT', 'plat', 'iman'), W('CAHAYA', 'plat', 'iman'), W('HIDAYAH', 'plat', 'iman'), W('TAKWA', 'plat', 'iman'), W('IKHLAS', 'plat', 'iman'), W('TAAT', 'plat', 'iman'), W('SYURGA', 'plat', 'iman'), W('BAIK', 'hati', 'iman'), W('KASIH', 'hatipink', 'iman'), W('CINTA', 'cinta', 'iman'), W('AMANAH', 'peti', 'iman'), W('JUJUR', 'plat', 'iman'), W('SABAR', 'sabar', 'iman'), W('MAAF', 'maaf', 'iman'), W('SEDEKAH', 'sedekah', 'iman'), W('BERSIH', 'bersih', 'iman'), W('SENYUM', 'senyum', 'iman'), W('SOLAT', 'sejadah', 'iman'), W('QURAN', 'quran', 'iman'), W('MASJID', 'masjid', 'iman'), W('KIBLAT', 'kiblat', 'iman')],
   },
   {

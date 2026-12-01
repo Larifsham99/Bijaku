@@ -57,6 +57,16 @@ const tree = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">$
 const fish = (x, y, k = 1, f = '#4dabf7') => `<g transform="translate(${x} ${y}) scale(${k})">${p('M14 0L28 -10V10Z', f)}${e(0, 0, 18, 11, f)}${c(-8, -2, 2.6, '#2b2350')}${hl(-3, -5, 7, 2.5, 0.5)}${s('M4 -6Q8 0 4 6', '#fff', 1.6, 'opacity=".6"')}</g>`;
 
 export const ART = {
+  // Ciptaan Allah: siang & malam, matahari, bulan, bintang, awan & bukit (ikon bab "Allah Tuhan Kita")
+  ciptaan: () => `<defs><clipPath id="ccip"><rect x="6" y="6" width="88" height="88" rx="16"/></clipPath></defs><g clip-path="url(#ccip)">` +
+    sky('#74c0fc', '#e7f5ff') + p('M58 6H94V66C82 50 64 34 58 6Z', '#2b4a8b') +
+    star(84, 16, 4, 1.8, '#fff') + star(68, 42, 2.6, 1.2, '#fff') + star(88, 50, 2.2, 1, '#fff') +
+    moon(76, 27, 9, '#ffd43b', '#2b4a8b') +
+    sun(29, 32, 10) + hl(26, 28, 3.5, 2.2, 0.7) +
+    cloud(46, 54, 0.42) +
+    p('M6 94V72Q28 54 52 70Q74 56 94 68V94Z', '#8ce99a') + p('M6 94V82Q32 66 60 82Q78 72 94 80V94Z', '#51cf66') +
+    c(22, 84, 2.6, '#ff8fab') + c(22, 84, 1, '#fff') + c(74, 87, 2.6, '#ffd43b') + c(74, 87, 1, '#fff') + c(50, 89, 2.2, '#b197fc') +
+    '</g>' + `<rect x="6" y="6" width="88" height="88" rx="16" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>`,
   bulanbintang: () => c(50, 50, 38, '#1c3d72') + moon(44, 50, 22, '#ffd43b', '#1c3d72') + star(70, 40, 9, 4, '#ffd43b') + star(30, 26, 3, 1.4, '#fff') + star(74, 72, 3, 1.4, '#fff'),
   hatisinar: () => [...Array(10)].map((_, i) => { const a = i * Math.PI / 5; return s(`M${50 + Math.cos(a) * 30} ${52 + Math.sin(a) * 30}L${50 + Math.cos(a) * 42} ${52 + Math.sin(a) * 42}`, '#ffd43b', 4); }).join('') + heart(50, 50, 1.25, '#f03e3e') + hl(40, 38, 6, 3, 0.6) + star(50, 50, 7, 3, '#fff3bf'),
   tadah: () => sh() + hand(34, 70, 1.2, -18) + hand(66, 70, 1.2, 18) + [...Array(5)].map((_, i) => s(`M${38 + i * 6} 26l0 -8`, '#ffd43b', 3)).join('') + star(50, 14, 5, 2, '#ffd43b'),
