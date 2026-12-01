@@ -50,7 +50,7 @@
 4. **Iklan #2 hingga #20.** Gunakan struktur iklan #1. Senarai tema ada dalam cadangan siri iklan, contohnya "Tak pandai membaca pun boleh main", Taman Akhlak, Wuduk, Teka Bunyi, "Tiada iklan" dan "Luar talian".
 5. **Pautan Learn More**: sahkan URL laman jualan selepas repo ditukar nama.
    - **Pautan pembayaran**: tampal pautan ToyyibPay dalam `PAYMENT_URL` (bahagian `<script>` di hujung `jualan/index.html`). Semua butang beli (`data-buy`) akan menggunakannya secara automatik.
-   - `studio/iklan.html` (skrip iklan lama) masih menulis "RM19 sekali bayar". Kemas kini kepada "RM29 coret RM19" bila iklan baharu dibuat.
+   - Studio iklan (`studio/iklan.html`) sudah dikemas kini kepada RM29 coret RM19. Teks skrin dan kapsyen guna coretan Unicode "R̶M̶2̶9̶ RM19" supaya kekal bercoret bila ditampal ke TikTok, IG atau FB. Skrip suara menyebut "sembilan belas ringgit, dari dua puluh sembilan", dan tempohnya masih muat dalam video.
 6. Item audit lain yang belum dimulakan:
    - Kod akses dan pembayaran
    - Mod dwibahasa

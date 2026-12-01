@@ -31,7 +31,7 @@ ul,ol{margin:6px 0;padding-left:20px}li{margin:3px 0}
 <header>
   <h1>Skrip Iklan BIJAKU</h1>
   <p>oleh Mawar Ikhlas Digital · untuk TikTok, Instagram Reels, Facebook &amp; YouTube Shorts</p>
-  <div class="chips"><span>Harga: RM19 sekali bayar</span><span>27 permainan · 2,000 level</span><span>Umur 4–6 tahun</span><span>Suara TTS: ElevenLabs v3</span></div>
+  <div class="chips"><span>Harga: <s>RM29</s> RM19 sekali bayar (promosi pelancaran)</span><span>27 permainan · 2,000 level</span><span>Umur 4–6 tahun</span><span>Suara TTS: ElevenLabs v3</span></div>
 </header>
 <nav id="nav"></nav>
 <main id="main"></main>
@@ -40,37 +40,39 @@ ul,ol{margin:6px 0;padding-left:20px}li{margin:3px 0}
 //  DATA SKRIP — semua fakta mesti benar tentang aplikasi:
 //  27 permainan, 2,000 level, suara BM, tiada iklan, tiada pembelian dalam apl,
 //  boleh main tanpa internet selepas dibuka kali pertama, ramai profil anak dalam
-//  satu peranti, Ruang Ibu Bapa (laporan kemahiran & had masa), RM19 sekali bayar.
+//  satu peranti, Ruang Ibu Bapa (laporan kemahiran & had masa),
+//  harga biasa RM29, promosi pelancaran RM19 (sekali bayar). Teks skrin & kapsyen guna
+//  coretan Unicode "R̶M̶2̶9̶ RM19" supaya kekal bercoret bila ditampal ke TikTok/IG/FB.
 //  Nombor & harga ditulis dalam perkataan supaya sebutan TTS tepat.
 // =====================================================================
 const VIDEOS = [
   {
     id: 'v1', t: 'Video 1 · Hook Pantas', dur: '15 saat', plat: 'TikTok · Reels · Shorts', aim: 'Hentikan scroll & bawa trafik. Iklan utama untuk diuji dengan hook berbeza.',
-    tts: '[curious] Anak suka main telefon? [warmly] Apa kata setiap minit itu jadi masa belajar. Bijaku ada dua puluh tujuh permainan pendidikan, bersuara Bahasa Melayu, dan tanpa iklan. [excited] Sekali bayar, sembilan belas ringgit sahaja. Tekan link sekarang!',
+    tts: '[curious] Anak suka main telefon? [warmly] Apa kata setiap minit itu jadi masa belajar. Bijaku ada dua puluh tujuh permainan pendidikan, bersuara Bahasa Melayu, dan tanpa iklan. [excited] Kini sembilan belas ringgit sahaja, dari dua puluh sembilan. Tekan link sekarang!',
     scenes: [
       ['0–2s', 'Tangan anak menekan skrin tablet (dekat). Mula terus dengan gerakan.', 'ANAK SUKA MAIN TELEFON?'],
       ['2–5s', 'Rakaman skrin: skrin utama BIJAKU, leret rak permainan.', 'Jadikan masa skrin = masa belajar'],
       ['5–10s', 'Montaj pantas (1 saat setiap satu): Lompat Blok (watak melompat di pulau lava), Bina Dunia (istana siap), Kedai Runcit, Jom Berwuduk.', '27 permainan · Suara BM · Tanpa iklan'],
-      ['10–15s', 'Reben "Hebat!" tamat level, kemudian kad harga + logo BIJAKU oleh Mawar Ikhlas Digital.', 'RM19 SEKALI BAYAR · Link di bio'],
+      ['10–15s', 'Reben "Hebat!" tamat level, kemudian kad harga + logo BIJAKU oleh Mawar Ikhlas Digital.', 'R̶M̶2̶9̶ RM19 SEKALI BAYAR · Link di bio'],
     ],
-    cap: 'Masa skrin anak boleh jadi masa belajar 📚✨\n\nBIJAKU: 27 permainan pendidikan untuk anak 4–6 tahun.\n✅ Suara Bahasa Melayu\n✅ Tanpa iklan, tiada pembelian dalam aplikasi\n✅ Boleh main tanpa internet\n\nRM19 sahaja, sekali bayar. Link di bio 👆\n\n#bijaku #mawarikhlas #belajarsambilbermain #anakpintar #ibubapamalaysia #prasekolah #apppendidikan #parentingmalaysia',
+    cap: 'Masa skrin anak boleh jadi masa belajar 📚✨\n\nBIJAKU: 27 permainan pendidikan untuk anak 4–6 tahun.\n✅ Suara Bahasa Melayu\n✅ Tanpa iklan, tiada pembelian dalam aplikasi\n✅ Boleh main tanpa internet\n\nHarga biasa R̶M̶2̶9̶, kini RM19 sahaja (promosi pelancaran), sekali bayar. Link di bio 👆\n\n#bijaku #mawarikhlas #belajarsambilbermain #anakpintar #ibubapamalaysia #prasekolah #apppendidikan #parentingmalaysia',
   },
   {
     id: 'v2', t: 'Video 2 · "Rasa Bersalah"', dur: '30 saat', plat: 'Facebook · Instagram · TikTok', aim: 'Iklan penukaran utama: masalah → penyelesaian → tawaran. Paling sesuai untuk iklan berbayar.',
-    tts: '[sincere] Mak ayah, pernah tak rasa bersalah bila anak lama sangat main telefon? Kebanyakan aplikasi penuh iklan, dalam bahasa Inggeris, dan anak cuma tekan-tekan tanpa belajar. [warmly] Sebab itu kami bina Bijaku. Dua puluh tujuh permainan, dua ribu level. Huruf, nombor, sains, kenal duit, sampai asas pengekodan. Semuanya bersuara Bahasa Melayu, tanpa iklan, dan boleh main tanpa internet. [excited] Sekali bayar sembilan belas ringgit sahaja. Tekan link, dan cuba demo percuma dulu!',
+    tts: '[sincere] Mak ayah, pernah tak rasa bersalah bila anak lama sangat main telefon? Kebanyakan aplikasi penuh iklan, dalam bahasa Inggeris, dan anak cuma tekan-tekan tanpa belajar. [warmly] Sebab itu kami bina Bijaku. Dua puluh tujuh permainan, dua ribu level. Huruf, nombor, sains, kenal duit, sampai asas pengekodan. Semuanya bersuara Bahasa Melayu, tanpa iklan, dan boleh main tanpa internet. [excited] Harga biasa dua puluh sembilan ringgit, kini sembilan belas ringgit sahaja, sekali bayar. Tekan link, dan cuba demo percuma dulu!',
     scenes: [
       ['0–3s', 'Anak memegang telefon, ibu memandang dari belakang (tanpa menunjukkan aplikasi lain secara jelas).', 'PERNAH RASA BERSALAH?'],
       ['3–8s', 'Skrin kabur dengan ikon "iklan" generik (jangan guna logo jenama lain).', 'Penuh iklan · Bahasa Inggeris · Tekan-tekan sahaja'],
       ['8–11s', 'Logo BIJAKU muncul, skrin utama BIJAKU.', 'Sebab itu kami bina BIJAKU'],
       ['11–20s', 'Montaj: ABC Ceria → Dunia Nombor → Makmal Cilik (campur warna) → Kedai Runcit → Robot Kod Cilik.', '27 permainan · 2,000 level'],
       ['20–25s', 'Ikon/teks besar: Suara BM, Tanpa iklan, Tanpa internet.', '🔊 Bahasa Melayu · 🚫 Iklan · 📴 Internet'],
-      ['25–30s', 'Kad harga + butang "Cuba demo percuma" + logo.', 'RM19 SEKALI BAYAR · Cuba demo percuma'],
+      ['25–30s', 'Kad harga + butang "Cuba demo percuma" + logo.', 'R̶M̶2̶9̶ RM19 SEKALI BAYAR · Cuba demo percuma'],
     ],
-    cap: 'Mak ayah, ini untuk anda yang selalu rasa bersalah bila anak main telefon 💛\n\nBIJAKU oleh Mawar Ikhlas Digital:\n🎮 27 permainan, 2,000 level\n🔊 Suara Bahasa Melayu\n🚫 Tiada iklan & tiada pembelian dalam aplikasi\n📴 Boleh main tanpa internet\n👨‍👩‍👧 Satu peranti, ramai profil anak\n\nSekali bayar RM19. Cuba demo percuma dulu 👇\n\n#bijaku #mawarikhlas #ibubapamalaysia #anak4tahun #anak5tahun #belajarsambilbermain #skrintime',
+    cap: 'Mak ayah, ini untuk anda yang selalu rasa bersalah bila anak main telefon 💛\n\nBIJAKU oleh Mawar Ikhlas Digital:\n🎮 27 permainan, 2,000 level\n🔊 Suara Bahasa Melayu\n🚫 Tiada iklan & tiada pembelian dalam aplikasi\n📴 Boleh main tanpa internet\n👨‍👩‍👧 Satu peranti, ramai profil anak\n\nSekali bayar R̶M̶2̶9̶ RM19 (promosi pelancaran). Cuba demo percuma dulu 👇\n\n#bijaku #mawarikhlas #ibubapamalaysia #anak4tahun #anak5tahun #belajarsambilbermain #skrintime',
   },
   {
     id: 'v3', t: 'Video 3 · Jelajah Permainan', dur: '55–60 saat', plat: 'Facebook · YouTube · TikTok (tontonan penuh)', aim: 'Tunjuk nilai lengkap untuk ibu bapa yang sedang menimbang. Sesuai juga sebagai video pin di profil.',
-    tts: '[excited] Ini bukan aplikasi kartun biasa. Ini Bijaku, oleh Mawar Ikhlas Digital. [warmly] Di Kedai Runcit Cilik, anak belajar kenal duit ringgit dan bayar dengan tepat. Di Makmal Cilik, mereka campur warna, uji benda yang timbul atau tenggelam, dan kenal kuasa magnet. Robot Kod Cilik pula mengajar asas pengekodan, tanpa perlu pandai membaca. [softly] Untuk didikan Islam, ada Jom Berwuduk, ikut tertib langkah demi langkah, dan Taman Akhlak, di mana setiap pilihan yang baik menanam bunga di kebun. [excited] Suka laju? Cilik Racing, jawab soalan sambil berlumba! [warmly] Salah jawab? Tiada hukuman. Watak comel akan beri galakan untuk cuba lagi. Ibu bapa pula boleh lihat laporan kemahiran dan tetapkan had masa harian. Dua puluh tujuh permainan, dua ribu level, sekali bayar sembilan belas ringgit sahaja. Tekan link sekarang.',
+    tts: '[excited] Ini bukan aplikasi kartun biasa. Ini Bijaku, oleh Mawar Ikhlas Digital. [warmly] Di Kedai Runcit Cilik, anak belajar kenal duit ringgit dan bayar dengan tepat. Di Makmal Cilik, mereka campur warna, uji benda yang timbul atau tenggelam, dan kenal kuasa magnet. Robot Kod Cilik pula mengajar asas pengekodan, tanpa perlu pandai membaca. [softly] Untuk didikan Islam, ada Jom Berwuduk, ikut tertib langkah demi langkah, dan Taman Akhlak, di mana setiap pilihan yang baik menanam bunga di kebun. [excited] Suka laju? Cilik Racing, jawab soalan sambil berlumba! [warmly] Salah jawab? Tiada hukuman. Watak comel akan beri galakan untuk cuba lagi. Ibu bapa pula boleh lihat laporan kemahiran dan tetapkan had masa harian. Dua puluh tujuh permainan, dua ribu level. Harga biasa dua puluh sembilan ringgit, kini sembilan belas ringgit sahaja, sekali bayar. Tekan link sekarang.',
     scenes: [
       ['0–4s', 'Logo BIJAKU timbul + skrin utama bergerak.', 'BUKAN APLIKASI KARTUN BIASA'],
       ['4–10s', 'Kedai Runcit Cilik: tekan duit RM1/RM5 ke dulang, pelanggan gembira.', 'Kenal duit Ringgit'],
@@ -80,43 +82,43 @@ const VIDEOS = [
       ['32–37s', 'Cilik Racing: kereta memecut, kutip jawapan betul.', 'Belajar sambil berlumba'],
       ['37–45s', 'Jawapan salah → galakan lembut; kemudian reben "Hebat!" bersayap.', 'Tiada hukuman, banyak galakan'],
       ['45–52s', 'Ruang Ibu Bapa: laporan kemahiran & had masa harian (tablet).', 'Laporan kemahiran · Had masa'],
-      ['52–60s', 'Kad akhir: logo, RM19, "Link di bio / Ketahui Lebih Lanjut".', 'RM19 SEKALI BAYAR'],
+      ['52–60s', 'Kad akhir: logo, harga RM29 dicoret + RM19, "Link di bio / Ketahui Lebih Lanjut".', 'R̶M̶2̶9̶ RM19 SEKALI BAYAR'],
     ],
-    cap: 'Jelajah BIJAKU dalam 60 saat 🎒\n\n🛒 Kedai Runcit Cilik: kenal duit Ringgit\n🧪 Makmal Cilik: warna, timbul tenggelam & magnet\n🤖 Robot Kod Cilik: asas pengekodan\n💧 Jom Berwuduk & 🌷 Taman Akhlak\n🏎️ Cilik Racing: jawab sambil berlumba\n👨‍👩‍👧 Laporan kemahiran & had masa untuk ibu bapa\n\n27 permainan, 2,000 level. RM19 sekali bayar.\n\n#bijaku #mawarikhlas #apppendidikan #belajarsains #pengekodan #didikanislam #anakpintar',
+    cap: 'Jelajah BIJAKU dalam 60 saat 🎒\n\n🛒 Kedai Runcit Cilik: kenal duit Ringgit\n🧪 Makmal Cilik: warna, timbul tenggelam & magnet\n🤖 Robot Kod Cilik: asas pengekodan\n💧 Jom Berwuduk & 🌷 Taman Akhlak\n🏎️ Cilik Racing: jawab sambil berlumba\n👨‍👩‍👧 Laporan kemahiran & had masa untuk ibu bapa\n\n27 permainan, 2,000 level. R̶M̶2̶9̶ RM19 sekali bayar (promosi pelancaran).\n\n#bijaku #mawarikhlas #apppendidikan #belajarsains #pengekodan #didikanislam #anakpintar',
   },
   {
     id: 'v4', t: 'Video 4 · Didikan Islam', dur: '20 saat', plat: 'Facebook · Instagram · TikTok', aim: 'Sasaran ibu bapa Muslim yang mahukan nilai Islam. Ketengahkan wuduk, rukun, doa & adab.',
-    tts: '[warmly] Nak anak kenal wuduk, doa harian dan adab sejak kecil? Dalam Bijaku, anak belajar berwuduk ikut tertib, kenal rukun Islam dan rukun iman, dan memilih akhlak yang baik. [softly] Semuanya dalam Bahasa Melayu, dibina dengan berhati-hati, tanpa menggambarkan Allah, malaikat atau nabi. [warmly] Sembilan belas ringgit, sekali bayar. Tekan link sekarang.',
+    tts: '[warmly] Nak anak kenal wuduk, doa harian dan adab sejak kecil? Dalam Bijaku, anak belajar berwuduk ikut tertib, kenal rukun Islam dan rukun iman, dan memilih akhlak yang baik. [softly] Semuanya dalam Bahasa Melayu, dibina dengan berhati-hati, tanpa menggambarkan Allah, malaikat atau nabi. [warmly] Hanya sembilan belas ringgit, dari dua puluh sembilan. Tekan link sekarang.',
     scenes: [
       ['0–3s', 'Jom Berwuduk: watak kanak-kanak, air mengalir dari paip, bahagian badan bercahaya.', 'NAK ANAK KENAL WUDUK?'],
       ['3–9s', 'Langkah wuduk ditanda WAJIB; susun tertib; kad Doa Hari Ini.', 'Wuduk ikut tertib · Doa harian'],
       ['9–14s', 'Taman Akhlak: pilih tindakan baik, bunga tumbuh. Si Cilik Soleh: rukun Islam.', 'Rukun Islam · Rukun Iman · Akhlak'],
       ['14–17s', 'Teks tenang di atas latar lembut.', 'Tanpa menggambarkan Allah, malaikat atau nabi'],
-      ['17–20s', 'Kad harga + logo.', 'RM19 SEKALI BAYAR'],
+      ['17–20s', 'Kad harga + logo.', 'R̶M̶2̶9̶ RM19 SEKALI BAYAR'],
     ],
-    cap: 'Didikan Islam sejak kecil, dengan cara yang menyeronokkan 🤲\n\nDalam BIJAKU, anak belajar:\n💧 Wuduk ikut tertib\n📖 Rukun Islam & rukun iman\n🤲 Doa harian (dengan sumber)\n🌷 Memilih akhlak yang baik\n\nDibina dengan berhati-hati: tiada gambaran Allah, malaikat atau nabi.\nRM19 sekali bayar.\n\n#bijaku #mawarikhlas #didikanislam #anaksoleh #wuduk #doaharian #ibubapamuslim',
+    cap: 'Didikan Islam sejak kecil, dengan cara yang menyeronokkan 🤲\n\nDalam BIJAKU, anak belajar:\n💧 Wuduk ikut tertib\n📖 Rukun Islam & rukun iman\n🤲 Doa harian (dengan sumber)\n🌷 Memilih akhlak yang baik\n\nDibina dengan berhati-hati: tiada gambaran Allah, malaikat atau nabi.\nR̶M̶2̶9̶ RM19 sekali bayar (promosi pelancaran).\n\n#bijaku #mawarikhlas #didikanislam #anaksoleh #wuduk #doaharian #ibubapamuslim',
   },
   {
     id: 'v5', t: 'Video 5 · Harga Berbaloi', dur: '15 saat', plat: 'TikTok · Reels', aim: 'Atasi bantahan harga. Bagus untuk penonton yang sudah kenal (retargeting).',
-    tts: '[playful] Sembilan belas ringgit. Lebih kurang harga dua cawan kopi. [warmly] Tapi dengan Bijaku, anak dapat dua puluh tujuh permainan pendidikan dan dua ribu level. Bukan langganan bulanan, dan tiada iklan. [excited] Sekali bayar sahaja. Tekan link!',
+    tts: '[playful] Sembilan belas ringgit, dari dua puluh sembilan. Lebih kurang harga dua cawan kopi. [warmly] Tapi dengan Bijaku, anak dapat dua puluh tujuh permainan pendidikan dan dua ribu level. Bukan langganan bulanan, dan tiada iklan. [excited] Sekali bayar sahaja. Tekan link!',
     scenes: [
-      ['0–3s', 'Dua cawan kopi di atas meja (bahan stok), tangan meletakkan wang kertas.', 'RM19 = 2 CAWAN KOPI?'],
+      ['0–3s', 'Dua cawan kopi di atas meja (bahan stok), tangan meletakkan wang kertas.', 'R̶M̶2̶9̶ RM19 = 2 CAWAN KOPI?'],
       ['3–9s', 'Leret pantas rak permainan BIJAKU + peta Dunia 27 pulau.', '27 permainan · 2,000 level'],
       ['9–12s', 'Ikon "langganan" dipangkah; ikon "iklan" dipangkah.', 'Bukan langganan · Tiada iklan'],
-      ['12–15s', 'Kad harga + logo.', 'SEKALI BAYAR RM19'],
+      ['12–15s', 'Kad harga + logo.', 'SEKALI BAYAR R̶M̶2̶9̶ RM19'],
     ],
-    cap: 'RM19 ≈ dua cawan kopi ☕☕\nTapi anak dapat 27 permainan pendidikan & 2,000 level 🎮\n\nBukan langganan bulanan. Tiada iklan. Sekali bayar.\n\n#bijaku #mawarikhlas #berbaloi #apppendidikan #ibubapamalaysia #belajarsambilbermain',
+    cap: 'R̶M̶2̶9̶ RM19 ≈ dua cawan kopi ☕☕\nTapi anak dapat 27 permainan pendidikan & 2,000 level 🎮\n\nBukan langganan bulanan. Tiada iklan. Sekali bayar.\n\n#bijaku #mawarikhlas #berbaloi #apppendidikan #ibubapamalaysia #belajarsambilbermain',
   },
   {
     id: 'v6', t: 'Video 6 · Balik Kampung (Tanpa Internet)', dur: '15 saat', plat: 'TikTok · Reels · Facebook', aim: 'Sudut musim cuti sekolah & perayaan. Ketengahkan boleh main tanpa internet.',
-    tts: '[curious] Balik kampung, internet perlahan, anak mula bosan? [warmly] Bijaku boleh dimainkan tanpa internet selepas dibuka kali pertama. Dua puluh tujuh permainan, bersuara Bahasa Melayu, dan tanpa iklan. [excited] Sembilan belas ringgit, sekali bayar. Tekan link sekarang!',
+    tts: '[curious] Balik kampung, internet perlahan, anak mula bosan? [warmly] Bijaku boleh dimainkan tanpa internet selepas dibuka kali pertama. Dua puluh tujuh permainan, bersuara Bahasa Melayu, dan tanpa iklan. [excited] Kini sembilan belas ringgit sahaja, dari dua puluh sembilan. Tekan link sekarang!',
     scenes: [
       ['0–3s', 'Dalam kereta / rumah kampung; ikon isyarat internet lemah.', 'INTERNET TAKDE?'],
       ['3–8s', 'Telefon dalam mod kapal terbang; BIJAKU tetap dibuka dan dimainkan.', 'Boleh main tanpa internet'],
       ['8–12s', 'Montaj: Teka Silang Cilik, Cilik Racing, Makmal Cilik.', '27 permainan · Suara BM'],
-      ['12–15s', 'Kad harga + logo.', 'RM19 SEKALI BAYAR'],
+      ['12–15s', 'Kad harga + logo.', 'R̶M̶2̶9̶ RM19 SEKALI BAYAR'],
     ],
-    cap: 'Balik kampung, internet perlahan? Anak tetap boleh belajar sambil bermain 🏡📴\n\nBIJAKU boleh dimainkan tanpa internet selepas dibuka kali pertama.\n27 permainan · Suara BM · Tanpa iklan\nRM19 sekali bayar.\n\n#bijaku #mawarikhlas #balikkampung #cutisekolah #tanpainternet #belajarsambilbermain',
+    cap: 'Balik kampung, internet perlahan? Anak tetap boleh belajar sambil bermain 🏡📴\n\nBIJAKU boleh dimainkan tanpa internet selepas dibuka kali pertama.\n27 permainan · Suara BM · Tanpa iklan\nR̶M̶2̶9̶ RM19 sekali bayar (promosi pelancaran).\n\n#bijaku #mawarikhlas #balikkampung #cutisekolah #tanpainternet #belajarsambilbermain',
   },
 ];
 const HOOKS = [
@@ -126,7 +128,7 @@ const HOOKS = [
   ['Boleh ke anak kenal duit ringgit melalui permainan kedai?', 'KENAL DUIT MELALUI PERMAINAN'],
   ['Main sambil belajar wuduk? Boleh.', 'MAIN SAMBIL BELAJAR WUDUK'],
   ['Kalau anak salah jawab, apa yang berlaku? Tengok ini.', 'KALAU ANAK SALAH JAWAB…'],
-  ['Sembilan belas ringgit, untuk dua puluh tujuh permainan.', 'RM19 = 27 PERMAINAN'],
+  ['Sembilan belas ringgit, untuk dua puluh tujuh permainan.', 'R̶M̶2̶9̶ RM19 = 27 PERMAINAN'],
   ['Mak ayah yang selalu rasa bersalah bagi anak main telefon, ini untuk anda.', 'UNTUK MAK AYAH YANG RASA BERSALAH'],
   ['Merah campur kuning, jadi warna apa? Anak boleh uji sendiri.', 'MERAH + KUNING = ?'],
   ['Tiga perkara yang ibu bapa cari: tiada iklan, Bahasa Melayu, dan nilai Islam.', '3 PERKARA YANG IBU BAPA CARI'],
@@ -148,7 +150,7 @@ const TIPS = `<h3>Tetapan ElevenLabs</h3>
 <li>Gerakan atau wajah anak mesti ada dalam <b>2 saat pertama</b>. Jangan mula dengan logo.</li>
 <li>Muzik latar perlahan (sekitar −20 dB di bawah suara). Bunyi "ding" dan pujian daripada aplikasi menambah rasa.</li>
 <li>Rakaman skrin: guna rakam skrin telefon. Laluan berguna: <span class="tag">#/g/kedai/1</span> <span class="tag">#/g/makmal/1</span> <span class="tag">#/g/robot/1</span> <span class="tag">#/g/wuduk/1</span> <span class="tag">#/dunia</span> <span class="tag">#/akhlak</span> <span class="tag">#/lumba</span>.</li>
-<li>Kad akhir 2–3 saat: logo BIJAKU oleh Mawar Ikhlas Digital, <b>RM19 sekali bayar</b>, dan arahan "Link di bio" (TikTok/IG) atau butang "Ketahui Lebih Lanjut" (Facebook).</li>
+<li>Kad akhir 2–3 saat: logo BIJAKU oleh Mawar Ikhlas Digital, <b><s>RM29</s> RM19 sekali bayar</b> (harga RM29 dicoret), dan arahan "Link di bio" (TikTok/IG) atau butang "Ketahui Lebih Lanjut" (Facebook).</li>
 </ul>
 <h3>Strategi iklan berbayar</h3>
 <ol>
