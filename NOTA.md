@@ -34,6 +34,15 @@
 ### Bahasa
 - Pembetulan arahan B-01 hingga B-19 sudah dibuat, dan keputusan bahasa dicatat dalam `docs/KONSEP.md`.
 
+### Laman jualan (`jualan/index.html`)
+- **4 stesen demo** diselang-seli sepanjang laman, iaitu aplikasi sebenar dalam bingkai telefon tanpa install: ABC Ceria, Teka Bunyi, Makmal Cilik dan Jom Berwuduk.
+  - Poster (`jualan/img/demo-*.jpg`) dipaparkan dahulu. Aplikasi hanya dimuatkan bila poster ditekan.
+  - Hanya satu demo berjalan pada satu masa, dan demo berhenti sendiri bila ditatal keluar.
+  - Mod SOLO (`index.html?demo&solo=abc#/demo/abc`, dalam `js/demo.js` dan `js/screens/demosplash.js`) membuka skrin sambutan comel: maskot, arahan bersuara dan butang "Jom Main!".
+  - Bila level selesai, aplikasi menghantar `postMessage` kepada laman jualan, dan pelawat mendapat pelekat (penjejak "🏅 n/4" di penjuru atas). Kumpul 4/4 untuk jadi "Juara Demo".
+  - Ujian: `npm run test:demo`.
+- Laman diringkaskan daripada kira-kira 22,000 px kepada 15,600 px di telefon. Galeri mockup dan bahagian tema dibuang, manakala ciri, keselamatan dan senarai permainan (kini grid 2 baris yang boleh dileret) dipadatkan.
+
 ### Pengiklanan
 - **Iklan #1 siap**: `iklan/bijaku-iklan-01.mp4` (9:16, 1080×1920, kira-kira 50 saat).
   - Tema: "Eh, aplikasi ni panggil anak aku Kakak?"
@@ -45,6 +54,7 @@
 ## ⏳ Belum siap
 
 1. ~~Ayat VO yang senyap~~: **siap**. Semua 56 ayat sudah dirakam. "Mula dengan Tho." dirakam semula dengan ejaan "Toh" dalam skrip supaya bunyi "t" betul (ElevenLabs menyebut "Tho" seperti "thaw").
+1b. **14 ayat VO sambutan demo** (skrin "Jom Main!" di laman jualan) belum dirakam, jadi skrin itu senyap buat masa ini. Skrip sudah sedia di `studio/skrip.html` dan `rakaman/baki/01.txt`.
 2. **6 bunyi sekeliling masih sintesis**: jam, loceng, telefon, dram, tepuk tangan dan wisel. Bunyi aplikasi (betul, salah, tekan) dan muzik latar juga masih sintesis.
 3. **119 klip lama yang hujungnya sedikit rapat.** Semuanya masih jelas, jadi rakam semula jika ada aduan sahaja.
 4. **Iklan #2 hingga #20.** Gunakan struktur iklan #1. Senarai tema ada dalam cadangan siri iklan, contohnya "Tak pandai membaca pun boleh main", Taman Akhlak, Wuduk, Teka Bunyi, "Tiada iklan" dan "Luar talian".

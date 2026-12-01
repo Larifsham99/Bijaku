@@ -22,6 +22,7 @@ import { go, clearBack, runBack, parentOf } from './nav.js';
 import { pauseOpen, closePause } from './pause.js';
 import { applyTheme, ensureThemeFields } from './theme.js';
 import { DEMO } from './demo.js';
+import { demoSplash } from './screens/demosplash.js';
 import { addProfile } from './store.js';
 
 let pendingReload = false;
@@ -172,6 +173,7 @@ function route() {
     case 'silang': el = silangView(parts.slice(1)); break;
     case 'akhlak': el = akhlakView(parts.slice(1)); break;
     case 'g': el = gamesView(parts.slice(1)); break;
+    case 'demo': el = DEMO ? demoSplash(parts[1]) : homeScreen(); break;
     default: el = homeScreen();
   }
   app.appendChild(el);
