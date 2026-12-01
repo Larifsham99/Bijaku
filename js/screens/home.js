@@ -10,7 +10,8 @@ import { avatarEl, statPills, guide, parentGate } from './shared.js';
 import { dailySet } from './daily.js';
 import { speak, sfx, voicePack, hasClip } from '../audio.js';
 import { limitSeconds } from './timeout.js';
-import { DEMO, DEMO_MAX, SALES_URL } from '../demo.js';
+import { DEMO, DEMO_MAX, SALES_URL, LIMITED, TRIAL } from '../demo.js';
+import { kodModal } from './shared.js';
 import { BRAND, brandLogo, shade } from '../brand.js';
 import { EXTRAS, SHELVES, ALL_IDS, gameInfo, openGame, gameArt, isOff, lockIc } from './catalog.js';
 import { recommend, REASONS } from '../recommend.js';
@@ -48,7 +49,7 @@ export function nextPlay(p) {
   const recent = Object.entries(p.modes).filter(([id]) => enabled.find((m) => m.id === id)).sort((a, b) => (b[1].plays || 0) - (a[1].plays || 0));
   const m = recent.length ? MODES[recent[0][0]] : enabled[0];
   if (!m) return null;
-  let L = Math.min(highestUnlocked(p, m.id), DEMO ? DEMO_MAX : 50);
+  let L = Math.min(highestUnlocked(p, m.id), LIMITED ? DEMO_MAX : 50);
   if (levelsDone(p, m.id) >= 50) {
     const other = enabled.find((x) => levelsDone(p, x.id) < 50);
     if (other) return { m: other, L: highestUnlocked(p, other.id) };
@@ -77,6 +78,7 @@ export function homeScreen() {
   if (DEMO) scr.appendChild(h('div', { class: 'bj-demo' },
     h('b', {}, `Versi Demo · ${DEMO_MAX} level pertama setiap permainan`),
     h('a', { class: 'btn small green', href: SALES_URL, target: '_top', style: { textDecoration: 'none' } }, 'Dapatkan versi penuh')));
+  if (TRIAL) scr.appendChild(trialBar());
 
   // ---- banner bergerak: sambung bermain + permainan istimewa ----
   // Laluan Bijak: satu butang "Mula" yang jelas — jawapan kepada "nak mula dari mana?"
@@ -216,6 +218,7 @@ export function onboardingScreen({ addMode = false } = {}) {
   if (DEMO) scr.appendChild(h('div', { class: 'panel', style: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', justifyContent: 'center', textAlign: 'center' } },
     h('b', {}, `🎮 Versi Demo · ${DEMO_MAX} level pertama setiap permainan`),
     h('a', { class: 'btn small green', href: SALES_URL, target: '_top', style: { textDecoration: 'none' } }, 'Dapatkan versi penuh')));
+  if (TRIAL) scr.appendChild(trialBar());
   scr.appendChild(h('div', { class: 'logo' }, logoH1(), h('p', {}, 'Belajar Sambil Bermain, Bijak Sambil Meneroka.')));
   scr.appendChild(body);
   const render = () => {
@@ -270,4 +273,12 @@ export function profilesScreen() {
     avatarEl(p), h('span', { class: 'lbl', style: { fontSize: '18px' } }, p.name), h('span', { class: 'lbl muted' }, `⭐ ${p.stars}`)))));
   scr.appendChild(h('div', { class: 'row-wrap' }, h('button', { class: 'btn ghost', type: 'button', onclick: () => parentGate(() => go('/ibubapa/profil'), { reason: 'Profil baharu ditambah melalui Ruang Ibu Bapa.' }) }, emo('➕'), 'Tambah profil (ibu bapa)')));
   return scr;
+}
+
+// Versi percubaan (aplikasi belum dibuka dengan kod akses): sepanduk kod + beli
+function trialBar() {
+  return h('div', { class: 'bj-demo bj-trial' },
+    h('b', {}, `🔒 Versi percubaan · ${DEMO_MAX} level pertama setiap permainan`),
+    h('button', { class: 'btn small purple', type: 'button', onclick: () => { sfx.tap(); kodModal(); } }, '🔑 Masukkan kod'),
+    h('a', { class: 'btn small green', href: SALES_URL, target: '_top', style: { textDecoration: 'none' } }, 'Dapatkan'));
 }

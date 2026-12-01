@@ -14,7 +14,7 @@ import { modeArt } from '../data/modeart.js';
 import { STICKERS } from '../data/content.js';
 import { icon } from '../icons.js';
 import { speak, sfx } from '../audio.js';
-import { DEMO, DEMO_MAX } from '../demo.js';
+import { LIMITED as DEMO, DEMO_MAX } from '../demo.js';
 import { ribbon, cheer, selfieButton } from '../cheer.js';
 import { EXTRAS } from './catalog.js';
 import { tabBar } from './home.js';

@@ -8,7 +8,7 @@ import { lockNotice } from '../notice.js';
 import { profile, save, addActivity } from '../store.js';
 import { icon } from '../icons.js';
 import { overLimit } from '../screens/timeout.js';
-import { DEMO, DEMO_MAX } from '../demo.js';
+import { LIMITED as DEMO, DEMO_MAX } from '../demo.js';
 import { demoUpgrade } from '../screens/shared.js';
 import { CHAPTERS, LEVELS_PER_CHAPTER } from './data.js';
 import { buildLevel, TOTAL, isPlate } from './levels.js';

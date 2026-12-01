@@ -559,8 +559,8 @@
     <div class="center reveal" style="margin-top:56px"><h3 class="display" style="font-size:clamp(24px,3.6vw,32px)">Cara mendapatkan</h3></div>
     <div class="how">
       <div class="reveal"><div class="e">💳</div><h3>1. Bayar</h3><p>Tekan “Beli Sekarang” dan bayar dengan FPX melalui ToyyibPay.</p></div>
-      <div class="reveal"><div class="e">📩</div><h3>2. Buka pautan</h3><p>Selepas bayar, buka <b>larifsham99.github.io/Bijaku/mula</b>. Pautan yang sama juga dihantar ke emel anda.</p></div>
-      <div class="reveal"><div class="e">📲</div><h3>3. Pasang &amp; main</h3><p>Ikut langkah ringkas untuk “Tambah ke skrin utama”, dan anak boleh mula bermain.</p></div>
+      <div class="reveal"><div class="e">📩</div><h3>2. Semak emel</h3><p>Pautan pemasangan dan <b>kod akses</b> dihantar ke emel anda sebaik bayaran berjaya.</p></div>
+      <div class="reveal"><div class="e">📲</div><h3>3. Pasang &amp; main</h3><p>“Tambah ke skrin utama”, masukkan kod akses, dan semua level terbuka.</p></div>
     </div>
     <p class="center" style="margin-top:22px"><a class="btn btn-ghost" href="../mula/">✅ Sudah bayar? Pasang BIJAKU di sini</a></p>
   </div>
@@ -606,13 +606,13 @@
   <div class="pay-box" role="dialog" aria-modal="true" aria-labelledby="payT">
     <button class="pay-x" type="button" aria-label="Tutup" data-close>×</button>
     <div style="font-size:40px">📝</div>
-    <h3 id="payT">Sebelum bayar, ingat 1 perkara ini</h3>
+    <h3 id="payT">Apa berlaku selepas bayar?</h3>
     <ol class="pay-steps">
       <li><b>1</b><span>Bayar di halaman ToyyibPay (FPX atau kad).</span></li>
-      <li><b>2</b><span>Selepas bayar, buka pautan ini untuk pasang BIJAKU:</span></li>
+      <li><b>2</b><span>📩 <b>Semak emel anda</b>: pautan pemasangan dan <b>kod akses</b> dihantar terus. Semak juga folder Spam atau Promosi.</span></li>
+      <li><b>3</b><span>Buka BIJAKU, tekan <b>🔑 Masukkan kod</b>, dan semua 2,000 level terbuka.</span></li>
     </ol>
-    <div class="pay-link"><span>larifsham99.github.io/Bijaku/mula</span><button type="button" id="payCopy">Salin</button></div>
-    <p class="pay-note">📩 Pautan yang sama juga dihantar ke emel anda. Laman ini juga akan mengingatkan anda bila anda kembali.</p>
+    <p class="pay-note">Pastikan emel yang anda isi di ToyyibPay betul. Bila anda kembali ke laman ini, kami akan tunjukkan jalan ke BIJAKU.</p>
     <a class="btn btn-buy" id="payGo" href="#" rel="noopener" style="width:100%">Faham, teruskan bayar →</a>
   </div>
 </div>
@@ -631,13 +631,12 @@
   //  Contoh: 'https://toyyibpay.com/xxxxxxxx'
   //  Selagi kosong, semua butang beli akan membawa ke bahagian Harga.
   // ============================================================
-  const PAYMENT_URL = '';
+  const PAYMENT_URL = 'https://toyyibpay.com/Bijaku-Edu-Kidz-Promo';
 
   // Butang beli: tunjuk langkah "selepas bayar" dahulu, kemudian ke ToyyibPay.
   // (ToyyibPay tidak membawa pembeli kembali ke sini, jadi pautan /mula perlu diingat sebelum bayar.)
-  const payUrl = () => PAYMENT_URL || window.__BIJAKU_PAY_TEST || '';
+  const payUrl = () => window.__BIJAKU_PAY_TEST || PAYMENT_URL;
   const payModal = document.getElementById('payModal');
-  const MULA = 'https://larifsham99.github.io/Bijaku/mula/';
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-buy]');
     if (!a || !payUrl()) return; // tiada pautan bayaran lagi: kekal ke bahagian Harga
@@ -650,10 +649,6 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape') payModal.hidden = true; });
   document.getElementById('payGo').addEventListener('click', () => {
     try { localStorage.setItem('bijaku-beli', String(Date.now())); } catch { /* */ }
-  });
-  document.getElementById('payCopy').addEventListener('click', async (e) => {
-    try { await navigator.clipboard.writeText(MULA); } catch { /* */ }
-    e.target.textContent = '✓ Disalin'; setTimeout(() => { e.target.textContent = 'Salin'; }, 1800);
   });
   // pembeli kembali (dalam 14 hari selepas ke halaman bayaran): sepanduk ke /mula
   try {

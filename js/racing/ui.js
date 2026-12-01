@@ -10,7 +10,7 @@ import { speak, stopSpeak, playSound, hasSound, haptic, sfx } from '../audio.js'
 import { icon } from '../icons.js';
 import { shapeSvg, NUM_WORDS } from '../data/content.js';
 import { overLimit } from '../screens/timeout.js';
-import { DEMO, DEMO_MAX } from '../demo.js';
+import { LIMITED as DEMO, DEMO_MAX } from '../demo.js';
 import { demoUpgrade } from '../screens/shared.js';
 import { pick } from '../talk.js';
 import { RC_WORLDS, CARS, PAINTS, STICKERS_RC, RIMS, MEDALS, carById } from './data.js';

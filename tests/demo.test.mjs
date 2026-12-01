@@ -50,7 +50,7 @@ try {
   await pg.evaluate(() => { window.__BIJAKU_PAY_TEST = location.origin + '/jualan/index.html?bayar-ujian'; });
   await pg.locator('.hero .btn-big[data-buy]').click();
   ok(await pg.locator('#payModal').isVisible(), 'butang beli membuka langkah "selepas bayar" dahulu');
-  ok((await pg.locator('#payModal').innerText()).includes('Bijaku/mula'), 'tetingkap memaparkan pautan /mula');
+  ok(/kod akses/i.test(await pg.locator('#payModal').innerText()) && !(await pg.locator('#payModal').innerText()).includes('github.io'), 'tetingkap menerangkan emel + kod akses (tanpa pautan aplikasi)');
   await pg.locator('#payGo').click();
   await pg.waitForLoadState();
   ok(pg.url().includes('bayar-ujian'), '"Teruskan bayar" membuka halaman pembayaran');

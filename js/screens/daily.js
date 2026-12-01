@@ -9,7 +9,7 @@ import { STICKERS } from '../data/content.js';
 import { hashStr } from '../rng.js';
 import { topbar, guide } from './shared.js';
 import { sfx } from '../audio.js';
-import { DEMO, DEMO_MAX } from '../demo.js';
+import { LIMITED as DEMO, DEMO_MAX } from '../demo.js';
 
 export const DAILY_REWARD = { coins: 30, sticker: (k) => STICKERS[hashStr('pelekat' + k) % STICKERS.length] };
 

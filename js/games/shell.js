@@ -8,7 +8,7 @@ import { profile, save, addActivity } from '../store.js';
 import { icon } from '../icons.js';
 import { speak, sfx, haptic, stopSpeak } from '../audio.js';
 import { overLimit } from '../screens/timeout.js';
-import { DEMO, DEMO_MAX, demoDone } from '../demo.js';
+import { LIMITED as DEMO, DEMO_MAX, demoDone } from '../demo.js';
 import { demoUpgrade } from '../screens/shared.js';
 import { makeRng } from '../rng.js';
 import { cheer, ribbon, flashRibbon, RIBBON_WORDS, selfieButton, breakStreak, winBar } from '../cheer.js';

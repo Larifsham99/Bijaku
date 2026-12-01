@@ -45,10 +45,20 @@
 - Laman diringkaskan daripada kira-kira 22,000 px kepada 15,600 px di telefon. Galeri mockup dan bahagian tema dibuang, manakala ciri, keselamatan dan senarai permainan (kini grid 2 baris yang boleh dileret) dipadatkan.
 
 - **Selepas bayar (ToyyibPay tiada Return URL):**
-  - Butang beli membuka tetingkap "Sebelum bayar" yang memaparkan pautan `larifsham99.github.io/Bijaku/mula`.
+  - Butang beli membuka tetingkap "Apa berlaku selepas bayar?" (semak emel untuk pautan dan kod akses). Tetingkap ini sengaja **tidak** memaparkan pautan aplikasi.
+  - Pautan bayaran ToyyibPay: `https://toyyibpay.com/Bijaku-Edu-Kidz-Promo` (`PAYMENT_URL` dalam `jualan/index.html`).
   - Pembeli yang kembali ke laman jualan nampak sepanduk "Sudah bayar?" selama 14 hari.
   - Halaman `mula/` ialah halaman "Terima kasih, jom pasang". Ia memaparkan langkah Android atau iPhone ikut peranti, butang pasang terus (Chrome), amaran untuk pelayar dalam aplikasi (FB/Gmail), dan kod QR untuk komputer.
   - Nombor WhatsApp bantuan boleh diisi dalam `WHATSAPP` di `mula/index.html`.
+
+### Kod akses (`js/akses.js`)
+- Tanpa kod, aplikasi berjalan sebagai **versi percubaan**: 3 level pertama setiap permainan (sekatan sama seperti demo), dengan sepanduk "🔒 Versi percubaan · 🔑 Masukkan kod".
+- Kod diberi dalam emel ToyyibPay (Extra Email Content). Ia dimasukkan dalam aplikasi atau melalui pautan `?kod=XXXX-XXXX`, dan disimpan dalam `localStorage`.
+- Repo ini **awam**, jadi hanya cincang SHA-256 kod disimpan dalam `KOD_SAH`. Kod sebenar diberi kepada pemilik dalam perbualan dan **jangan sekali-kali di-commit**.
+- Tukar kod: tambah cincang baharu dalam `KOD_SAH` dan kekalkan yang lama. Arahan menjana cincang ada dalam komen fail.
+- Kunci ini kunci lembut sahaja: pembeli masih boleh berkongsi kod. Kod unik setiap pembeli memerlukan pelayan.
+- **localhost** dianggap sudah dibuka untuk pembangunan dan ujian. Tambah `?kunci` untuk menguji versi percubaan. Ujian: `npm run test:akses`.
+- iPhone/iPad: aplikasi di skrin utama ada storan berasingan daripada Safari, jadi kod perlu dimasukkan dalam aplikasi yang sudah dipasang.
 
 ### Pengiklanan
 - **Iklan #1 siap**: `iklan/bijaku-iklan-01.mp4` (9:16, 1080×1920, kira-kira 50 saat).
@@ -68,7 +78,6 @@
    - **Pautan pembayaran**: tampal pautan ToyyibPay dalam `PAYMENT_URL` (bahagian `<script>` di hujung `jualan/index.html`). Semua butang beli (`data-buy`) akan menggunakannya secara automatik.
    - Studio iklan (`studio/iklan.html`) sudah dikemas kini kepada RM29 coret RM19. Teks skrin dan kapsyen guna coretan Unicode "R̶M̶2̶9̶ RM19" supaya kekal bercoret bila ditampal ke TikTok, IG atau FB. Skrip suara menyebut "sembilan belas ringgit, dari dua puluh sembilan", dan tempohnya masih muat dalam video.
 6. Item audit lain yang belum dimulakan:
-   - Kod akses dan pembayaran
    - Mod dwibahasa
    - Domain sendiri
    - Dasar privasi

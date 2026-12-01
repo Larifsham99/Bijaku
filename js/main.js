@@ -4,7 +4,8 @@
 import { initStore, profile, getState, settings, flush, save } from './store.js';
 import { markPlayed } from './recommend.js';
 import { unlockAudio, startMusic, loadVoicePack, speak, sfx } from './audio.js';
-import { clear } from './ui.js';
+import { clear, toast, confetti } from './ui.js';
+import { tryKod } from './akses.js';
 import { homeScreen, onboardingScreen, profilesScreen } from './screens/home.js';
 import { worldScreen } from './screens/world.js';
 import { pathScreen, pathIntercept } from './screens/path.js';
@@ -208,6 +209,15 @@ function armExit() {
 
 async function boot() {
   try { installCompat(); } catch { /* */ } // pelayar lama: aspect-ratio dll.
+  // pautan dengan kod akses (cth. dari emel): ?kod=XXXX-XXXX -> buka versi penuh, buang kod dari URL
+  const qk = new URLSearchParams(location.search).get('kod');
+  if (qk) {
+    const ok = await tryKod(qk).catch(() => false);
+    const u = new URL(location.href); u.searchParams.delete('kod');
+    try { if (ok) sessionStorage.setItem('bijaku-baru-buka', '1'); } catch { /* */ }
+    location.replace(u.pathname + u.search + u.hash);
+    return;
+  }
   await initStore();
   loadVoicePack(); // pakej suara neural (jika dipasang)
   addEventListener('hashchange', route);
@@ -239,6 +249,12 @@ async function boot() {
   };
   addEventListener('pointerdown', first);
   route();
+  try {
+    if (sessionStorage.getItem('bijaku-baru-buka')) {
+      sessionStorage.removeItem('bijaku-baru-buka');
+      setTimeout(() => { toast('Versi penuh BIJAKU dibuka! Selamat bermain', 'good', '🎉'); confetti(40); }, 600);
+    }
+  } catch { /* */ }
   if (!DEMO && 'serviceWorker' in navigator && location.protocol !== 'file:') {
     // Kemas kini automatik: apabila versi baharu diterbitkan, ia diaktifkan terus
     // dan aplikasi dimuat semula (tetapi tidak di tengah-tengah permainan).

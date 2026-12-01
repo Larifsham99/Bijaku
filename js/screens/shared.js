@@ -4,7 +4,8 @@ import { go } from '../nav.js';
 import { AVATARS, COSTUMES, CHARACTERS } from '../data/content.js';
 import { speak, sfx } from '../audio.js';
 import { playerLevel } from '../store.js';
-import { DEMO_MAX, SALES_URL } from '../demo.js';
+import { DEMO_MAX, SALES_URL, TRIAL } from '../demo.js';
+import { tryKod } from '../akses.js';
 import { icon } from '../icons.js';
 
 export function avatarEl(p, cls = '') {
@@ -94,7 +95,35 @@ export function confirmBox(text, onYes, { yes = 'Ya', no = 'Tidak', emoji = '�
 }
 
 // Mesej versi penuh (mod demo)
-export function demoUpgrade(text = `Versi demo membuka ${DEMO_MAX} level pertama setiap permainan.`) {
+// Tetingkap kod akses (kod diberi dalam emel selepas pembayaran)
+export function kodModal() {
+  const input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'XXXX-XXXX', 'aria-label': 'Kod akses',
+    style: { fontSize: '26px', textAlign: 'center', letterSpacing: '3px', width: '220px', padding: '10px', borderRadius: '16px', border: '3px solid #e1d8ef', textTransform: 'uppercase', fontWeight: '800' } });
+  const msg = h('p', { style: { color: '#d35400', minHeight: '22px', margin: 0, fontWeight: 700 } }, '');
+  const go1 = h('button', { class: 'btn green', type: 'button', onclick: check }, 'Buka');
+  const m = modal(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center', textAlign: 'center' } },
+    h('div', { class: 'emo', style: { fontSize: '54px' } }, '🔑'),
+    h('h2', {}, 'Masukkan kod akses'),
+    h('p', { style: { margin: 0 } }, 'Kod akses dihantar ke emel anda selepas pembayaran. Semak juga folder Spam atau Promosi.'),
+    input, msg,
+    h('div', { class: 'row' },
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => m.close() }, 'Batal'), go1),
+    h('a', { href: SALES_URL, target: '_top', style: { fontWeight: 800, color: '#7a4ee0' } }, 'Belum ada kod? Dapatkan BIJAKU')));
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+  setTimeout(() => input.focus(), 50);
+  async function check() {
+    go1.disabled = true;
+    const ok = await tryKod(input.value).catch(() => false);
+    go1.disabled = false;
+    if (!ok) { msg.textContent = 'Kod tidak sah. Semak semula kod dalam emel anda.'; sfx.wrong?.(); return; }
+    msg.style.color = '#1fa45f'; msg.textContent = '✓ Kod sah! Membuka versi penuh…';
+    try { sessionStorage.setItem('bijaku-baru-buka', '1'); } catch { /* */ }
+    setTimeout(() => location.reload(), 700);
+  }
+  return m;
+}
+
+export function demoUpgrade(text = `Versi ${TRIAL ? 'percubaan' : 'demo'} membuka ${DEMO_MAX} level pertama setiap permainan.`) {
   speak('Jom dapatkan versi penuh Bijaku!');
   const m = modal(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center' } },
     h('div', { class: 'emo float', style: { fontSize: '64px' } }, '🔓'),
@@ -103,6 +132,7 @@ export function demoUpgrade(text = `Versi demo membuka ${DEMO_MAX} level pertama
     h('p', {}, 'Versi penuh: 15 permainan × 50 level, Cabaran Harian, trofi, sijil dan Ruang Ibu Bapa.'),
     h('div', { class: 'row' },
       h('button', { class: 'btn ghost', type: 'button', onclick: () => m.close() }, 'Teruskan demo'),
-      h('a', { class: 'btn green', href: SALES_URL, target: '_top', style: { textDecoration: 'none' } }, 'Dapatkan versi penuh'))));
+      h('a', { class: 'btn green', href: SALES_URL, target: '_top', style: { textDecoration: 'none' } }, 'Dapatkan versi penuh')),
+    TRIAL ? h('button', { class: 'btn purple', type: 'button', onclick: () => { m.close(); kodModal(); } }, '🔑 Saya ada kod akses') : null));
   return m;
 }

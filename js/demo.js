@@ -1,10 +1,14 @@
 // Mod demo (dibuka dengan ?demo dalam URL) — digunakan oleh halaman jualan.
 // Demo menggunakan storan berasingan dan hanya membuka beberapa level pertama setiap mod.
 const Q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
+import { UNLOCKED } from './akses.js';
 export const DEMO = Q.has('demo');
+// Sekatan level: demo halaman jualan ATAU aplikasi penuh yang belum dibuka dengan kod akses
+export const LIMITED = DEMO || !UNLOCKED;
+export const TRIAL = !DEMO && !UNLOCKED; // aplikasi sebenar, versi percubaan
 export const DEMO_MAX = 3;
 export const SALES_URL = 'jualan/#harga';
-export const demoLocked = (level) => DEMO && level > DEMO_MAX;
+export const demoLocked = (level) => LIMITED && level > DEMO_MAX;
 
 // ---- Demo SOLO: satu permainan dalam bingkai telefon di halaman jualan ----
 //   index.html?demo&solo=abc#/demo/abc
