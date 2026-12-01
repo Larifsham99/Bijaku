@@ -22,7 +22,7 @@
 - **Cache audio kekal selepas deploy** (`dc-audio-v1`). Setiap klip ada versi dalam `audio/ms-MY/rev.json`, jadi klip yang dirakam semula dimuat turun semula.
 
 ### Suara (VO)
-- **3,928 klip suara ElevenLabs** (suara "Aisyah"). Dalam mod lalai, aplikasi hanya memainkan rakaman, jadi ayat yang belum dirakam akan senyap.
+- **3,942 klip suara ElevenLabs** (suara "Aisyah"). Dalam mod lalai, aplikasi hanya memainkan rakaman, jadi ayat yang belum dirakam akan senyap.
 - Baris gilir suara: tiada lagi suara bertindih. Salam di skrin utama tidak lagi dipotong oleh arahan lain.
 - Tempo: jeda 60 ms antara ayat, dan klip seterusnya dimuat awal.
 - Semakan penuh semua klip dengan Whisper sudah dibuat. Klip yang salah sebut, salah nombor, bercampur dengan ayat lain atau terpotong sudah dibaiki atau dirakam semula.
@@ -40,6 +40,7 @@
   - Hanya satu demo berjalan pada satu masa, dan demo berhenti sendiri bila ditatal keluar.
   - Mod SOLO (`index.html?demo&solo=abc#/demo/abc`, dalam `js/demo.js` dan `js/screens/demosplash.js`) membuka skrin sambutan comel: maskot, arahan bersuara dan butang "Jom Main!".
   - Bila level selesai, aplikasi menghantar `postMessage` kepada laman jualan, dan pelawat mendapat pelekat (penjejak "🏅 n/4" di penjuru atas). Kumpul 4/4 untuk jadi "Juara Demo".
+  - Suara sambutan demo: 14 klip dirakam dan disemak (1 Disember 2026).
   - Ujian: `npm run test:demo`.
 - Laman diringkaskan daripada kira-kira 22,000 px kepada 15,600 px di telefon. Galeri mockup dan bahagian tema dibuang, manakala ciri, keselamatan dan senarai permainan (kini grid 2 baris yang boleh dileret) dipadatkan.
 
@@ -54,7 +55,6 @@
 ## ⏳ Belum siap
 
 1. ~~Ayat VO yang senyap~~: **siap**. Semua 56 ayat sudah dirakam. "Mula dengan Tho." dirakam semula dengan ejaan "Toh" dalam skrip supaya bunyi "t" betul (ElevenLabs menyebut "Tho" seperti "thaw").
-1b. **14 ayat VO sambutan demo** (skrin "Jom Main!" di laman jualan) belum dirakam, jadi skrin itu senyap buat masa ini. Skrip sudah sedia di `studio/skrip.html` dan `rakaman/baki/01.txt`.
 2. **6 bunyi sekeliling masih sintesis**: jam, loceng, telefon, dram, tepuk tangan dan wisel. Bunyi aplikasi (betul, salah, tekan) dan muzik latar juga masih sintesis.
 3. **119 klip lama yang hujungnya sedikit rapat.** Semuanya masih jelas, jadi rakam semula jika ada aduan sahaja.
 4. **Iklan #2 hingga #20.** Gunakan struktur iklan #1. Senarai tema ada dalam cadangan siri iklan, contohnya "Tak pandai membaca pun boleh main", Taman Akhlak, Wuduk, Teka Bunyi, "Tiada iklan" dan "Luar talian".
