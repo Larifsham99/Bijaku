@@ -1,0 +1,100 @@
+# NOTA PROJEK BIJAKU
+
+**BIJAKU oleh Mawar Ikhlas Digital** ialah aplikasi PWA pembelajaran Bahasa Melayu untuk kanak-kanak 3–6 tahun.
+
+- Repo: `Larifsham99/Bijaku` (dahulu `Kid-Kuiz`)
+- Cawangan kerja: `claude/dunia-cilik-educational-app-lizim0`
+- Laman live (GitHub Pages): `https://larifsham99.github.io/Bijaku/`. Pautan lama `/Kid-Kuiz/` mungkin tidak dialihkan selepas repo ditukar nama, jadi sahkan pautan sebenar.
+- Harga jualan: RM29, bayar sekali.
+
+---
+
+## ✅ Sudah siap
+
+### Aplikasi
+- 15 permainan asal: ABC Ceria, Dunia Nombor, Warna & Bentuk, Teka Bunyi, Puzzle Pintar, Ingatan Hebat, Seni & Mewarna, Cari Bayang, Maze, Kehidupan Harian, Bijak Mengelaskan, Si Cilik Soleh, Dunia Haiwan, Asah Minda dan Misi Pengembaraan. Setiap satu ada 50 level.
+- Modul tambahan: Cilik Racing, Teka Silang Cilik, Taman Akhlak (30 kisah dan Kebun Amal), Laluan Bijak (matlamat harian), Jom Berwuduk, Robot, Bina, Lompat, Pemburu Warna (guna kamera) dan permainan senget.
+- Panggilan anak (Abang, Kakak, Adik, Manja, Intan Payung, Baby), profil berasingan, ganjaran, trofi dan kostum.
+- Ruang ibu bapa: had masa bermain, kunci permainan, kemajuan anak, dan pengesahan Amal Hari Ini.
+- Boleh dimainkan luar talian (Service Worker).
+- **Cache audio kekal selepas deploy** (`dc-audio-v1`). Setiap klip ada versi dalam `audio/ms-MY/rev.json`, jadi klip yang dirakam semula dimuat turun semula.
+
+### Suara (VO)
+- **3,872 klip suara ElevenLabs** (suara "Aisyah"). Dalam mod lalai, aplikasi hanya memainkan rakaman, jadi ayat yang belum dirakam akan senyap.
+- Baris gilir suara: tiada lagi suara bertindih. Salam di skrin utama tidak lagi dipotong oleh arahan lain.
+- Tempo: jeda 60 ms antara ayat, dan klip seterusnya dimuat awal.
+- Semakan penuh semua klip dengan Whisper sudah dibuat. Klip yang salah sebut, salah nombor, bercampur dengan ayat lain atau terpotong sudah dibaiki atau dirakam semula.
+- **Kamus sebutan pusat** (`audio/sebutan.json`): ejaan yang dipaparkan di skrin berasingan daripada ejaan untuk TTS. Semua perkataan dalam kamus sudah disahkan melalui ujian sebutan.
+
+### Bunyi sebenar (menggantikan bunyi sintesis)
+- 29 daripada 35 bunyi kini rakaman ElevenLabs: 15 haiwan, 10 kenderaan dan 4 alam (`audio/sfx/`).
+
+### Bahasa
+- Pembetulan arahan B-01 hingga B-19 sudah dibuat, dan keputusan bahasa dicatat dalam `docs/KONSEP.md`.
+
+### Pengiklanan
+- **Iklan #1 siap**: `iklan/bijaku-iklan-01.mp4` (9:16, 1080×1920, kira-kira 50 saat).
+  - Tema: "Eh, aplikasi ni panggil anak aku Kakak?"
+  - Mengandungi rakaman aplikasi sebenar, narator, suara aplikasi dan muzik ceria asli.
+  - CTA: Learn More.
+
+---
+
+## ⏳ Belum siap
+
+1. **56 ayat VO yang masih senyap.** Ini ialah teks yang diubah semasa pembetulan bahasa.
+   - Skrip sudah sedia di `studio/skrip.html` (dengan `[long pause]` antara ayat).
+   - Jana, kemudian potong ikut jeda dan semak setiap klip. Selepas itu, jalankan `node tools/semak-senyap.mjs` semula.
+2. **6 bunyi sekeliling masih sintesis**: jam, loceng, telefon, dram, tepuk tangan dan wisel. Bunyi aplikasi (betul, salah, tekan) dan muzik latar juga masih sintesis.
+3. **119 klip lama yang hujungnya sedikit rapat.** Semuanya masih jelas, jadi rakam semula jika ada aduan sahaja.
+4. **Iklan #2 hingga #20.** Gunakan struktur iklan #1. Senarai tema ada dalam cadangan siri iklan, contohnya "Tak pandai membaca pun boleh main", Taman Akhlak, Wuduk, Teka Bunyi, "Tiada iklan" dan "Luar talian".
+5. **Pautan Learn More**: sahkan URL laman jualan selepas repo ditukar nama.
+6. Item audit lain yang belum dimulakan:
+   - Kod akses dan pembayaran
+   - Penjenamaan penuh "Mawar Ikhlas Digital" dalam aplikasi (`js/brand.js` masih tertulis "Mawar Ikhlas")
+   - Mod dwibahasa
+   - Domain sendiri
+   - Dasar privasi
+7. Item dari audit bahasa yang ditangguhkan: ejaan "Pakcik" (baku: "Pak cik") memerlukan rakaman semula.
+
+---
+
+## 📁 Fail penting
+
+| Fail / folder | Kegunaan |
+|---|---|
+| `index.html`, `js/main.js` | Titik mula aplikasi dan penghala (hash router) |
+| `js/audio.js` | Main suara: `speak()`, baris gilir, pakej VO, bunyi sebenar dengan sandaran sintesis |
+| `js/malay-text.js` | Penormalan teks, kunci klip (`clipKey`), nama huruf |
+| `js/modes/`, `js/engines/` | 15 permainan asal (penjana soalan dan enjin) |
+| `js/games/`, `js/racing/`, `js/tekasilang/`, `js/akhlak/` | Modul tambahan |
+| `js/data/content.js`, `js/akhlak/data.js` | Kandungan teks permainan dan kisah |
+| `sw.js`, `tools/build-sw.mjs` | Service Worker dan penjana senarai aset serta `rev.json` |
+| `audio/ms-MY/manifest.json` | Peta ayat → klip MP3 (ID = sha1(kunci)[:10]) |
+| `audio/ms-MY/catalog.json` | Katalog semua ayat (`node tools/voice-catalog.mjs`) |
+| `audio/sebutan.json`, `tools/sebutan.mjs` | Kamus sebutan VO |
+| `audio/sfx/` | Bunyi sebenar dan `index.json` |
+| `tools/skrip-elevenlabs.mjs` | Jana skrip VO baki → `rakaman/baki/`, `studio/skrip.html` (pilihan `--bajet N`) |
+| `tools/padan-transkrip.py` | Potong MP3 ElevenLabs ikut transkrip Whisper, jeda dan pulau bunyi (`--tulis`) |
+| `tools/semak-senyap.mjs` | Rayau aplikasi dan senaraikan ayat tanpa rakaman → `rakaman/senyap.txt` |
+| `tools/masuk-sfx.mjs` | Masukkan bunyi sebenar (potong senyap, seragamkan kenyaringan) |
+| `tools/ujian-sebutan.mjs` | Kelompok ujian sebutan |
+| `studio/` | Halaman kerja: skrip VO, ujian sebutan, prompt bunyi, penyusun iklan (`studio/iklan/ad1.html`) |
+| `iklan/` | Video iklan dan alat penghasilan (`alat/music.py`, `mix.py`, `rec.mjs`) |
+| `docs/KONSEP.md` | Konsep dan keputusan bahasa dan sebutan |
+| `tests/*.test.mjs`, `npm test` | 15 suite ujian (Playwright) |
+| `.github/workflows/pages.yml` | Deploy ke GitHub Pages |
+
+---
+
+## 🔁 Aliran kerja VO (yang terbukti berkesan)
+
+1. `node tools/skrip-elevenlabs.mjs` → salin skrip dari `studio/skrip.html`. Skrip ada `[long pause]` antara ayat.
+2. Jana di ElevenLabs v3, dan namakan fail ikut nombor bahagian (`01.mp3` …).
+3. Potong klip ikut pulau bunyi (jeda), di mana bilangan pulau mesti sama dengan bilangan ayat. Kalau tidak sama, guna `tools/padan-transkrip.py`.
+4. Semak setiap klip:
+   - Kandungan dan nombor, dengan Whisper
+   - Awal dan hujung tidak terpotong
+   - Tiada sisa ayat jiran
+5. `node tools/build-sw.mjs`, jalankan ujian, kemudian commit dan push.
+6. `node tools/semak-senyap.mjs` untuk mengesahkan tiada ayat yang senyap.
