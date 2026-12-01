@@ -17,6 +17,8 @@
 - Panggilan anak (Abang, Kakak, Adik, Manja, Intan Payung, Baby), profil berasingan, ganjaran, trofi dan kostum.
 - Ruang ibu bapa: had masa bermain, kunci permainan, kemajuan anak, dan pengesahan Amal Hari Ini.
 - Boleh dimainkan luar talian (Service Worker).
+- Penjenamaan penuh "BIJAKU oleh Mawar Ikhlas Digital" dalam aplikasi, manifest, laman jualan dan studio iklan (`js/brand.js`).
+- Skrin utama hanya memainkan salam. Arahan "Tekan butang Mula untuk memulakan Laluan Bijak!" sudah dibuang.
 - **Cache audio kekal selepas deploy** (`dc-audio-v1`). Setiap klip ada versi dalam `audio/ms-MY/rev.json`, jadi klip yang dirakam semula dimuat turun semula.
 
 ### Suara (VO)
@@ -49,9 +51,9 @@
 3. **119 klip lama yang hujungnya sedikit rapat.** Semuanya masih jelas, jadi rakam semula jika ada aduan sahaja.
 4. **Iklan #2 hingga #20.** Gunakan struktur iklan #1. Senarai tema ada dalam cadangan siri iklan, contohnya "Tak pandai membaca pun boleh main", Taman Akhlak, Wuduk, Teka Bunyi, "Tiada iklan" dan "Luar talian".
 5. **Pautan Learn More**: sahkan URL laman jualan selepas repo ditukar nama.
+   - **Harga tidak sepadan**: nota ini menyatakan RM29, tetapi `jualan/index.html` dan `studio/iklan.html` masih menulis RM19. Sahkan harga yang betul.
 6. Item audit lain yang belum dimulakan:
    - Kod akses dan pembayaran
-   - Penjenamaan penuh "Mawar Ikhlas Digital" dalam aplikasi (`js/brand.js` masih tertulis "Mawar Ikhlas")
    - Mod dwibahasa
    - Domain sendiri
    - Dasar privasi

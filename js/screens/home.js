@@ -64,7 +64,6 @@ export function homeScreen() {
   const d = dailySet(p);
   const scr = h('div', { class: 'screen bj-home' }, h('div', { class: 'bj-stage', 'aria-hidden': 'true' }));
   later(() => { const g = greet(callOf(p)); speak(settings().voiceEngine === 'peranti' || hasClip(g) ? g : greet('')); }, 400);
-  if (!pathHeroInfo(p).st.cur) later(() => speak('Tekan butang Mula untuk memulakan Laluan Bijak!', { interrupt: false }), 3200); // tunggu salam habis (jangan potong)
 
   // ---- kepala: logo, bintang, pemain ----
   scr.appendChild(h('header', { class: 'bj-top' },

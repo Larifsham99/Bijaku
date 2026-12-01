@@ -52,7 +52,7 @@ try {
   const said = await page.evaluate(() => window.__said || []);
   ok(!said.some((s) => /Aisyah/.test(s)) && said.some((s) => /Kakak/.test(s)), `nama anak tidak disebut; panggilan digunakan (${JSON.stringify(said.slice(0, 3))})`);
   await page.screenshot({ path: 'tests/out-home.png', fullPage: true });
-  ok(await page.locator('.bj-logo[aria-label="BIJAKU oleh Mawar Ikhlas"]').count() > 0, 'logo BIJAKU oleh Mawar Ikhlas dipaparkan');
+  ok(await page.locator('.bj-logo[aria-label="BIJAKU oleh Mawar Ikhlas Digital"]').count() > 0, 'logo BIJAKU oleh Mawar Ikhlas Digital dipaparkan');
   ok(await page.locator('.bj-shelf').count() === 6, '6 rak kategori permainan');
   await page.click('.bj-tab:has-text("Dunia")');
   await page.waitForSelector('.bj-isle');
