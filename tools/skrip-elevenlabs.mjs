@@ -45,6 +45,13 @@ const add = (text, mood = 'arahan', pri = 5) => {
 const cat = JSON.parse(readFileSync('audio/ms-MY/catalog.json', 'utf8')).items;
 for (const it of cat.slice().sort((a, b) => b.freq - a.freq)) add(it.text, it.mood, it.group === 'teras' ? 1 : it.group === 'awal' ? 2 : 3);
 
+// 1b) Taman Akhlak terus dari data (teks terkini) + ayat senyap yang dijumpai oleh tools/semak-senyap.mjs
+{
+  const { STORIES } = await import('../js/akhlak/data.js');
+  for (const st of STORIES) { st.lines.forEach((l) => add(l, 'arahan', 2)); add(st.q, 'arahan', 2); st.choices.forEach((c) => add(c.r, c.good ? 'pujian' : 'galakan', 2)); add(st.lesson, 'pujian', 2); }
+  add('Kebaikan apa yang kamu buat hari ini?', 'arahan', 2);
+  if (existsSync('rakaman/senyap.txt')) for (const l of readFileSync('rakaman/senyap.txt', 'utf8').split('\n')) if (l.trim()) add(l.split('\t')[0], 'arahan', 1);
+}
 // 2) Cilik Racing
 const R = (t, m = 'arahan') => add(t, m, 2);
 for (let wi = 0; wi < RC_WORLDS.length; wi++) {

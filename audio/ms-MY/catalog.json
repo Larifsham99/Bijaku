@@ -1,6 +1,6 @@
 {
  "lang": "ms-MY",
- "count": 1847,
+ "count": 1900,
  "items": [
   {
    "key": "bismillah.",
@@ -192,13 +192,6 @@
    "freq": 67
   },
   {
-   "key": "tengok betul-betul.",
-   "text": "Tengok betul-betul.",
-   "mood": "arahan",
-   "group": "teras",
-   "freq": 66
-  },
-  {
    "key": "bujur",
    "text": "Bujur",
    "mood": "pujian",
@@ -269,15 +262,15 @@
    "freq": 54
   },
   {
-   "key": "rama-rama",
-   "text": "Rama-rama",
-   "mood": "pujian",
-   "group": "teras",
-   "freq": 54
-  },
-  {
    "key": "monyet",
    "text": "Monyet",
+   "mood": "pujian",
+   "group": "teras",
+   "freq": 53
+  },
+  {
+   "key": "rama-rama",
+   "text": "Rama-rama",
    "mood": "pujian",
    "group": "teras",
    "freq": 53
@@ -369,6 +362,13 @@
   {
    "key": "ingat di mana gambar-gambar ini, ya.",
    "text": "Ingat di mana gambar-gambar ini, ya.",
+   "mood": "arahan",
+   "group": "teras",
+   "freq": 47
+  },
+  {
+   "key": "tengok betul-betul.",
+   "text": "Tengok betul-betul.",
    "mood": "arahan",
    "group": "teras",
    "freq": 47
@@ -507,13 +507,6 @@
    "freq": 38
   },
   {
-   "key": "yang mana satu lain sendiri?",
-   "text": "Yang mana satu lain sendiri?",
-   "mood": "arahan",
-   "group": "teras",
-   "freq": 38
-  },
-  {
    "key": "apa yang kita pakai?",
    "text": "Apa yang kita pakai?",
    "mood": "arahan",
@@ -591,11 +584,11 @@
    "freq": 36
   },
   {
-   "key": "lepas ini, apa pula yang datang?",
-   "text": "Lepas ini, apa pula yang datang?",
+   "key": "apa yang datang seterusnya?",
+   "text": "Apa yang datang seterusnya?",
    "mood": "arahan",
    "group": "teras",
-   "freq": 36
+   "freq": 35
   },
   {
    "key": "helikopter",
@@ -621,6 +614,13 @@
   {
    "key": "jom cari semua!",
    "text": "Jom cari semua!",
+   "mood": "arahan",
+   "group": "teras",
+   "freq": 35
+  },
+  {
+   "key": "lihat corak ini.",
+   "text": "Lihat corak ini.",
    "mood": "arahan",
    "group": "teras",
    "freq": 35
@@ -780,13 +780,6 @@
    "freq": 31
   },
   {
-   "key": "yang mana satu tak sama kumpulan?",
-   "text": "Yang mana satu tak sama kumpulan?",
-   "mood": "arahan",
-   "group": "teras",
-   "freq": 31
-  },
-  {
    "key": "agak-agak, gambar apa, ya?",
    "text": "Agak-agak, gambar apa, ya?",
    "mood": "arahan",
@@ -836,8 +829,22 @@
    "freq": 30
   },
   {
+   "key": "pilih gambar itu.",
+   "text": "Pilih gambar itu.",
+   "mood": "arahan",
+   "group": "teras",
+   "freq": 30
+  },
+  {
    "key": "sambung titik ikut nombor.",
    "text": "Sambung titik ikut nombor.",
+   "mood": "arahan",
+   "group": "teras",
+   "freq": 30
+  },
+  {
+   "key": "satu gambar bukan dari kumpulan yang sama.",
+   "text": "Satu gambar bukan dari kumpulan yang sama.",
    "mood": "arahan",
    "group": "teras",
    "freq": 30
@@ -871,20 +878,6 @@
    "freq": 29
   },
   {
-   "key": "ini bunyi haiwan, kenderaan, alam atau benda di sekeliling?",
-   "text": "Ini bunyi haiwan, kenderaan, alam atau benda di sekeliling?",
-   "mood": "arahan",
-   "group": "teras",
-   "freq": 29
-  },
-  {
-   "key": "kelaskan haiwan mengikut tempat tinggal.",
-   "text": "Kelaskan haiwan mengikut tempat tinggal.",
-   "mood": "arahan",
-   "group": "teras",
-   "freq": 29
-  },
-  {
    "key": "lepas itu, tarik gambar ke bunyi yang betul.",
    "text": "Lepas itu, tarik gambar ke bunyi yang betul.",
    "mood": "arahan",
@@ -906,9 +899,30 @@
    "freq": 29
   },
   {
+   "key": "asingkan haiwan ikut tempat tinggalnya.",
+   "text": "Asingkan haiwan ikut tempat tinggalnya.",
+   "mood": "arahan",
+   "group": "teras",
+   "freq": 28
+  },
+  {
    "key": "biru",
    "text": "Biru",
    "mood": "pujian",
+   "group": "teras",
+   "freq": 28
+  },
+  {
+   "key": "bunyi ini dari kumpulan mana?",
+   "text": "Bunyi ini dari kumpulan mana?",
+   "mood": "arahan",
+   "group": "teras",
+   "freq": 28
+  },
+  {
+   "key": "dengar bunyi ini.",
+   "text": "Dengar bunyi ini.",
+   "mood": "arahan",
    "group": "teras",
    "freq": 28
   },
@@ -2117,6 +2131,13 @@
    "freq": 18
   },
   {
+   "key": "pilih gambar yang berbeza.",
+   "text": "Pilih gambar yang berbeza.",
+   "mood": "arahan",
+   "group": "awal",
+   "freq": 18
+  },
+  {
    "key": "susun langkah berwuduk mengikut tertib.",
    "text": "Susun langkah berwuduk mengikut tertib.",
    "mood": "tenang",
@@ -2285,6 +2306,13 @@
    "freq": 14
   },
   {
+   "key": "siapa yang berbunyi begitu?",
+   "text": "Siapa yang berbunyi begitu?",
+   "mood": "arahan",
+   "group": "awal",
+   "freq": 14
+  },
+  {
    "key": "tarik nombor ke kumpulan yang betul.",
    "text": "Tarik nombor ke kumpulan yang betul.",
    "mood": "arahan",
@@ -2383,13 +2411,6 @@
    "freq": 12
   },
   {
-   "key": "cuba cari satu benda yang tak sama dalam dua gambar ini.",
-   "text": "Cuba cari satu benda yang tak sama dalam dua gambar ini.",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 12
-  },
-  {
    "key": "daging",
    "text": "Daging",
    "mood": "pujian",
@@ -2444,6 +2465,13 @@
    "mood": "pujian",
    "group": "awal",
    "freq": 12
+  },
+  {
+   "key": "cari satu benda yang tidak sama dalam dua gambar ini.",
+   "text": "Cari satu benda yang tidak sama dalam dua gambar ini.",
+   "mood": "arahan",
+   "group": "awal",
+   "freq": 11
   },
   {
    "key": "hari panas di pantai.",
@@ -2558,16 +2586,16 @@
    "freq": 10
   },
   {
-   "key": "bulan",
-   "text": "Bulan",
-   "mood": "pujian",
+   "key": "cari huruf yang sama!",
+   "text": "Cari huruf yang sama!",
+   "mood": "tenang",
    "group": "awal",
    "freq": 10
   },
   {
-   "key": "cari huruf yang sama!",
-   "text": "Cari huruf yang sama!",
-   "mood": "tenang",
+   "key": "cip, cip, cip!",
+   "text": "Cip, cip, cip!",
+   "mood": "arahan",
    "group": "awal",
    "freq": 10
   },
@@ -2915,13 +2943,6 @@
    "freq": 8
   },
   {
-   "key": "mahu buka pintu yang berkunci.",
-   "text": "Mahu buka pintu yang berkunci.",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 8
-  },
-  {
    "key": "makanan mana yang elok untuk badan kita?",
    "text": "Makanan mana yang elok untuk badan kita?",
    "mood": "arahan",
@@ -2974,13 +2995,6 @@
    "key": "sebelum belajar",
    "text": "Sebelum belajar",
    "mood": "pujian",
-   "group": "awal",
-   "freq": 8
-  },
-  {
-   "key": "sebelum memulakan sesuatu / sebelum makan",
-   "text": "Sebelum memulakan sesuatu / sebelum makan",
-   "mood": "tenang",
    "group": "awal",
    "freq": 8
   },
@@ -3104,6 +3118,13 @@
    "freq": 7
   },
   {
+   "key": "kita mahu buka pintu yang berkunci.",
+   "text": "Kita mahu buka pintu yang berkunci.",
+   "mood": "arahan",
+   "group": "awal",
+   "freq": 7
+  },
+  {
    "key": "kuku sudah panjang.",
    "text": "Kuku sudah panjang.",
    "mood": "arahan",
@@ -3149,6 +3170,13 @@
    "key": "sarung tangan",
    "text": "Sarung tangan",
    "mood": "pujian",
+   "group": "awal",
+   "freq": 7
+  },
+  {
+   "key": "sebelum makan atau memulakan sesuatu",
+   "text": "Sebelum makan atau memulakan sesuatu",
+   "mood": "tenang",
    "group": "awal",
    "freq": 7
   },
@@ -3265,6 +3293,13 @@
    "freq": 6
   },
   {
+   "key": "bulan berubah bentuk.",
+   "text": "Bulan berubah bentuk.",
+   "mood": "arahan",
+   "group": "awal",
+   "freq": 6
+  },
+  {
    "key": "cermin mata hitam",
    "text": "Cermin mata hitam",
    "mood": "arahan",
@@ -3275,13 +3310,6 @@
    "key": "cili",
    "text": "Cili",
    "mood": "pujian",
-   "group": "awal",
-   "freq": 6
-  },
-  {
-   "key": "cip, cip, cip!",
-   "text": "Cip, cip, cip!",
-   "mood": "arahan",
    "group": "awal",
    "freq": 6
   },
@@ -3338,6 +3366,13 @@
    "key": "ha",
    "text": "Ha",
    "mood": "tenang",
+   "group": "awal",
+   "freq": 6
+  },
+  {
+   "key": "hu, hu!",
+   "text": "Hu, hu!",
+   "mood": "arahan",
    "group": "awal",
    "freq": 6
   },
@@ -3415,6 +3450,20 @@
    "key": "kolam",
    "text": "Kolam",
    "mood": "pujian",
+   "group": "awal",
+   "freq": 6
+  },
+  {
+   "key": "kuak, kuak!",
+   "text": "Kuak, kuak!",
+   "mood": "arahan",
+   "group": "awal",
+   "freq": 6
+  },
+  {
+   "key": "kuek, kuek!",
+   "text": "Kuek, kuek!",
+   "mood": "arahan",
    "group": "awal",
    "freq": 6
   },
@@ -3720,13 +3769,6 @@
    "freq": 5
   },
   {
-   "key": "mahu potong kertas.",
-   "text": "Mahu potong kertas.",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 5
-  },
-  {
    "key": "maksudnya: wahai tuhanku, tambahkanlah ilmuku.",
    "text": "Maksudnya: Wahai Tuhanku, tambahkanlah ilmuku.",
    "mood": "tenang",
@@ -3811,13 +3853,6 @@
    "freq": 5
   },
   {
-   "key": "siapa yang berbunyi, cip, cip, cip!",
-   "text": "Siapa yang berbunyi, Cip, cip, cip!",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 5
-  },
-  {
    "key": "sin",
    "text": "Sin",
    "mood": "tenang",
@@ -3853,6 +3888,13 @@
    "freq": 4
   },
   {
+   "key": "aummm!",
+   "text": "Aummm!",
+   "mood": "arahan",
+   "group": "awal",
+   "freq": 4
+  },
+  {
    "key": "benda mana yang warnanya biru?",
    "text": "Benda mana yang warnanya biru?",
    "mood": "arahan",
@@ -3877,6 +3919,13 @@
    "key": "benda mana yang warnanya ungu?",
    "text": "Benda mana yang warnanya ungu?",
    "mood": "arahan",
+   "group": "awal",
+   "freq": 4
+  },
+  {
+   "key": "bulan",
+   "text": "Bulan",
+   "mood": "pujian",
    "group": "awal",
    "freq": 4
   },
@@ -3918,13 +3967,6 @@
   {
    "key": "di mana pic?",
    "text": "Di mana Pic?",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 4
-  },
-  {
-   "key": "hu, hu!",
-   "text": "Hu, hu!",
    "mood": "arahan",
    "group": "awal",
    "freq": 4
@@ -4084,6 +4126,13 @@
    "freq": 4
   },
   {
+   "key": "kita mahu potong kertas.",
+   "text": "Kita mahu potong kertas.",
+   "mood": "arahan",
+   "group": "awal",
+   "freq": 4
+  },
+  {
    "key": "kita mendengar dengan apa?",
    "text": "Kita mendengar dengan apa?",
    "mood": "arahan",
@@ -4093,20 +4142,6 @@
   {
    "key": "kita mengunyah makanan dengan apa?",
    "text": "Kita mengunyah makanan dengan apa?",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 4
-  },
-  {
-   "key": "kuak, kuak!",
-   "text": "Kuak, kuak!",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 4
-  },
-  {
-   "key": "kuek, kuek!",
-   "text": "Kuek, kuek!",
    "mood": "arahan",
    "group": "awal",
    "freq": 4
@@ -4219,6 +4254,13 @@
   {
    "key": "mana warna merah?",
    "text": "Mana warna merah?",
+   "mood": "arahan",
+   "group": "awal",
+   "freq": 4
+  },
+  {
+   "key": "mooo!",
+   "text": "Mooo!",
    "mood": "arahan",
    "group": "awal",
    "freq": 4
@@ -4423,13 +4465,6 @@
    "key": "apabila bercakap dengan ibu bapa, kita,",
    "text": "Apabila bercakap dengan ibu bapa, kita,",
    "mood": "tenang",
-   "group": "awal",
-   "freq": 3
-  },
-  {
-   "key": "aummm!",
-   "text": "Aummm!",
-   "mood": "arahan",
    "group": "awal",
    "freq": 3
   },
@@ -4735,20 +4770,6 @@
    "freq": 3
   },
   {
-   "key": "mahu bersin.",
-   "text": "Mahu bersin.",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 3
-  },
-  {
-   "key": "mahu melukis gambar.",
-   "text": "Mahu melukis gambar.",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 3
-  },
-  {
    "key": "maksudnya: dengan nama allah.",
    "text": "Maksudnya: Dengan nama Allah.",
    "mood": "tenang",
@@ -4917,13 +4938,6 @@
    "freq": 3
   },
   {
-   "key": "mooo!",
-   "text": "Mooo!",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 3
-  },
-  {
    "key": "nabi ilyas",
    "text": "Nabi Ilyas",
    "mood": "tenang",
@@ -4966,27 +4980,6 @@
    "freq": 3
   },
   {
-   "key": "siapa yang berbunyi, hu, hu!",
-   "text": "Siapa yang berbunyi, Hu, hu!",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 3
-  },
-  {
-   "key": "siapa yang berbunyi, kuak, kuak!",
-   "text": "Siapa yang berbunyi, Kuak, kuak!",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 3
-  },
-  {
-   "key": "siapa yang berbunyi, kuek, kuek!",
-   "text": "Siapa yang berbunyi, Kuek, kuek!",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 3
-  },
-  {
    "key": "teksi",
    "text": "Teksi",
    "mood": "arahan",
@@ -4997,13 +4990,6 @@
    "key": "tikus suka makan apa, ya?",
    "text": "Tikus suka makan apa, ya?",
    "mood": "arahan",
-   "group": "awal",
-   "freq": 3
-  },
-  {
-   "key": "tisu / siku",
-   "text": "Tisu / siku",
-   "mood": "pujian",
    "group": "awal",
    "freq": 3
   },
@@ -5589,6 +5575,20 @@
    "freq": 2
   },
   {
+   "key": "kita mahu bersin.",
+   "text": "Kita mahu bersin.",
+   "mood": "arahan",
+   "group": "awal",
+   "freq": 2
+  },
+  {
+   "key": "kita mahu melukis gambar.",
+   "text": "Kita mahu melukis gambar.",
+   "mood": "arahan",
+   "group": "awal",
+   "freq": 2
+  },
+  {
    "key": "kucing suka makan apa, ya?",
    "text": "Kucing suka makan apa, ya?",
    "mood": "arahan",
@@ -6072,20 +6072,6 @@
    "freq": 2
   },
   {
-   "key": "siapa yang berbunyi, aummm!",
-   "text": "Siapa yang berbunyi, Aummm!",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 2
-  },
-  {
-   "key": "siapa yang berbunyi, mooo!",
-   "text": "Siapa yang berbunyi, Mooo!",
-   "mood": "arahan",
-   "group": "awal",
-   "freq": 2
-  },
-  {
    "key": "susu",
    "text": "Susu",
    "mood": "pujian",
@@ -6095,6 +6081,13 @@
   {
    "key": "tangan terbuka",
    "text": "Tangan terbuka",
+   "mood": "arahan",
+   "group": "awal",
+   "freq": 2
+  },
+  {
+   "key": "tisu atau siku",
+   "text": "Tisu atau siku",
    "mood": "arahan",
    "group": "awal",
    "freq": 2
@@ -6338,13 +6331,6 @@
    "freq": 23
   },
   {
-   "key": "kumpulan mana yang lain sendiri?",
-   "text": "Kumpulan mana yang lain sendiri?",
-   "mood": "arahan",
-   "group": "lengkap",
-   "freq": 23
-  },
-  {
    "key": "telefon",
    "text": "Telefon",
    "mood": "pujian",
@@ -6359,6 +6345,13 @@
    "freq": 22
   },
   {
+   "key": "pilih kumpulan itu.",
+   "text": "Pilih kumpulan itu.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 22
+  },
+  {
    "key": "pilih semua haiwan yang boleh terbang.",
    "text": "Pilih semua haiwan yang boleh terbang.",
    "mood": "arahan",
@@ -6366,11 +6359,11 @@
    "freq": 22
   },
   {
-   "key": "asingkan makanan.",
-   "text": "Asingkan makanan.",
+   "key": "satu kumpulan tidak sama dengan yang lain.",
+   "text": "Satu kumpulan tidak sama dengan yang lain.",
    "mood": "arahan",
    "group": "lengkap",
-   "freq": 20
+   "freq": 22
   },
   {
    "key": "beriman kepada malaikat",
@@ -6380,18 +6373,11 @@
    "freq": 20
   },
   {
-   "key": "pilih dua-dua, ya!",
-   "text": "Pilih dua-dua, ya!",
+   "key": "asingkan makanan yang baik untuk badan dan yang kurang baik.",
+   "text": "Asingkan makanan yang baik untuk badan dan yang kurang baik.",
    "mood": "arahan",
    "group": "lengkap",
-   "freq": 20
-  },
-  {
-   "key": "yang berkhasiat, dan yang kurang berkhasiat.",
-   "text": "Yang berkhasiat, dan yang kurang berkhasiat.",
-   "mood": "arahan",
-   "group": "lengkap",
-   "freq": 20
+   "freq": 19
   },
   {
    "key": "bagi makanan kepada haiwan yang betul.",
@@ -6404,6 +6390,13 @@
    "key": "beri biru",
    "text": "Beri biru",
    "mood": "pujian",
+   "group": "lengkap",
+   "freq": 19
+  },
+  {
+   "key": "cari gambar itu.",
+   "text": "Cari gambar itu.",
+   "mood": "arahan",
    "group": "lengkap",
    "freq": 19
   },
@@ -6499,25 +6492,18 @@
    "freq": 17
   },
   {
-   "key": "cuba cari dua benda yang tak sama dalam dua gambar ini.",
-   "text": "Cuba cari dua benda yang tak sama dalam dua gambar ini.",
-   "mood": "arahan",
-   "group": "lengkap",
-   "freq": 16
-  },
-  {
-   "key": "mula dari kanan.",
-   "text": "Mula dari kanan.",
-   "mood": "tenang",
-   "group": "lengkap",
-   "freq": 16
-  },
-  {
    "key": "tengok bentuk mana yang menyala.",
    "text": "Tengok bentuk mana yang menyala.",
    "mood": "arahan",
    "group": "lengkap",
    "freq": 16
+  },
+  {
+   "key": "cari dua benda yang tidak sama dalam dua gambar ini.",
+   "text": "Cari dua benda yang tidak sama dalam dua gambar ini.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 15
   },
   {
    "key": "membasuh muka (dengan niat)",
@@ -6529,6 +6515,13 @@
   {
    "key": "menunaikan solat lima waktu",
    "text": "Menunaikan solat lima waktu",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 15
+  },
+  {
+   "key": "susun huruf hijaiyah dari kanan.",
+   "text": "Susun huruf hijaiyah dari kanan.",
    "mood": "tenang",
    "group": "lengkap",
    "freq": 15
@@ -6548,13 +6541,6 @@
    "freq": 15
   },
   {
-   "key": "buka kad, cari nombor dengan gambar yang sama banyak.",
-   "text": "Buka kad, cari nombor dengan gambar yang sama banyak.",
-   "mood": "arahan",
-   "group": "lengkap",
-   "freq": 14
-  },
-  {
    "key": "susun dari yang paling pendek, sampai yang paling panjang.",
    "text": "Susun dari yang paling pendek, sampai yang paling panjang.",
    "mood": "arahan",
@@ -6567,6 +6553,20 @@
    "mood": "arahan",
    "group": "lengkap",
    "freq": 14
+  },
+  {
+   "key": "buka kad.",
+   "text": "Buka kad.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 13
+  },
+  {
+   "key": "cari nombor yang sama dengan bilangan gambar.",
+   "text": "Cari nombor yang sama dengan bilangan gambar.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 13
   },
   {
    "key": "membasuh kedua-dua kaki hingga buku lali",
@@ -6590,13 +6590,6 @@
    "freq": 11
   },
   {
-   "key": "cuba cari tiga benda yang tak sama dalam dua gambar ini.",
-   "text": "Cuba cari tiga benda yang tak sama dalam dua gambar ini.",
-   "mood": "arahan",
-   "group": "lengkap",
-   "freq": 11
-  },
-  {
    "key": "jom susun semula.",
    "text": "Jom susun semula.",
    "mood": "arahan",
@@ -6611,11 +6604,25 @@
    "freq": 11
   },
   {
+   "key": "satu gambar menghadap arah lain.",
+   "text": "Satu gambar menghadap arah lain.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 11
+  },
+  {
    "key": "susun rukun islam mengikut urutan.",
    "text": "Susun rukun Islam mengikut urutan.",
    "mood": "tenang",
    "group": "lengkap",
    "freq": 11
+  },
+  {
+   "key": "cari tiga benda yang tidak sama dalam dua gambar ini.",
+   "text": "Cari tiga benda yang tidak sama dalam dua gambar ini.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 10
   },
   {
    "key": "huruf v kecil",
@@ -6893,6 +6900,13 @@
   {
    "key": "kutip semua minyak dulu, ya.",
    "text": "Kutip semua minyak dulu, ya.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 8
+  },
+  {
+   "key": "satu gambar terbaring.",
+   "text": "Satu gambar terbaring.",
    "mood": "arahan",
    "group": "lengkap",
    "freq": 8
@@ -7318,13 +7332,6 @@
    "freq": 5
   },
   {
-   "key": "pilih doa sebelum memulakan sesuatu / sebelum makan.",
-   "text": "Pilih doa sebelum memulakan sesuatu / sebelum makan.",
-   "mood": "tenang",
-   "group": "lengkap",
-   "freq": 5
-  },
-  {
    "key": "sapu sabun",
    "text": "Sapu sabun",
    "mood": "arahan",
@@ -7633,9 +7640,23 @@
    "freq": 4
   },
   {
+   "key": "ngiau, ngiau!",
+   "text": "Ngiau, ngiau!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 4
+  },
+  {
    "key": "nombor apa selepas enam?",
    "text": "Nombor apa selepas enam?",
    "mood": "arahan",
+   "group": "lengkap",
+   "freq": 4
+  },
+  {
+   "key": "pilih doa sebelum makan atau memulakan sesuatu.",
+   "text": "Pilih doa sebelum makan atau memulakan sesuatu.",
+   "mood": "tenang",
    "group": "lengkap",
    "freq": 4
   },
@@ -7671,13 +7692,6 @@
    "key": "seluar",
    "text": "Seluar",
    "mood": "pujian",
-   "group": "lengkap",
-   "freq": 4
-  },
-  {
-   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan ba.",
-   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Ba.",
-   "mood": "tenang",
    "group": "lengkap",
    "freq": 4
   },
@@ -8207,6 +8221,13 @@
    "freq": 3
   },
   {
+   "key": "kukuruyuk!",
+   "text": "Kukuruyuk!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 3
+  },
+  {
    "key": "kumpulan mana yang lebih banyak bunga?",
    "text": "Kumpulan mana yang lebih banyak bunga?",
    "mood": "arahan",
@@ -8291,6 +8312,13 @@
    "freq": 3
   },
   {
+   "key": "mula dengan ba.",
+   "text": "Mula dengan Ba.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 3
+  },
+  {
    "key": "mula dengan c, ya.",
    "text": "Mula dengan C, ya.",
    "mood": "arahan",
@@ -8356,13 +8384,6 @@
   {
    "key": "nanas bermula dengan huruf apa, ya?",
    "text": "Nanas bermula dengan huruf apa, ya?",
-   "mood": "arahan",
-   "group": "lengkap",
-   "freq": 3
-  },
-  {
-   "key": "ngiau, ngiau!",
-   "text": "Ngiau, ngiau!",
    "mood": "arahan",
    "group": "lengkap",
    "freq": 3
@@ -8438,6 +8459,13 @@
    "freq": 3
   },
   {
+   "key": "pilih dua pisang, ya!",
+   "text": "Pilih dua pisang, ya!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 3
+  },
+  {
    "key": "salji turun",
    "text": "Salji turun",
    "mood": "arahan",
@@ -8504,20 +8532,6 @@
    "key": "sudu",
    "text": "Sudu",
    "mood": "arahan",
-   "group": "lengkap",
-   "freq": 3
-  },
-  {
-   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan alif.",
-   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Alif.",
-   "mood": "tenang",
-   "group": "lengkap",
-   "freq": 3
-  },
-  {
-   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan zho.",
-   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Zho.",
-   "mood": "tenang",
    "group": "lengkap",
    "freq": 3
   },
@@ -9999,13 +10013,6 @@
    "freq": 2
   },
   {
-   "key": "kukuruyuk!",
-   "text": "Kukuruyuk!",
-   "mood": "arahan",
-   "group": "lengkap",
-   "freq": 2
-  },
-  {
    "key": "kumpulan mana yang ada dua kuntum bunga?",
    "text": "Kumpulan mana yang ada dua kuntum bunga?",
    "mood": "arahan",
@@ -10440,6 +10447,13 @@
    "freq": 2
   },
   {
+   "key": "mula dengan alif.",
+   "text": "Mula dengan Alif.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 2
+  },
+  {
    "key": "mula dengan j, ya.",
    "text": "Mula dengan J, ya.",
    "mood": "arahan",
@@ -10485,6 +10499,13 @@
    "key": "mula dengan x, ya.",
    "text": "Mula dengan X, ya.",
    "mood": "arahan",
+   "group": "lengkap",
+   "freq": 2
+  },
+  {
+   "key": "mula dengan zho.",
+   "text": "Mula dengan Zho.",
+   "mood": "tenang",
    "group": "lengkap",
    "freq": 2
   },
@@ -10597,6 +10618,41 @@
    "key": "pilih doa selepas makan.",
    "text": "Pilih doa selepas makan.",
    "mood": "tenang",
+   "group": "lengkap",
+   "freq": 2
+  },
+  {
+   "key": "pilih dua bintang laut, ya!",
+   "text": "Pilih dua bintang laut, ya!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 2
+  },
+  {
+   "key": "pilih dua bintang, ya!",
+   "text": "Pilih dua bintang, ya!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 2
+  },
+  {
+   "key": "pilih dua kulit kerang, ya!",
+   "text": "Pilih dua kulit kerang, ya!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 2
+  },
+  {
+   "key": "pilih dua lobak merah, ya!",
+   "text": "Pilih dua lobak merah, ya!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 2
+  },
+  {
+   "key": "pilih dua strawberi, ya!",
+   "text": "Pilih dua strawberi, ya!",
+   "mood": "arahan",
    "group": "lengkap",
    "freq": 2
   },
@@ -10762,79 +10818,9 @@
    "freq": 2
   },
   {
-   "key": "siapa yang berbunyi, kukuruyuk!",
-   "text": "Siapa yang berbunyi, Kukuruyuk!",
-   "mood": "arahan",
-   "group": "lengkap",
-   "freq": 2
-  },
-  {
-   "key": "siapa yang berbunyi, ngiau, ngiau!",
-   "text": "Siapa yang berbunyi, Ngiau, ngiau!",
-   "mood": "arahan",
-   "group": "lengkap",
-   "freq": 2
-  },
-  {
    "key": "singa suka makan apa, ya?",
    "text": "Singa suka makan apa, ya?",
    "mood": "arahan",
-   "group": "lengkap",
-   "freq": 2
-  },
-  {
-   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan fa.",
-   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Fa.",
-   "mood": "tenang",
-   "group": "lengkap",
-   "freq": 2
-  },
-  {
-   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan ha.",
-   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Ha.",
-   "mood": "tenang",
-   "group": "lengkap",
-   "freq": 2
-  },
-  {
-   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan kho.",
-   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Kho.",
-   "mood": "tenang",
-   "group": "lengkap",
-   "freq": 2
-  },
-  {
-   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan lam.",
-   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Lam.",
-   "mood": "tenang",
-   "group": "lengkap",
-   "freq": 2
-  },
-  {
-   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan mim.",
-   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Mim.",
-   "mood": "tenang",
-   "group": "lengkap",
-   "freq": 2
-  },
-  {
-   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan nun.",
-   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Nun.",
-   "mood": "tenang",
-   "group": "lengkap",
-   "freq": 2
-  },
-  {
-   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan qof.",
-   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Qof.",
-   "mood": "tenang",
-   "group": "lengkap",
-   "freq": 2
-  },
-  {
-   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan tho.",
-   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Tho.",
-   "mood": "tenang",
    "group": "lengkap",
    "freq": 2
   },
@@ -11560,6 +11546,13 @@
    "freq": 1
   },
   {
+   "key": "asingkan makanan.",
+   "text": "Asingkan makanan.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
    "key": "awan",
    "text": "Awan",
    "mood": "arahan",
@@ -11602,6 +11595,13 @@
    "freq": 1
   },
   {
+   "key": "buka kad, cari nombor dengan gambar yang sama banyak.",
+   "text": "Buka kad, cari nombor dengan gambar yang sama banyak.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
    "key": "buuuu!",
    "text": "Buuuu!",
    "mood": "arahan",
@@ -11632,6 +11632,27 @@
   {
    "key": "coco si arnab",
    "text": "Coco si Arnab",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "cuba cari dua benda yang tak sama dalam dua gambar ini.",
+   "text": "Cuba cari dua benda yang tak sama dalam dua gambar ini.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "cuba cari satu benda yang tak sama dalam dua gambar ini.",
+   "text": "Cuba cari satu benda yang tak sama dalam dua gambar ini.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "cuba cari tiga benda yang tak sama dalam dua gambar ini.",
+   "text": "Cuba cari tiga benda yang tak sama dalam dua gambar ini.",
    "mood": "arahan",
    "group": "lengkap",
    "freq": 1
@@ -11728,8 +11749,8 @@
    "freq": 1
   },
   {
-   "key": "doa sebelum memulakan sesuatu / sebelum makan.",
-   "text": "Doa sebelum memulakan sesuatu / sebelum makan.",
+   "key": "doa sebelum makan atau memulakan sesuatu.",
+   "text": "Doa sebelum makan atau memulakan sesuatu.",
    "mood": "tenang",
    "group": "lengkap",
    "freq": 1
@@ -11849,6 +11870,13 @@
   {
    "key": "i untuk ikan",
    "text": "I untuk Ikan",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "ini bunyi haiwan, kenderaan, alam atau benda di sekeliling?",
+   "text": "Ini bunyi haiwan, kenderaan, alam atau benda di sekeliling?",
    "mood": "arahan",
    "group": "lengkap",
    "freq": 1
@@ -12022,6 +12050,13 @@
    "freq": 1
   },
   {
+   "key": "kelaskan haiwan mengikut tempat tinggal.",
+   "text": "Kelaskan haiwan mengikut tempat tinggal.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
    "key": "kepompong",
    "text": "Kepompong",
    "mood": "arahan",
@@ -12031,6 +12066,13 @@
   {
    "key": "kita main lagi esok.",
    "text": "Kita main lagi esok.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "kumpulan mana yang lain sendiri?",
+   "text": "Kumpulan mana yang lain sendiri?",
    "mood": "arahan",
    "group": "lengkap",
    "freq": 1
@@ -12120,6 +12162,13 @@
    "freq": 1
   },
   {
+   "key": "lepas ini, apa pula yang datang?",
+   "text": "Lepas ini, apa pula yang datang?",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
    "key": "lobak",
    "text": "Lobak",
    "mood": "arahan",
@@ -12129,6 +12178,34 @@
   {
    "key": "m untuk monyet",
    "text": "M untuk Monyet",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "mahu bersin.",
+   "text": "Mahu bersin.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "mahu buka pintu yang berkunci.",
+   "text": "Mahu buka pintu yang berkunci.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "mahu melukis gambar.",
+   "text": "Mahu melukis gambar.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "mahu potong kertas.",
+   "text": "Mahu potong kertas.",
    "mood": "arahan",
    "group": "lengkap",
    "freq": 1
@@ -12211,6 +12288,69 @@
    "freq": 1
   },
   {
+   "key": "mula dari kanan.",
+   "text": "Mula dari kanan.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "mula dengan fa.",
+   "text": "Mula dengan Fa.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "mula dengan ha.",
+   "text": "Mula dengan Ha.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "mula dengan kho.",
+   "text": "Mula dengan Kho.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "mula dengan lam.",
+   "text": "Mula dengan Lam.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "mula dengan mim.",
+   "text": "Mula dengan Mim.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "mula dengan nun.",
+   "text": "Mula dengan Nun.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "mula dengan qof.",
+   "text": "Mula dengan Qof.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "mula dengan tho.",
+   "text": "Mula dengan Tho.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
    "key": "n untuk nanas",
    "text": "N untuk Nanas",
    "mood": "arahan",
@@ -12267,6 +12407,62 @@
    "freq": 1
   },
   {
+   "key": "pilih doa sebelum memulakan sesuatu / sebelum makan.",
+   "text": "Pilih doa sebelum memulakan sesuatu / sebelum makan.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "pilih dua buih, ya!",
+   "text": "Pilih dua buih, ya!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "pilih dua epal, ya!",
+   "text": "Pilih dua epal, ya!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "pilih dua jagung, ya!",
+   "text": "Pilih dua jagung, ya!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "pilih dua kacang, ya!",
+   "text": "Pilih dua kacang, ya!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "pilih dua komet, ya!",
+   "text": "Pilih dua komet, ya!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "pilih dua telur, ya!",
+   "text": "Pilih dua telur, ya!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "pilih dua-dua, ya!",
+   "text": "Pilih dua-dua, ya!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
    "key": "pilih satu pulau.",
    "text": "Pilih satu pulau.",
    "mood": "arahan",
@@ -12309,6 +12505,13 @@
    "freq": 1
   },
   {
+   "key": "rama-rama membesar.",
+   "text": "Rama-rama membesar.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
    "key": "rintik, rintik,",
    "text": "Rintik, rintik,",
    "mood": "arahan",
@@ -12325,6 +12528,13 @@
   {
    "key": "sarapan",
    "text": "Sarapan",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "sebelum memulakan sesuatu / sebelum makan",
+   "text": "Sebelum memulakan sesuatu / sebelum makan",
    "mood": "arahan",
    "group": "lengkap",
    "freq": 1
@@ -12351,9 +12561,142 @@
    "freq": 1
   },
   {
+   "key": "siapa yang berbunyi, aummm!",
+   "text": "Siapa yang berbunyi, Aummm!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "siapa yang berbunyi, cip, cip, cip!",
+   "text": "Siapa yang berbunyi, Cip, cip, cip!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "siapa yang berbunyi, hu, hu!",
+   "text": "Siapa yang berbunyi, Hu, hu!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "siapa yang berbunyi, kuak, kuak!",
+   "text": "Siapa yang berbunyi, Kuak, kuak!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "siapa yang berbunyi, kuek, kuek!",
+   "text": "Siapa yang berbunyi, Kuek, kuek!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "siapa yang berbunyi, kukuruyuk!",
+   "text": "Siapa yang berbunyi, Kukuruyuk!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "siapa yang berbunyi, mooo!",
+   "text": "Siapa yang berbunyi, Mooo!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "siapa yang berbunyi, ngiau, ngiau!",
+   "text": "Siapa yang berbunyi, Ngiau, ngiau!",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
    "key": "siput",
    "text": "Siput",
    "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan alif.",
+   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Alif.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan ba.",
+   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Ba.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan fa.",
+   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Fa.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan ha.",
+   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Ha.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan kho.",
+   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Kho.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan lam.",
+   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Lam.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan mim.",
+   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Mim.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan nun.",
+   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Nun.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan qof.",
+   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Qof.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan tho.",
+   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Tho.",
+   "mood": "tenang",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "susun huruf hijaiyah mengikut urutan, bermula dengan zho.",
+   "text": "Susun huruf hijaiyah mengikut urutan, bermula dengan Zho.",
+   "mood": "tenang",
    "group": "lengkap",
    "freq": 1
   },
@@ -12543,6 +12886,13 @@
    "key": "tik, tok, tik, tok!",
    "text": "Tik, tok, tik, tok!",
    "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "tisu / siku!",
+   "text": "Tisu / siku!",
+   "mood": "pujian",
    "group": "lengkap",
    "freq": 1
   },
@@ -12920,6 +13270,27 @@
   {
    "key": "y untuk yoyo",
    "text": "Y untuk Yoyo",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "yang berkhasiat, dan yang kurang berkhasiat.",
+   "text": "Yang berkhasiat, dan yang kurang berkhasiat.",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "yang mana satu lain sendiri?",
+   "text": "Yang mana satu lain sendiri?",
+   "mood": "arahan",
+   "group": "lengkap",
+   "freq": 1
+  },
+  {
+   "key": "yang mana satu tak sama kumpulan?",
+   "text": "Yang mana satu tak sama kumpulan?",
    "mood": "arahan",
    "group": "lengkap",
    "freq": 1
