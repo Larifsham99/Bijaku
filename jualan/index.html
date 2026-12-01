@@ -115,8 +115,24 @@
   @keyframes pop { 0% { transform: scale(.4); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
   .chips.mini { margin: 18px 0 0; }
   .chips.mini li { font-size: 14px; background: #fff; }
+  /* sebelum bayar & pembeli kembali */
+  .paid-bar:not([hidden]) ~ .tracker { top: 56px; }
+  .paid-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 55; display: block; text-align: center; background: #2fc77a; color: #fff; padding: 10px 14px; font-weight: 700; text-decoration: none; font-size: 15px; box-shadow: 0 4px 14px rgba(31,164,95,.3); }
+  .paid-bar[hidden] { display: none; }
+  .pay-back { position: fixed; inset: 0; z-index: 80; background: rgba(42,35,80,.55); display: grid; place-items: center; padding: 16px; }
+  .pay-back[hidden] { display: none; }
+  .pay-box { position: relative; background: #fff; border-radius: 28px; padding: 24px 22px 22px; width: min(420px, 100%); text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.3); animation: pop .3s ease-out; }
+  .pay-box h3 { font-size: 24px; margin: 4px 0 12px; }
+  .pay-x { position: absolute; top: 10px; right: 12px; border: 0; background: #f3f0fa; width: 36px; height: 36px; border-radius: 50%; font-size: 22px; cursor: pointer; color: var(--soft); }
+  .pay-steps { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 8px; text-align: left; }
+  .pay-steps li { display: flex; gap: 10px; align-items: flex-start; }
+  .pay-steps b { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--purple); color: #fff; display: grid; place-items: center; font-family: "Baloo 2"; }
+  .pay-link { display: flex; align-items: center; gap: 8px; background: #fff8d6; border: 2px dashed var(--yellow); border-radius: 14px; padding: 8px 8px 8px 12px; font-weight: 800; font-size: 15px; text-align: left; word-break: break-all; }
+  .pay-link span { flex: 1; }
+  .pay-link button { flex: none; border: 0; background: var(--purple); color: #fff; font: 800 14px Nunito, sans-serif; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  .pay-note { font-size: 14px; color: var(--soft); margin: 10px 0 16px; }
   /* penjejak pelekat + toast */
-  .tracker { position: fixed; top: 12px; right: 12px; z-index: 60; display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 99px; padding: 6px 14px 6px 10px; box-shadow: 0 6px 20px rgba(42,35,80,.18); font-family: "Baloo 2"; font-weight: 800; font-size: 16px; text-decoration: none; transform: translateY(-80px); transition: transform .35s; }
+  .tracker { position: fixed; top: 12px; right: 12px; z-index: 60; display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 99px; padding: 6px 14px 6px 10px; box-shadow: 0 6px 20px rgba(42,35,80,.18); font-family: "Baloo 2"; font-weight: 800; font-size: 16px; text-decoration: none; transform: translateY(-160px); transition: transform .35s; }
   .tracker.show { transform: none; }
   .tracker .tr-e { font-size: 22px; }
   .tracker .tr-t { font-size: 13px; color: var(--soft); }
@@ -543,9 +559,10 @@
     <div class="center reveal" style="margin-top:56px"><h3 class="display" style="font-size:clamp(24px,3.6vw,32px)">Cara mendapatkan</h3></div>
     <div class="how">
       <div class="reveal"><div class="e">💳</div><h3>1. Bayar</h3><p>Tekan “Beli Sekarang” dan bayar dengan FPX melalui ToyyibPay.</p></div>
-      <div class="reveal"><div class="e">📩</div><h3>2. Terima pautan</h3><p>Selepas bayaran berjaya, anda akan menerima pautan akses aplikasi.</p></div>
-      <div class="reveal"><div class="e">📲</div><h3>3. Pasang &amp; main</h3><p>Buka pautan, pilih “Tambah ke skrin utama”, dan anak boleh mula bermain.</p></div>
+      <div class="reveal"><div class="e">📩</div><h3>2. Buka pautan</h3><p>Selepas bayar, buka <b>larifsham99.github.io/Bijaku/mula</b>. Pautan yang sama juga dihantar ke emel anda.</p></div>
+      <div class="reveal"><div class="e">📲</div><h3>3. Pasang &amp; main</h3><p>Ikut langkah ringkas untuk “Tambah ke skrin utama”, dan anak boleh mula bermain.</p></div>
     </div>
+    <p class="center" style="margin-top:22px"><a class="btn btn-ghost" href="../mula/">✅ Sudah bayar? Pasang BIJAKU di sini</a></p>
   </div>
 </section>
 
@@ -580,8 +597,25 @@
 </section>
 
 <footer>
-  <div class="wrap">© <span id="yr"></span> Mawar Ikhlas Digital · BIJAKU — Belajar Sambil Bermain, Bijak Sambil Meneroka.</div>
+  <div class="wrap"><a href="../mula/" style="font-weight:800;color:var(--purple)">Sudah beli? Pasang BIJAKU →</a><br>© <span id="yr"></span> Mawar Ikhlas Digital · BIJAKU — Belajar Sambil Bermain, Bijak Sambil Meneroka.</div>
 </footer>
+
+<a class="paid-bar" id="paidBar" href="../mula/" hidden>🎉 Sudah bayar? <b>Buka &amp; pasang BIJAKU di sini →</b></a>
+
+<div class="pay-back" id="payModal" hidden>
+  <div class="pay-box" role="dialog" aria-modal="true" aria-labelledby="payT">
+    <button class="pay-x" type="button" aria-label="Tutup" data-close>×</button>
+    <div style="font-size:40px">📝</div>
+    <h3 id="payT">Sebelum bayar, ingat 1 perkara ini</h3>
+    <ol class="pay-steps">
+      <li><b>1</b><span>Bayar di halaman ToyyibPay (FPX atau kad).</span></li>
+      <li><b>2</b><span>Selepas bayar, buka pautan ini untuk pasang BIJAKU:</span></li>
+    </ol>
+    <div class="pay-link"><span>larifsham99.github.io/Bijaku/mula</span><button type="button" id="payCopy">Salin</button></div>
+    <p class="pay-note">📩 Pautan yang sama juga dihantar ke emel anda. Laman ini juga akan mengingatkan anda bila anda kembali.</p>
+    <a class="btn btn-buy" id="payGo" href="#" rel="noopener" style="width:100%">Faham, teruskan bayar →</a>
+  </div>
+</div>
 
 <a class="tracker" id="tracker" href="#main" aria-label="Pelekat demo dikumpul"><span class="tr-e">🏅</span><b id="trk">0/4</b><span class="tr-t">pelekat</span></a>
 <div class="burst" id="burst" role="status" aria-live="polite"></div>
@@ -599,9 +633,33 @@
   // ============================================================
   const PAYMENT_URL = '';
 
-  if (PAYMENT_URL) {
-    document.querySelectorAll('[data-buy]').forEach((a) => { a.href = PAYMENT_URL; a.rel = 'noopener'; });
-  }
+  // Butang beli: tunjuk langkah "selepas bayar" dahulu, kemudian ke ToyyibPay.
+  // (ToyyibPay tidak membawa pembeli kembali ke sini, jadi pautan /mula perlu diingat sebelum bayar.)
+  const payUrl = () => PAYMENT_URL || window.__BIJAKU_PAY_TEST || '';
+  const payModal = document.getElementById('payModal');
+  const MULA = 'https://larifsham99.github.io/Bijaku/mula/';
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-buy]');
+    if (!a || !payUrl()) return; // tiada pautan bayaran lagi: kekal ke bahagian Harga
+    e.preventDefault();
+    document.getElementById('payGo').href = payUrl();
+    payModal.hidden = false;
+    document.getElementById('payGo').focus();
+  });
+  payModal.addEventListener('click', (e) => { if (e.target === payModal || e.target.closest('[data-close]')) payModal.hidden = true; });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') payModal.hidden = true; });
+  document.getElementById('payGo').addEventListener('click', () => {
+    try { localStorage.setItem('bijaku-beli', String(Date.now())); } catch { /* */ }
+  });
+  document.getElementById('payCopy').addEventListener('click', async (e) => {
+    try { await navigator.clipboard.writeText(MULA); } catch { /* */ }
+    e.target.textContent = '✓ Disalin'; setTimeout(() => { e.target.textContent = 'Salin'; }, 1800);
+  });
+  // pembeli kembali (dalam 14 hari selepas ke halaman bayaran): sepanduk ke /mula
+  try {
+    const t = +localStorage.getItem('bijaku-beli') || 0;
+    if (t && Date.now() - t < 14 * 864e5) document.getElementById('paidBar').hidden = false;
+  } catch { /* */ }
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // ============================================================

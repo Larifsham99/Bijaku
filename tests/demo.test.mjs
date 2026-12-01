@@ -45,6 +45,22 @@ try {
   // pelekat kekal selepas muat semula
   await pg.reload();
   ok((await pg.locator('#trk').innerText()) === '2/4', 'pelekat kekal selepas muat semula');
+  // aliran bayar: tetingkap 'sebelum bayar' -> ToyyibPay; pembeli kembali nampak sepanduk ke /mula
+  ok(!(await pg.locator('#paidBar').isVisible()), 'tiada sepanduk "Sudah bayar?" sebelum membeli');
+  await pg.evaluate(() => { window.__BIJAKU_PAY_TEST = location.origin + '/jualan/index.html?bayar-ujian'; });
+  await pg.locator('.hero .btn-big[data-buy]').click();
+  ok(await pg.locator('#payModal').isVisible(), 'butang beli membuka langkah "selepas bayar" dahulu');
+  ok((await pg.locator('#payModal').innerText()).includes('Bijaku/mula'), 'tetingkap memaparkan pautan /mula');
+  await pg.locator('#payGo').click();
+  await pg.waitForLoadState();
+  ok(pg.url().includes('bayar-ujian'), '"Teruskan bayar" membuka halaman pembayaran');
+  ok(await pg.locator('#paidBar').isVisible(), 'pembeli kembali nampak sepanduk "Sudah bayar?"');
+  // halaman /mula
+  const m = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  m.on('pageerror', (e) => errs.push('mula: ' + e.message));
+  await m.goto('http://localhost:8816/mula/');
+  ok(await m.locator('a[href="../index.html"]').count() === 1, '/mula: butang "Buka BIJAKU"');
+  ok(await m.locator('[role=tab][aria-selected=true]').count() === 1, '/mula: langkah pemasangan ikut peranti');
   ok(!errs.length, 'tiada ralat JavaScript ' + errs.join(' | '));
 } finally {
   await b.close(); srv.kill();

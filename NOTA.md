@@ -44,6 +44,12 @@
   - Ujian: `npm run test:demo`.
 - Laman diringkaskan daripada kira-kira 22,000 px kepada 15,600 px di telefon. Galeri mockup dan bahagian tema dibuang, manakala ciri, keselamatan dan senarai permainan (kini grid 2 baris yang boleh dileret) dipadatkan.
 
+- **Selepas bayar (ToyyibPay tiada Return URL):**
+  - Butang beli membuka tetingkap "Sebelum bayar" yang memaparkan pautan `larifsham99.github.io/Bijaku/mula`.
+  - Pembeli yang kembali ke laman jualan nampak sepanduk "Sudah bayar?" selama 14 hari.
+  - Halaman `mula/` ialah halaman "Terima kasih, jom pasang". Ia memaparkan langkah Android atau iPhone ikut peranti, butang pasang terus (Chrome), amaran untuk pelayar dalam aplikasi (FB/Gmail), dan kod QR untuk komputer.
+  - Nombor WhatsApp bantuan boleh diisi dalam `WHATSAPP` di `mula/index.html`.
+
 ### Pengiklanan
 - **Iklan #1 siap**: `iklan/bijaku-iklan-01.mp4` (9:16, 1080×1920, kira-kira 50 saat).
   - Tema: "Eh, aplikasi ni panggil anak aku Kakak?"
