@@ -4,6 +4,7 @@
 
 - Repo: `Larifsham99/Bijaku` (dahulu `Kid-Kuiz`)
 - Cawangan kerja: `claude/dunia-cilik-educational-app-lizim0`
+- **Pautan pendek laman jualan: `https://l1nq.com/wqluk1t`.** Gunakan dalam iklan, kapsyen, bio dan WhatsApp. Ia menghala ke laman jualan sahaja. Halaman `/mula` dan emel ToyyibPay masih guna pautan penuh.
 - Laman live (GitHub Pages): `https://larifsham99.github.io/Bijaku/`. Pautan lama `/Kid-Kuiz/` mungkin tidak dialihkan selepas repo ditukar nama, jadi sahkan pautan sebenar.
 - Harga jualan: **RM29 harga biasa, RM19 promosi pelancaran** (harga coret di laman jualan), bayar sekali.
 
