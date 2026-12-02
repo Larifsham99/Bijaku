@@ -4,7 +4,9 @@
 
 - Repo: `Larifsham99/Bijaku` (dahulu `Kid-Kuiz`)
 - Cawangan kerja: `claude/dunia-cilik-educational-app-lizim0`
-- Laman live (GitHub Pages): `https://larifsham99.github.io/Bijaku/`. Pautan lama `/Kid-Kuiz/` mungkin tidak dialihkan selepas repo ditukar nama, jadi sahkan pautan sebenar.
+- **Domain: `https://bijaku.online`** (dibeli di Namecheap pada 2 Disember 2026; pastikan auto-renew hidup). Aplikasi: `bijaku.online`, laman jualan: `bijaku.online/jualan/`, halaman pasang: `bijaku.online/mula/`.
+  - Dihoskan di GitHub Pages (custom domain ditetapkan dalam Settings, Pages). DNS di Namecheap: 4 rekod A `@` ke 185.199.108-111.153, dan CNAME `www` ke `larifsham99.github.io`.
+  - Pautan lama `larifsham99.github.io/Bijaku/` dialihkan secara automatik oleh GitHub.
 - Harga jualan: **RM29 harga biasa, RM19 promosi pelancaran** (harga coret di laman jualan), bayar sekali.
 
 ---
