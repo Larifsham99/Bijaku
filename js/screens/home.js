@@ -10,7 +10,7 @@ import { avatarEl, statPills, guide, parentGate } from './shared.js';
 import { dailySet } from './daily.js';
 import { speak, sfx, voicePack, hasClip } from '../audio.js';
 import { limitSeconds } from './timeout.js';
-import { DEMO, DEMO_MAX, SALES_URL, LIMITED, TRIAL } from '../demo.js';
+import { DEMO, DEMO_MAX, DEMO_TXT, SALES_URL, LIMITED, TRIAL } from '../demo.js';
 import { kodModal } from './shared.js';
 import { BRAND, brandLogo, shade } from '../brand.js';
 import { EXTRAS, SHELVES, ALL_IDS, gameInfo, openGame, gameArt, isOff, lockIc } from './catalog.js';
@@ -76,7 +76,7 @@ export function homeScreen() {
         avatarEl(p),
         h('span', { class: 'bj-me-txt' }, h('b', { class: 'player-name' }, p.name), h('span', { class: 'lvl-bar' }, h('i', { style: { width: `${Math.round((lv.into / lv.need) * 100)}%` } })), h('small', {}, `Level ${lv.lvl}`))))));
   if (DEMO) scr.appendChild(h('div', { class: 'bj-demo' },
-    h('b', {}, `Versi Demo · ${DEMO_MAX} level pertama setiap permainan`),
+    h('b', {}, `Versi Demo · ${DEMO_TXT}`),
     h('a', { class: 'btn small green', href: SALES_URL, target: '_top', style: { textDecoration: 'none' } }, 'Dapatkan versi penuh')));
   if (TRIAL) scr.appendChild(trialBar());
 
@@ -216,7 +216,7 @@ export function onboardingScreen({ addMode = false } = {}) {
   const scr = h('div', { class: 'screen' });
   const body = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '18px', alignItems: 'center', textAlign: 'center' } });
   if (DEMO) scr.appendChild(h('div', { class: 'panel', style: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', justifyContent: 'center', textAlign: 'center' } },
-    h('b', {}, `🎮 Versi Demo · ${DEMO_MAX} level pertama setiap permainan`),
+    h('b', {}, `🎮 Versi Demo · ${DEMO_TXT}`),
     h('a', { class: 'btn small green', href: SALES_URL, target: '_top', style: { textDecoration: 'none' } }, 'Dapatkan versi penuh')));
   if (TRIAL) scr.appendChild(trialBar());
   scr.appendChild(h('div', { class: 'logo' }, logoH1(), h('p', {}, 'Belajar Sambil Bermain, Bijak Sambil Meneroka.')));
@@ -278,7 +278,7 @@ export function profilesScreen() {
 // Versi percubaan (aplikasi belum dibuka dengan kod akses): sepanduk kod + beli
 function trialBar() {
   return h('div', { class: 'bj-demo bj-trial' },
-    h('b', {}, `🔒 Versi percubaan · ${DEMO_MAX} level pertama setiap permainan`),
+    h('b', {}, `🔒 Versi percubaan · ${DEMO_TXT}`),
     h('button', { class: 'btn small purple', type: 'button', onclick: () => { sfx.tap(); kodModal(); } }, '🔑 Masukkan kod'),
     h('a', { class: 'btn small green', href: SALES_URL, target: '_top', style: { textDecoration: 'none' } }, 'Dapatkan'));
 }

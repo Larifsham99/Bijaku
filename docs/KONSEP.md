@@ -295,7 +295,7 @@ Dilindungi soalan darab yang sukar dijawab oleh kanak-kanak.
 ## 10. Halaman jualan & demo
 - **Halaman jualan** (`/jualan/`): masalah → penyelesaian, **demo yang boleh dimainkan** dalam mockup telefon, 15 permainan, galeri mockup, ciri, Ruang Ibu Bapa, tema, Si Cilik Soleh, keselamatan, harga RM39, cara mendapatkan dan soalan lazim. Tiada testimoni atau kiraan detik palsu.
 - **Butang beli** menggunakan satu pemboleh ubah `PAYMENT_URL` (untuk pautan ToyyibPay).
-- **Mod demo** (`?demo`): 3 level pertama setiap permainan, storan berasingan, dan tanpa pendaftaran.
+- **Mod demo** (`?demo`) dan **versi percubaan** (tanpa kod akses): level 1 sahaja bagi setiap permainan (`DEMO_MAX`), storan berasingan, dan tanpa pendaftaran.
 
 ## 11. Batasan & kerja tertunggak (penting)
 1. **Akses versi penuh belum dikawal.** Aplikasi penuh boleh dibuka oleh sesiapa yang tahu pautannya, dan repositori GitHub ialah awam. Sistem kod akses pembeli belum dibina.

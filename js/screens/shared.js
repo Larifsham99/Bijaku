@@ -4,7 +4,7 @@ import { go } from '../nav.js';
 import { AVATARS, COSTUMES, CHARACTERS } from '../data/content.js';
 import { speak, sfx } from '../audio.js';
 import { playerLevel } from '../store.js';
-import { DEMO_MAX, SALES_URL, TRIAL } from '../demo.js';
+import { DEMO_MAX, DEMO_TXT, SALES_URL, TRIAL } from '../demo.js';
 import { tryKod } from '../akses.js';
 import { icon } from '../icons.js';
 
@@ -123,7 +123,7 @@ export function kodModal() {
   return m;
 }
 
-export function demoUpgrade(text = `Versi ${TRIAL ? 'percubaan' : 'demo'} membuka ${DEMO_MAX} level pertama setiap permainan.`) {
+export function demoUpgrade(text = `Versi ${TRIAL ? 'percubaan' : 'demo'} membuka ${DEMO_TXT}.`) {
   speak('Jom dapatkan versi penuh Bijaku!');
   const m = modal(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center' } },
     h('div', { class: 'emo float', style: { fontSize: '64px' } }, '🔓'),

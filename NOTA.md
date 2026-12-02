@@ -54,7 +54,7 @@
   - Nombor WhatsApp bantuan boleh diisi dalam `WHATSAPP` di `mula/index.html`.
 
 ### Kod akses (`js/akses.js`)
-- Tanpa kod, aplikasi berjalan sebagai **versi percubaan**: 3 level pertama setiap permainan (sekatan sama seperti demo), dengan sepanduk "🔒 Versi percubaan · 🔑 Masukkan kod".
+- Tanpa kod, aplikasi berjalan sebagai **versi percubaan**: level 1 sahaja bagi setiap permainan (`DEMO_MAX = 1` dalam `js/demo.js`) (sekatan sama seperti demo), dengan sepanduk "🔒 Versi percubaan · 🔑 Masukkan kod".
 - Kod diberi dalam emel ToyyibPay (Extra Email Content). Ia dimasukkan dalam aplikasi atau melalui pautan `?kod=XXXX-XXXX`, dan disimpan dalam `localStorage`.
 - Repo ini **awam**, jadi hanya cincang SHA-256 kod disimpan dalam `KOD_SAH`. Kod sebenar diberi kepada pemilik dalam perbualan dan **jangan sekali-kali di-commit**.
 - Tukar kod: tambah cincang baharu dalam `KOD_SAH` dan kekalkan yang lama. Arahan menjana cincang ada dalam komen fail.

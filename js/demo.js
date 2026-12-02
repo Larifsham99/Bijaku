@@ -6,7 +6,9 @@ export const DEMO = Q.has('demo');
 // Sekatan level: demo halaman jualan ATAU aplikasi penuh yang belum dibuka dengan kod akses
 export const LIMITED = DEMO || !UNLOCKED;
 export const TRIAL = !DEMO && !UNLOCKED; // aplikasi sebenar, versi percubaan
-export const DEMO_MAX = 3;
+export const DEMO_MAX = 1;
+// teks untuk sepanduk & tetingkap ("level 1 sahaja" / "N level pertama")
+export const DEMO_TXT = DEMO_MAX === 1 ? 'level 1 sahaja bagi setiap permainan' : `${DEMO_MAX} level pertama setiap permainan`;
 export const SALES_URL = 'jualan/#harga';
 export const demoLocked = (level) => LIMITED && level > DEMO_MAX;
 
