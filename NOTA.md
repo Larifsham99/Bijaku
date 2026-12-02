@@ -67,6 +67,9 @@
   - Tema: "Eh, aplikasi ni panggil anak aku Kakak?"
   - Mengandungi rakaman aplikasi sebenar, narator, suara aplikasi dan muzik ceria asli.
   - CTA: Learn More.
+- **Iklan #2 siap**: `iklan/bijaku-iklan-02.mp4` (Remotion, kira-kira 76 saat).
+  - Tema: ilmiah psikologi kanak-kanak (dengan sumber), diikuti aplikasi dalam mockup telefon, tablet dan laptop, kemudian harga RM29 coret RM19 dan `bijaku.online`.
+  - Panduan menghasilkan iklan ada dalam `iklan/README.md`.
 
 ---
 
@@ -75,7 +78,7 @@
 1. ~~Ayat VO yang senyap~~: **siap**. Semua 56 ayat sudah dirakam. "Mula dengan Tho." dirakam semula dengan ejaan "Toh" dalam skrip supaya bunyi "t" betul (ElevenLabs menyebut "Tho" seperti "thaw").
 2. **6 bunyi sekeliling masih sintesis**: jam, loceng, telefon, dram, tepuk tangan dan wisel. Bunyi aplikasi (betul, salah, tekan) dan muzik latar juga masih sintesis.
 3. **119 klip lama yang hujungnya sedikit rapat.** Semuanya masih jelas, jadi rakam semula jika ada aduan sahaja.
-4. **Iklan #2 hingga #20.** Gunakan struktur iklan #1. Senarai tema ada dalam cadangan siri iklan, contohnya "Tak pandai membaca pun boleh main", Taman Akhlak, Wuduk, Teka Bunyi, "Tiada iklan" dan "Luar talian".
+4. **Iklan #3 hingga #20.** Gunakan struktur iklan #1. Senarai tema ada dalam cadangan siri iklan, contohnya "Tak pandai membaca pun boleh main", Taman Akhlak, Wuduk, Teka Bunyi, "Tiada iklan" dan "Luar talian".
 5. **Pautan Learn More**: sahkan URL laman jualan selepas repo ditukar nama.
    - **Pautan pembayaran**: tampal pautan ToyyibPay dalam `PAYMENT_URL` (bahagian `<script>` di hujung `jualan/index.html`). Semua butang beli (`data-buy`) akan menggunakannya secara automatik.
    - Studio iklan (`studio/iklan.html`) sudah dikemas kini kepada RM29 coret RM19. Teks skrin dan kapsyen guna coretan Unicode "R̶M̶2̶9̶ RM19" supaya kekal bercoret bila ditampal ke TikTok, IG atau FB. Skrip suara menyebut "sembilan belas ringgit, dari dua puluh sembilan", dan tempohnya masih muat dalam video.

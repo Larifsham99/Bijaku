@@ -1,0 +1,262 @@
+[
+ {
+  "f": "vo/n01.wav",
+  "dur": 8.04,
+  "src": 0.08,
+  "sub": [
+   {
+    "a": 0,
+    "b": 0.98,
+    "t": "Tahukah anda,"
+   },
+   {
+    "a": 1.38,
+    "b": 3.1,
+    "t": "dalam beberapa tahun pertama,"
+   },
+   {
+    "a": 3.54,
+    "b": 5.88,
+    "t": "otak anak membina lebih sejuta"
+   },
+   {
+    "a": 5.88,
+    "b": 8.1,
+    "t": "sambungan baharu setiap saat."
+   }
+  ]
+ },
+ {
+  "f": "vo/n02.wav",
+  "dur": 7.89,
+  "src": 9.66,
+  "sub": [
+   {
+    "a": 0.08,
+    "b": 1.2,
+    "t": "Pada usia ini,"
+   },
+   {
+    "a": 1.56,
+    "b": 3.6,
+    "t": "anak belajar paling baik melalui"
+   },
+   {
+    "a": 3.6,
+    "b": 4.28,
+    "t": "bermain,"
+   },
+   {
+    "a": 4.7,
+    "b": 5.6,
+    "t": "menyentuh,"
+   },
+   {
+    "a": 5.8,
+    "b": 6.56,
+    "t": "mencuba,"
+   },
+   {
+    "a": 6.92,
+    "b": 8.44,
+    "t": "dan mengulang."
+   }
+  ]
+ },
+ {
+  "f": "vo/n03.wav",
+  "dur": 5.72,
+  "src": 18.79,
+  "sub": [
+   {
+    "a": 0.15,
+    "b": 2.63,
+    "t": "Kajian juga mendapati pujian pada"
+   },
+   {
+    "a": 2.63,
+    "b": 4.73,
+    "t": "usaha membina anak yang lebih"
+   },
+   {
+    "a": 4.73,
+    "b": 5.77,
+    "t": "berani mencuba."
+   }
+  ]
+ },
+ {
+  "f": "vo/n04.wav",
+  "dur": 1.41,
+  "src": 25.61,
+  "sub": [
+   {
+    "a": 0.23,
+    "b": 2.15,
+    "t": "Masa skrin?"
+   }
+  ]
+ },
+ {
+  "f": "vo/n05.wav",
+  "dur": 10.91,
+  "src": 27.83,
+  "sub": [
+   {
+    "a": 1.31,
+    "b": 4.23,
+    "t": "WHO sarankan tidak lebih satu"
+   },
+   {
+    "a": 4.23,
+    "b": 6.05,
+    "t": "jam sehari untuk anak tiga"
+   },
+   {
+    "a": 6.05,
+    "b": 7.45,
+    "t": "hingga empat tahun."
+   },
+   {
+    "a": 8.21,
+    "b": 8.41,
+    "t": "Jadi,"
+   },
+   {
+    "a": 8.63,
+    "b": 9.55,
+    "t": "yang penting,"
+   },
+   {
+    "a": 9.93,
+    "b": 10.69,
+    "t": "kualitinya."
+   }
+  ]
+ },
+ {
+  "f": "vo/n06.wav",
+  "dur": 3.21,
+  "src": 39.57,
+  "sub": [
+   {
+    "a": 0.71,
+    "b": 1.59,
+    "t": "Sebab itu,"
+   },
+   {
+    "a": 1.69,
+    "b": 3.11,
+    "t": "kami bina Bijaku."
+   }
+  ]
+ },
+ {
+  "f": "vo/n07.wav",
+  "dur": 7.15,
+  "src": 43.5,
+  "sub": [
+   {
+    "a": 0.42,
+    "b": 1.56,
+    "t": "Setiap aktiviti,"
+   },
+   {
+    "a": 1.8,
+    "b": 4.6,
+    "t": "disentuh dan dicuba sendiri dengan"
+   },
+   {
+    "a": 4.6,
+    "b": 7.26,
+    "t": "arahan bersuara dalam Bahasa Melayu."
+   }
+  ]
+ },
+ {
+  "f": "vo/n08.wav",
+  "dur": 7.51,
+  "src": 51.43,
+  "sub": [
+   {
+    "a": 0,
+    "b": 1.31,
+    "t": "Salah jawab?"
+   },
+   {
+    "a": 1.49,
+    "b": 2.87,
+    "t": "Tiada hukuman."
+   },
+   {
+    "a": 3.69,
+    "b": 6.15,
+    "t": "Watak comel puji usaha dan"
+   },
+   {
+    "a": 6.15,
+    "b": 7.61,
+    "t": "ajak cuba lagi."
+   }
+  ]
+ },
+ {
+  "f": "vo/n09.wav",
+  "dur": 7.16,
+  "src": 59.77,
+  "sub": [
+   {
+    "a": 0.15,
+    "b": 1.89,
+    "t": "Ibu bapa boleh tetapkan had"
+   },
+   {
+    "a": 1.89,
+    "b": 2.81,
+    "t": "masa harian."
+   },
+   {
+    "a": 3.15,
+    "b": 4.03,
+    "t": "Laluan Bijak,"
+   },
+   {
+    "a": 4.13,
+    "b": 6.59,
+    "t": "cuma 10 hingga 15 minit"
+   },
+   {
+    "a": 6.59,
+    "b": 7.67,
+    "t": "sehari."
+   }
+  ]
+ },
+ {
+  "f": "vo/n10.wav",
+  "dur": 8.71,
+  "src": 67.83,
+  "sub": [
+   {
+    "a": 0.17,
+    "b": 1.95,
+    "t": "Harga biasa RM29,"
+   },
+   {
+    "a": 2.55,
+    "b": 5.17,
+    "t": "kini RM19 sahaja."
+   },
+   {
+    "a": 5.71,
+    "b": 7.63,
+    "t": "Tekan Learn More dan cuba"
+   },
+   {
+    "a": 7.63,
+    "b": 8.53,
+    "t": "demo percuma dulu."
+   }
+  ]
+ }
+]
