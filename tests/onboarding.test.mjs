@@ -33,6 +33,34 @@ try {
   ok(after2.length === n1, `tiada suara selepas memilih kawan bermain (${JSON.stringify(after2.slice(n1))})`);
   ok(after2.filter((t) => /Pilih kawan bermain/.test(t)).length === 1, 'arahan kawan bermain disebut sekali');
   ok(!errs.length, 'tiada ralat JavaScript ' + errs.join(' | '));
+
+  // --- "Siapa nama kamu?" mesti berbunyi setiap kali, walaupun rangkaian perlahan / autoplay disekat ---
+  const plays = async (ctx, { slowManifest = 0, blockUntilTap = false } = {}) => {
+    const q = await ctx.newPage();
+    if (slowManifest) await q.route('**/audio/ms-MY/manifest.json', async (r) => { await new Promise((res) => setTimeout(res, slowManifest)); await r.continue(); });
+    await q.addInitScript((block) => {
+      globalThis.__plays = [];
+      let tapped = !block;
+      addEventListener('pointerup', () => { tapped = true; }, true);
+      HTMLMediaElement.prototype.play = function () {
+        if (!tapped) return Promise.reject(new DOMException('blocked', 'NotAllowedError'));
+        globalThis.__plays.push(this.src);
+        setTimeout(() => this.dispatchEvent(new Event('ended')), 50);
+        return Promise.resolve();
+      };
+    }, blockUntilTap);
+    await q.goto('http://localhost:8818/index.html');
+    return q;
+  };
+  const q1 = await plays(await b.newContext(), { slowManifest: 1500 });
+  await q1.waitForTimeout(2500);
+  ok((await q1.evaluate(() => globalThis.__plays.length)) >= 1, 'manifest suara lambat (1.5 s): "Siapa nama kamu?" tetap dimainkan');
+  const q2 = await plays(await b.newContext(), { blockUntilTap: true });
+  await q2.waitForTimeout(800);
+  ok((await q2.evaluate(() => globalThis.__plays.length)) === 0, 'autoplay disekat sebelum sentuhan (simulasi)');
+  await q2.click('input[aria-label="Nama pemain"]');
+  await q2.waitForTimeout(600);
+  ok((await q2.evaluate(() => globalThis.__plays.length)) >= 1, 'autoplay disekat: "Siapa nama kamu?" dimainkan semula pada sentuhan pertama');
 } finally { await b.close(); srv.kill(); }
 console.log(fails ? `\n✗ ${fails} kegagalan` : '\n✓ Ujian pendaftaran lulus');
 process.exit(fails ? 1 : 0);

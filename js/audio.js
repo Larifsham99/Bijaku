@@ -32,6 +32,15 @@ export function unlockAudio() {
   ac();
   try { if ('speechSynthesis' in self && !speechSynthesis.speaking) speechSynthesis.resume(); } catch { /* */ }
 }
+// Ucapan yang disekat autoplay (sebelum sentuhan pertama, cth. "Siapa nama kamu?" di skrin pertama)
+// dimainkan semula pada sentuhan pengguna yang sah (pointerup/click/keydown — pointerdown sentuhan
+// tidak dikira oleh pelayar), asalkan tiada ucapan lain bermula sejak itu.
+let blockedSpeech = null;
+function replayBlocked() {
+  const b = blockedSpeech; blockedSpeech = null;
+  if (b && b.id === speakSeq) speak(b.text, b.opts);
+}
+if (typeof addEventListener === 'function') ['pointerup', 'click', 'keydown'].forEach((ev) => addEventListener(ev, replayBlocked, true));
 
 // ---------------- SUARA (TTS) ----------------
 // Keutamaan: suara wanita Bahasa Melayu yang berkualiti tinggi (neural/natural),
@@ -120,7 +129,14 @@ export function speechText(t) { return normalizeMalay(t); }
 // daripada fail audio; ayat lain jatuh balik ke suara peranti.
 let pack = null;
 const clipCache = new Map();
-export async function loadVoicePack(base = 'audio/ms-MY/') {
+// Janji muatan pakej suara: ucapan awal (cth. skrin nama) menunggu sebentar supaya tidak senyap
+// hanya kerana manifest belum sampai dari rangkaian.
+let packLoading = null;
+export function loadVoicePack(base = 'audio/ms-MY/') {
+  packLoading = loadVoicePackNow(base);
+  return packLoading;
+}
+async function loadVoicePackNow(base) {
   try {
     const r = await fetch(base + 'manifest.json', { cache: 'no-cache' });
     if (!r.ok) return null;
@@ -192,7 +208,8 @@ function playClip(file, { rate, id }) {
       let guard = setTimeout(fin, 20000);
       a.onloadedmetadata = () => { if (isFinite(a.duration)) { clearTimeout(guard); guard = setTimeout(fin, (a.duration / a.playbackRate) * 1000 + 1500); } };
       a.onended = fin; a.onerror = fin; a.onpause = () => { if (id !== speakSeq) fin(); };
-      a.play().catch(fin);
+      // NotAllowedError = pelayar menyekat autoplay (belum ada sentuhan): laporkan supaya boleh diulang
+      a.play().catch((e) => { if (e && e.name === 'NotAllowedError') { done = true; clearTimeout(guard); if (currentAudio === a) currentAudio = null; resolve('blocked'); } else fin(); });
     }).catch(() => resolve(false));
   });
 }
@@ -252,16 +269,23 @@ export function speak(text, { lang, rate, interrupt = true, mood = 'arahan' } = 
     // kunci rakaman guna huruf asal; suara peranti guna nama huruf (A -> ei, H -> heish)
     const parts = lang === 'en' ? [String(text)] : splitSentences(normalizeMalay(text, { letters: false }));
     if (globalThis.__dcCapture && lang !== 'en') parts.forEach((p) => globalThis.__dcCapture.push({ text: p, mood }));
-    const run = () => {
+    const run = async () => {
+      // pakej suara masih dimuat: tunggu (maks 4 s) supaya rakaman dijumpai
+      if (lang !== 'en' && !pack && packLoading && prefs().voiceEngine !== 'peranti') {
+        await Promise.race([packLoading, new Promise((res) => setTimeout(res, 4000))]);
+        if (id !== speakSeq) return;
+      }
+      let blocked = false;
       // muat awal semua klip ayat ini supaya tiada senyap menunggu muat turun antara ayat
       if (lang !== 'en' && usePack()) parts.forEach((pt) => { const f = findClip(pt); if (f) clipUrl(f).catch(() => {}); });
       return parts.reduce((p, part, i) => p.then(async () => {
-      if (id !== speakSeq) return;
+      if (id !== speakSeq || blocked) return;
       if (i > 0) await new Promise((res) => setTimeout(res, 60)); // jeda pendek antara ayat (klip sudah ada senyap semula jadi)
       const file = lang !== 'en' && usePack() ? findClip(part) : null;
       if (file) {
         // klip neural sudah mengandungi ekspresi; hanya kelajuan pilihan ibu bapa digunakan
         const ok = await playClip(file, { rate: vp.base / 0.88, id });
+        if (ok === 'blocked') { blocked = true; blockedSpeech = { text, opts: { lang, rate, mood }, id }; return; }
         if (ok !== false) return;
       }
       if (recOnly()) { await readPause(part, id); return; } // tiada rakaman: senyap + masa membaca
