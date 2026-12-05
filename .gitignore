@@ -5,3 +5,6 @@ tests/out-capture.json
 audio/samples/
 __pycache__/
 *.pyc
+
+# eksport VO (ZIP besar, tidak di-commit)
+eksport-vo/
