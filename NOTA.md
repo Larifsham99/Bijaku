@@ -59,7 +59,9 @@
 - Repo ini **awam**, jadi hanya cincang SHA-256 kod disimpan dalam `KOD_SAH`. Kod sebenar diberi kepada pemilik dalam perbualan dan **jangan sekali-kali di-commit**.
 - Tukar kod: tambah cincang baharu dalam `KOD_SAH` dan kekalkan yang lama. Arahan menjana cincang ada dalam komen fail.
 - Kunci ini kunci lembut sahaja: pembeli masih boleh berkongsi kod. Kod unik setiap pembeli memerlukan pelayan.
-- **localhost** dianggap sudah dibuka untuk pembangunan dan ujian. Tambah `?kunci` untuk menguji versi percubaan. Ujian: `npm run test:akses`.
+- Peranti menyimpan **kod itu sendiri** (bukan cincang) dan aplikasi mencincangnya setiap kali dibuka (SHA-256 segerak dalam `js/akses.js`). Menyalin cincang dari repo ke `localStorage` tidak lagi membuka aplikasi; storan format lama dibuang automatik, jadi penguji awal perlu masukkan semula kod.
+- **localhost** dianggap sudah dibuka untuk pembangunan dan ujian (`DEV_OK`). Binaan produksi dalam `pages.yml` menukar `DEV_OK` kepada `false`, jadi salinan laman langsung yang dijalankan di localhost tetap terkunci. Tambah `?kunci` untuk menguji versi percubaan. Ujian: `npm run test:akses` (menyuntik kod ujian, kod sebenar tidak diperlukan).
+- Repo masih awam: sesiapa boleh klon kod sumber dan ubah sendiri. Kunci penuh memerlukan repo private dan kod unik per pembeli melalui pelayan.
 - iPhone/iPad: aplikasi di skrin utama ada storan berasingan daripada Safari, jadi kod perlu dimasukkan dalam aplikasi yang sudah dipasang.
 
 ### Pengiklanan
@@ -82,7 +84,7 @@
 6. Item audit lain yang belum dimulakan:
    - Mod dwibahasa
    - Domain sendiri
-   - Dasar privasi
+   - ~~Dasar privasi~~: **siap** (`privasi/`, `terma/`, pautan di footer jualan, `/mula` dan Ruang Ibu Bapa → Data). Pemilik perlu sahkan polisi pemulangan 7 hari dan tambah no. SSM serta emel rasmi (tanda `TODO pemilik` dalam kedua-dua fail).
 7. Item dari audit bahasa yang ditangguhkan: ejaan "Pakcik" (baku: "Pak cik") memerlukan rakaman semula.
 
 ---
@@ -107,7 +109,7 @@
 | `tools/semak-senyap.mjs` | Rayau aplikasi dan senaraikan ayat tanpa rakaman → `rakaman/senyap.txt` |
 | `tools/masuk-sfx.mjs` | Masukkan bunyi sebenar (potong senyap, seragamkan kenyaringan) |
 | `tools/ujian-sebutan.mjs` | Kelompok ujian sebutan |
-| `studio/` | Halaman kerja: skrip VO, ujian sebutan, prompt bunyi, penyusun iklan (`studio/iklan/ad1.html`) |
+| `studio/` | (Tidak diterbitkan ke laman langsung; buka secara setempat dengan `npm start`) Halaman kerja: skrip VO, ujian sebutan, prompt bunyi, penyusun iklan (`studio/iklan/ad1.html`) |
 | `iklan/` | Video iklan dan alat penghasilan (`alat/music.py`, `mix.py`, `rec.mjs`) |
 | `docs/KONSEP.md` | Konsep dan keputusan bahasa dan sebutan |
 | `tests/*.test.mjs`, `npm test` | 15 suite ujian (Playwright) |

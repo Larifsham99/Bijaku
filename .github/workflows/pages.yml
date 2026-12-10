@@ -57,11 +57,14 @@ jobs:
           node-version: 22
       - name: Sediakan fail laman
         run: |
+          # Produksi: matikan pintasan localhost dalam kod akses (salinan laman yang dijalankan di localhost tidak terbuka sendiri)
+          sed -i 's/^const DEV_OK = true;$/const DEV_OK = false;/' js/akses.js
+          grep -q '^const DEV_OK = false;$' js/akses.js || { echo 'DEV_OK tidak ditukar dalam js/akses.js'; exit 1; }
           node tools/build-sw.mjs
           mkdir _site
-          cp -r index.html manifest.webmanifest sw.js css js icons fonts visual-assets jualan mula _site/
+          cp -r index.html manifest.webmanifest sw.js css js icons fonts visual-assets jualan mula privasi terma _site/
           mkdir -p _site/audio/ms-MY && cp audio/ms-MY/manifest.json audio/ms-MY/catalog.json audio/ms-MY/rev.json _site/audio/ms-MY/
-          cp -r studio _site/
+          # studio/ (alat kerja dalaman: skrip VO, ujian sebutan, penyusun iklan) sengaja TIDAK diterbitkan
           mkdir -p _site/audio/sfx && cp audio/sfx/index.json _site/audio/sfx/ && (cp audio/sfx/*.mp3 _site/audio/sfx/ 2>/dev/null || true)
           find audio/ms-MY -name '*.mp3' -exec cp {} _site/audio/ms-MY/ \;
           touch _site/.nojekyll

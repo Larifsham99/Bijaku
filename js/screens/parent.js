@@ -278,6 +278,9 @@ function tetapanTab() {
   wrap.appendChild(h('div', { class: 'panel' }, h('h3', {}, '💾 Data'),
     h('p', { class: 'muted', style: { fontSize: '14px' } }, 'Semua kemajuan disimpan secara automatik dalam peranti ini sahaja (IndexedDB). Tiada data dihantar ke internet.'),
     h('p', { class: 'muted', style: { fontSize: '14px' } }, h('b', {}, 'Main di peranti lain? '), 'Peranti baharu bermula dari level 1. Untuk memindahkan kemajuan: tekan "Simpan sandaran" di sini, hantar fail itu ke peranti baharu, kemudian tekan "Pulihkan sandaran" di sana. Semua permainan, Laluan Bijak & syiling dipindahkan.'),
+    h('p', { class: 'muted', style: { fontSize: '14px' } },
+      h('a', { href: 'privasi/', target: '_blank', rel: 'noopener' }, 'Dasar Privasi'), ' · ',
+      h('a', { href: 'terma/', target: '_blank', rel: 'noopener' }, 'Terma & Syarat')),
     h('div', { class: 'row-wrap', style: { justifyContent: 'flex-start' } },
       h('button', { class: 'btn small blue', type: 'button', onclick: () => {
         flush();
