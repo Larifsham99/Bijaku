@@ -193,6 +193,14 @@ function findClip(sentence) {
   return null;
 }
 let currentAudio = null;
+// Muzik latar direndahkan semasa suara / bunyi sebenar dimainkan supaya arahan jelas
+let ducks = 0;
+function duck(on) {
+  ducks = Math.max(0, ducks + (on ? 1 : -1));
+  if (!musicGain || !ctx) return;
+  const t = ctx.currentTime;
+  try { musicGain.gain.cancelScheduledValues(t); musicGain.gain.setTargetAtTime(ducks ? MUSIC_VOL * 0.3 : MUSIC_VOL, t, 0.08); } catch { /* */ }
+}
 function playClip(file, { rate, id }) {
   return new Promise((resolve) => {
     if (id !== speakSeq) return resolve();
@@ -203,13 +211,14 @@ function playClip(file, { rate, id }) {
       a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
       a.playbackRate = Math.min(1.25, Math.max(0.75, rate));
       let done = false;
-      const fin = () => { if (!done) { done = true; clearTimeout(guard); if (currentAudio === a) currentAudio = null; resolve(); } };
+      duck(true);
+      const fin = () => { if (!done) { done = true; duck(false); clearTimeout(guard); if (currentAudio === a) currentAudio = null; resolve(); } };
       // jaga-jaga: sesetengah peranti tidak menghantar 'ended' -> giliran tidak boleh tersekat
       let guard = setTimeout(fin, 20000);
       a.onloadedmetadata = () => { if (isFinite(a.duration)) { clearTimeout(guard); guard = setTimeout(fin, (a.duration / a.playbackRate) * 1000 + 1500); } };
       a.onended = fin; a.onerror = fin; a.onpause = () => { if (id !== speakSeq) fin(); };
       // NotAllowedError = pelayar menyekat autoplay (belum ada sentuhan): laporkan supaya boleh diulang
-      a.play().catch((e) => { if (e && e.name === 'NotAllowedError') { done = true; clearTimeout(guard); if (currentAudio === a) currentAudio = null; resolve('blocked'); } else fin(); });
+      a.play().catch((e) => { if (e && e.name === 'NotAllowedError') { done = true; duck(false); clearTimeout(guard); if (currentAudio === a) currentAudio = null; resolve('blocked'); } else fin(); });
     }).catch(() => resolve(false));
   });
 }
@@ -241,7 +250,8 @@ function sayOne(text, { lang, rate, pitch, id }) {
     }
     u.rate = rate; u.pitch = pitch; u.volume = 1;
     let done = false;
-    const fin = () => { if (!done) { done = true; resolve(); } };
+    duck(true);
+    const fin = () => { if (!done) { done = true; duck(false); resolve(); } };
     u.onend = fin; u.onerror = fin;
     // jaga-jaga jika onend tidak dipanggil
     setTimeout(fin, 700 + text.length * 120);
@@ -302,6 +312,7 @@ export function stopSpeak() {
   speechTail = Promise.resolve(); lastReq = { text: '', at: 0 };
   try { if (currentAudio) { currentAudio.pause(); currentAudio = null; } } catch { /* */ }
   try { speechSynthesis.cancel(); } catch { /* */ }
+  stopSound();
 }
 
 // Sebut BM dan (jika dwibahasa) English
@@ -311,6 +322,7 @@ export async function speakWord(ms, en) {
 }
 
 // ---------------- BLOK SINTESIS ----------------
+let synOut = null; // keluaran sementara bunyi SYN (boleh diputuskan untuk menghentikannya)
 function env(g, t, a, d, peak, sus = 0) {
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), t + a);
@@ -335,7 +347,7 @@ function tone({ type = 'sine', f = 440, f2, t = 0, dur = 0.3, vol = 0.3, a = 0.0
     if (filter.f2) fl.frequency.exponentialRampToValueAtTime(filter.f2, t0 + dur);
     node.connect(fl); node = fl;
   }
-  node.connect(g); g.connect(out || master);
+  node.connect(g); g.connect(out || synOut || master);
   o.start(t0); o.stop(t0 + a + dur + 0.05);
 }
 let noiseBuf = null;
@@ -359,7 +371,7 @@ function noise({ t = 0, dur = 0.3, vol = 0.3, a = 0.01, filter = { type: 'lowpas
     l.connect(lg); lg.connect(vca.gain); l.start(t0); l.stop(t0 + dur + a + 0.1);
     s.connect(fl); fl.connect(vca); vca.connect(g);
   } else { s.connect(fl); fl.connect(g); }
-  g.connect(out || master);
+  g.connect(out || synOut || master);
   s.start(t0); s.stop(t0 + a + dur + 0.05);
 }
 
@@ -475,42 +487,86 @@ export const hasSound = (id) => !!SYN[id];
 let sfxIndex = null;
 const sfxReady = fetch('audio/sfx/index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((m) => { sfxIndex = m || {}; });
 const sfxBlob = new Map();
-async function playRealSound(id) {
+// Bunyi sebenar / sintesis yang sedang dimainkan: dihentikan oleh stopSpeak() (ucapan baharu,
+// tukar skrin, jeda) supaya bunyi haiwan tidak bertindih dengan suara atau bunyi lain.
+let soundStop = null;
+function stopSound() { const f = soundStop; soundStop = null; if (f) f(); }
+async function sfxUrl(id) {
   await sfxReady;
   const v = sfxIndex?.[id];
-  if (!v) return false;
-  try {
-    let url = sfxBlob.get(id);
-    if (!url) {
+  if (!v) return null;
+  let url = sfxBlob.get(id);
+  if (!url) {
+    try {
       const res = await fetch(`audio/sfx/${id}.mp3?v=${v}`);
       const blob = res.ok ? await res.blob() : null;
-      if (!blob || !blob.size) return false;
+      if (!blob || !blob.size) return null;
       url = URL.createObjectURL(blob); sfxBlob.set(id, url);
-    }
-    const a = new Audio(url); a.volume = 0.9;
-    await new Promise((resolve, reject) => { a.onended = resolve; a.onerror = reject; a.play().catch(reject); setTimeout(resolve, 6000); });
-    return true;
-  } catch { return false; }
+    } catch { return null; }
+  }
+  return url;
 }
-export async function playSound(id, { withOno = false, ono = '' } = {}) {
-  const c = ac();
-  if (!SYN[id]) return;
-  if (!(await playRealSound(id))) {
-    if (!c) return;
-    const dur = SYN[id]();
-    await new Promise((r) => setTimeout(r, dur * 1000 + 150));
-  } else await new Promise((r) => setTimeout(r, 150));
-  if (withOno && ono) await speak(ono, { interrupt: false });
+// Mainkan satu bunyi; selesai bila bunyi tamat ATAU dihentikan. Pulangkan false jika fail gagal.
+function playRealSound(url) {
+  return new Promise((resolve) => {
+    const a = new Audio(url); a.volume = 0.9;
+    let done = false;
+    const fin = (ok) => { if (done) return; done = true; clearTimeout(guard); duck(false); if (soundStop === stop) soundStop = null; resolve(ok); };
+    const stop = () => { try { a.pause(); } catch { /* */ } fin(true); };
+    const guard = setTimeout(() => fin(true), 6000);
+    soundStop = stop; duck(true);
+    a.onended = () => fin(true); a.onerror = () => fin(false);
+    a.play().catch(() => fin(false));
+  });
+}
+function playSynSound(c, id) {
+  return new Promise((resolve) => {
+    const g = c.createGain(); g.connect(master);
+    synOut = g;
+    let dur = 0;
+    try { dur = SYN[id](); } finally { synOut = null; }
+    let done = false;
+    const fin = () => { if (done) return; done = true; clearTimeout(t); try { g.disconnect(); } catch { /* */ } duck(false); if (soundStop === fin) soundStop = null; resolve(); };
+    const t = setTimeout(fin, dur * 1000 + 150);
+    soundStop = fin; duck(true);
+  });
+}
+// Bunyi masuk BARIS GILIR SUARA: dimainkan selepas suara semasa selesai (tiada pertindihan),
+// dan dibatalkan bila ada ucapan baharu (interrupt) atau stopSpeak().
+// Bunyi sama yang ditekan lagi semasa masih dalam giliran / sedang dimainkan diabaikan.
+let soundReq = { id: '', p: null, seq: -1, busy: false };
+export function playSound(id, { withOno = false, ono = '' } = {}) {
+  if (!SYN[id]) return Promise.resolve();
+  if (soundReq.busy && soundReq.id === id && soundReq.seq === speakSeq) return soundReq.p;
+  const seq = speakSeq;
+  const req = { id, seq, busy: true, p: null };
+  const run = async () => {
+    if (seq !== speakSeq) return;
+    const c = ac();
+    const url = await sfxUrl(id);
+    if (seq !== speakSeq) return;
+    if (!(url && (await playRealSound(url)))) {
+      if (seq !== speakSeq || !c) return;
+      await playSynSound(c, id);
+    }
+    if (seq === speakSeq) await new Promise((r) => setTimeout(r, 150));
+  };
+  const p = speechTail.then(run).catch(() => {}).finally(() => { req.busy = false; });
+  speechTail = p;
+  req.p = withOno && ono ? p.then(() => (seq === speakSeq ? speak(ono, { interrupt: false }) : undefined)) : p;
+  soundReq = req;
+  return req.p;
 }
 
 // ---------------- MUZIK LATAR ----------------
+const MUSIC_VOL = 0.18;
 const SONG = [[0, 523], [1, 659], [2, 784], [3, 659], [4, 698], [5, 880], [6, 784], [8, 659], [9, 587], [10, 523], [11, 587], [12, 659], [13, 523], [14, 587]];
 const BASS = [[0, 131], [4, 175], [8, 196], [12, 131]];
 export function startMusic() {
   stopMusic();
   if (!settings().music) return;
   const c = ac(); if (!c) return;
-  musicGain = c.createGain(); musicGain.gain.value = 0.18; musicGain.connect(master);
+  musicGain = c.createGain(); musicGain.gain.value = ducks ? MUSIC_VOL * 0.3 : MUSIC_VOL; musicGain.connect(master);
   const beat = 0.28;
   const play = () => {
     SONG.forEach(([b, f]) => tone({ type: 'triangle', f, t: b * beat, dur: beat * 0.9, vol: 0.12, out: musicGain }));

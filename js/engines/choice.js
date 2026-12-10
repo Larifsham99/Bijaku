@@ -58,7 +58,8 @@ export function renderShow(show, api) {
     const btn = h('button', { class: 'btn big blue speak-btn', type: 'button', 'aria-label': 'Dengar bunyi' }, icon('sound'), 'Dengar');
     const play = async () => { btn.disabled = true; await api.playSound(show.id, { withOno: show.ono && show.withOno, ono: show.ono }); btn.disabled = false; };
     btn.addEventListener('click', play);
-    if (show.auto !== false) setTimeout(play, show.delay ?? 1600);
+    // main sendiri selepas arahan (playSound menunggu giliran suara, jadi tidak bertindih dengan soalan)
+    if (show.auto !== false) setTimeout(() => { if (btn.isConnected) play(); }, show.delay ?? 1600);
     return btn;
   }
   if (k === 'mix') {
