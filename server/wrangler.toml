@@ -25,6 +25,7 @@ TOYYIBPAY_URL = "https://toyyibpay.com"   # sandbox: https://dev.toyyibpay.com
 LAMAN = "https://bijaku.online"
 ASAL_DIBENARKAN = "https://bijaku.online,https://www.bijaku.online"
 EMEL_DARI = "BIJAKU <kod@bijaku.online>"
+EMEL_BALAS = "mawarikhlasbrand@gmail.com"   # balasan pembeli kepada emel kod pergi ke sini
 WHATSAPP = "60107708277"
 # Rahsia (wrangler secret put NAMA): TOYYIBPAY_SECRET, TOYYIBPAY_KATEGORI,
 #   KUNCI_PERIBADI (JWK Ed25519, dari `npm run kunci`), ADMIN_TOKEN, RESEND_API_KEY (pilihan)
