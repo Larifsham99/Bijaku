@@ -1,6 +1,9 @@
 // Ujian hujung-ke-hujung: memainkan level sebenar dalam pelayar untuk setiap mod
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
+import { ALL_GAMES } from '../js/games/registry.js';
+import { ditangguh } from '../js/tangguh.js';
+const ISLES = 27 - Object.keys(ALL_GAMES).filter(ditangguh).length; // permainan ditangguh tiada pulau
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const PORT = 8765;
@@ -56,7 +59,7 @@ try {
   ok(await page.locator('.bj-shelf').count() === 6, '6 rak kategori permainan');
   await page.click('.bj-tab:has-text("Dunia")');
   await page.waitForSelector('.bj-isle');
-  ok(await page.locator('.bj-isle').count() === 27, 'Dunia BIJAKU: 27 pulau permainan');
+  ok(await page.locator('.bj-isle').count() === ISLES, `Dunia BIJAKU: ${ISLES} pulau permainan`);
   await page.locator('.bj-isle', { hasText: 'Dunia Nombor' }).click();
   await page.waitForFunction(() => location.hash === '#/mod/nombor');
   ok(true, 'pulau membuka permainan');
