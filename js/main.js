@@ -5,7 +5,7 @@ import { initStore, profile, getState, settings, flush, save } from './store.js'
 import { markPlayed } from './recommend.js';
 import { unlockAudio, startMusic, loadVoicePack, speak, speakAfter, stopSpeak, playSound, sfx } from './audio.js';
 import { clear, toast, confetti } from './ui.js';
-import { tryKod, semakBerkala } from './akses.js';
+import { tryKod, semakBerkala, semakNadi } from './akses.js';
 import { kodModal } from './screens/shared.js';
 import { homeScreen, onboardingScreen, profilesScreen } from './screens/home.js';
 import { worldScreen } from './screens/world.js';
@@ -266,6 +266,15 @@ async function boot() {
     if (gagal) { sessionStorage.removeItem('bijaku-kod-gagal'); setTimeout(() => kodModal(JSON.parse(gagal)), 700); }
   } catch { /* */ }
   setTimeout(() => { semakBerkala().catch(() => {}); }, 5000);
+  // Kesinambungan: mod bebas pelayan (Lapis 1) / pelayan senyap terlalu lama (Lapis 2)
+  if (!DEMO) setTimeout(() => {
+    semakNadi().then((r) => {
+      if (r !== 'bebas') return;
+      try { sessionStorage.setItem('bijaku-baru-buka', '1'); } catch { /* */ }
+      if (['', '#', '#/'].includes(location.hash)) location.reload();
+      else toast('BIJAKU kini dibuka sepenuhnya secara percuma. Buka semula aplikasi untuk semua level.', 'good', '🎉');
+    }).catch(() => {});
+  }, 6000);
   if (!DEMO && 'serviceWorker' in navigator && location.protocol !== 'file:') {
     // Kemas kini automatik: apabila versi baharu diterbitkan, ia diaktifkan terus
     // dan aplikasi dimuat semula (tetapi tidak di tengah-tengah permainan).

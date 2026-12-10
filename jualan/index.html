@@ -592,6 +592,7 @@
     <details class="reveal"><summary>Kalau tukar telefon, kemajuan anak hilang?</summary><p>Kemajuan disimpan dalam peranti untuk menjaga privasi. Sebelum tukar telefon, gunakan “Simpan sandaran” dalam Ruang Ibu Bapa, kemudian “Pulihkan sandaran” pada telefon baharu.</p></details>
     <details class="reveal"><summary>Ada bayaran tersembunyi atau langganan?</summary><p>Tiada. Sekali bayar sahaja: <span data-h="baru">RM29</span><span data-h-diskaun> semasa promosi pelancaran (harga biasa <span data-h="asal">RM49</span>)</span>. Tiada iklan dan tiada pembelian dalam aplikasi. Syiling dalam permainan hanya dikumpul dengan bermain.</p></details>
     <details class="reveal"><summary>Boleh minta wang dikembalikan?</summary><p>BIJAKU ialah produk digital yang diserahkan serta-merta, jadi sila cuba demo percuma dahulu. Semua jualan adalah muktamad, kecuali jika kod akses tidak dapat diberikan atau ada masalah teknikal yang gagal kami selesaikan, dan permohonan dibuat dalam tempoh 7 hari. Permohonan yang diluluskan dibayar balik dalam tempoh 14 hari bekerja. Baca <a href="pulangan-wang.html">Dasar Pulangan Wang</a>.</p></details>
+    <details class="reveal"><summary>Kalau BIJAKU berhenti beroperasi, anak masih boleh main?</summary><p>Boleh. BIJAKU yang sudah dipasang berfungsi tanpa internet. Jika BIJAKU tidak lagi diurus selama 12 bulan, semua level dibuka secara percuma kepada semua pengguna secara automatik. Baca <a href="terma.html">Terma Penggunaan</a>.</p></details>
     <details class="reveal"><summary>Bagaimana kandungan agama disemak?</summary><p>Doa harian hanya menggunakan lafaz daripada al-Quran dan hadis sahih, dan sumbernya dipaparkan bersama setiap doa. Suara sintetik tidak membacakan teks Arab, supaya tiada sebutan yang salah.</p></details>
   </div>
 </section>
@@ -679,6 +680,7 @@
     if (!a) return;
     e.preventDefault();
     await konfig;
+    if (window.__BIJAKU_BEBAS) { location.href = '../'; return; } // mod bebas: terus ke aplikasi
     if (API && !window.__BIJAKU_PAY_TEST) { buyModal.hidden = false; document.getElementById('bNama').focus(); return; }
     if (!payUrl()) { location.hash = '#harga'; return; } // tiada pautan bayaran lagi: kekal ke bahagian Harga
     document.getElementById('payGo').href = payUrl();
@@ -689,6 +691,7 @@
   // Teks dalam HTML hanyalah sandaran jika pelayan tidak dapat dihubungi.
   const rmTeks = (sen) => 'RM' + (sen % 100 ? (sen / 100).toFixed(2) : String(sen / 100));
   function paparHarga(h) {
+    if (h.bebas) return paparBebas();
     const baru = +h.harga_sen, asal = +h.asal_sen;
     if (!(baru > 0)) return;
     const diskaun = asal > baru;
@@ -699,6 +702,14 @@
       el.hidden = false; el.textContent = nilai[k];
     });
     document.querySelectorAll('[data-h-diskaun]').forEach((el) => { el.hidden = !diskaun; });
+  }
+  // MOD BEBAS (pelayan tidak lagi diurus): BIJAKU percuma untuk semua, jualan ditutup.
+  function paparBebas() {
+    window.__BIJAKU_BEBAS = true;
+    const nilai = { baru: 'PERCUMA', angka: '0', perlevel: '0 sen' };
+    document.querySelectorAll('[data-h]').forEach((el) => { const k = el.dataset.h; if (k in nilai) el.textContent = nilai[k]; else el.hidden = true; });
+    document.querySelectorAll('[data-h-diskaun]').forEach((el) => { el.hidden = true; });
+    document.querySelectorAll('[data-buy]').forEach((a) => { a.href = '../'; const t = a.querySelector('span'); if (t) t.textContent = 'Buka BIJAKU'; });
   }
   konfig.then(() => API && fetch(API + '/api/harga').then((r) => r.json()).then((h) => { if (h.ok) paparHarga(h); })).catch(() => {});
 

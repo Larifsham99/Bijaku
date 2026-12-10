@@ -82,6 +82,14 @@ Selepas deploy, Cloudflare memaparkan alamat seperti `https://bijaku-api.bijaku-
 | Kod dikongsi dalam grup / refund | **Batal**. Peranti kembali ke versi percubaan bila dalam talian (dalam 3 hari). |
 | Jualan tunai / WhatsApp / hadiah | **+ Kod manual** |
 
+## Kesinambungan: mod percuma automatik
+
+Supaya pembeli tidak kehilangan akses jika BIJAKU tidak lagi diurus:
+
+- **Lapis 1 (pelayan):** setiap log masuk ke `/admin` merekod masa (jadual `tetapan`, dicipta sendiri). Jika tiada log masuk selama `HARI_BEBAS` hari (lalai 365), `/api/harga` melaporkan `bebas: true`, `/api/beli` ditutup (410), dan `/api/bebas` memberi token lesen percuma bertandatangan (kod `BEBAS`) kepada mana-mana peranti. Aplikasi memintanya sendiri (sekali sehari, versi percubaan sahaja). Token percuma kekal sah walaupun admin kembali.
+- **Lapis 2 (aplikasi, `js/akses.js`):** jika pelayan langsung tidak menjawab selama 365 hari, pada sekurang-kurangnya 30 hari berlainan ketika internet berfungsi, aplikasi membuka semua level sendiri. Bila pelayan menjawab semula dan bukan mod bebas, kunci dipulihkan.
+- **Untuk mengelak mod percuma:** log masuk ke `/admin` sekurang-kurangnya sekali setahun. Papan pemuka menunjukkan baki hari.
+
 ## Pembangunan dan ujian
 ```bash
 cd server && npm install && cd ..

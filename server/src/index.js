@@ -7,12 +7,20 @@
 //    GET  /api/pesanan/:id          status pesanan + kod (selepas bayaran disahkan)
 //    POST /api/aktif                {kod, peranti} -> token lesen bertandatangan (had peranti)
 //    POST /api/semak                {kod, peranti} -> {sah} (semakan berkala aplikasi)
-//    GET  /api/harga                harga semasa (laman jualan memaparkan harga dari sini)
+//    GET  /api/harga                harga semasa + {bebas} (laman jualan memaparkan harga dari sini)
+//    POST /api/bebas                {peranti} -> token lesen percuma (HANYA dalam mod bebas)
 //  Admin (Authorization: Bearer ADMIN_TOKEN):
 //    GET  /admin                    papan pemuka
 //    GET  /api/admin/ringkasan | /api/admin/cari?q=
 //    POST /api/admin/kod | batal | pulih | reset-peranti | hantar-semula | semak-bayaran
 //  Cron (setiap 15 minit): sahkan pesanan yang callbacknya terlepas.
+//
+//  MOD BEBAS (suis automatik, "dead man's switch"):
+//    Setiap permintaan admin yang sah merekod masa log masuk terakhir. Jika tiada
+//    log masuk admin selama HARI_BEBAS hari (lalai 365), BIJAKU menjadi PERCUMA:
+//    jualan ditutup dan /api/bebas memberi token lesen penuh kepada sesiapa.
+//    Token bebas kekal sah selama-lamanya (tidak ditarik balik bila admin kembali).
+//    Log masuk admin sekali sudah menetapkan semula kiraan.
 //
 //  Bayaran hanya dianggap berjaya bila getBillTransactions ToyyibPay (dengan
 //  Secret Key) melaporkan billpaymentStatus = 1 dan jumlahnya cukup.
@@ -38,6 +46,27 @@ const sen = (rm) => Math.round(parseFloat(rm) * 100);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const sembunyiEmel = (e) => String(e).replace(/^(.)(.*)(@.*)$/, (_, a, b, c) => a + '***' + c);
 const maxPeranti = (env) => parseInt(env.MAX_PERANTI || '10', 10);
+const KOD_BEBAS = 'BEBAS'; // kod dalam token lesen percuma (mod bebas)
+
+// ---------- mod bebas ----------
+// Jadual kecil dicipta sendiri (tiada migrasi diperlukan pada pangkalan data sedia ada).
+async function tetapan(env) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS tetapan (kunci TEXT PRIMARY KEY, nilai TEXT NOT NULL)').run();
+  return {
+    baca: async (k) => (await env.DB.prepare('SELECT nilai FROM tetapan WHERE kunci = ?').bind(k).first())?.nilai ?? null,
+    tulis: (k, v) => env.DB.prepare('INSERT INTO tetapan (kunci, nilai) VALUES (?, ?) ON CONFLICT(kunci) DO UPDATE SET nilai = excluded.nilai').bind(k, String(v)).run(),
+  };
+}
+const hariBebas = (env) => Math.max(1, parseInt(env.HARI_BEBAS || '365', 10));
+// { bebas, adminTerakhir, bakiHari }. Kali pertama (tiada rekod): dikira bermula sekarang.
+async function statusBebas(env) {
+  const t = await tetapan(env);
+  let a = +(await t.baca('admin_terakhir')) || 0;
+  if (!a) { a = Date.now(); await t.tulis('admin_terakhir', a); }
+  const tamat = a + hariBebas(env) * HARI;
+  return { bebas: Date.now() >= tamat, adminTerakhir: a, bakiHari: Math.max(0, Math.ceil((tamat - Date.now()) / HARI)) };
+}
+async function catatAdmin(env) { await (await tetapan(env)).tulis('admin_terakhir', Date.now()); }
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
@@ -125,6 +154,7 @@ async function tandaToken(env, kod, peranti) {
 
 // ---------- pengendali awam ----------
 async function beli(req, env) {
+  if ((await statusBebas(env)).bebas) return json({ ok: false, bebas: true, ralat: 'BIJAKU kini percuma. Tiada bayaran diperlukan.' }, 410);
   const b = await bacaJson(req);
   const nama = namaSah(b.nama), emel = emelSah(b.emel), telefon = telefonSah(b.telefon);
   if (!nama) return json({ ok: false, ralat: 'Sila isi nama penuh.' }, 400);
@@ -190,9 +220,19 @@ async function aktif(req, env) {
 async function semak(req, env) {
   const b = await bacaJson(req);
   const kod = normKod(b.kod);
+  if (kod === KOD_BEBAS) return json({ ok: true, sah: true }); // lesen percuma kekal sah
   const k = kod.length === 16 ? await env.DB.prepare('SELECT batal FROM kod WHERE kod = ?').bind(kod).first() : null;
   if (k && !k.batal) await env.DB.prepare('UPDATE peranti SET terakhir = ? WHERE kod = ? AND peranti = ?').bind(Date.now(), kod, String(b.peranti || '')).run();
   return json({ ok: true, sah: !!k && !k.batal });
+}
+
+// Mod bebas: sesiapa boleh mendapat token lesen penuh (ditandatangani, untuk peranti ini).
+async function bebas(req, env) {
+  const b = await bacaJson(req);
+  const peranti = String(b.peranti || '');
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(peranti)) return json({ ok: false, sebab: 'tidak-sah' }, 400);
+  if (!(await statusBebas(env)).bebas) return json({ ok: false, sebab: 'bukan-bebas' }, 403);
+  return json({ ok: true, token: await tandaToken(env, KOD_BEBAS, peranti) });
 }
 
 // ---------- admin ----------
@@ -221,7 +261,8 @@ async function admin(laluan, req, env, ctx) {
       const [h, bl, j, m, ak, mn] = await Promise.all([q(hari), q(bulan), q(0),
         satu("SELECT COUNT(*) AS n FROM pesanan WHERE status = 'menunggu' AND billcode IS NOT NULL AND dicipta > ?", Date.now() - 2 * HARI),
         satu('SELECT COUNT(*) AS n FROM kod WHERE batal = 0'), satu("SELECT COUNT(*) AS n FROM kod WHERE sumber = 'manual'")]);
-      return json({ ok: true, hari: h, bulan: bl, jumlah: j, menunggu: m.n, kodAktif: ak.n, manual: mn.n, had: maxPeranti(env) });
+      const sb = await statusBebas(env);
+      return json({ ok: true, hari: h, bulan: bl, jumlah: j, menunggu: m.n, kodAktif: ak.n, manual: mn.n, had: maxPeranti(env), bebas: sb.bebas, bakiHariBebas: sb.bakiHari, hariBebas: hariBebas(env) });
     }
     case 'cari': {
       const q = (new URL(req.url).searchParams.get('q') || '').trim();
@@ -284,12 +325,14 @@ export default {
       if (p === '/admin' || p === '/admin/') return new Response(ADMIN_HTML, { headers: { 'content-type': 'text/html; charset=utf-8', 'x-frame-options': 'DENY', 'cache-control': 'no-store', 'content-security-policy': "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'" } });
       if (p.startsWith('/api/admin/')) {
         if (!adminSah(req, env)) return json({ ok: false, ralat: 'Token admin salah.' }, 401);
+        await catatAdmin(env); // suis mod bebas: admin masih aktif
         return await admin(p.slice('/api/admin/'.length), req, env, ctx);
       }
       if (p === '/api/beli' && req.method === 'POST') return tambah(await beli(req, env));
       if (p === '/api/toyyibpay/callback' && req.method === 'POST') return await callback(req, env, ctx);
       if (p.startsWith('/api/pesanan/') && req.method === 'GET') return tambah(await pesanan(p.slice('/api/pesanan/'.length), env, ctx));
-      if (p === '/api/harga' && req.method === 'GET') return tambah(json({ ok: true, harga_sen: parseInt(env.HARGA_SEN, 10), asal_sen: parseInt(env.HARGA_ASAL_SEN || env.HARGA_SEN, 10) }, 200, { 'cache-control': 'public, max-age=60' }));
+      if (p === '/api/harga' && req.method === 'GET') return tambah(json({ ok: true, harga_sen: parseInt(env.HARGA_SEN, 10), asal_sen: parseInt(env.HARGA_ASAL_SEN || env.HARGA_SEN, 10), bebas: (await statusBebas(env)).bebas }, 200, { 'cache-control': 'public, max-age=60' }));
+      if (p === '/api/bebas' && req.method === 'POST') return tambah(await bebas(req, env));
       if (p === '/api/aktif' && req.method === 'POST') return tambah(await aktif(req, env));
       if (p === '/api/semak' && req.method === 'POST') return tambah(await semak(req, env));
       if (p === '/') return new Response('BIJAKU API');
@@ -301,6 +344,7 @@ export default {
   },
   // callback terlepas / pembeli menutup tab sebelum kembali: sahkan pesanan yang masih menunggu
   async scheduled(_ev, env, ctx) {
+    await statusBebas(env); // mulakan kiraan mod bebas jika belum ada rekod
     const { results } = await env.DB.prepare("SELECT * FROM pesanan WHERE status = 'menunggu' AND billcode IS NOT NULL AND dicipta > ? ORDER BY dicipta DESC LIMIT 40")
       .bind(Date.now() - 2 * HARI).all();
     for (const p of results) await sahkan(env, ctx, p, { paksa: true });

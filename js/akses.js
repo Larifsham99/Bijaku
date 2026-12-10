@@ -9,6 +9,15 @@
 //  • Bila dalam talian, kod disemak semula sekali-sekala: kod yang dibatalkan
 //    (dikongsi/refund) kembali ke versi percubaan.
 //  Tanpa token sah, aplikasi berjalan sebagai versi percubaan (level 1 sahaja).
+//
+//  KESINAMBUNGAN (jika BIJAKU tidak lagi diurus):
+//  • Lapis 1: pelayan masuk "mod bebas" bila admin tidak log masuk HARI_BEBAS
+//    hari. Aplikasi mengesannya melalui /api/harga dan meminta token lesen
+//    percuma bertandatangan (/api/bebas). Token itu kekal sah.
+//  • Lapis 2: jika pelayan langsung tidak dapat dihubungi selama HARI_SENYAP hari
+//    (pada sekurang-kurangnya MIN_HARI_GAGAL hari berlainan, ketika internet
+//    berfungsi), aplikasi membuka semua level sendiri. Bila pelayan kembali dan
+//    tidak dalam mod bebas, kunci dipulihkan.
 // =====================================================================
 import './vendor/self-shim.js';
 import './vendor/nacl.min.js';
@@ -16,6 +25,10 @@ import { API_URL, KUNCI_AWAM } from './konfig.js';
 import { sha256Hex } from './kod-hash.js';
 
 const KEY_TOKEN = 'bijaku-lesen', KEY_PERANTI = 'bijaku-peranti', KEY_SEMAK = 'bijaku-lesen-semak', KEY_LAMA = 'bijaku-akses';
+const KEY_NADI = 'bijaku-nadi', KEY_SENYAP_SEJAK = 'bijaku-senyap-sejak', KEY_SENYAP_HARI = 'bijaku-senyap-hari', KEY_BEBAS_T = 'bijaku-bebas-tempatan';
+export const KOD_BEBAS = 'BEBAS';
+export const HARI_SENYAP = 365, MIN_HARI_GAGAL = 30;
+const HARI = 86400000;
 const nacl = globalThis.nacl;
 
 // ---- Kod promosi lama (satu kod untuk semua, Dis 2026) ----
@@ -63,8 +76,10 @@ const DEV = !!LOC && /^(localhost|127\.0\.0\.1)$/.test(LOC.hostname) && !new URL
 
 const TOKEN = bacaToken(get(KEY_TOKEN));
 const LAMA = get(KEY_LAMA) === KOD_LAMA;
-export const KOD_SEMASA = TOKEN ? cantikKod(TOKEN.k) : null;
-export const UNLOCKED = DEV || !!TOKEN || (LAMA && lamaMasihSah());
+export const BEBAS = !!TOKEN && TOKEN.k === KOD_BEBAS; // lesen percuma (mod bebas pelayan)
+export const BEBAS_TEMPATAN = !TOKEN && get(KEY_BEBAS_T) === '1'; // Lapis 2: pelayan senyap terlalu lama
+export const KOD_SEMASA = TOKEN && !BEBAS ? cantikKod(TOKEN.k) : null;
+export const UNLOCKED = DEV || !!TOKEN || BEBAS_TEMPATAN || (LAMA && lamaMasihSah());
 // pembeli awal yang masih guna kod promosi lama (untuk peringatan dalam aplikasi)
 export const GUNA_KOD_LAMA = !DEV && !TOKEN && LAMA;
 export const TARIKH_LAMA_PAPAR = TARIKH_TAMAT_LAMA.split('-').reverse().join('/');
@@ -94,7 +109,7 @@ export async function tryKod(code) {
 // Semakan berkala (setiap 3 hari bila dalam talian): kod dibatalkan -> buang token.
 // Ralat rangkaian TIDAK membuang token (aplikasi mesti berfungsi luar talian).
 export async function semakBerkala() {
-  if (!TOKEN || !API_URL || DEV) return;
+  if (!TOKEN || BEBAS || !API_URL || DEV) return;
   const lepas = +get(KEY_SEMAK) || 0;
   if (Date.now() - lepas < 3 * 86400000 || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
   try {
@@ -104,4 +119,51 @@ export async function semakBerkala() {
     set(KEY_SEMAK, String(Date.now()));
     if (j.ok && j.sah === false) { del(KEY_TOKEN); set('bijaku-lesen-batal', '1'); }
   } catch { /* luar talian */ }
+}
+
+// Nadi harian (versi tanpa token lesen sahaja): kesan mod bebas pelayan (Lapis 1)
+// atau pelayan yang senyap terlalu lama (Lapis 2). Pulangkan 'bebas' bila versi penuh
+// baru dibuka (berkuat kuasa apabila aplikasi dibuka semula).
+const UJI_INTERNET = ['https://www.cloudflare.com/cdn-cgi/trace', 'https://www.gstatic.com/generate_204'];
+const internetOk = () => new Promise((jawab) => {
+  let baki = UJI_INTERNET.length;
+  for (const u of UJI_INTERNET) fetch(u, { mode: 'no-cors', cache: 'no-store' }).then(() => jawab(true), () => { if (--baki === 0) jawab(false); });
+});
+export async function semakNadi() {
+  if (TOKEN || !API_URL || DEV) return null;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
+  const kini = Date.now();
+  if (kini - (+get(KEY_NADI) || 0) < 20 * 3600000) return null;
+  set(KEY_NADI, String(kini));
+  let j = null;
+  try {
+    const r = await fetch(API_URL + '/api/harga', { cache: 'no-store' });
+    if (r.ok) j = await r.json();
+  } catch { /* gagal */ }
+  if (j && j.ok) {
+    del(KEY_SENYAP_SEJAK); del(KEY_SENYAP_HARI);
+    if (!j.bebas) { del(KEY_BEBAS_T); return null; }
+    try {
+      const r = await fetch(API_URL + '/api/bebas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ peranti: idPeranti() }) });
+      const b = await r.json();
+      if (b.ok && bacaToken(b.token) && set(KEY_TOKEN, b.token)) { del(KEY_BEBAS_T); return 'bebas'; }
+    } catch { /* cuba lagi esok */ }
+    return null;
+  }
+  // Pelayan tidak menjawab. Hanya dikira jika internet sendiri berfungsi.
+  if (!(await internetOk())) return null;
+  const sejak = +get(KEY_SENYAP_SEJAK) || kini;
+  set(KEY_SENYAP_SEJAK, String(sejak));
+  let hari = [];
+  try { hari = JSON.parse(get(KEY_SENYAP_HARI) || '[]'); } catch { /* */ }
+  if (!Array.isArray(hari)) hari = [];
+  const h = Math.floor(kini / HARI);
+  if (!hari.includes(h)) hari.push(h);
+  hari = hari.slice(-(MIN_HARI_GAGAL + 10));
+  set(KEY_SENYAP_HARI, JSON.stringify(hari));
+  if (kini - sejak >= HARI_SENYAP * HARI && hari.length >= MIN_HARI_GAGAL && get(KEY_BEBAS_T) !== '1') {
+    set(KEY_BEBAS_T, '1');
+    return 'bebas';
+  }
+  return null;
 }
