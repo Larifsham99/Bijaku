@@ -28,7 +28,7 @@ const env = { ...process.env, NO_PROXY: 'localhost,127.0.0.1', no_proxy: 'localh
 for (const k of ['HTTPS_PROXY', 'HTTP_PROXY', 'https_proxy', 'http_proxy']) delete env[k];
 
 // ---------------- ToyyibPay palsu ----------------
-const bil = new Map(); let n = 0; const createLog = [];
+const bil = new Map(); let n = 0; const createLog = [], emelLog = [];
 const borang = async (r) => { let b = ''; for await (const c of r) b += c; return Object.fromEntries(new URLSearchParams(b)); };
 const tp = createServer(async (rq, rs) => {
   const u = new URL(rq.url, TP);
@@ -55,6 +55,11 @@ const tp = createServer(async (rq, rs) => {
     await fetch(b.billCallbackUrl, { method: 'POST', body: new URLSearchParams({ refno: 'R1', status: st, billcode: p[2], order_id: b.billExternalReferenceNo, amount: b.amount }) }).catch(() => {});
     rs.writeHead(302, { location: `${b.billReturnUrl}&status_id=${st}&billcode=${p[2]}&order_id=${b.billExternalReferenceNo}` }); rs.end(); return;
   }
+  if (u.pathname === '/resend/emails' && rq.method === 'POST') { // Resend palsu
+    let b = ''; for await (const c of rq) b += c;
+    emelLog.push({ auth: rq.headers.authorization, ...JSON.parse(b) });
+    rs.setHeader('content-type', 'application/json'); rs.end('{"id":"e1"}'); return;
+  }
   rs.statusCode = 404; rs.end('?');
 });
 await new Promise((r) => tp.listen(P_TOYYIB, r));
@@ -66,6 +71,7 @@ writeFileSync(envFile, [
   `TOYYIBPAY_URL=${TP}`, 'TOYYIBPAY_SECRET=rahsia-uji', 'TOYYIBPAY_KATEGORI=kat-uji',
   `KUNCI_PERIBADI='${JSON.stringify(JWK)}'`, `ADMIN_TOKEN=${ADMIN}`,
   `LAMAN=${WEB}`, `ASAL_DIBENARKAN=${WEB}`, 'MAX_PERANTI=10', 'HARGA_SEN=2900', 'HARGA_ASAL_SEN=4900',
+  'RESEND_API_KEY=re_ujian', `RESEND_URL=${TP}/resend`, 'EMEL_DARI=BIJAKU <kod@bijaku.online>', 'EMEL_BALAS=balas@contoh.my',
 ].join('\n'));
 const wr = (args) => execFileSync('npx', ['wrangler', ...args], { cwd: SRV, env, stdio: 'pipe' });
 wr(['d1', 'execute', 'bijaku', '--local', '--persist-to', tmp, '--file', 'schema.sql']);
@@ -106,6 +112,9 @@ try {
   ok(p.j.status === 'dibayar' && /^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/.test(KOD) && p.j.emel === 's***@contoh.my', 'selepas bayar: kod 16 aksara, emel disembunyikan sebahagian');
   await fetch(API + '/api/toyyibpay/callback', { method: 'POST', body: new URLSearchParams({ status: '1', billcode: 'bc1', order_id: id }) });
   ok((await get('/api/pesanan/' + id)).j.kod === KOD, 'callback berulang: kod sama (idempoten)');
+  await new Promise((r) => setTimeout(r, 500));
+  const em = emelLog.filter((e) => e.to?.[0] === 'siti@contoh.my');
+  ok(em.length === 1 && em[0].auth === 'Bearer re_ujian' && em[0].reply_to === 'balas@contoh.my' && em[0].subject.includes(KOD) && em[0].html.includes(KOD) && em[0].text.includes(KOD) && em[0].text.includes(`/mula/?pesanan=${id}`), 'emel kod dihantar SEKALI selepas bayaran (HTML + teks, balas ke emel perniagaan, pautan lihat semula)');
 
   // had peranti
   let r1;

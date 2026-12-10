@@ -129,11 +129,17 @@ async function hantarEmel(env, p) {
   <p style="font:bold 24px monospace;background:#f3f0fa;border:2px dashed #8d5cff;border-radius:12px;padding:12px;text-align:center;letter-spacing:1px">${k}</p>
   <p><a href="${laman}/?kod=${k}" style="display:inline-block;background:#1fa45f;color:#fff;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:bold">▶ Buka BIJAKU</a></p>
   <p>Cara pasang: <a href="${laman}/mula/">${laman.replace(/^https?:\/\//, '')}/mula/</a>. Kod boleh digunakan pada ${maxPeranti(env)} peranti keluarga anda.</p>
-  <p style="color:#5e5880;font-size:13px">Kod ini untuk keluarga anda sahaja. Mohon jangan kongsi. Perlukan bantuan? WhatsApp <a href="https://wa.me/${env.WHATSAPP}">${env.WHATSAPP}</a>.</p></div>`;
+  ${p.id ? `<p style="font-size:14px">Simpan emel ini. Anda juga boleh melihat kod semula di <a href="${laman}/mula/?pesanan=${p.id}">halaman pesanan anda</a>.</p>` : ''}
+  <p style="color:#5e5880;font-size:13px">Kod ini untuk keluarga anda sahaja. Mohon jangan kongsi. Perlukan bantuan? Balas emel ini atau WhatsApp <a href="https://wa.me/${env.WHATSAPP}">${env.WHATSAPP}</a>.</p>
+  <p style="color:#9a94b5;font-size:12px">Mawar Ikhlas Digital (202603311342 (003911938-A)) · BIJAKU</p></div>`;
+  const text = [`Terima kasih, ${p.nama}!`, '', 'Pembelian BIJAKU anda berjaya. Kod akses peribadi anda:', '', `    ${k}`, '',
+    `Buka BIJAKU: ${laman}/?kod=${k}`, `Cara pasang: ${laman}/mula/`, p.id ? `Lihat kod semula: ${laman}/mula/?pesanan=${p.id}` : '', '',
+    `Kod boleh digunakan pada ${maxPeranti(env)} peranti keluarga anda. Mohon jangan kongsi.`,
+    `Perlukan bantuan? Balas emel ini atau WhatsApp ${env.WHATSAPP}.`, '', 'Mawar Ikhlas Digital (202603311342 (003911938-A))'].filter((x, i, a) => x || a[i - 1]).join('\n');
   try {
-    const r = await fetch('https://api.resend.com/emails', {
+    const r = await fetch(`${env.RESEND_URL || 'https://api.resend.com'}/emails`, {
       method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: env.EMEL_DARI, to: [p.emel], subject: `Kod akses BIJAKU anda: ${k}`, html }),
+      body: JSON.stringify({ from: env.EMEL_DARI, to: [p.emel], ...(env.EMEL_BALAS ? { reply_to: env.EMEL_BALAS } : {}), subject: `Kod akses BIJAKU anda: ${k}`, html, text }),
     });
     if (r.ok && p.id) await env.DB.prepare('UPDATE pesanan SET emel_dihantar = emel_dihantar + 1 WHERE id = ?').bind(p.id).run();
     return r.ok;
