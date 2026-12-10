@@ -1,4 +1,4 @@
-// Ujian demo halaman jualan: 3 stesen demo (Wuduk ditangguh) (mod SOLO) -> skrin sambutan -> permainan -> pelekat.
+// Ujian demo halaman jualan: 2 stesen demo, level 1 sahaja (mod SOLO) -> skrin sambutan -> permainan -> pelekat.
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -11,12 +11,11 @@ try {
   const errs = []; pg.on('pageerror', (e) => errs.push(e.message));
   await pg.goto('http://localhost:8816/jualan/index.html');
   const ids = await pg.$$eval('.play[data-game]', (els) => els.map((e) => e.dataset.game));
-  // Jom Berwuduk ditangguh (js/tangguh.js): stesen demonya disembunyikan
-ok(ids.join() === 'abc,bunyi,makmal', `3 stesen demo (${ids.join(', ')})`);
-ok(!(await pg.locator('#demo-wuduk').isVisible()), 'demo Jom Berwuduk (ditangguh) tidak dipaparkan');
+  // 2 stesen demo dalam garis masa "Sehari Bersama Adik" (Jom Berwuduk ditangguh: js/tangguh.js)
+  ok(ids.join() === 'abc,bunyi', `2 stesen demo (${ids.join(', ')})`);
   ok(await pg.locator('.play iframe').count() === 0, 'tiada aplikasi dimuatkan sebelum poster ditekan');
 
-  for (const [id, sel] of [['abc', '#main'], ['makmal', '#demo-makmal']]) {
+  const main = async (id, sel) => {
     await pg.locator(`${sel} .poster`).scrollIntoViewIfNeeded();
     await pg.locator(`${sel} .poster`).click({ force: true });
     const fr = pg.frameLocator(`${sel} iframe`);
@@ -25,28 +24,30 @@ ok(!(await pg.locator('#demo-wuduk').isVisible()), 'demo Jom Berwuduk (ditangguh
     await fr.locator('.ds-go').click({ force: true });
     await pg.waitForTimeout(1500);
     const url = await fr.locator('body').evaluate(() => location.hash);
-    ok(/^#\/(main|g)\//.test(url), `${id}: "Jom Main!" membuka level 1 (${url})`);
+    ok(/^#\/(main|g)\/[a-z]+\/1$/.test(url), `${id}: "Jom Main!" membuka level 1 (${url})`);
     ok(await pg.locator('.play iframe').count() === 1, `${id}: hanya satu demo berjalan`);
+    const lvl2 = await fr.locator('body').evaluate(() => import('./js/demo.js').then((m) => m.demoLocked(2) && !m.demoLocked(1)));
+    ok(lvl2, `${id}: demo terhad kepada level 1 sahaja`);
     const frame = pg.frames().find((f) => f.url().includes(`solo=${id}`));
-    // ABC: isyarat terus; Makmal: tamatkan level melalui laluan permainan sebenar (finish() dalam shell)
-    if (id === 'makmal') await frame.evaluate(() => globalThis.__gmPlay.ctx.done());
-    else await frame.evaluate((g) => import('./js/demo.js').then((m) => m.demoDone(g, 3)), id);
-    await pg.waitForTimeout(id === 'makmal' ? 1200 : 0);
+    await frame.evaluate((g) => import('./js/demo.js').then((m) => m.demoDone(g, 3)), id);
     await pg.waitForTimeout(400);
     ok(await pg.locator(`${sel} .stk.got`).count() === 1, `${id}: pelekat dikumpul selepas level selesai`);
-  }
-  ok((await pg.locator('#trk').innerText()) === '2/3', 'penjejak pelekat 2/3');
+  };
+  await main('abc', '#main');
+  ok((await pg.locator('#trk').innerText()) === '1/2', 'penjejak pelekat 1/2');
   // mesej palsu daripada tetingkap lain tidak memberi pelekat
   await pg.evaluate(() => window.postMessage({ bijakuDemo: 'done', game: 'bunyi', solo: 'bunyi' }, '*'));
   await pg.waitForTimeout(300);
   ok(await pg.locator('#demo-bunyi .stk.got').count() === 0, 'mesej bukan daripada bingkai demo diabaikan');
+  await main('bunyi', '#demo-bunyi');
+  ok((await pg.locator('#trk').innerText()) === '2/2', 'penjejak pelekat 2/2');
   // demo yang ditatal keluar dihentikan
   await pg.locator('#harga').scrollIntoViewIfNeeded();
   await pg.waitForTimeout(500);
   ok(await pg.locator('.play iframe').count() === 0, 'demo dihentikan apabila ditatal keluar');
   // pelekat kekal selepas muat semula
   await pg.reload();
-  ok((await pg.locator('#trk').innerText()) === '2/3', 'pelekat kekal selepas muat semula');
+  ok((await pg.locator('#trk').innerText()) === '2/2', 'pelekat kekal selepas muat semula');
   // aliran bayar: tetingkap 'sebelum bayar' -> ToyyibPay; pembeli kembali nampak sepanduk ke /mula
   ok(!(await pg.locator('#paidBar').isVisible()), 'tiada sepanduk "Sudah bayar?" sebelum membeli');
   await pg.evaluate(() => { window.__BIJAKU_PAY_TEST = location.origin + '/jualan/index.html?bayar-ujian'; });
