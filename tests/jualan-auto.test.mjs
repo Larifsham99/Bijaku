@@ -65,7 +65,7 @@ const envFile = join(tmp, '.env');
 writeFileSync(envFile, [
   `TOYYIBPAY_URL=${TP}`, 'TOYYIBPAY_SECRET=rahsia-uji', 'TOYYIBPAY_KATEGORI=kat-uji',
   `KUNCI_PERIBADI='${JSON.stringify(JWK)}'`, `ADMIN_TOKEN=${ADMIN}`,
-  `LAMAN=${WEB}`, `ASAL_DIBENARKAN=${WEB}`, 'MAX_PERANTI=10', 'HARGA_SEN=1900', 'HARGA_ASAL_SEN=4900',
+  `LAMAN=${WEB}`, `ASAL_DIBENARKAN=${WEB}`, 'MAX_PERANTI=10', 'HARGA_SEN=2900', 'HARGA_ASAL_SEN=4900',
 ].join('\n'));
 const wr = (args) => execFileSync('npx', ['wrangler', ...args], { cwd: SRV, env, stdio: 'pipe' });
 wr(['d1', 'execute', 'bijaku', '--local', '--persist-to', tmp, '--file', 'schema.sql']);
@@ -90,7 +90,7 @@ try {
   const b1 = await post('/api/beli', { nama: 'Siti Aminah', emel: 'Siti@Contoh.my', telefon: '+60 12-345 6789' });
   ok(b1.j.ok && b1.j.url === `${TP}/bc1`, 'beli: bil ToyyibPay dicipta, pautan bayaran dipulangkan');
   const c = createLog[0];
-  ok(c.billAmount === '1900' && c.billReturnUrl === `${WEB}/mula/?pesanan=${b1.j.pesanan}` && c.billCallbackUrl.endsWith('/api/toyyibpay/callback') && c.billExternalReferenceNo === b1.j.pesanan && c.billPhone === '0123456789' && c.billEmail === 'siti@contoh.my', 'createBill: jumlah, return URL, callback, rujukan & telefon dinormalkan');
+  ok(c.billAmount === '2900' && c.billReturnUrl === `${WEB}/mula/?pesanan=${b1.j.pesanan}` && c.billCallbackUrl.endsWith('/api/toyyibpay/callback') && c.billExternalReferenceNo === b1.j.pesanan && c.billPhone === '0123456789' && c.billEmail === 'siti@contoh.my', 'createBill: jumlah, return URL, callback, rujukan & telefon dinormalkan');
   const id = b1.j.pesanan;
   let p = await get('/api/pesanan/' + id);
   ok(p.j.status === 'menunggu' && !p.j.kod, 'sebelum bayar: status menunggu, tiada kod');
@@ -122,7 +122,7 @@ try {
   // admin
   ok((await get('/api/admin/ringkasan')).s === 401 && (await get('/api/admin/ringkasan', { authorization: 'Bearer salah-salah-salah-salah-1' })).s === 401, 'admin: tanpa token / token salah = 401');
   const rk = await get('/api/admin/ringkasan', adm);
-  ok(rk.j.jumlah.n === 1 && rk.j.jumlah.s === 1900 && rk.j.hari.n === 1, 'admin: ringkasan jualan (1 jualan, RM19)');
+  ok(rk.j.jumlah.n === 1 && rk.j.jumlah.s === 2900 && rk.j.hari.n === 1, 'admin: ringkasan jualan (1 jualan, RM29)');
   const c1 = await get('/api/admin/cari?q=siti', adm), c2 = await get('/api/admin/cari?q=012-345 6789', adm);
   ok(c1.j.baris[0]?.kod === KOD && c2.j.baris[0]?.peranti_n === 10, 'admin: cari ikut nama & telefon, kiraan peranti');
   ok((await post('/api/semak', { kod: KOD, peranti: peranti(1) })).j.sah === true, 'semak berkala: kod sah');
@@ -164,16 +164,16 @@ try {
   const pg = await ctx.newPage(); globalThis.__pg = pg;
   pg.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errs.push('konsol: ' + m.text()); });
   await pg.goto(`${WEB}/jualan/`);
-  await pg.waitForFunction(() => document.querySelector('.price-amt [data-h="angka"]')?.textContent === '19');
+  await pg.waitForFunction(() => document.querySelector('.price-amt [data-h="angka"]')?.textContent === '29');
   const h = await (await fetch(API + '/api/harga')).json();
-  ok(h.harga_sen === 1900 && h.asal_sen === 4900, '/api/harga: RM19, harga asal RM49');
+  ok(h.harga_sen === 2900 && h.asal_sen === 4900, '/api/harga: RM29, harga asal RM49');
   const teks = await pg.evaluate(() => ({ asal: [...document.querySelectorAll('[data-h="asal"]')].map((e) => e.textContent), jimat: document.querySelector('[data-h="jimat"]').textContent, bayar: document.querySelector('#buyGo').textContent }));
-  ok(teks.asal.length >= 6 && teks.asal.every((t) => t === 'RM49') && teks.jimat === 'RM30' && teks.bayar.includes('RM19'), 'laman jualan: semua harga dari pelayan (coret RM49, jimat RM30, butang bayar RM19)');
+  ok(teks.asal.length >= 6 && teks.asal.every((t) => t === 'RM49') && teks.jimat === 'RM20' && teks.bayar.includes('RM29'), 'laman jualan: semua harga dari pelayan (coret RM49, jimat RM20, butang bayar RM29)');
   // harga ditukar di pelayan -> laman ikut; tiada diskaun -> coretan disembunyikan
   await pg.evaluate(() => paparHarga({ harga_sen: 4900, asal_sen: 4900 }));
   const t2 = await pg.evaluate(() => ({ angka: document.querySelector('.price-amt [data-h="angka"]').textContent, coret: [...document.querySelectorAll('[data-h="asal"]')].filter((e) => e.offsetParent).length, promo: document.querySelector('.promo-tag').offsetParent, perlevel: document.querySelector('[data-h="perlevel"]').textContent }));
   ok(t2.angka === '49' && t2.coret === 0 && !t2.promo && t2.perlevel === '2 sen', 'harga RM49 tanpa diskaun: coretan & tag promosi disembunyikan, 2 sen setiap level');
-  await pg.evaluate(() => paparHarga({ harga_sen: 1900, asal_sen: 4900 }));
+  await pg.evaluate(() => paparHarga({ harga_sen: 2900, asal_sen: 4900 }));
   await pg.locator('[data-buy]:visible').first().click();
   ok(await pg.locator('#buyModal').isVisible(), 'laman jualan: butang beli membuka borang');
   await pg.fill('#bNama', 'Nur Hana'); await pg.fill('#bEmel', 'hana@contoh.my'); await pg.fill('#bTel', '0177777777');
