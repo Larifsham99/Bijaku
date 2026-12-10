@@ -54,7 +54,7 @@ npx wrangler secret put TOYYIBPAY_KATEGORI  # Category Code
 npx wrangler secret put ADMIN_TOKEN         # kata laluan admin panjang, cth. hasil: openssl rand -hex 24
 npm run deploy
 ```
-Selepas deploy, Cloudflare memaparkan alamat seperti `https://bijaku-api.NAMA.workers.dev`. Tampal alamat itu dalam `js/konfig.js` (`API_URL`).
+Selepas deploy, Cloudflare memaparkan alamat seperti `https://bijaku-api.bijaku-api.workers.dev`. Tampal alamat itu dalam `js/konfig.js` (`API_URL`).
 
 ### 3. Emel (pilihan tetapi disyorkan): Resend
 1. Daftar di resend.com dan tambah domain `bijaku.online`. Masukkan rekod DNS yang diberi ke Namecheap (Advanced DNS).

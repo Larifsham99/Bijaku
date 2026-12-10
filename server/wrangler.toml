@@ -11,7 +11,7 @@ fallthrough = true
 [[d1_databases]]
 binding = "DB"
 database_name = "bijaku"
-database_id = "ISI-SELEPAS-wrangler-d1-create"
+database_id = "e6e1fb7d-faaf-4531-891e-e4834879953a"
 
 [triggers]
 crons = ["*/15 * * * *"]   # semak semula pesanan yang belum disahkan (callback terlepas)
