@@ -17,7 +17,8 @@ database_id = "e6e1fb7d-faaf-4531-891e-e4834879953a"
 crons = ["*/15 * * * *"]   # semak semula pesanan yang belum disahkan (callback terlepas)
 
 [vars]
-HARGA_SEN = "1900"                 # RM19.00
+HARGA_SEN = "1900"                 # harga dicaj: RM19.00 (SATU-SATUNYA sumber harga)
+HARGA_ASAL_SEN = "4900"            # harga coret di laman jualan: RM49.00 (sama/kurang = tiada coretan)
 MAX_PERANTI = "10"
 TOYYIBPAY_URL = "https://toyyibpay.com"   # sandbox: https://dev.toyyibpay.com
 LAMAN = "https://bijaku.online"

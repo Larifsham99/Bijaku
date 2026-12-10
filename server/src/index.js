@@ -7,6 +7,7 @@
 //    GET  /api/pesanan/:id          status pesanan + kod (selepas bayaran disahkan)
 //    POST /api/aktif                {kod, peranti} -> token lesen bertandatangan (had peranti)
 //    POST /api/semak                {kod, peranti} -> {sah} (semakan berkala aplikasi)
+//    GET  /api/harga                harga semasa (laman jualan memaparkan harga dari sini)
 //  Admin (Authorization: Bearer ADMIN_TOKEN):
 //    GET  /admin                    papan pemuka
 //    GET  /api/admin/ringkasan | /api/admin/cari?q=
@@ -288,6 +289,7 @@ export default {
       if (p === '/api/beli' && req.method === 'POST') return tambah(await beli(req, env));
       if (p === '/api/toyyibpay/callback' && req.method === 'POST') return await callback(req, env, ctx);
       if (p.startsWith('/api/pesanan/') && req.method === 'GET') return tambah(await pesanan(p.slice('/api/pesanan/'.length), env, ctx));
+      if (p === '/api/harga' && req.method === 'GET') return tambah(json({ ok: true, harga_sen: parseInt(env.HARGA_SEN, 10), asal_sen: parseInt(env.HARGA_ASAL_SEN || env.HARGA_SEN, 10) }, 200, { 'cache-control': 'public, max-age=60' }));
       if (p === '/api/aktif' && req.method === 'POST') return tambah(await aktif(req, env));
       if (p === '/api/semak' && req.method === 'POST') return tambah(await semak(req, env));
       if (p === '/') return new Response('BIJAKU API');
