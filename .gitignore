@@ -5,3 +5,4 @@ tests/out-capture.json
 audio/samples/
 __pycache__/
 *.pyc
+kod-rahsia/

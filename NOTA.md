@@ -53,13 +53,18 @@
   - Halaman `mula/` ialah halaman "Terima kasih, jom pasang". Ia memaparkan langkah Android atau iPhone ikut peranti, butang pasang terus (Chrome), amaran untuk pelayar dalam aplikasi (FB/Gmail), dan kod QR untuk komputer.
   - Nombor WhatsApp bantuan boleh diisi dalam `WHATSAPP` di `mula/index.html`.
 
-### Kod akses (`js/akses.js`)
-- Tanpa kod, aplikasi berjalan sebagai **versi percubaan**: level 1 sahaja bagi setiap permainan (`DEMO_MAX = 1` dalam `js/demo.js`) (sekatan sama seperti demo), dengan sepanduk "🔒 Versi percubaan · 🔑 Masukkan kod".
-- Kod diberi dalam emel ToyyibPay (Extra Email Content). Ia dimasukkan dalam aplikasi atau melalui pautan `?kod=XXXX-XXXX`, dan disimpan dalam `localStorage`.
-- Repo ini **awam**, jadi hanya cincang SHA-256 kod disimpan dalam `KOD_SAH`. Kod sebenar diberi kepada pemilik dalam perbualan dan **jangan sekali-kali di-commit**.
-- Tukar kod: tambah cincang baharu dalam `KOD_SAH` dan kekalkan yang lama. Arahan menjana cincang ada dalam komen fail.
-- Kunci ini kunci lembut sahaja: pembeli masih boleh berkongsi kod. Kod unik setiap pembeli memerlukan pelayan.
-- **localhost** dianggap sudah dibuka untuk pembangunan dan ujian. Tambah `?kunci` untuk menguji versi percubaan. Ujian: `npm run test:akses`.
+### Kod akses peribadi (`js/akses.js`, `js/kod-senarai.js`, `tools/jana-kod.mjs`)
+- Tanpa kod, aplikasi berjalan sebagai **versi percubaan**: level 1 sahaja bagi setiap permainan (`DEMO_MAX = 1` dalam `js/demo.js`), dengan sepanduk "🔒 Versi percubaan · 🔑 Masukkan kod".
+- **Setiap pembeli ada kod unik 16 aksara** (`XXXX-XXXX-XXXX-XXXX`, kira-kira 78 bit). Repo hanya menyimpan cincang berlapis (SHA-256 × 1000, `js/kod-hash.js`) dalam `js/kod-senarai.js`. Kod sebenar ada dalam `kod-rahsia/*.csv`, yang **tidak di-commit** (`.gitignore`). Simpan CSV itu di Google Drive peribadi.
+- `localStorage` menyimpan kod itu sendiri, dan kod disemak semula setiap kali aplikasi dibuka. Menampal cincang dari kod sumber tidak membuka apa-apa (diuji dalam `npm run test:akses`).
+- **Aliran jualan (manual):** pembeli bayar di ToyyibPay → pemilik semak bayaran di papan pemuka ToyyibPay → ambil kod seterusnya dari CSV → hantar lajur `mesej_whatsapp` melalui WhatsApp atau emel → isi nama, telefon dan tarikh dalam CSV.
+  - ToyyibPay hanya boleh menghantar teks emel yang sama kepada semua pembeli, jadi **jangan letak kod dalam "Extra Email Content"**. Tulis sahaja: "Kod akses peribadi anda akan dihantar melalui WhatsApp atau emel selepas bayaran disahkan."
+- **Jana kod tambahan:** `node tools/jana-kod.mjs --bilangan 200`, kemudian `node tools/build-sw.mjs`, commit dan push.
+- **Kod dikongsi atau bocor:** `node tools/jana-kod.mjs --batal KOD --sebab "dikongsi di FB"`, kemudian build-sw, commit dan push. Pembeli itu kembali ke versi percubaan selepas aplikasinya dikemas kini (ketika dalam talian). Hantar kod baharu kepada pembeli sebenar jika perlu.
+- Semak kod: `node tools/jana-kod.mjs --semak KOD`.
+- **Kod promosi lama** (satu kod untuk semua, Dis 2026) diterima sehingga `TARIKH_TAMAT_LAMA = '2027-01-15'`. Pengguna kod lama nampak peringatan "Kod promosi lama sah hingga …". Hantar kod peribadi kepada semua pembeli awal sebelum tarikh itu.
+- Had: ini masih kunci di peranti. Tiada had bilangan peranti, dan orang yang mahir masih boleh mengubah suai JS. Had peranti dan kod automatik memerlukan pelayan (contohnya Cloudflare Worker dengan callback ToyyibPay).
+- **localhost** dianggap sudah dibuka untuk pembangunan dan ujian. Tambah `?kunci` untuk menguji versi percubaan. Ujian menyuntik senarai kod palsu, jadi tiada kod sebenar dalam repo.
 - iPhone/iPad: aplikasi di skrin utama ada storan berasingan daripada Safari, jadi kod perlu dimasukkan dalam aplikasi yang sudah dipasang.
 
 ### Pengiklanan
