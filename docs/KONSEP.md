@@ -27,11 +27,11 @@
 
 ## Kamera: Selfie Juara & Pemburu Warna (ringan & selamat)
 
-- **Selfie Juara** (`js/selfie.js`, dimuat malas): butang "📸 Selfie Juara" pada setiap skrin kejayaan (15 permainan asal, Teka Silang, Racing, Taman Akhlak, permainan baharu, peti harta Laluan Bijak). 5 bingkai comel dilukis dengan kanvas (Juara, Graduan, Pelangi, Angkasawan, Bunga), kiraan 3-2-1, bunyi pengatup. Tiada pengecaman wajah/ML.
+- **Selfie Juara** (`js/selfie.js`, dimuat malas): **tertutup secara lalai**; ibu bapa menghidupkannya dalam Tetapan. Apabila hidup, butang "📸 Selfie Juara" pada setiap skrin kejayaan (15 permainan asal, Teka Silang, Racing, Taman Akhlak, permainan baharu, peti harta Laluan Bijak). 5 bingkai comel dilukis dengan kanvas (Juara, Graduan, Pelangi, Angkasawan, Bunga), kiraan 3-2-1, bunyi pengatup. Tiada pengecaman wajah/ML.
 - Kamera dibuka **hanya apabila butang ditekan**, resolusi rendah, **ditutup serta-merta** selepas gambar diambil atau apabila aplikasi disembunyikan.
-- Foto JPEG kecil (≈20–70 KB) dalam **IndexedDB peranti sahaja**, maks. 30 setiap anak (yang lama dipadam), tiada muat naik. Album di Koleksi → 📸 Album Selfie. Dipadam bersama set semula profil.
+- Foto JPEG kecil (≈20–70 KB) dalam **IndexedDB peranti sahaja**, maks. 30 setiap anak (yang lama dipadam), tiada muat naik. Album di Koleksi → 📸 Album Selfie (dipaparkan hanya apabila Selfie Juara hidup). Dipadam bersama set semula profil.
 - **Pemburu Warna** (`js/games/pemburu.js`): kamera belakang, sampel 24×24 piksel di tengah 6 kali sesaat, pengelas HSV (11 warna); tahan 1 saat untuk menangkap. Mod gambar automatik jika tiada kamera / tidak dibenarkan / ditutup ibu bapa.
-- Ruang Ibu Bapa → Tetapan → suis **Kamera** (mematikan selfie & mod kamera).
+- Ruang Ibu Bapa → Tetapan → suis **Kamera** (mematikan selfie & mod kamera) dan suis **📸 Selfie Juara** (lalai: tutup).
 
 ## Permainan senget (sensor gerakan): Bola Guling & Titian Imbang
 
