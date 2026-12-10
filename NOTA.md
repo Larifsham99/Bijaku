@@ -38,14 +38,15 @@
 - Pembetulan arahan B-01 hingga B-19 sudah dibuat, dan keputusan bahasa dicatat dalam `docs/KONSEP.md`.
 
 ### Laman jualan (`jualan/index.html`)
-- **4 stesen demo** diselang-seli sepanjang laman, iaitu aplikasi sebenar dalam bingkai telefon tanpa install: ABC Ceria, Teka Bunyi, Makmal Cilik dan Jom Berwuduk.
+- **Reka bentuk "Sehari Bersama Adik" (Konsep C, 10 Disember 2026):** langit berubah dari pagi ke malam ikut skrol (matahari jadi bulan, bintang muncul), garis masa sehari (7 pagi doa, 10 pagi ABC, 2 petang puzzle + had masa, 4:30 petang Teka Bunyi, 8:30 malam Ruang Ibu Bapa), mockup telefon + tablet di hero, kotak hadiah yang terbuka mendedahkan kad harga, bar CTA melekat (disembunyikan di bahagian harga, CTA akhir dan semasa demo dimainkan). Fon Fredoka + Nunito, warna beli merah jambu.
+- **2 stesen demo** dalam garis masa, iaitu aplikasi sebenar dalam bingkai telefon tanpa install: **ABC Ceria** (`#main`) dan **Teka Bunyi** (`#demo-bunyi`). Demo terhad kepada **level 1 sahaja** (`DEMO_MAX` dalam `js/demo.js`).
   - Poster (`jualan/img/demo-*.jpg`) dipaparkan dahulu. Aplikasi hanya dimuatkan bila poster ditekan.
   - Hanya satu demo berjalan pada satu masa, dan demo berhenti sendiri bila ditatal keluar.
-  - Mod SOLO (`index.html?demo&solo=abc#/demo/abc`, dalam `js/demo.js` dan `js/screens/demosplash.js`) membuka skrin sambutan comel: maskot, arahan bersuara dan butang "Jom Main!".
-  - Bila level selesai, aplikasi menghantar `postMessage` kepada laman jualan, dan pelawat mendapat pelekat (penjejak "🏅 n/4" di penjuru atas). Kumpul 4/4 untuk jadi "Juara Demo".
+  - Mod SOLO (`index.html?demo&solo=abc#/demo/abc`, dalam `js/demo.js` dan `js/screens/demosplash.js`) membuka skrin sambutan comel: maskot, arahan bersuara dan butang "Jom Main!". Makmal Cilik masih disokong oleh mod SOLO tetapi tiada lagi stesennya di laman.
+  - Bila level selesai, aplikasi menghantar `postMessage` kepada laman jualan, dan pelawat mendapat pelekat (penjejak "🏅 n/2" di penjuru atas). Kumpul 2/2 untuk jadi "Juara Demo".
   - Suara sambutan demo: 14 klip dirakam dan disemak (1 Disember 2026).
   - Ujian: `npm run test:demo`.
-- Laman diringkaskan daripada kira-kira 22,000 px kepada 15,600 px di telefon. Galeri mockup dan bahagian tema dibuang, manakala ciri, keselamatan dan senarai permainan (kini grid 2 baris yang boleh dileret) dipadatkan.
+- **Testimoni:** bahagian `#testimoni` (gaya chat WhatsApp) **disembunyikan** sehingga testimoni sebenar diberi. Pratonton dengan `jualan/?pratonton`. Untuk memaparkan: ganti `MESEJ` dalam skrip dengan mesej pelanggan sebenar (dengan izin) dan buang atribut `hidden`. Jangan terbitkan testimoni rekaan.
 
 - **Selepas bayar (ToyyibPay tiada Return URL):**
   - Butang beli membuka tetingkap "Apa berlaku selepas bayar?" (semak emel untuk pautan dan kod akses). Tetingkap ini sengaja **tidak** memaparkan pautan aplikasi.
