@@ -250,6 +250,10 @@ async function boot() {
   addEventListener('pointerdown', first);
   route();
   try {
+    if (sessionStorage.getItem('bijaku-dikemas-kini')) {
+      sessionStorage.removeItem('bijaku-dikemas-kini');
+      if (!sessionStorage.getItem('bijaku-baru-buka')) setTimeout(() => toast('BIJAKU telah dikemas kini', 'good', '✨'), 600);
+    }
     if (sessionStorage.getItem('bijaku-baru-buka')) {
       sessionStorage.removeItem('bijaku-baru-buka');
       setTimeout(() => { toast('Versi penuh BIJAKU dibuka! Selamat bermain', 'good', '🎉'); confetti(40); }, 600);
@@ -261,10 +265,22 @@ async function boot() {
     let hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!hadController) { hadController = true; return; }
+      try { sessionStorage.setItem('bijaku-dikemas-kini', '1'); } catch { /* */ }
       if (inGame()) pendingReload = true; else location.reload();
     });
-    navigator.serviceWorker.register('sw.js').then((reg) => {
-      addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    // updateViaCache 'none': sw.js sentiasa diambil terus dari pelayan (bukan cache HTTP 10 minit GitHub Pages)
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+      let last = 0;
+      const check = () => {
+        if (!navigator.onLine || Date.now() - last < 15000) return;
+        last = Date.now();
+        reg.update().catch(() => {});
+      };
+      // Semak versi baharu: bila aplikasi dibuka semula, bila internet kembali, dan setiap 15 minit semasa dibuka
+      addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+      addEventListener('online', check);
+      addEventListener('focus', check);
+      setInterval(() => { if (document.visibilityState === 'visible') check(); }, 15 * 60 * 1000);
     }).catch(() => { /* luar talian tidak tersedia */ });
   }
   addEventListener('beforeunload', flush);
