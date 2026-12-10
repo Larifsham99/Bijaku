@@ -196,7 +196,10 @@ let currentAudio = null;
 // Muzik latar direndahkan semasa suara / bunyi sebenar dimainkan supaya arahan jelas
 let ducks = 0;
 function duck(on) {
+  const was = ducks > 0;
   ducks = Math.max(0, ducks + (on ? 1 : -1));
+  // modul lain (cth. enjin & muzik Cilik Racing) turut merendahkan bunyi latar mereka
+  if (was !== ducks > 0 && typeof dispatchEvent === 'function') { try { dispatchEvent(new CustomEvent('bj-duck', { detail: ducks > 0 })); } catch { /* */ } }
   if (!musicGain || !ctx) return;
   const t = ctx.currentTime;
   try { musicGain.gain.cancelScheduledValues(t); musicGain.gain.setTargetAtTime(ducks ? MUSIC_VOL * 0.3 : MUSIC_VOL, t, 0.08); } catch { /* */ }
@@ -306,6 +309,13 @@ export function speak(text, { lang, rate, interrupt = true, mood = 'arahan' } = 
     speechTail = done.catch(() => {});
     return done;
   } catch { return Promise.resolve(); }
+}
+// Ucapan selepas lagu sambutan (sfx.win / sfx.reward ~1 s) supaya suara tidak bertindih dengan lagu.
+// Dibatalkan jika ada ucapan lain / stopSpeak() sebelum masanya (cth. anak sudah tekan Seterusnya).
+export const JINGLE_MS = 1000;
+export function speakAfter(ms, text, opts) {
+  const seq = speakSeq;
+  return new Promise((res) => setTimeout(() => res(seq === speakSeq ? speak(text, opts) : undefined), ms));
 }
 export function stopSpeak() {
   speakSeq++;

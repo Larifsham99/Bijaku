@@ -10,7 +10,7 @@ import { MODE_ART } from '../data/modeart.js';
 const THEME_ART = { kampung: 'harian', masjid: 'soleh', klasik: 'seni', batik: 'misi', songket: 'puzzle', malam: 'minda', kuih: 'warna' };
 const themeArt = (id) => h('span', { class: 'mode-art md', html: `<svg viewBox="0 0 64 64">${MODE_ART[THEME_ART[id]] || ''}</svg>` });
 import { topbar, avatarEl, parentGate, confirmBox } from './shared.js';
-import { speak, sfx } from '../audio.js';
+import { speak, speakAfter, JINGLE_MS, sfx } from '../audio.js';
 import { checkBadges } from '../rewards.js';
 
 export function shopScreen(tab = 'avatar') {
@@ -41,11 +41,11 @@ export function shopScreen(tab = 'avatar') {
       h('span', { class: 'lbl', style: { color: owned ? '#189a5a' : '#d35400' } }, wearing ? 'Dipakai' : owned ? 'Milik saya' : `🪙 ${it.cost}`)));
   });
   scr.appendChild(grid);
-  function wear(it) {
+  function wear(it, wait = 0) {
     if (it.kind === 'avatar') p.avatar = it.id;
     else if (it.kind === 'theme') { p.theme = it.id; applyTheme(it.id); }
     else p.wear[it.slot] = it.id;
-    save(); sfx.pop(); speak(it.kind === 'theme' ? `Tema ${it.n}!` : 'Cantiknya!', { mood: 'pujian' }); go('/kedai/' + tab);
+    save(); if (!wait) sfx.pop(); speakAfter(wait, it.kind === 'theme' ? `Tema ${it.n}!` : 'Cantiknya!', { mood: 'pujian' }); go('/kedai/' + tab);
   }
   function buy(it) {
     p.coins -= it.cost;
@@ -55,7 +55,7 @@ export function shopScreen(tab = 'avatar') {
     checkBadges(p);
     sfx.reward(); confetti(24);
     toast('Hore! Barang baharu!', 'good', it.e);
-    wear(it);
+    wear(it, JINGLE_MS); // suara selepas lagu ganjaran
   }
   function act(it, owned) {
     if (owned) return wear(it);

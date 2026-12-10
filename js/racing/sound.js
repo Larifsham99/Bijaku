@@ -5,7 +5,7 @@
 // =====================================================================
 import { settings } from '../store.js';
 
-let ctx = null, master = null, eng = null, musicGain = null, musicTimer = null, nextBar = 0;
+let ctx = null, master = null, bed = null, ducked = false, eng = null, musicGain = null, musicTimer = null, nextBar = 0;
 const on = () => { try { return settings().sound !== false; } catch { return true; } };
 
 function ac() {
@@ -14,11 +14,21 @@ function ac() {
     if (!C) return null;
     try { ctx = new C(); } catch { return null; }
     master = ctx.createGain(); master.gain.value = 0.8; master.connect(ctx.destination);
+    // "bed" = enjin + muzik: direndahkan semasa suara / bunyi haiwan supaya arahan jelas
+    bed = ctx.createGain(); bed.gain.value = ducked ? BED_DUCK : 1; bed.connect(master);
   }
   if (ctx.state === 'suspended') ctx.resume().catch(() => {});
   return ctx;
 }
 export function unlock() { ac(); }
+const BED_DUCK = 0.3;
+if (typeof addEventListener === 'function') {
+  addEventListener('bj-duck', (e) => {
+    ducked = !!e.detail;
+    if (!bed || !ctx) return;
+    try { const t = ctx.currentTime; bed.gain.cancelScheduledValues(t); bed.gain.setTargetAtTime(ducked ? BED_DUCK : 1, t, 0.08); } catch { /* */ }
+  });
+}
 
 function tone(f, { t = 0, dur = 0.15, type = 'triangle', vol = 0.15, f2 = null, out = null } = {}) {
   const c = ac(); if (!c) return;
@@ -72,7 +82,7 @@ export function engineStart() {
   const o2 = c.createOscillator(); o2.type = 'square'; o2.frequency.value = 90;
   const lfo = c.createOscillator(); lfo.frequency.value = 14; const lg = c.createGain(); lg.gain.value = 8;
   lfo.connect(lg); lg.connect(o1.frequency);
-  o1.connect(f); o2.connect(f); f.connect(g); g.connect(master);
+  o1.connect(f); o2.connect(f); f.connect(g); g.connect(bed);
   o1.start(); o2.start(); lfo.start();
   g.gain.linearRampToValueAtTime(0.035, c.currentTime + 0.4);
   eng = { g, f, o1, o2, lfo };
@@ -98,7 +108,7 @@ export function musicStart(world, seed = 1) {
   musicStop();
   if (!on()) return;
   const c = ac(); if (!c) return;
-  musicGain = c.createGain(); musicGain.gain.value = 0.11; musicGain.connect(master);
+  musicGain = c.createGain(); musicGain.gain.value = 0.11; musicGain.connect(bed);
   let s = seed;
   const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   const beat = 60 / world.music.bpm / 2;

@@ -3,7 +3,7 @@
 // =====================================================================
 import { initStore, profile, getState, settings, flush, save } from './store.js';
 import { markPlayed } from './recommend.js';
-import { unlockAudio, startMusic, loadVoicePack, speak, stopSpeak, playSound, sfx } from './audio.js';
+import { unlockAudio, startMusic, loadVoicePack, speak, speakAfter, stopSpeak, playSound, sfx } from './audio.js';
 import { clear, toast, confetti } from './ui.js';
 import { tryKod } from './akses.js';
 import { homeScreen, onboardingScreen, profilesScreen } from './screens/home.js';
@@ -284,7 +284,7 @@ async function boot() {
     }).catch(() => { /* luar talian tidak tersedia */ });
   }
   addEventListener('beforeunload', flush);
-  window.__dc = { go, getState, MODES, session: currentSession, speak, stopSpeak, playSound };
+  window.__dc = { go, getState, MODES, session: currentSession, speak, speakAfter, stopSpeak, playSound };
   // Pengawal ralat: jika berlaku ralat tidak dijangka semasa bermain, anak tidak tersekat
   let guardOpen = false;
   const onCrash = () => {
