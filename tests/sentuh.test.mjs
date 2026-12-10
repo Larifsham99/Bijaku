@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 let failures = 0;
 const ok = (c, m) => { if (c) console.log('✓ ' + m); else { failures++; console.log('✗ ' + m); } };
 import { spawn } from 'node:child_process';
+import { ditangguh } from '../js/tangguh.js';
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
 const srv = spawn('python3', ['-m', 'http.server', '8784'], { stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 700));
@@ -18,6 +19,8 @@ await p.waitForSelector('.mode-card');
 // WUDUK: level 2 = langkah 4-6 (kumur, hidung, muka) -> sentuh 10px di sebelah hidung/mulut
 await p.evaluate(() => { const id = window.__dc.getState().currentId; const d = JSON.parse(localStorage.getItem('dc-games-v1') || '{}'); d[id] ||= {}; d[id].wuduk = { stars: { 1: 3 } }; d[id].bina = { stars: {} }; localStorage.setItem('dc-games-v1', JSON.stringify(d)); });
 await p.reload(); await p.waitForSelector('.mode-card');
+if (ditangguh('wuduk')) console.log('– Jom Berwuduk ditangguh (js/tangguh.js): ujian sentuhan wuduk dilangkau');
+else {
 await p.evaluate(() => window.__dc.go('/g/wuduk/1')); await p.waitForTimeout(1500);
 await p.click('.wd-say'); await p.waitForTimeout(1800);
 for (let i = 0; i < 3; i++) { const r = await p.evaluate(() => { const q = document.querySelector('.wd-part[data-part="tapak"] circle').getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }); await p.mouse.click(r[0], r[1]); await p.waitForTimeout(300); }
@@ -35,6 +38,7 @@ for (const part of ['mulut', 'hidung']) {
 }
 const said = await p.evaluate(() => window.__said || []);
 ok(said.filter((s) => s === 'Tiga!').length >= 2 && !said.some((s) => /undefined/.test(s)), `Wuduk: kiraan ketiga disebut ("Satu", "Dua", "Tiga!")`);
+}
 // BINA: letak blok, kemudian padam dengan tekan pada muka atas blok
 await p.evaluate(() => window.__dc.go('/g/bina/1')); await p.waitForTimeout(1500);
 const cv = await p.locator('.bd-build').boundingBox();

@@ -18,10 +18,13 @@ import { LIMITED as DEMO, DEMO_MAX } from '../demo.js';
 import { ribbon, cheer, selfieButton } from '../cheer.js';
 import { EXTRAS } from './catalog.js';
 import { tabBar } from './home.js';
+import { ditangguh } from '../tangguh.js';
 
 // id modul berasingan (disemak dalam ujian supaya sepadan dengan data asal)
 export const RC_WORLD_IDS = ['kampung', 'buah', 'hutan', 'bandar', 'dino', 'laut', 'angkasa', 'gula', 'bina', 'juara'];
 export const TS_CHAPTER_IDS = ['allah', 'rukunislam', 'rukuniman', 'solat', 'wuduk', 'doa', 'adab', 'keluarga', 'masjid', 'nabi', 'kisah', 'makanan', 'ciptaan', 'ramadan', 'soleh'];
+// bab Teka Silang yang kelihatan (bab ditangguh dilangkau; indeks asal dikekalkan)
+const TS_VIS = TS_CHAPTER_IDS.map((_, i) => i).filter((i) => !ditangguh(TS_CHAPTER_IDS[i]));
 export const AK_STORY_IDS = ['salam', 'tangankanan', 'kongsi', 'sampah', 'paip', 'maaf', 'tolongibu', 'jujur', 'kucing', 'beratur', 'terimakasih', 'doatidur', 'bersin', 'dengarcikgu', 'jatuh', 'kemas', 'masjid', 'ziarah', 'adik', 'siram', 'ejek', 'senyum', 'amanah', 'solat', 'membazir', 'sopanayah', 'kongsimainan', 'sedekah', 'basuhtangan', 'giliran'];
 
 export const DOMAINS = {
@@ -43,10 +46,12 @@ const POOL = {
   kreatif: [['seni', 1, 1], ['bina', 2, 3]],
   seronok: [['lumba', 1, 1], ['lompat', 2, 3], ['guling', 3, 4], ['imbang', 4, 5]],
 };
+// ciri ditangguh (js/tangguh.js) tidak dimasukkan ke dalam laluan
+Object.keys(POOL).forEach((d) => { POOL[d] = POOL[d].filter(([g]) => !ditangguh(g)); });
 const SLOTS = ['bahasa', 'nombor', 'islam', 'minda', 'sains', 'bahasa', 'nombor', 'kreatif', 'islam', 'seronok'];
 export const UNIT_NAMES = ['Langkah Pertama', 'Kawan Baharu', 'Dunia Warna', 'Si Pintar', 'Penjelajah Cilik', 'Kembara Huruf', 'Wira Nombor', 'Hati Mulia', 'Saintis Kecil', 'Arkitek Muda', 'Juara Minda', 'Bintang Bijak', 'Pulau Ilmu', 'Pengembara Hebat', 'Cendekia Cilik', 'Raja Teka-teki', 'Budi Bahasa', 'Pakar Kira', 'Penemu Hebat', 'Bijak Sejati', 'Wira Kebaikan', 'Puncak Ilmu', 'Legenda Cilik', 'Juara BIJAKU'];
 export const UNITS = UNIT_NAMES.length;
-const MAXLV = { lumba: 500, silang: 450, akhlak: 30 };
+const MAXLV = { lumba: 500, silang: TS_VIS.length * 30, akhlak: 30 };
 const maxLevel = (g) => MAXLV[g] || (MODES[g] ? 50 : 30);
 
 // ---------------- kurikulum (bergantung kepada umur sahaja) ----------------
@@ -75,7 +80,7 @@ export function nodeRoute(nd) {
   const { g, k } = nd;
   if (MODES[g]) return `/main/${g}/${k}`;
   if (g === 'lumba') return `/lumba/main/${Math.floor((k - 1) / 50)}/${((k - 1) % 50) + 1}`;
-  if (g === 'silang') return `/silang/main/${Math.floor((k - 1) / 30)}/${((k - 1) % 30) + 1}`;
+  if (g === 'silang') return `/silang/main/${TS_VIS[Math.floor((k - 1) / 30)]}/${((k - 1) % 30) + 1}`;
   if (g === 'akhlak') return `/akhlak/kisah/${AK_STORY_IDS[k - 1]}`;
   return `/g/${g}/${k}`;
 }
@@ -85,7 +90,7 @@ export function nodeDone(nd, p = profile()) {
   const { g, k } = nd, pid = String(p.id);
   if (MODES[g]) return p.modes[g]?.done?.[k] !== undefined;
   if (g === 'lumba') return !!ls('dc-racing-v1')[pid]?.done?.[RC_WORLD_IDS[Math.floor((k - 1) / 50)]]?.[((k - 1) % 50) + 1];
-  if (g === 'silang') return !!ls('dc-silang-v1')[pid]?.done?.[TS_CHAPTER_IDS[Math.floor((k - 1) / 30)]]?.[((k - 1) % 30) + 1];
+  if (g === 'silang') return !!ls('dc-silang-v1')[pid]?.done?.[TS_CHAPTER_IDS[TS_VIS[Math.floor((k - 1) / 30)]]]?.[((k - 1) % 30) + 1];
   if (g === 'akhlak') return !!ls('dc-akhlak-v1')[pid]?.stories?.[AK_STORY_IDS[k - 1]];
   return !!ls('dc-games-v1')[pid]?.[g]?.stars?.[k];
 }

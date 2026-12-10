@@ -3,9 +3,11 @@
 //  Maklumat ringan sahaja; kod permainan dimuat secara malas (load()).
 //  Laluan: #/g/<id> (peta level) · #/g/<id>/<n> (main level n)
 // =====================================================================
+import { ditangguh } from '../tangguh.js';
 export const GAME_LEVELS = 30;
 
-export const GAMES = {
+// Semua permainan (termasuk yang ditangguh). Aplikasi menggunakan GAMES di bawah.
+export const ALL_GAMES = {
   kedai: {
     id: 'kedai', n: 'Kedai Runcit Cilik', c: '#ff8a3d', img: 'visual-assets/games/kedai.svg',
     sub: 'Jual, kira & bayar dengan Ringgit!', bg: ['#ffc15a', '#ff7a2f', '#b8480c'],
@@ -61,5 +63,7 @@ export const GAMES = {
     load: () => import('./imbang.js'),
   },
 };
+// Ciri ditangguh (js/tangguh.js) disembunyikan daripada aplikasi live; kodnya kekal.
+export const GAMES = Object.fromEntries(Object.entries(ALL_GAMES).filter(([id]) => !ditangguh(id)));
 export const GAME_IDS = Object.keys(GAMES);
 export const chapterOf = (n) => Math.min(2, Math.floor((n - 1) / 10));

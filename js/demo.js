@@ -2,6 +2,7 @@
 // Demo menggunakan storan berasingan dan hanya membuka beberapa level pertama setiap mod.
 const Q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
 import { UNLOCKED } from './akses.js';
+import { ditangguh } from './tangguh.js';
 export const DEMO = Q.has('demo');
 // Sekatan level: demo halaman jualan ATAU aplikasi penuh yang belum dibuka dengan kod akses
 export const LIMITED = DEMO || !UNLOCKED;
@@ -39,6 +40,8 @@ export const DEMO_GAMES = {
     say: 'Jom kita berwuduk sama-sama, ikut langkah satu demi satu, ya!',
   },
 };
+// ciri ditangguh (js/tangguh.js) tiada dalam demo
+Object.keys(DEMO_GAMES).forEach((id) => { if (ditangguh(id)) delete DEMO_GAMES[id]; });
 
 // Maklumkan halaman jualan bahawa satu level demo selesai (hanya dalam bingkai demo)
 export function demoDone(game, stars = 3) {

@@ -7,6 +7,7 @@ import { settings, levelsDone } from '../store.js';
 import { speak, sfx } from '../audio.js';
 import { icon } from '../icons.js';
 import { GAMES } from '../games/registry.js';
+import { ditangguh } from '../tangguh.js';
 
 // Modul berasingan (storan & enjin sendiri)
 export const EXTRAS = {
@@ -27,7 +28,7 @@ export const SHELVES = [
   { t: 'Sains & Dunia Sekeliling', ids: ['haiwan', 'harian', 'makmal', 'pemburu', 'misi', 'lumba'] },
   { t: 'Minda Pintar', ids: ['ingatan', 'bayang', 'puzzle', 'maze', 'minda', 'robot'] },
   { t: 'Aksi 3D', ids: ['lompat', 'bina', 'guling', 'imbang'] },
-];
+].map((s) => ({ ...s, ids: s.ids.filter((id) => !ditangguh(id)) })); // ciri ditangguh (js/tangguh.js)
 
 export const ALL_IDS = SHELVES.flatMap((s) => s.ids);
 

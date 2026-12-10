@@ -3,6 +3,7 @@ import * as C from '../data/content.js';
 import { tier, nOpts, lerp, F, T, options, choiceRound, multiRound, slotsRound, matchRound, sortRound, memoryRound, uniqBy, groupHtml, pencilHtml, ribbonHtml } from './helpers.js';
 import { genMaze, bfs } from '../engines/maze.js';
 import { scatter } from './modesA.js';
+import { ditangguh } from '../tangguh.js';
 
 // ============================ MOD 9: MAZE PENGEMBARAAN ============================
 const MAZE_THEMES = [
@@ -323,6 +324,16 @@ export const soleh = {
     ['hijaiyahSusun', 'rukunIslamSusun', 'rukunImanSusun', 'nabiSusun', 'doaPilih', 'doaBila', 'wudukSusun', 'hijaiyahMemori'],
   ],
 };
+// Ciri ditangguh (js/tangguh.js): buang pusingan & kemahiran hijaiyah/wuduk daripada level
+// tanpa memadam penjananya. Pastikan setiap peringkat masih ada aktiviti yang berbeza.
+{
+  const hidden = ['hijaiyah', 'wuduk'].filter(ditangguh);
+  const off = (g) => hidden.some((k) => g.startsWith(k));
+  if (hidden.length) {
+    soleh.tiers = soleh.tiers.map((t) => t.filter((g) => !off(g)));
+    soleh.skills = Object.fromEntries(Object.entries(soleh.skills).filter(([id]) => !hidden.includes(id.split('.')[1])));
+  }
+}
 
 // ============================ MOD 13: DUNIA HAIWAN ============================
 const AN = (a) => F(a.e, a.n, a.en, a.n);
