@@ -24,3 +24,22 @@ export function demoSplash(id) {
   setTimeout(talk, 450);
   return scr;
 }
+
+// Skrin penutup demo SOLO: selepas level 1, anak tidak dibawa ke aplikasi penuh.
+// Semua ayat yang disebut di sini sudah ada rakaman suara.
+export function demoEnd(id) {
+  const g = DEMO_GAMES[id];
+  if (!g) { setTimeout(() => go('/'), 0); return h('div'); }
+  const ch = charOf(g.char);
+  const line = 'Alhamdulillah! Wah, pandainya! Jom dapatkan versi penuh BIJAKU!';
+  const talk = () => speak(line, { mood: 'pujian' });
+  const scr = h('div', { class: 'screen ds-screen ds-end', style: `--c:${g.c}` },
+    h('div', { class: 'ds-sparkles', 'aria-hidden': 'true' }, ['🎉', '⭐', '🏅', '✨', '🎈'].map((e) => h('span', {}, e))),
+    h('div', { class: 'ds-title' }, g.n),
+    h('button', { class: 'ds-char', type: 'button', 'aria-label': `${ch.n}: dengar sekali lagi`, onclick: () => { sfx.tap(); talk(); } }, ch.e),
+    h('div', { class: 'ds-bubble' }, h('b', {}, 'Alhamdulillah! Wah, pandainya!'), h('span', {}, 'Kamu dapat pelekat 🏅')),
+    h('button', { class: 'btn green big ds-go', type: 'button', onclick: () => { sfx.tap(); stopSpeak(); go(g.route); } }, 'Main lagi ▶'),
+    h('div', { class: 'ds-hint' }, 'Ada 2,000 level lagi dalam BIJAKU penuh'));
+  setTimeout(talk, 450);
+  return scr;
+}
