@@ -20,6 +20,7 @@ crons = ["*/15 * * * *"]   # semak semula pesanan yang belum disahkan (callback 
 HARGA_SEN = "2900"                 # harga dicaj: RM29.00 (SATU-SATUNYA sumber harga)
 HARGA_ASAL_SEN = "4900"            # harga coret di laman jualan: RM49.00 (sama/kurang = tiada coretan)
 MAX_PERANTI = "10"
+CAJ_PEMBELI = "1"                  # caj ToyyibPay: kosong=pembeli tanggung semua, 0=FPX pembeli/kad penjual, 1=FPX penjual/kad pembeli, 2=penjual tanggung semua
 TOYYIBPAY_URL = "https://toyyibpay.com"   # sandbox: https://dev.toyyibpay.com
 LAMAN = "https://bijaku.online"
 ASAL_DIBENARKAN = "https://bijaku.online,https://www.bijaku.online"
