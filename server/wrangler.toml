@@ -1,0 +1,29 @@
+# Cloudflare Worker untuk jualan automatik BIJAKU. Panduan: server/README.md
+name = "bijaku-api"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bijaku"
+database_id = "e6e1fb7d-faaf-4531-891e-e4834879953a"
+
+[triggers]
+crons = ["*/15 * * * *"]   # semak semula pesanan yang belum disahkan (callback terlepas)
+
+[vars]
+HARGA_SEN = "1900"                 # harga dicaj: RM19.00 (SATU-SATUNYA sumber harga)
+HARGA_ASAL_SEN = "4900"            # harga coret di laman jualan: RM49.00 (sama/kurang = tiada coretan)
+MAX_PERANTI = "10"
+TOYYIBPAY_URL = "https://toyyibpay.com"   # sandbox: https://dev.toyyibpay.com
+LAMAN = "https://bijaku.online"
+ASAL_DIBENARKAN = "https://bijaku.online,https://www.bijaku.online"
+EMEL_DARI = "BIJAKU <kod@bijaku.online>"
+WHATSAPP = "60107708277"
+# Rahsia (wrangler secret put NAMA): TOYYIBPAY_SECRET, TOYYIBPAY_KATEGORI,
+#   KUNCI_PERIBADI (JWK Ed25519, dari `npm run kunci`), ADMIN_TOKEN, RESEND_API_KEY (pilihan)

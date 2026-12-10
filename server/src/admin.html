@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BIJAKU · Admin</title>
+<style>
+  :root { --ink:#2a2350; --soft:#5e5880; --p:#8d5cff; --g:#1fa45f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#f6f3fc; }
+  header { background:var(--ink); color:#fff; padding:12px 20px; display:flex; align-items:center; gap:12px; }
+  header h1 { font-size:20px; margin:0; } header span { opacity:.7; } header button { margin-left:auto; }
+  main { padding:16px 20px; max-width:1400px; margin:auto; }
+  button { font:700 13px system-ui, sans-serif; border:1px solid #e3dcf3; background:#fff; color:var(--ink); border-radius:9px; padding:6px 10px; cursor:pointer; }
+  button.p { background:var(--p); border-color:var(--p); color:#fff; } button.g { background:var(--g); border-color:var(--g); color:#fff; }
+  button.r { color:#d33; border-color:#ffd0d0; } button:disabled { opacity:.5; }
+  input, textarea { font: 15px system-ui, sans-serif; padding:9px 12px; border-radius:11px; border:2px solid #e3dcf3; background:#fff; color:var(--ink); width:100%; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .st { background:#fff; border-radius:14px; padding:12px 16px; box-shadow:0 2px 10px rgba(42,35,80,.07); }
+  .st small { color:var(--soft); font-weight:700; } .st b { display:block; font-size:26px; } .st.g b { color:var(--g); }
+  .bar { display:flex; gap:8px; margin:14px 0 10px; } .bar input { flex:1; }
+  .tw { overflow-x:auto; background:#fff; border-radius:14px; box-shadow:0 2px 10px rgba(42,35,80,.07); }
+  table { width:100%; border-collapse:collapse; min-width:900px; }
+  th { background:#f3f0fa; text-align:left; padding:8px 10px; font-size:11px; color:var(--soft); text-transform:uppercase; letter-spacing:.5px; }
+  td { padding:8px 10px; border-top:1px solid #f0ecf8; vertical-align:top; }
+  .k { font-family:ui-monospace, Menlo, monospace; font-weight:700; white-space:nowrap; }
+  .m { color:var(--soft); font-size:12px; }
+  .pill { display:inline-block; padding:2px 9px; border-radius:99px; font-weight:800; font-size:12px; }
+  .ok { background:#e9fbf3; color:var(--g); } .w { background:#fff6d6; color:#a77b00; } .x { background:#ffecec; color:#d33; } .mn { background:#efe9ff; color:#6b3fd6; }
+  .act { display:flex; gap:5px; flex-wrap:wrap; }
+  .card { background:#fff; border-radius:16px; padding:18px; box-shadow:0 2px 10px rgba(42,35,80,.07); max-width:420px; margin:60px auto; }
+  .card h2 { margin-top:0; }
+  dialog { border:0; border-radius:18px; padding:20px; width:min(440px,92vw); box-shadow:0 30px 80px rgba(0,0,0,.3); }
+  dialog label { display:block; font-weight:700; margin:10px 0 4px; }
+  .row { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; }
+  #msg { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:12px; font-weight:700; display:none; z-index:9; }
+  .big { font:800 22px ui-monospace, Menlo, monospace; background:#f3f0fa; border:2px dashed var(--p); border-radius:12px; padding:10px; text-align:center; margin:10px 0; }
+</style>
+</head>
+<body>
+<header><h1>BIJAKU · Admin</h1><span>Jualan automatik</span><button id="keluar" hidden>Log keluar</button></header>
+
+<div id="login" class="card" hidden>
+  <h2>🔐 Log masuk admin</h2>
+  <p class="m">Masukkan ADMIN_TOKEN (rahsia yang ditetapkan dengan <code>wrangler secret put ADMIN_TOKEN</code>).</p>
+  <input id="tok" type="password" autocomplete="current-password" placeholder="Token admin">
+  <div class="row"><button class="p" id="masuk">Masuk</button></div>
+  <p id="lerr" class="m" style="color:#d33"></p>
+</div>
+
+<main id="app" hidden>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <input id="q" placeholder="Cari nama, emel, no. telefon, kod, billcode atau ID pesanan…">
+    <button class="p" id="cari">Cari</button>
+    <button class="g" id="baru">+ Kod manual</button>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Tarikh</th><th>Pembeli</th><th>Telefon</th><th>Kod</th><th>Status</th><th>Peranti</th><th>Tindakan</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="m">Menunjukkan 60 rekod terkini yang sepadan. Pesanan "Menunggu" disemak semula dengan ToyyibPay secara automatik setiap 15 minit (selama 2 hari).</p>
+</main>
+
+<dialog id="dlgKod">
+  <h3 style="margin-top:0">+ Kod manual</h3>
+  <p class="m">Untuk jualan tunai/WhatsApp, hadiah atau ganti kod. Kod ini tidak melalui ToyyibPay.</p>
+  <label>Nama</label><input id="mNama">
+  <label>Emel (pilihan)</label><input id="mEmel">
+  <label>Telefon (pilihan)</label><input id="mTel">
+  <label>Catatan (cth. "tunai", "hadiah giveaway")</label><input id="mCat">
+  <label><input type="checkbox" id="mHantar" style="width:auto"> Hantar kod ke emel</label>
+  <div id="mHasil"></div>
+  <div class="row"><button id="mTutup">Tutup</button><button class="g" id="mJana">Jana kod</button></div>
+</dialog>
+<div id="msg"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const KEY = 'bijaku-admin';
+let token = sessionStorage.getItem(KEY) || '';
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+  for (const c of kids.flat()) if (c != null) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return e;
+};
+const rm = (sen) => 'RM' + (sen / 100).toLocaleString('ms-MY', { minimumFractionDigits: 2 });
+const tarikh = (ms) => new Date(ms).toLocaleString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur', day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+function mesej(t) { const m = $('#msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(mesej.t); mesej.t = setTimeout(() => { m.style.display = 'none'; }, 3000); }
+
+async function api(laluan, data) {
+  const r = await fetch('/api/admin/' + laluan, { method: data ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: data ? JSON.stringify(data) : undefined });
+  if (r.status === 401) { keluar(); throw new Error('Token admin salah.'); }
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.ralat || 'Gagal');
+  return j;
+}
+function keluar() { token = ''; sessionStorage.removeItem(KEY); $('#app').hidden = true; $('#keluar').hidden = true; $('#login').hidden = false; }
+async function masuk() {
+  token = $('#tok').value.trim();
+  try { await api('ringkasan'); sessionStorage.setItem(KEY, token); $('#lerr').textContent = ''; mula(); }
+  catch (e) { $('#lerr').textContent = e.message; }
+}
+async function mula() {
+  $('#login').hidden = true; $('#app').hidden = false; $('#keluar').hidden = false;
+  await Promise.all([statistik(), cari()]);
+}
+async function statistik() {
+  const s = await api('ringkasan');
+  const kad = (t, n, sub, cls = '') => el('div', { class: 'st ' + cls }, el('small', {}, t), el('b', {}, n.toLocaleString('ms-MY')), el('small', {}, sub));
+  $('#stats').replaceChildren(
+    kad('Jualan hari ini', s.hari.n, rm(s.hari.s), 'g'),
+    kad('Bulan ini', s.bulan.n, rm(s.bulan.s)),
+    kad('Jumlah jualan ToyyibPay', s.jumlah.n, rm(s.jumlah.s)),
+    kad('Kod aktif', s.kodAktif, `${s.manual} kod manual · had ${s.had} peranti`),
+    kad('Menunggu pengesahan', s.menunggu, 'disemak automatik setiap 15 minit'));
+}
+async function cari() {
+  const j = await api('cari?q=' + encodeURIComponent($('#q').value.trim()));
+  $('#rows').replaceChildren(...(j.baris.length ? j.baris.map((r) => baris(r, j.had)) : [el('tr', {}, el('td', { colspan: 7, class: 'm' }, 'Tiada rekod.'))]));
+}
+function tindakan(label, cls, fn) {
+  const b = el('button', { class: cls }, label);
+  b.addEventListener('click', async () => { b.disabled = true; try { await fn(); } catch (e) { mesej('✗ ' + e.message); } b.disabled = false; });
+  return b;
+}
+function baris(r, had) {
+  const status = r.status !== 'dibayar' ? el('span', { class: 'pill w' }, r.status === 'menunggu' ? 'Menunggu' : r.status)
+    : r.batal ? [el('span', { class: 'pill x' }, 'Dibatalkan'), r.sebab_batal ? el('div', { class: 'm' }, r.sebab_batal) : null]
+    : r.sumber === 'manual' ? el('span', { class: 'pill mn' }, 'Manual') : el('span', { class: 'pill ok' }, 'Dibayar');
+  const act = el('div', { class: 'act' });
+  if (r.status === 'menunggu' && r.id) act.append(tindakan('⟳ Semak bayaran', '', async () => { const x = await api('semak-bayaran', { pesanan: r.id }); mesej(x.status === 'dibayar' ? '✓ Dibayar: ' + x.kod : 'Masih belum dibayar'); cari(); statistik(); }));
+  if (r.kod) {
+    act.append(tindakan('📋 Salin', '', async () => { await navigator.clipboard.writeText(r.kod); mesej('Kod disalin'); }));
+    if (r.emel) act.append(tindakan('✉ Hantar semula', '', async () => { await api('hantar-semula', { kod: r.kod }); mesej('✓ Emel dihantar ke ' + r.emel); }));
+    act.append(tindakan('↺ Reset peranti', '', async () => { if (!confirm(`Kosongkan semua slot peranti bagi ${r.kod}? Peranti lama masih boleh main, tetapi slot dikira semula dari 0.`)) return; await api('reset-peranti', { kod: r.kod }); mesej('✓ Slot peranti dikosongkan'); cari(); }));
+    if (r.batal) act.append(tindakan('Pulihkan', '', async () => { await api('pulih', { kod: r.kod }); mesej('✓ Kod dipulihkan'); cari(); statistik(); }));
+    else act.append(tindakan('Batal', 'r', async () => { const sebab = prompt(`Batalkan ${r.kod}? Peranti yang menggunakannya kembali ke versi percubaan bila dalam talian.\n\nSebab (cth. "dikongsi di FB", "refund"):`); if (sebab === null) return; await api('batal', { kod: r.kod, sebab }); mesej('✓ Kod dibatalkan'); cari(); statistik(); }));
+  }
+  return el('tr', {},
+    el('td', {}, tarikh(r.dicipta), r.rujukan ? el('div', { class: 'm' }, r.rujukan) : null),
+    el('td', {}, el('b', {}, r.nama), el('div', { class: 'm' }, r.emel || ''), r.catatan ? el('div', { class: 'm' }, '📝 ' + r.catatan) : null, r.sumber === 'manual' ? el('div', { class: 'm' }, 'manual') : null),
+    el('td', {}, r.telefon || ''),
+    el('td', { class: 'k' }, r.kod || '—', r.billcode ? el('div', { class: 'm' }, 'bil ' + r.billcode) : null),
+    el('td', {}, status),
+    el('td', {}, r.kod ? `${r.peranti_n} / ${r.had_peranti || had}` : '—'),
+    el('td', {}, act));
+}
+
+$('#masuk').addEventListener('click', masuk);
+$('#tok').addEventListener('keydown', (e) => { if (e.key === 'Enter') masuk(); });
+$('#keluar').addEventListener('click', keluar);
+$('#cari').addEventListener('click', () => cari().catch((e) => mesej(e.message)));
+$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') cari().catch((x) => mesej(x.message)); });
+$('#baru').addEventListener('click', () => { $('#mHasil').replaceChildren(); $('#dlgKod').showModal(); });
+$('#mTutup').addEventListener('click', () => $('#dlgKod').close());
+$('#mJana').addEventListener('click', async () => {
+  try {
+    const j = await api('kod', { nama: $('#mNama').value, emel: $('#mEmel').value, telefon: $('#mTel').value, catatan: $('#mCat').value, hantar: $('#mHantar').checked });
+    $('#mHasil').replaceChildren(el('div', { class: 'big' }, j.kod), el('p', { class: 'm' }, 'Hantar kepada pembeli. Pautan terus: https://bijaku.online/?kod=' + j.kod));
+    ['#mNama', '#mEmel', '#mTel', '#mCat'].forEach((s) => { $(s).value = ''; });
+    cari(); statistik();
+  } catch (e) { mesej('✗ ' + e.message); }
+});
+if (token) mula().catch(() => keluar()); else keluar();
+</script>
+</body>
+</html>

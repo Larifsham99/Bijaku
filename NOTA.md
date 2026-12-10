@@ -7,7 +7,8 @@
 - **Domain: `https://bijaku.online`** (dibeli di Namecheap pada 2 Disember 2026; pastikan auto-renew hidup). Aplikasi: `bijaku.online`, laman jualan: `bijaku.online/jualan/`, halaman pasang: `bijaku.online/mula/`.
   - Dihoskan di GitHub Pages (custom domain ditetapkan dalam Settings, Pages). DNS di Namecheap: 4 rekod A `@` ke 185.199.108-111.153, dan CNAME `www` ke `larifsham99.github.io`.
   - Pautan lama `larifsham99.github.io/Bijaku/` dialihkan secara automatik oleh GitHub.
-- Harga jualan: **RM29 harga biasa, RM19 promosi pelancaran** (harga coret di laman jualan), bayar sekali.
+- Harga jualan: **RM49 harga biasa (dicoret), RM19 promosi pelancaran**, bayar sekali.
+  - **Satu sumber harga:** `HARGA_SEN` (dicaj) & `HARGA_ASAL_SEN` (coretan) dalam `server/wrangler.toml`, kemudian `npm run deploy` dalam `server/`. Laman jualan membaca `/api/harga` dan mengemas kini semua paparan harga sendiri (teks dalam HTML hanya sandaran). Jika harga asal = harga jualan, coretan & "Promosi Pelancaran" disembunyikan. Meta description (SEO) & skrip iklan perlu dikemas kini dengan tangan.
 
 ---
 
@@ -53,14 +54,16 @@
   - Halaman `mula/` ialah halaman "Terima kasih, jom pasang". Ia memaparkan langkah Android atau iPhone ikut peranti, butang pasang terus (Chrome), amaran untuk pelayar dalam aplikasi (FB/Gmail), dan kod QR untuk komputer.
   - Nombor WhatsApp bantuan boleh diisi dalam `WHATSAPP` di `mula/index.html`.
 
-### Kod akses (`js/akses.js`)
-- Tanpa kod, aplikasi berjalan sebagai **versi percubaan**: level 1 sahaja bagi setiap permainan (`DEMO_MAX = 1` dalam `js/demo.js`) (sekatan sama seperti demo), dengan sepanduk "🔒 Versi percubaan · 🔑 Masukkan kod".
-- Kod diberi dalam emel ToyyibPay (Extra Email Content). Ia dimasukkan dalam aplikasi atau melalui pautan `?kod=XXXX-XXXX`, dan disimpan dalam `localStorage`.
-- Repo ini **awam**, jadi hanya cincang SHA-256 kod disimpan dalam `KOD_SAH`. Kod sebenar diberi kepada pemilik dalam perbualan dan **jangan sekali-kali di-commit**.
-- Tukar kod: tambah cincang baharu dalam `KOD_SAH` dan kekalkan yang lama. Arahan menjana cincang ada dalam komen fail.
-- Kunci ini kunci lembut sahaja: pembeli masih boleh berkongsi kod. Kod unik setiap pembeli memerlukan pelayan.
-- **localhost** dianggap sudah dibuka untuk pembangunan dan ujian. Tambah `?kunci` untuk menguji versi percubaan. Ujian: `npm run test:akses`.
-- iPhone/iPad: aplikasi di skrin utama ada storan berasingan daripada Safari, jadi kod perlu dimasukkan dalam aplikasi yang sudah dipasang.
+### Jualan automatik & kod akses (`server/`, `js/akses.js`, `js/konfig.js`)
+- **Panduan deploy & kerja harian: `server/README.md`.** Status: kod siap & diuji (`node tests/jualan-auto.test.mjs`), **belum deploy**. Selagi `API_URL` dalam `js/konfig.js` kosong, laman jualan guna pautan ToyyibPay tetap lama.
+- Aliran: borang di laman jualan → Worker cipta bil ToyyibPay → bayar → `/mula/?pesanan=ID` (halaman Tahniah) papar kod **selepas** Worker sahkan bayaran dengan `getBillTransactions` → "Buka BIJAKU" → token lesen Ed25519 (had **10 peranti** setiap kod) → main luar talian.
+- Callback & URL Tahniah TIDAK dipercayai; jumlah bayaran disemak. Cron 15 minit menyelamatkan callback yang terlepas.
+- Aplikasi menyimpan token bertandatangan (`bijaku-lesen`) terikat pada ID peranti (`bijaku-peranti`). Menampal apa-apa ke localStorage tidak membuka versi penuh. Semakan semula setiap 3 hari bila dalam talian; kod dibatalkan → versi percubaan.
+- Admin: `https://<worker>/admin` (ADMIN_TOKEN): statistik, cari, salin/hantar semula kod, reset peranti, batal/pulih, kod manual, semak bayaran.
+- Tanpa token sah: **versi percubaan** (level 1 sahaja, `DEMO_MAX = 1` dalam `js/demo.js`).
+- **Kod promosi lama** (satu kod untuk semua, Dis 2026) diterima sehingga `TARIKH_TAMAT_LAMA = '2027-01-15'` (`js/akses.js`), dengan peringatan dalam aplikasi. Beri pembeli awal kod manual dari /admin.
+- **localhost** dianggap sudah dibuka untuk pembangunan & ujian. Tambah `?kunci` untuk menguji kunci sebenar. Ujian: `npm run test:akses`, `npm run test:jualan`.
+- iPhone/iPad: aplikasi di skrin utama ada storan berasingan daripada Safari (dikira peranti berasingan), jadi kod perlu dimasukkan dalam aplikasi yang sudah dipasang.
 
 ### Pengiklanan
 - **Iklan #1 siap**: `iklan/bijaku-iklan-01.mp4` (9:16, 1080×1920, kira-kira 50 saat).
@@ -78,7 +81,7 @@
 4. **Iklan #2 hingga #20.** Gunakan struktur iklan #1. Senarai tema ada dalam cadangan siri iklan, contohnya "Tak pandai membaca pun boleh main", Taman Akhlak, Wuduk, Teka Bunyi, "Tiada iklan" dan "Luar talian".
 5. **Pautan Learn More**: sahkan URL laman jualan selepas repo ditukar nama.
    - **Pautan pembayaran**: tampal pautan ToyyibPay dalam `PAYMENT_URL` (bahagian `<script>` di hujung `jualan/index.html`). Semua butang beli (`data-buy`) akan menggunakannya secara automatik.
-   - Studio iklan (`studio/iklan.html`) sudah dikemas kini kepada RM29 coret RM19. Teks skrin dan kapsyen guna coretan Unicode "R̶M̶2̶9̶ RM19" supaya kekal bercoret bila ditampal ke TikTok, IG atau FB. Skrip suara menyebut "sembilan belas ringgit, dari dua puluh sembilan", dan tempohnya masih muat dalam video.
+   - Studio iklan (`studio/iklan.html`) sudah dikemas kini kepada RM49 coret RM19 (10 Dis 2026). Teks skrin dan kapsyen guna coretan Unicode "R̶M̶4̶9̶ RM19" supaya kekal bercoret bila ditampal ke TikTok, IG atau FB. Skrip suara menyebut "sembilan belas ringgit, dari empat puluh sembilan", dan tempohnya masih muat dalam video.
 6. Item audit lain yang belum dimulakan:
    - Mod dwibahasa
    - Domain sendiri

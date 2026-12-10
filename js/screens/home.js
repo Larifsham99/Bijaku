@@ -12,6 +12,7 @@ import { speak, sfx, voicePack, hasClip, JINGLE_MS } from '../audio.js';
 import { limitSeconds } from './timeout.js';
 import { DEMO, DEMO_MAX, DEMO_TXT, SALES_URL, LIMITED, TRIAL } from '../demo.js';
 import { kodModal } from './shared.js';
+import { GUNA_KOD_LAMA, TARIKH_LAMA_PAPAR } from '../akses.js';
 import { BRAND, brandLogo, shade } from '../brand.js';
 import { EXTRAS, SHELVES, ALL_IDS, gameInfo, openGame, gameArt, isOff, lockIc } from './catalog.js';
 import { recommend, REASONS } from '../recommend.js';
@@ -86,6 +87,9 @@ export function homeScreen() {
     h('b', {}, `Versi Demo · ${DEMO_TXT}`),
     h('a', { class: 'btn small green', href: SALES_URL, target: '_top', style: { textDecoration: 'none' } }, 'Dapatkan versi penuh')));
   if (TRIAL) scr.appendChild(trialBar());
+  else if (GUNA_KOD_LAMA) scr.appendChild(h('div', { class: 'bj-demo bj-lama' },
+    h('b', {}, `🔑 Kod promosi lama sah hingga ${TARIKH_LAMA_PAPAR}`),
+    h('button', { class: 'btn small purple', type: 'button', onclick: () => { sfx.tap(); kodModal(); } }, 'Masukkan kod peribadi')));
 
   // ---- banner bergerak: sambung bermain + permainan istimewa ----
   // Laluan Bijak: satu butang "Mula" yang jelas — jawapan kepada "nak mula dari mana?"

@@ -1,0 +1,233 @@
+// Ujian jualan automatik hujung ke hujung:
+//   Worker (wrangler dev, D1 tempatan) + ToyyibPay PALSU + laman jualan, /mula & aplikasi (Playwright).
+// Perlu: cd server && npm install
+import { createRequire } from 'node:module';
+import { spawn, execFileSync } from 'node:child_process';
+import { createServer } from 'node:http';
+import { generateKeyPairSync } from 'node:crypto';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SRV = join(ROOT, 'server');
+const req = createRequire(join(SRV, 'package.json'));
+const nacl = req('tweetnacl');
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const P_TOYYIB = 8830, P_API = 8787, P_WEB = 8817;
+const API = `http://localhost:${P_API}`, WEB = `http://localhost:${P_WEB}`, TP = `http://localhost:${P_TOYYIB}`;
+const ADMIN = 'admin-ujian-0123456789abcdef';
+const { privateKey } = generateKeyPairSync('ed25519');
+const JWK = privateKey.export({ format: 'jwk' });
+const AWAM = JWK.x;
+
+let fails = 0; const ok = (c, m) => { console.log(c ? '✓' : '✗', m); if (!c) fails++; };
+const env = { ...process.env, NO_PROXY: 'localhost,127.0.0.1', no_proxy: 'localhost,127.0.0.1' };
+for (const k of ['HTTPS_PROXY', 'HTTP_PROXY', 'https_proxy', 'http_proxy']) delete env[k];
+
+// ---------------- ToyyibPay palsu ----------------
+const bil = new Map(); let n = 0; const createLog = [];
+const borang = async (r) => { let b = ''; for await (const c of r) b += c; return Object.fromEntries(new URLSearchParams(b)); };
+const tp = createServer(async (rq, rs) => {
+  const u = new URL(rq.url, TP);
+  if (u.pathname === '/index.php/api/createBill') {
+    const f = await borang(rq); createLog.push(f);
+    if (f.userSecretKey !== 'rahsia-uji') { rs.end('[KEY-DID-NOT-EXIST]'); return; }
+    const code = 'bc' + (++n);
+    bil.set(code, { ...f, paid: false, amount: (f.billAmount / 100).toFixed(2) });
+    rs.end(JSON.stringify([{ BillCode: code }])); return;
+  }
+  if (u.pathname === '/index.php/api/getBillTransactions') {
+    const f = await borang(rq); const b = bil.get(f.billCode);
+    rs.end(JSON.stringify(b?.paid ? [{ billpaymentStatus: '1', billpaymentAmount: b.amount, billpaymentInvoiceNo: 'TP' + f.billCode, billExternalReferenceNo: b.billExternalReferenceNo }] : [])); return;
+  }
+  const m = u.pathname.match(/^\/(bc\d+)$/);
+  if (m && rq.method === 'GET') {
+    rs.setHeader('content-type', 'text/html');
+    rs.end(`<h1>ToyyibPay (UJIAN)</h1><form method="post" action="/bayar/${m[1]}"><button id="bayar">Bayar</button></form><form method="post" action="/gagal/${m[1]}"><button id="gagal">Gagal</button></form>`); return;
+  }
+  const p = u.pathname.match(/^\/(bayar|gagal)\/(bc\d+)$/);
+  if (p) {
+    const b = bil.get(p[2]); const st = p[1] === 'bayar' ? '1' : '3';
+    if (st === '1') b.paid = true;
+    await fetch(b.billCallbackUrl, { method: 'POST', body: new URLSearchParams({ refno: 'R1', status: st, billcode: p[2], order_id: b.billExternalReferenceNo, amount: b.amount }) }).catch(() => {});
+    rs.writeHead(302, { location: `${b.billReturnUrl}&status_id=${st}&billcode=${p[2]}&order_id=${b.billExternalReferenceNo}` }); rs.end(); return;
+  }
+  rs.statusCode = 404; rs.end('?');
+});
+await new Promise((r) => tp.listen(P_TOYYIB, r));
+
+// ---------------- Worker tempatan ----------------
+const tmp = mkdtempSync(join(tmpdir(), 'bijaku-'));
+const envFile = join(tmp, '.env');
+writeFileSync(envFile, [
+  `TOYYIBPAY_URL=${TP}`, 'TOYYIBPAY_SECRET=rahsia-uji', 'TOYYIBPAY_KATEGORI=kat-uji',
+  `KUNCI_PERIBADI='${JSON.stringify(JWK)}'`, `ADMIN_TOKEN=${ADMIN}`,
+  `LAMAN=${WEB}`, `ASAL_DIBENARKAN=${WEB}`, 'MAX_PERANTI=10', 'HARGA_SEN=1900', 'HARGA_ASAL_SEN=4900',
+].join('\n'));
+const wr = (args) => execFileSync('npx', ['wrangler', ...args], { cwd: SRV, env, stdio: 'pipe' });
+wr(['d1', 'execute', 'bijaku', '--local', '--persist-to', tmp, '--file', 'schema.sql']);
+const worker = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(P_API), '--ip', '127.0.0.1', '--persist-to', tmp, '--env-file', envFile, '--test-scheduled', '--show-interactive-dev-session=false'], { cwd: SRV, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+let log = ''; worker.stdout.on('data', (d) => { log += d; }); worker.stderr.on('data', (d) => { log += d; });
+const web = spawn('python3', ['-m', 'http.server', String(P_WEB)], { cwd: ROOT, stdio: 'ignore' });
+for (let i = 0; i < 120; i++) { try { if ((await fetch(API + '/')).ok) break; } catch { /* */ } await new Promise((r) => setTimeout(r, 500)); }
+
+const post = async (p, body, h = {}) => { const r = await fetch(API + p, { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify(body) }); return { s: r.status, j: await r.json() }; };
+const get = async (p, h = {}) => { const r = await fetch(API + p, { headers: h }); return { s: r.status, j: await r.json() }; };
+const adm = { authorization: 'Bearer ' + ADMIN };
+const b64 = (s) => Uint8Array.from(Buffer.from(s.replace(/-/g, '+').replace(/_/g, '/'), 'base64'));
+const sahToken = (t) => { const [i, s] = t.split('.'); return nacl.sign.detached.verify(new TextEncoder().encode(i), b64(s), b64(AWAM)); };
+const peranti = (i) => `peranti-ujian-${String(i).padStart(4, '0')}`;
+const bayar = async (code) => { const r = await fetch(`${TP}/bayar/${code}`, { method: 'POST', redirect: 'manual' }); return r.headers.get('location'); };
+
+let browser;
+try {
+  // ---------- API ----------
+  ok((await post('/api/beli', { nama: 'Ali', emel: 'bukan-emel', telefon: '0123456789' })).s === 400, 'beli: emel tidak sah ditolak');
+  ok((await post('/api/beli', { nama: 'Ali', emel: 'ali@contoh.my', telefon: '123' })).s === 400, 'beli: telefon tidak sah ditolak');
+  const b1 = await post('/api/beli', { nama: 'Siti Aminah', emel: 'Siti@Contoh.my', telefon: '+60 12-345 6789' });
+  ok(b1.j.ok && b1.j.url === `${TP}/bc1`, 'beli: bil ToyyibPay dicipta, pautan bayaran dipulangkan');
+  const c = createLog[0];
+  ok(c.billAmount === '1900' && c.billReturnUrl === `${WEB}/mula/?pesanan=${b1.j.pesanan}` && c.billCallbackUrl.endsWith('/api/toyyibpay/callback') && c.billExternalReferenceNo === b1.j.pesanan && c.billPhone === '0123456789' && c.billEmail === 'siti@contoh.my', 'createBill: jumlah, return URL, callback, rujukan & telefon dinormalkan');
+  const id = b1.j.pesanan;
+  let p = await get('/api/pesanan/' + id);
+  ok(p.j.status === 'menunggu' && !p.j.kod, 'sebelum bayar: status menunggu, tiada kod');
+  // callback palsu (status=1) tanpa bayaran sebenar
+  await fetch(API + '/api/toyyibpay/callback', { method: 'POST', body: new URLSearchParams({ status: '1', billcode: 'bc1', order_id: id }) });
+  await new Promise((r) => setTimeout(r, 4100));
+  p = await get('/api/pesanan/' + id);
+  ok(p.j.status === 'menunggu' && !p.j.kod, 'callback PALSU "berjaya" diabaikan (disahkan dengan ToyyibPay)');
+  ok((await get('/api/pesanan/bukanidsebenar123')).s === 404, 'ID pesanan tidak wujud: 404');
+  await bayar('bc1');
+  p = await get('/api/pesanan/' + id);
+  const KOD = p.j.kod;
+  ok(p.j.status === 'dibayar' && /^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/.test(KOD) && p.j.emel === 's***@contoh.my', 'selepas bayar: kod 16 aksara, emel disembunyikan sebahagian');
+  await fetch(API + '/api/toyyibpay/callback', { method: 'POST', body: new URLSearchParams({ status: '1', billcode: 'bc1', order_id: id }) });
+  ok((await get('/api/pesanan/' + id)).j.kod === KOD, 'callback berulang: kod sama (idempoten)');
+
+  // had peranti
+  let r1;
+  for (let i = 1; i <= 10; i++) r1 = await post('/api/aktif', { kod: KOD, peranti: peranti(i) });
+  ok(r1.j.ok && r1.j.guna === 10 && r1.j.had === 10 && sahToken(r1.j.token), '10 peranti diaktifkan, token bertandatangan sah');
+  const r11 = await post('/api/aktif', { kod: KOD, peranti: peranti(11) });
+  ok(r11.s === 409 && r11.j.sebab === 'penuh' && r11.j.had === 10, 'peranti ke-11 ditolak (had 10)');
+  ok((await post('/api/aktif', { kod: KOD.toLowerCase(), peranti: peranti(3) })).j.ok, 'peranti sedia ada boleh aktifkan semula');
+  const tok = r1.j.token; const [isi, sig] = tok.split('.');
+  const palsu = Buffer.from(JSON.stringify({ v: 1, k: KOD.replace(/-/g, ''), d: 'lain-lain-lain-lain', t: 1 })).toString('base64url');
+  ok(!sahToken(`${palsu}.${sig}`) && sahToken(`${isi}.${sig}`), 'token diubah suai: tandatangan tidak sah');
+  ok((await post('/api/aktif', { kod: 'AAAA-BBBB-CCCC-DDDD', peranti: peranti(1) })).j.sebab === 'tidak-sah', 'kod rekaan ditolak');
+
+  // admin
+  ok((await get('/api/admin/ringkasan')).s === 401 && (await get('/api/admin/ringkasan', { authorization: 'Bearer salah-salah-salah-salah-1' })).s === 401, 'admin: tanpa token / token salah = 401');
+  const rk = await get('/api/admin/ringkasan', adm);
+  ok(rk.j.jumlah.n === 1 && rk.j.jumlah.s === 1900 && rk.j.hari.n === 1, 'admin: ringkasan jualan (1 jualan, RM19)');
+  const c1 = await get('/api/admin/cari?q=siti', adm), c2 = await get('/api/admin/cari?q=012-345 6789', adm);
+  ok(c1.j.baris[0]?.kod === KOD && c2.j.baris[0]?.peranti_n === 10, 'admin: cari ikut nama & telefon, kiraan peranti');
+  ok((await post('/api/semak', { kod: KOD, peranti: peranti(1) })).j.sah === true, 'semak berkala: kod sah');
+  await post('/api/admin/batal', { kod: KOD, sebab: 'dikongsi di FB' }, adm);
+  ok((await post('/api/semak', { kod: KOD, peranti: peranti(1) })).j.sah === false && (await post('/api/aktif', { kod: KOD, peranti: peranti(1) })).j.sebab === 'batal', 'admin batal: semak = tidak sah, aktif ditolak');
+  await post('/api/admin/pulih', { kod: KOD }, adm);
+  await post('/api/admin/reset-peranti', { kod: KOD }, adm);
+  ok((await post('/api/aktif', { kod: KOD, peranti: peranti(50) })).j.guna === 1, 'admin pulih + reset peranti: slot dikira semula');
+  const mk = await post('/api/admin/kod', { nama: 'Pembeli Tunai', telefon: '0111111111', catatan: 'tunai' }, adm);
+  ok(mk.j.ok && (await post('/api/aktif', { kod: mk.j.kod, peranti: peranti(1) })).j.ok, 'admin: kod manual dijana & boleh diaktifkan');
+  const c3 = await get('/api/admin/cari?q=Pembeli', adm);
+  ok(c3.j.baris[0]?.sumber === 'manual' && c3.j.baris[0]?.catatan === 'tunai', 'admin: kod manual muncul dalam carian');
+  ok((await fetch(API + '/admin')).headers.get('content-type').startsWith('text/html'), 'admin: papan pemuka dihidangkan di /admin');
+
+  // callback terlepas -> cron
+  const b2 = await post('/api/beli', { nama: 'Abu', emel: 'abu@contoh.my', telefon: '0198765432' });
+  bil.get('bc2').paid = true; // dibayar tetapi tiada callback & pembeli menutup tab
+  await fetch(API + '/__scheduled');
+  await new Promise((r) => setTimeout(r, 800));
+  const adm2 = await get('/api/admin/cari?q=abu', adm);
+  ok(adm2.j.baris[0]?.status === 'dibayar' && adm2.j.baris[0]?.kod, 'cron: pesanan dibayar tanpa callback disahkan automatik');
+  // jumlah kurang
+  const b3 = await post('/api/beli', { nama: 'Kurang', emel: 'k@contoh.my', telefon: '0133333333' });
+  Object.assign(bil.get('bc3'), { paid: true, amount: '1.00' });
+  await post('/api/admin/semak-bayaran', { pesanan: b3.j.pesanan }, adm);
+  ok((await get('/api/pesanan/' + b3.j.pesanan)).j.status === 'menunggu', 'bayaran kurang daripada harga: tidak dianggap dibayar');
+  void b2;
+
+  // CORS
+  const pre = await fetch(API + '/api/aktif', { method: 'OPTIONS', headers: { origin: WEB, 'access-control-request-method': 'POST' } });
+  const pre2 = await fetch(API + '/api/aktif', { method: 'OPTIONS', headers: { origin: 'https://jahat.example', 'access-control-request-method': 'POST' } });
+  ok(pre.headers.get('access-control-allow-origin') === WEB && !pre2.headers.get('access-control-allow-origin'), 'CORS: hanya laman BIJAKU dibenarkan');
+
+  // ---------- Pelayar: aliran pembeli sebenar ----------
+  browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  await ctx.route('**/js/konfig.js', (r) => r.fulfill({ contentType: 'text/javascript', body: `export const API_URL='${API}';export const KUNCI_AWAM=['${AWAM}'];export const PAYMENT_URL_LAMA='';` }));
+  const errs = []; ctx.on('weberror', (e) => errs.push(e.error().message));
+  const pg = await ctx.newPage(); globalThis.__pg = pg;
+  pg.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errs.push('konsol: ' + m.text()); });
+  await pg.goto(`${WEB}/jualan/`);
+  await pg.waitForFunction(() => document.querySelector('.price-amt [data-h="angka"]')?.textContent === '19');
+  const h = await (await fetch(API + '/api/harga')).json();
+  ok(h.harga_sen === 1900 && h.asal_sen === 4900, '/api/harga: RM19, harga asal RM49');
+  const teks = await pg.evaluate(() => ({ asal: [...document.querySelectorAll('[data-h="asal"]')].map((e) => e.textContent), jimat: document.querySelector('[data-h="jimat"]').textContent, bayar: document.querySelector('#buyGo').textContent }));
+  ok(teks.asal.length >= 6 && teks.asal.every((t) => t === 'RM49') && teks.jimat === 'RM30' && teks.bayar.includes('RM19'), 'laman jualan: semua harga dari pelayan (coret RM49, jimat RM30, butang bayar RM19)');
+  // harga ditukar di pelayan -> laman ikut; tiada diskaun -> coretan disembunyikan
+  await pg.evaluate(() => paparHarga({ harga_sen: 4900, asal_sen: 4900 }));
+  const t2 = await pg.evaluate(() => ({ angka: document.querySelector('.price-amt [data-h="angka"]').textContent, coret: [...document.querySelectorAll('[data-h="asal"]')].filter((e) => e.offsetParent).length, promo: document.querySelector('.promo-tag').offsetParent, perlevel: document.querySelector('[data-h="perlevel"]').textContent }));
+  ok(t2.angka === '49' && t2.coret === 0 && !t2.promo && t2.perlevel === '2 sen', 'harga RM49 tanpa diskaun: coretan & tag promosi disembunyikan, 2 sen setiap level');
+  await pg.evaluate(() => paparHarga({ harga_sen: 1900, asal_sen: 4900 }));
+  await pg.locator('[data-buy]:visible').first().click();
+  ok(await pg.locator('#buyModal').isVisible(), 'laman jualan: butang beli membuka borang');
+  await pg.fill('#bNama', 'Nur Hana'); await pg.fill('#bEmel', 'hana@contoh.my'); await pg.fill('#bTel', '0177777777');
+  await pg.click('#buyGo');
+  await pg.waitForURL(/localhost:8830\/bc\d+/);
+  ok(true, 'borang dihantar: dibawa ke halaman bayaran ToyyibPay');
+  await pg.click('#bayar');
+  await pg.waitForURL(/\/mula\/\?pesanan=/);
+  await pg.waitForSelector('#tDibayar:not([hidden])', { timeout: 15000 });
+  const kodUI = (await pg.textContent('#tKod')).trim();
+  ok(/^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/.test(kodUI) && (await pg.textContent('header h1')).includes('Tahniah, Nur Hana'), 'halaman Tahniah: kod terpapar selepas bayaran disahkan');
+  await pg.screenshot({ path: join(ROOT, 'tests/out-tahniah.png') });
+  // Buka BIJAKU (mod ujian ?kunci supaya kunci sebenar digunakan di localhost)
+  const href = await pg.getAttribute('#tBuka', 'href');
+  await pg.goto(`${WEB}/index.html?kunci&${href.split('?')[1]}`);
+  await pg.waitForTimeout(2500);
+  ok(!!(await pg.evaluate(() => localStorage.getItem('bijaku-lesen'))), 'butang Buka BIJAKU: kod diaktifkan, token disimpan');
+  await pg.goto(`${WEB}/index.html?kunci`);
+  await pg.fill('input[aria-label="Nama pemain"]', 'Hana');
+  await pg.click('text=Seterusnya'); await pg.click('text=Seterusnya'); await pg.click('text=Jom Mula!');
+  await pg.waitForSelector('.mode-card');
+  ok(await pg.locator('.bj-trial').count() === 0, 'aplikasi: versi penuh (token sah, disemak luar talian)');
+  // tampal token orang lain / ubah suai
+  await pg.evaluate(() => { const t = localStorage.getItem('bijaku-lesen'); localStorage.setItem('bijaku-lesen', t.slice(0, -3) + (t.endsWith('A') ? 'BBB' : 'AAA')); });
+  await pg.reload(); await pg.waitForSelector('.mode-card');
+  ok(await pg.locator('.bj-trial').count() === 1, 'token diubah suai: kembali ke versi percubaan');
+  await pg.evaluate((t) => localStorage.setItem('bijaku-lesen', t), tok); // token sah tetapi peranti lain
+  await pg.reload(); await pg.waitForSelector('.mode-card');
+  ok(await pg.locator('.bj-trial').count() === 1, 'token dari peranti lain (disalin): ditolak');
+  // kod penuh melalui tetingkap
+  const penuh = await post('/api/admin/kod', { nama: 'Ujian Penuh' }, adm);
+  for (let i = 1; i <= 10; i++) await post('/api/aktif', { kod: penuh.j.kod, peranti: peranti(100 + i) });
+  await pg.click('.bj-trial >> text=Masukkan kod');
+  await pg.fill('input[aria-label="Kod akses"]', penuh.j.kod);
+  await pg.click('.modal-back >> text=Buka');
+  await pg.waitForSelector('text=sudah digunakan pada 10 peranti');
+  ok(true, 'kod penuh: mesej "sudah digunakan pada 10 peranti"');
+  await pg.fill('input[aria-label="Kod akses"]', kodUI);
+  await pg.click('.modal-back >> text=Buka');
+  await pg.waitForSelector('text=Peranti 1 daripada 10');
+  ok(true, 'kod sah dalam tetingkap (peranti sama dikira sekali): "Peranti 1 daripada 10"');
+  await pg.waitForTimeout(1600); await pg.waitForSelector('.mode-card');
+  ok(await pg.locator('.bj-trial').count() === 0, 'selepas kod: versi penuh');
+  // Tahniah: bayaran gagal
+  const b4 = await post('/api/beli', { nama: 'Gagal', emel: 'g@contoh.my', telefon: '0144444444' });
+  await pg.goto(b4.j.url); await pg.click('#gagal');
+  await pg.waitForSelector('#tBelum:not([hidden])', { timeout: 15000 });
+  ok((await pg.textContent('#tBelumT')).includes('tidak berjaya'), 'bayaran gagal: halaman menerangkan & tiada kod');
+  ok(!errs.length, 'tiada ralat JavaScript ' + errs.join(' | '));
+} catch (e) {
+  fails++; console.error('✗ Ralat ujian:', e.message.split('\n')[0]); try { console.error('URL:', globalThis.__pg?.url()); await globalThis.__pg?.screenshot({ path: join(ROOT, 'tests/out-gagal.png') }); } catch { /* */ } if (process.env.LOG) console.error(log.slice(-3000));
+} finally {
+  await browser?.close(); try { process.kill(-worker.pid, 'SIGTERM'); } catch { worker.kill(); } web.kill(); tp.close();
+  try { rmSync(tmp, { recursive: true, force: true }); } catch { /* */ }
+}
+console.log(fails ? `\n✗ ${fails} kegagalan` : '\n✓ Ujian jualan automatik lulus');
+process.exit(fails ? 1 : 0);

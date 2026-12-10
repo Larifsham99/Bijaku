@@ -5,7 +5,7 @@ import { AVATARS, COSTUMES, CHARACTERS } from '../data/content.js';
 import { speak, sfx } from '../audio.js';
 import { playerLevel } from '../store.js';
 import { DEMO_MAX, DEMO_TXT, SALES_URL, TRIAL } from '../demo.js';
-import { tryKod } from '../akses.js';
+import { tryKod, GUNA_KOD_LAMA, KOD_LAMA_TAMAT, TARIKH_LAMA_PAPAR } from '../akses.js';
 import { icon } from '../icons.js';
 
 export function avatarEl(p, cls = '') {
@@ -94,17 +94,29 @@ export function confirmBox(text, onYes, { yes = 'Ya', no = 'Tidak', emoji = '�
   return m;
 }
 
-// Mesej versi penuh (mod demo)
-// Tetingkap kod akses (kod diberi dalam emel selepas pembayaran)
-export function kodModal() {
-  const input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'XXXX-XXXX', 'aria-label': 'Kod akses',
-    style: { fontSize: '26px', textAlign: 'center', letterSpacing: '3px', width: '220px', padding: '10px', borderRadius: '16px', border: '3px solid #e1d8ef', textTransform: 'uppercase', fontWeight: '800' } });
-  const msg = h('p', { style: { color: '#d35400', minHeight: '22px', margin: 0, fontWeight: 700 } }, '');
+// Tetingkap kod akses. opts: { kod, sebab } (cth. dari pautan ?kod= yang gagal)
+const MESEJ_KOD = {
+  format: 'Kod akses ada 16 aksara, cth. ABCD-EFGH-JKMN-PQRS.',
+  'tidak-sah': 'Kod tidak sah. Semak semula kod pada halaman Tahniah atau dalam emel anda.',
+  batal: 'Kod ini telah dibatalkan. Sila hubungi kami jika anda pembeli asal.',
+  'luar-talian': 'Tiada internet. Sambung ke internet sekali untuk mengaktifkan kod, kemudian BIJAKU boleh dimainkan tanpa internet.',
+  'belum-sedia': 'Pengaktifan kod belum dibuka. Sila cuba lagi nanti atau hubungi kami.',
+};
+const mesejKod = (r) => r.sebab === 'penuh'
+  ? `Kod ini sudah digunakan pada ${r.had || 'semua'} peranti. Tukar telefon baharu? Hubungi kami${r.whatsapp ? ` di WhatsApp ${r.whatsapp}` : ''} untuk tetapan semula.`
+  : MESEJ_KOD[r.sebab] || MESEJ_KOD['tidak-sah'];
+export function kodModal(opts = {}) {
+  const input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'XXXX-XXXX-XXXX-XXXX', 'aria-label': 'Kod akses', maxlength: 24,
+    style: { fontSize: '22px', textAlign: 'center', letterSpacing: '2px', width: '300px', maxWidth: '86vw', padding: '10px', borderRadius: '16px', border: '3px solid #e1d8ef', textTransform: 'uppercase', fontWeight: '800' } });
+  if (opts.kod) input.value = opts.kod;
+  let dibatal = false; try { dibatal = !!localStorage.getItem('bijaku-lesen-batal'); } catch { /* */ }
+  const msg = h('p', { style: { color: '#d35400', minHeight: '22px', margin: 0, fontWeight: 700 } }, opts.sebab ? mesejKod(opts) : dibatal ? MESEJ_KOD.batal : '');
   const go1 = h('button', { class: 'btn green', type: 'button', onclick: check }, 'Buka');
   const m = modal(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center', textAlign: 'center' } },
     h('div', { class: 'emo', style: { fontSize: '54px' } }, '🔑'),
     h('h2', {}, 'Masukkan kod akses'),
-    h('p', { style: { margin: 0 } }, 'Kod akses dihantar ke emel anda selepas pembayaran. Semak juga folder Spam atau Promosi.'),
+    h('p', { style: { margin: 0 } }, 'Kod akses peribadi (16 aksara) terpapar sebaik bayaran berjaya (pautan untuk melihatnya semula ada dalam emel resit).'),
+    GUNA_KOD_LAMA ? h('p', { style: { margin: 0, color: '#d35400', fontWeight: 700 } }, KOD_LAMA_TAMAT ? `Kod promosi lama telah tamat pada ${TARIKH_LAMA_PAPAR}. Sila hubungi kami untuk kod peribadi baharu.` : `Kod promosi lama sah sehingga ${TARIKH_LAMA_PAPAR}. Sila masukkan kod peribadi baharu yang kami hantar.`) : null,
     input, msg,
     h('div', { class: 'row' },
       h('button', { class: 'btn ghost', type: 'button', onclick: () => m.close() }, 'Batal'), go1),
@@ -112,13 +124,13 @@ export function kodModal() {
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
   setTimeout(() => input.focus(), 50);
   async function check() {
-    go1.disabled = true;
-    const ok = await tryKod(input.value).catch(() => false);
+    go1.disabled = true; msg.style.color = '#7a4ee0'; msg.textContent = 'Menyemak kod…';
+    const r = await tryKod(input.value).catch(() => ({ ok: false, sebab: 'luar-talian' }));
     go1.disabled = false;
-    if (!ok) { msg.textContent = 'Kod tidak sah. Semak semula kod dalam emel anda.'; sfx.wrong?.(); return; }
-    msg.style.color = '#1fa45f'; msg.textContent = '✓ Kod sah! Membuka versi penuh…';
-    try { sessionStorage.setItem('bijaku-baru-buka', '1'); } catch { /* */ }
-    setTimeout(() => location.reload(), 700);
+    if (!r.ok) { msg.style.color = '#d35400'; msg.textContent = mesejKod(r); sfx.wrong?.(); return; }
+    msg.style.color = '#1fa45f'; msg.textContent = r.had ? `✓ Kod sah! Peranti ${r.guna} daripada ${r.had}. Membuka versi penuh…` : '✓ Kod sah! Membuka versi penuh…';
+    try { sessionStorage.setItem('bijaku-baru-buka', '1'); localStorage.removeItem('bijaku-lesen-batal'); } catch { /* */ }
+    setTimeout(() => location.reload(), 1200);
   }
   return m;
 }
