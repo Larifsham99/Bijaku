@@ -7,7 +7,7 @@
 import { h, clear, todayKey } from './ui.js';
 import { icon } from './icons.js';
 import { profile } from './store.js';
-import { speak, sfx, synth } from './audio.js';
+import { speak, speakAfter, JINGLE_MS, sfx, synth } from './audio.js';
 import { openCamera, stopCamera, cameraMessage } from './camera.js';
 import { go } from './nav.js';
 
@@ -166,7 +166,7 @@ export async function openSelfie(label = 'Juara hari ini!') {
     clear(stage); filters.hidden = true; stage.onclick = null; requestAnimationFrame(fit);
     stage.appendChild(h('img', { class: 'sf-photo', src: url, alt: 'Selfie juara' }));
     sfx.reward?.();
-    speak('Cantiknya! Simpan dalam album?', { mood: 'pujian' });
+    speakAfter(JINGLE_MS, 'Cantiknya! Simpan dalam album?', { mood: 'pujian' });
     const bar = root.querySelector('.sf-bar'); clear(bar);
     bar.append(
       h('button', { class: 'sf-btn', type: 'button', onclick: () => { sfx.tap(); URL.revokeObjectURL(url); root.remove(); stopped = false; document.removeEventListener('visibilitychange', onVis); openSelfie(label); } }, icon('replay'), 'Ulang'),

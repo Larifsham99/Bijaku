@@ -6,7 +6,7 @@ import { pauseMenu } from '../pause.js';
 import { ENGINES } from '../engines/index.js';
 import { MODES, generateLevel, makeRound, TIERS } from '../modes/index.js';
 import { PRAISE, ENCOURAGE, ISLAMIC_PRAISE, ISLAMIC_ENCOURAGE } from '../data/content.js';
-import { speak, stopSpeak, sfx, playSound, speakWord, haptic, voicePack, hasClip } from '../audio.js';
+import { speak, speakAfter, JINGLE_MS, stopSpeak, sfx, playSound, speakWord, haptic, voicePack, hasClip } from '../audio.js';
 import { TALK, pick, echoable } from '../talk.js';
 import { ribbon, selfieButton, praiseGate, breakStreak, getStreak, winBar } from '../cheer.js';
 import { icon } from '../icons.js';
@@ -254,17 +254,17 @@ export function playScreen(modeId, level) {
 
 function showLevelDone({ p, mode, level, stars, rewards, totalMistakes, special }) {
   demoDone(mode.id, stars);
-  sfx.win();
   confetti(40);
   const big = rewards.filter((r) => r.big);
-  if (big.length) setTimeout(() => sfx.reward(), 900);
+  // lagu dahulu (ganjaran besar: lagu ganjaran yang sudah termasuk lagu menang), suara selepasnya
+  if (big.length) sfx.reward(); else sfx.win();
   // ucapan penutup yang ringkas & mesra; sekali-sekala sebut nama anak (hanya dengan suara peranti,
   // supaya suara kekal konsisten apabila pakej suara rakaman digunakan)
   const alh = settings().islamic !== false;
   const msg = totalMistakes === 0 ? pick(TALK.doneAll) : pick(TALK.done);
   const nl = pick(TALK.doneName(callOf(p)));
   const nameLine = (settings().voiceEngine === 'peranti' || hasClip(nl)) && Math.random() < 0.35 ? ` ${nl}` : '';
-  speak(`${alh ? 'Alhamdulillah! ' : ''}${msg}${nameLine}`, { mood: 'pujian' });
+  speakAfter(JINGLE_MS, `${alh ? 'Alhamdulillah! ' : ''}${msg}${nameLine}`, { mood: 'pujian' });
   const content = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px', alignItems: 'center' } },
     h('div', { class: 'win-head' },
       h('span', { class: 'emo float' }, special ? '🎁' : '🎉'),
@@ -306,7 +306,7 @@ export function dailyPlayScreen(i) {
       save();
       if (all) {
         sfx.reward(); confetti(50);
-        speak(`${settings().islamic !== false ? 'Alhamdulillah! ' : 'Hebat! '}Semua cabaran hari ini selesai! Ini hadiah khas untuk kamu!`, { mood: 'pujian' });
+        speakAfter(JINGLE_MS, `${settings().islamic !== false ? 'Alhamdulillah! ' : 'Hebat! '}Semua cabaran hari ini selesai! Ini hadiah khas untuk kamu!`, { mood: 'pujian' });
         const m = modal(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center' } },
           h('div', { class: 'emo float', style: { fontSize: '80px' } }, '🏅'),
           h('h2', {}, 'Cabaran Harian Selesai!'),

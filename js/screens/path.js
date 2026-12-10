@@ -13,7 +13,7 @@ import { MODES } from '../modes/index.js';
 import { modeArt } from '../data/modeart.js';
 import { STICKERS } from '../data/content.js';
 import { icon } from '../icons.js';
-import { speak, sfx } from '../audio.js';
+import { speak, speakAfter, JINGLE_MS, sfx } from '../audio.js';
 import { LIMITED as DEMO, DEMO_MAX } from '../demo.js';
 import { ribbon, cheer, selfieButton } from '../cheer.js';
 import { EXTRAS } from './catalog.js';
@@ -232,7 +232,7 @@ export function pathScreen() {
       h('div', { class: 'lp-pop-box' }, h('div', { class: 'lp-pop-chest', html: CHEST(true) }), ribbon(big ? 'Tahniah!' : 'Hebat!', { sub: big ? 'Unit selesai!' : 'Peti harta dibuka!' }),
         h('div', { class: 'lp-pop-r' }, h('span', {}, icon('coin'), `+${coins}`), h('span', { class: 'emo' }, stk)), selfieButton(big ? `Unit ${parseInt(cid, 10)} selesai!` : 'Peti harta Laluan Bijak'), h('button', { class: 'btn green', type: 'button' }, 'Teruskan')));
     document.body.appendChild(back);
-    speak(big ? `Tahniah! Unit selesai. Kamu dapat ${coins} syiling dan satu pelekat!` : `Hebat! Kamu dapat ${coins} syiling dan satu pelekat!`, { mood: 'pujian' });
+    speakAfter(JINGLE_MS, big ? `Tahniah! Unit selesai. Kamu dapat ${coins} syiling dan satu pelekat!` : `Hebat! Kamu dapat ${coins} syiling dan satu pelekat!`, { mood: 'pujian' });
   }
 
   // tatal ke langkah semasa + sambutan langkah yang baru selesai
@@ -243,7 +243,7 @@ export function pathScreen() {
     if (ci !== null && ci < cur) {
       road.querySelector(`.lp-node[data-i="${ci}"]`)?.classList.add('just');
       sfx.correct(); confetti(18);
-      if (st.todayCount === st.goal) { setTimeout(() => { sfx.reward(); speak('Syabas! Matlamat hari ini tercapai. Kamu memang rajin!', { mood: 'pujian' }); }, 600); }
+      if (st.todayCount === st.goal) { setTimeout(() => { sfx.reward(); speakAfter(JINGLE_MS, 'Syabas! Matlamat hari ini tercapai. Kamu memang rajin!', { mood: 'pujian' }); }, 600); }
       else { cheer('good'); setTimeout(() => speak(st.todayCount < st.goal ? `Lagi ${st.goal - st.todayCount} langkah untuk capai matlamat hari ini!` : 'Jom sambung langkah seterusnya!', { interrupt: false }), 1300); }
     } else if (!Object.values(s.seen).some((d) => d !== 'awal') && cur === 0) {
       speak(`Ini Laluan Bijak, ${callOf(p)}! Setiap hari, ikut ${st.goal} langkah. Tekan bulatan yang bersinar untuk mula.`);
