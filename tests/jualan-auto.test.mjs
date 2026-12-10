@@ -222,6 +222,39 @@ try {
   await pg.goto(b4.j.url); await pg.click('#gagal');
   await pg.waitForSelector('#tBelum:not([hidden])', { timeout: 15000 });
   ok((await pg.textContent('#tBelumT')).includes('tidak berjaya'), 'bayaran gagal: halaman menerangkan & tiada kod');
+  // ---------- MOD BEBAS (Lapis 1: admin tidak log masuk HARI_BEBAS hari) ----------
+  const hb = await (await fetch(API + '/api/harga')).json();
+  ok(hb.bebas === false && (await post('/api/bebas', { peranti: peranti(900) })).s === 403, 'mod bebas: tidak aktif secara lalai, /api/bebas ditolak');
+  ok((await get('/api/admin/ringkasan', adm)).j.bakiHariBebas === 365, 'admin: kiraan mod percuma 365 hari dipaparkan');
+  wr(['d1', 'execute', 'bijaku', '--local', '--persist-to', tmp, '--command', "UPDATE tetapan SET nilai = '1000' WHERE kunci = 'admin_terakhir'"]);
+  ok((await (await fetch(API + '/api/harga')).json()).bebas === true, 'tiada log masuk admin > 365 hari: /api/harga melaporkan mod bebas');
+  const bb = await post('/api/beli', { nama: 'Lewat', emel: 'l@contoh.my', telefon: '0155555555' });
+  ok(bb.s === 410 && bb.j.bebas, 'mod bebas: jualan ditutup (tiada bil dicipta)');
+  const tb = await post('/api/bebas', { peranti: peranti(900) });
+  const isiB = JSON.parse(Buffer.from(tb.j.token.split('.')[0], 'base64url').toString());
+  ok(tb.j.ok && sahToken(tb.j.token) && isiB.k === 'BEBAS' && isiB.d === peranti(900), 'mod bebas: token percuma bertandatangan untuk peranti ini');
+  ok((await post('/api/semak', { kod: 'BEBAS', peranti: peranti(900) })).j.sah === true, 'token percuma kekal sah dalam semakan berkala');
+  const ctxB = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  await ctxB.route('**/js/konfig.js', (r) => r.fulfill({ contentType: 'text/javascript', body: `export const API_URL='${API}';export const KUNCI_AWAM=['${AWAM}'];export const PAYMENT_URL_LAMA='';` }));
+  const pb = await ctxB.newPage(); globalThis.__pg = pb;
+  pb.on('pageerror', (e) => errs.push(e.message));
+  await pb.goto(`${WEB}/jualan/`);
+  await pb.waitForFunction(() => document.querySelector('.price-amt [data-h="angka"]')?.textContent === '0');
+  ok((await pb.locator('[data-h="baru"]').first().textContent()) === 'PERCUMA' && (await pb.getAttribute('[data-buy]', 'href')) === '../', 'laman jualan mod bebas: PERCUMA, butang terus ke aplikasi');
+  await pb.goto(`${WEB}/index.html?kunci`);
+  await pb.fill('input[aria-label="Nama pemain"]', 'Adam');
+  await pb.click('text=Seterusnya'); await pb.click('text=Seterusnya'); await pb.click('text=Jom Mula!');
+  await pb.waitForSelector('.mode-card');
+  ok(await pb.locator('.bj-trial').count() === 1, 'mod bebas: aplikasi bermula sebagai versi percubaan');
+  await pb.waitForFunction(() => !!localStorage.getItem('bijaku-lesen'), null, { timeout: 15000 });
+  await pb.waitForTimeout(1500); await pb.waitForSelector('.mode-card');
+  ok(await pb.locator('.bj-trial').count() === 0, 'mod bebas: aplikasi mendapat token percuma & versi penuh dibuka sendiri');
+  await get('/api/admin/ringkasan', adm);
+  ok((await (await fetch(API + '/api/harga')).json()).bebas === false, 'admin log masuk semula: mod bebas tamat, jualan dibuka semula');
+  await pb.reload(); await pb.waitForSelector('.mode-card');
+  ok(await pb.locator('.bj-trial').count() === 0, 'token percuma yang sudah diberi kekal sah selepas admin kembali');
+  await ctxB.close();
+
   ok(!errs.length, 'tiada ralat JavaScript ' + errs.join(' | '));
 } catch (e) {
   fails++; console.error('✗ Ralat ujian:', e.message.split('\n')[0]); try { console.error('URL:', globalThis.__pg?.url()); await globalThis.__pg?.screenshot({ path: join(ROOT, 'tests/out-gagal.png') }); } catch { /* */ } if (process.env.LOG) console.error(log.slice(-3000));

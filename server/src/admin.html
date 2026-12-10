@@ -115,7 +115,8 @@ async function statistik() {
     kad('Bulan ini', s.bulan.n, rm(s.bulan.s)),
     kad('Jumlah jualan ToyyibPay', s.jumlah.n, rm(s.jumlah.s)),
     kad('Kod aktif', s.kodAktif, `${s.manual} kod manual · had ${s.had} peranti`),
-    kad('Menunggu pengesahan', s.menunggu, 'disemak automatik setiap 15 minit'));
+    kad('Menunggu pengesahan', s.menunggu, 'disemak automatik setiap 15 minit'),
+    kad('Mod percuma automatik', s.bakiHariBebas, `hari lagi jika tiada log masuk admin (dikira semula setiap kali log masuk)`));
 }
 async function cari() {
   const j = await api('cari?q=' + encodeURIComponent($('#q').value.trim()));

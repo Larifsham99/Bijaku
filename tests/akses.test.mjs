@@ -78,6 +78,38 @@ try {
   await pg.click('.bj-trial >> text=Masukkan kod');
   ok(await pg.locator('text=telah tamat').count() === 1, 'kod lama tamat: tetingkap kod menerangkan sebabnya');
 
+  // ---------- Lapis 2: pelayan senyap terlalu lama -> buka sendiri ----------
+  const HARI = 86400000;
+  async function senyap({ internet = true, pelayan = 'mati', sejakHari = 366, bilHari = 29, bebasT = false } = {}) {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    await ctx.route('**/js/konfig.js', (r) => r.fulfill({ contentType: 'text/javascript', body: "export const API_URL='https://api-mati.bijaku.test';export const KUNCI_AWAM=['11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo'];export const PAYMENT_URL_LAMA='';" }));
+    await ctx.route('https://api-mati.bijaku.test/**', (r) => (pelayan === 'mati' ? r.abort() : r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true,"harga_sen":2900,"asal_sen":4900,"bebas":false}' })));
+    for (const u of ['https://www.cloudflare.com/**', 'https://www.gstatic.com/**']) await ctx.route(u, (r) => (internet ? r.fulfill({ status: 204, body: '' }) : r.abort()));
+    const pg = await ctx.newPage(); pg.on('pageerror', (e) => errs.push(e.message));
+    await pg.goto(U);
+    await pg.evaluate(({ sejakHari, bilHari, bebasT, HARI }) => {
+      const kini = Date.now(), h = Math.floor(kini / HARI);
+      localStorage.setItem('bijaku-senyap-sejak', String(kini - sejakHari * HARI));
+      localStorage.setItem('bijaku-senyap-hari', JSON.stringify(Array.from({ length: bilHari }, (_, i) => h - 1 - i * 3)));
+      if (bebasT) localStorage.setItem('bijaku-bebas-tempatan', '1');
+    }, { sejakHari, bilHari, bebasT, HARI });
+    await pg.reload(); await daftar(pg);
+    await pg.waitForTimeout(7500);
+    return pg;
+  }
+  pg = await senyap();
+  ok(await pg.evaluate(() => localStorage.getItem('bijaku-bebas-tempatan')) === '1', 'Lapis 2: pelayan senyap > 365 hari pada 30 hari berlainan: dibuka');
+  await pg.goto(U); await pg.waitForSelector('.mode-card');
+  ok(!(await percubaan(pg)), 'Lapis 2: versi penuh selepas dibuka semula');
+  pg = await senyap({ bilHari: 10 });
+  ok(!(await pg.evaluate(() => localStorage.getItem('bijaku-bebas-tempatan'))), 'Lapis 2: hari gagal belum cukup: kekal dikunci');
+  pg = await senyap({ sejakHari: 200 });
+  ok(!(await pg.evaluate(() => localStorage.getItem('bijaku-bebas-tempatan'))), 'Lapis 2: senyap kurang 365 hari: kekal dikunci');
+  pg = await senyap({ internet: false });
+  ok(!(await pg.evaluate(() => localStorage.getItem('bijaku-bebas-tempatan'))) && JSON.parse(await pg.evaluate(() => localStorage.getItem('bijaku-senyap-hari'))).length === 29, 'Lapis 2: tiada internet langsung: hari tidak dikira');
+  pg = await senyap({ pelayan: 'hidup', bebasT: true });
+  ok(!(await pg.evaluate(() => localStorage.getItem('bijaku-bebas-tempatan') || localStorage.getItem('bijaku-senyap-sejak'))), 'Lapis 2: pelayan kembali (bukan mod bebas): kunci dipulihkan & kiraan dikosongkan');
+
   ok(!errs.length, 'tiada ralat JavaScript ' + errs.join(' | '));
 } finally { await b.close(); srv.kill(); }
 console.log(fails ? `\n✗ ${fails} kegagalan` : '\n✓ Ujian kod akses lulus');
