@@ -44,6 +44,18 @@ try {
   await page.fill('input[aria-label="Nama pemain"]', 'Ujian');
   await page.click('text=Seterusnya'); await page.click('text=Seterusnya'); await page.click('text=Jom Mula!');
   await page.waitForSelector('.mode-card');
+  // lalai: Selfie Juara tersembunyi (mesti dihidupkan ibu bapa)
+  ok(await page.evaluate(() => window.__dc.getState().settings.selfie) === false, 'Selfie Juara ditutup secara lalai');
+  await page.evaluate(() => window.__dc.go('/g/kedai/1'));
+  await page.waitForFunction(() => window.__gmPlay?.id === 'kedai');
+  for (let i = 0; i < 6 && !(await page.locator('.gm-win').count()); i++) { await page.evaluate(() => window.__gmPlay?.solve?.()); await page.waitForTimeout(2100); }
+  await page.waitForSelector('.gm-win');
+  ok(await page.locator('.bj-selfie-btn').count() === 0, 'butang Selfie Juara tidak dipaparkan secara lalai');
+  await page.evaluate(() => window.__dc.go('/trofi'));
+  await page.waitForSelector('.tabs');
+  ok(await page.locator('.bj-album-link').count() === 0, 'pautan Album Selfie tersembunyi secara lalai');
+  // ibu bapa hidupkan Selfie Juara
+  await page.evaluate(() => { window.__dc.getState().settings.selfie = true; });
   // tamatkan satu level (Kedai) → skrin menang ada butang selfie
   await page.evaluate(() => window.__dc.go('/g/kedai/1'));
   await page.waitForFunction(() => window.__gmPlay?.id === 'kedai');

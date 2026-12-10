@@ -161,7 +161,7 @@ function route() {
     case 'profil': el = profilesScreen(); break;
     case 'dunia': el = worldScreen(); break;
     case 'laluan': el = pathScreen(); break;
-    case 'album': el = lazyScreen(() => import('./selfie.js').then((mm) => mm.albumScreen())); break;
+    case 'album': el = settings().selfie !== true ? trophyScreen() : lazyScreen(() => import('./selfie.js').then((mm) => mm.albumScreen())); break;
     case 'mod': el = MODES[parts[1]] ? modeScreen(parts[1]) : homeScreen(); break;
     case 'main': el = MODES[parts[1]] ? playScreen(parts[1], Math.max(1, Math.min(50, +parts[2] || 1))) : homeScreen(); break;
     case 'harian': el = parts[1] !== undefined ? dailyPlayScreen(+parts[1]) : dailyScreen(); break;

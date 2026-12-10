@@ -61,6 +61,7 @@ export function defaultSettings() {
     timeLimit: 0, // minit sehari, 0 = tiada had
     disabledModes: [],
     lockShop: false,
+    selfie: false, // Selfie Juara: tersembunyi secara lalai, dihidupkan ibu bapa dalam Tetapan
     parentPin: '',
   };
 }

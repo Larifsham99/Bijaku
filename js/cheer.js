@@ -9,7 +9,7 @@ import { speak, hasClip } from './audio.js';
 import { settings } from './store.js';
 import { PRAISE, ENCOURAGE, ISLAMIC_PRAISE, ISLAMIC_ENCOURAGE } from './data/content.js';
 import { TALK } from './talk.js';
-import { cameraAllowed, cameraSupported } from './camera.js';
+import { selfieAllowed, cameraSupported } from './camera.js';
 import { sfx } from './audio.js';
 import { icon } from './icons.js';
 import { go } from './nav.js';
@@ -83,7 +83,7 @@ const WINGS = `<svg viewBox="0 0 220 90">
 
 // Butang "Selfie Juara" pada skrin kejayaan. Modul kamera dimuat hanya apabila ditekan.
 export function selfieButton(label = 'Juara hari ini!') {
-  if (!cameraAllowed() || !cameraSupported()) return null;
+  if (!selfieAllowed() || !cameraSupported()) return null;
   return h('button', { class: 'bj-selfie-btn', type: 'button', onclick: (e) => { e.stopPropagation(); sfx.tap(); import('./selfie.js').then((m) => m.openSelfie(label)); } }, h('span', { class: 'emo' }, '📸'), 'Selfie Juara');
 }
 

@@ -5,6 +5,8 @@
 import { settings } from './store.js';
 
 export const cameraAllowed = () => settings().camera !== false;
+// Selfie Juara mesti dihidupkan sendiri oleh ibu bapa (lalai: tutup)
+export const selfieAllowed = () => settings().selfie === true && cameraAllowed();
 export const cameraSupported = () => !!(typeof navigator !== 'undefined' && navigator.mediaDevices?.getUserMedia && window.isSecureContext !== false);
 
 export async function openCamera(facing = 'user', size = 480) {
