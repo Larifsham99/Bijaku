@@ -23,8 +23,8 @@ import { MODES } from './modes/index.js';
 import { go, clearBack, runBack, parentOf } from './nav.js';
 import { pauseOpen, closePause } from './pause.js';
 import { applyTheme, ensureThemeFields } from './theme.js';
-import { DEMO } from './demo.js';
-import { demoSplash } from './screens/demosplash.js';
+import { DEMO, soloRedirect } from './demo.js';
+import { demoSplash, demoEnd } from './screens/demosplash.js';
 import { addProfile } from './store.js';
 
 let pendingReload = false;
@@ -145,6 +145,9 @@ function route() {
   const st = getState();
   // demo: terus bermain tanpa pendaftaran
   if (DEMO && !st.profiles.length) addProfile({ name: 'Kawan', age: 4, avatar: 'coco' });
+  // demo SOLO (laman jualan): kekal dalam satu permainan sahaja
+  const solo = DEMO && soloRedirect(parts);
+  if (solo) { setTimeout(() => go(solo), 0); return; }
   const p = profile();
   ensureThemeFields(p);
   applyTheme(p?.theme);
@@ -176,6 +179,7 @@ function route() {
     case 'akhlak': el = akhlakView(parts.slice(1)); break;
     case 'g': el = gamesView(parts.slice(1)); break;
     case 'demo': el = DEMO ? demoSplash(parts[1]) : homeScreen(); break;
+    case 'demo-tamat': el = DEMO ? demoEnd(parts[1]) : homeScreen(); break;
     default: el = homeScreen();
   }
   app.appendChild(el);

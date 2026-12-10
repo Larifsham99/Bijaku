@@ -34,6 +34,14 @@ try {
     ok(await pg.locator(`${sel} .stk.got`).count() === 1, `${id}: pelekat dikumpul selepas level selesai`);
   };
   await main('abc', '#main');
+  // demo SOLO terkunci: selepas level 1, navigasi ke aplikasi penuh dibawa ke skrin penutup
+  {
+    const fa = pg.frames().find((f) => f.url().includes('solo=abc'));
+    await fa.evaluate(() => { location.hash = '/'; });
+    await pg.waitForTimeout(700);
+    ok((await fa.evaluate(() => location.hash)) === '#/demo-tamat/abc', 'demo terkunci: Rumah/Peta dibawa ke skrin penutup demo');
+    ok(await fa.locator('.ds-end .ds-go').count() === 1, 'skrin penutup demo dengan butang "Main lagi"');
+  }
   ok((await pg.locator('#trk').innerText()) === '1/2', 'penjejak pelekat 1/2');
   // mesej palsu daripada tetingkap lain tidak memberi pelekat
   await pg.evaluate(() => window.postMessage({ bijakuDemo: 'done', game: 'bunyi', solo: 'bunyi' }, '*'));
