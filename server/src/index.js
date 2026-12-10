@@ -142,7 +142,7 @@ async function beli(req, env) {
       billCallbackUrl: `${new URL(req.url).origin}/api/toyyibpay/callback`,
       billExternalReferenceNo: id, billTo: nama, billEmail: emel, billPhone: telefon,
       billSplitPayment: '0', billSplitPaymentArgs: '', billPaymentChannel: '2',
-      billContentEmail: 'Terima kasih! Kod akses BIJAKU anda terpapar sebaik bayaran berjaya dan dihantar ke emel ini.',
+      billContentEmail: `Terima kasih! Lihat kod akses BIJAKU anda (boleh dibuka semula bila-bila masa): ${env.LAMAN}/mula/?pesanan=${id}`,
       billChargeToCustomer: env.CAJ_PEMBELI || '', billExpiryDays: '3',
     });
   } catch { r = null; }

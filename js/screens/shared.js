@@ -115,7 +115,7 @@ export function kodModal(opts = {}) {
   const m = modal(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center', textAlign: 'center' } },
     h('div', { class: 'emo', style: { fontSize: '54px' } }, '🔑'),
     h('h2', {}, 'Masukkan kod akses'),
-    h('p', { style: { margin: 0 } }, 'Kod akses peribadi (16 aksara) terpapar sebaik bayaran berjaya, dan salinannya dihantar ke emel anda.'),
+    h('p', { style: { margin: 0 } }, 'Kod akses peribadi (16 aksara) terpapar sebaik bayaran berjaya (pautan untuk melihatnya semula ada dalam emel resit).'),
     GUNA_KOD_LAMA ? h('p', { style: { margin: 0, color: '#d35400', fontWeight: 700 } }, KOD_LAMA_TAMAT ? `Kod promosi lama telah tamat pada ${TARIKH_LAMA_PAPAR}. Sila hubungi kami untuk kod peribadi baharu.` : `Kod promosi lama sah sehingga ${TARIKH_LAMA_PAPAR}. Sila masukkan kod peribadi baharu yang kami hantar.`) : null,
     input, msg,
     h('div', { class: 'row' },
