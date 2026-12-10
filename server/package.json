@@ -1,0 +1,15 @@
+{
+  "name": "bijaku-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute bijaku --remote --file=schema.sql",
+    "kunci": "node jana-kunci.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4",
+    "tweetnacl": "^1.0.3"
+  }
+}
