@@ -2,7 +2,7 @@
 import { h, emo } from '../ui.js';
 import { modeArt } from '../data/modeart.js';
 import { go } from '../nav.js';
-import { profile, callOf } from '../store.js';
+import { profile, callOf, settings } from '../store.js';
 import { MODE_LIST, MODES } from '../modes/index.js';
 import { STICKERS } from '../data/content.js';
 import { BADGES, TROPHY_E, TROPHY_NAMES } from '../rewards.js';
@@ -15,7 +15,7 @@ export function trophyScreen(tab = 'trofi') {
   const p = profile();
   const scr = h('div', { class: 'screen' });
   scr.appendChild(topbar('🏆 Koleksi Saya', '/'));
-  scr.appendChild(h('button', { class: 'bj-album-link', type: 'button', onclick: () => { sfx.tap(); go('/album'); } }, h('span', { class: 'emo' }, '📸'), h('span', {}, h('b', {}, 'Album Selfie'), h('small', {}, 'Gambar kejayaan kamu')), icon('next')));
+  if (settings().selfie === true) scr.appendChild(h('button', { class: 'bj-album-link', type: 'button', onclick: () => { sfx.tap(); go('/album'); } }, h('span', { class: 'emo' }, '📸'), h('span', {}, h('b', {}, 'Album Selfie'), h('small', {}, 'Gambar kejayaan kamu')), icon('next')));
   const tabs = [['trofi', '🏆 Trofi'], ['pelekat', '🌈 Pelekat'], ['lencana', '🎖️ Lencana'], ['sijil', '📜 Sijil'], ['bintang', '⭐ Bintang']];
   scr.appendChild(h('div', { class: 'tabs' }, tabs.map(([id, n]) => h('button', { class: tab === id ? 'on' : '', type: 'button', onclick: () => { sfx.tap(); go('/trofi/' + id); } }, n))));
   const body = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } });

@@ -3,7 +3,7 @@ import { h, emo, toast, confetti, sleep } from '../ui.js';
 import { go } from '../nav.js';
 import { profile, save, addActivity } from '../store.js';
 import { topbar, guide } from './shared.js';
-import { speak, sfx, playSound, speakWord } from '../audio.js';
+import { speak, speakAfter, JINGLE_MS, sfx, playSound, speakWord } from '../audio.js';
 import { ENGINES } from '../engines/index.js';
 import { COLORING } from '../data/art.js';
 import { artSvg } from '../engines/art.js';
@@ -44,7 +44,7 @@ function freeApi(g, onFinish) {
     say: (t) => g.say(t),
     good() { sfx.pick(); },
     bad() { sfx.bump(); },
-    finish() { sfx.win(); confetti(20); toast('Hebat!', 'good', '🌟'); speak('Hebat!', { mood: 'pujian' }); onFinish && setTimeout(onFinish, 1300); },
+    finish() { sfx.win(); confetti(20); toast('Hebat!', 'good', '🌟'); speakAfter(JINGLE_MS, 'Hebat!', { mood: 'pujian' }); onFinish && setTimeout(onFinish, 1300); },
   };
 }
 

@@ -3,7 +3,7 @@
 // =====================================================================
 import { initStore, profile, getState, settings, flush, save } from './store.js';
 import { markPlayed } from './recommend.js';
-import { unlockAudio, startMusic, loadVoicePack, speak, sfx } from './audio.js';
+import { unlockAudio, startMusic, loadVoicePack, speak, speakAfter, stopSpeak, playSound, sfx } from './audio.js';
 import { clear, toast, confetti } from './ui.js';
 import { tryKod, semakBerkala } from './akses.js';
 import { kodModal } from './screens/shared.js';
@@ -162,7 +162,7 @@ function route() {
     case 'profil': el = profilesScreen(); break;
     case 'dunia': el = worldScreen(); break;
     case 'laluan': el = pathScreen(); break;
-    case 'album': el = lazyScreen(() => import('./selfie.js').then((mm) => mm.albumScreen())); break;
+    case 'album': el = settings().selfie !== true ? trophyScreen() : lazyScreen(() => import('./selfie.js').then((mm) => mm.albumScreen())); break;
     case 'mod': el = MODES[parts[1]] ? modeScreen(parts[1]) : homeScreen(); break;
     case 'main': el = MODES[parts[1]] ? playScreen(parts[1], Math.max(1, Math.min(50, +parts[2] || 1))) : homeScreen(); break;
     case 'harian': el = parts[1] !== undefined ? dailyPlayScreen(+parts[1]) : dailyScreen(); break;
@@ -254,6 +254,10 @@ async function boot() {
   addEventListener('pointerdown', first);
   route();
   try {
+    if (sessionStorage.getItem('bijaku-dikemas-kini')) {
+      sessionStorage.removeItem('bijaku-dikemas-kini');
+      if (!sessionStorage.getItem('bijaku-baru-buka')) setTimeout(() => toast('BIJAKU telah dikemas kini', 'good', '✨'), 600);
+    }
     if (sessionStorage.getItem('bijaku-baru-buka')) {
       sessionStorage.removeItem('bijaku-baru-buka');
       setTimeout(() => { toast('Versi penuh BIJAKU dibuka! Selamat bermain', 'good', '🎉'); confetti(40); }, 600);
@@ -268,14 +272,26 @@ async function boot() {
     let hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!hadController) { hadController = true; return; }
+      try { sessionStorage.setItem('bijaku-dikemas-kini', '1'); } catch { /* */ }
       if (inGame()) pendingReload = true; else location.reload();
     });
-    navigator.serviceWorker.register('sw.js').then((reg) => {
-      addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    // updateViaCache 'none': sw.js sentiasa diambil terus dari pelayan (bukan cache HTTP 10 minit GitHub Pages)
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+      let last = 0;
+      const check = () => {
+        if (!navigator.onLine || Date.now() - last < 15000) return;
+        last = Date.now();
+        reg.update().catch(() => {});
+      };
+      // Semak versi baharu: bila aplikasi dibuka semula, bila internet kembali, dan setiap 15 minit semasa dibuka
+      addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+      addEventListener('online', check);
+      addEventListener('focus', check);
+      setInterval(() => { if (document.visibilityState === 'visible') check(); }, 15 * 60 * 1000);
     }).catch(() => { /* luar talian tidak tersedia */ });
   }
   addEventListener('beforeunload', flush);
-  window.__dc = { go, getState, MODES, session: currentSession, speak };
+  window.__dc = { go, getState, MODES, session: currentSession, speak, speakAfter, stopSpeak, playSound };
   // Pengawal ralat: jika berlaku ralat tidak dijangka semasa bermain, anak tidak tersekat
   let guardOpen = false;
   const onCrash = () => {

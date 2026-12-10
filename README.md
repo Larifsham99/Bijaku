@@ -52,7 +52,7 @@ Tiada langkah binaan diperlukan. Aplikasi ini hanya menggunakan HTML, CSS dan Ja
 
 ## Kemas kini & kestabilan
 
-* **Pautan kekal sama.** Setiap kali kod ditolak ke cabang utama, GitHub Actions menguji kesemua 750 level dan kemudian menerbitkan semula ke alamat yang sama. Pengguna sedia ada menerima versi baharu secara automatik apabila membuka aplikasi. Muat semula tidak berlaku di tengah-tengah level.
+* **Pautan kekal sama.** Setiap kali kod ditolak ke cabang utama, GitHub Actions menguji kesemua 750 level dan kemudian menerbitkan semula ke alamat yang sama. Pengguna sedia ada menerima versi baharu secara automatik: aplikasi menyemak kemas kini apabila dibuka, apabila internet kembali (online), dan setiap 15 minit semasa dibuka. Selepas dikemas kini, mesej "BIJAKU telah dikemas kini" dipaparkan. Muat semula tidak berlaku di tengah-tengah level.
 * **Kemajuan tidak hilang** semasa kemas kini. Data disimpan dua kali dalam peranti (IndexedDB dan localStorage, dan salinan paling baharu digunakan), dan pelayar diminta untuk tidak memadamnya.
 * **Jangan tukar alamat** (nama repositori, nama pengguna GitHub atau domain). Data anak terikat pada alamat. Jika alamat berubah, pengguna perlu "Simpan sandaran" dan "Pulihkan sandaran" dari Ruang Ibu Bapa.
 * **Ralat tidak dijangka** semasa bermain memaparkan mesej "Teruskan" supaya anak tidak tersekat.

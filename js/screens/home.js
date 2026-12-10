@@ -8,7 +8,7 @@ import { AVATARS, CHARACTERS, DOA } from '../data/content.js';
 import { icon } from '../icons.js';
 import { avatarEl, statPills, guide, parentGate } from './shared.js';
 import { dailySet } from './daily.js';
-import { speak, sfx, voicePack, hasClip } from '../audio.js';
+import { speak, sfx, voicePack, hasClip, JINGLE_MS } from '../audio.js';
 import { limitSeconds } from './timeout.js';
 import { DEMO, DEMO_MAX, DEMO_TXT, SALES_URL, LIMITED, TRIAL } from '../demo.js';
 import { kodModal } from './shared.js';
@@ -59,13 +59,20 @@ export function nextPlay(p) {
   return { m, L };
 }
 
+let freshWelcome = null;
 export function homeScreen() {
   const p = profile();
   if (!p) { setTimeout(() => go('/profil'), 0); return h('div'); }
   const lv = playerLevel(p);
   const d = dailySet(p);
   const scr = h('div', { class: 'screen bj-home' }, h('div', { class: 'bj-stage', 'aria-hidden': 'true' }));
-  later(() => { const g = greet(callOf(p)); speak(settings().voiceEngine === 'peranti' || hasClip(g) ? g : greet('')); }, 400);
+  // profil baharu: lagu "Jom Mula!" dahulu, kemudian "Selamat datang…", kemudian salam (bergilir, tiada pertindihan)
+  const welcome = freshWelcome; freshWelcome = null;
+  later(() => {
+    const g = greet(callOf(p));
+    if (welcome) speak(welcome);
+    speak(settings().voiceEngine === 'peranti' || hasClip(g) ? g : greet(''), { interrupt: !welcome });
+  }, welcome ? JINGLE_MS : 400);
 
   // ---- kepala: logo, bintang, pemain ----
   scr.appendChild(h('header', { class: 'bj-top' },
@@ -261,7 +268,7 @@ export function onboardingScreen({ addMode = false } = {}) {
         h('button', { class: 'btn big green', type: 'button', onclick: () => {
           const np = addProfile({ name, age, avatar, call });
           sfx.win();
-          speak(`Selamat datang ke ${BRAND.say}, ${callOf(np)}!`);
+          freshWelcome = `Selamat datang ke ${BRAND.say}, ${callOf(np)}!`; // disebut oleh skrin utama selepas lagu
           go('/');
         } }, emo('🚀'), 'Jom Mula!'));
       if (!addMode) say('Pilih kawan bermain kamu!');

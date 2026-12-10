@@ -6,7 +6,7 @@ import { ribbon, selfieButton, winBar } from '../cheer.js';
 import { go } from '../nav.js';
 import { lockNotice } from '../notice.js';
 import { profile, save, addActivity, callOf } from '../store.js';
-import { speak, stopSpeak, sfx, haptic } from '../audio.js';
+import { speak, speakAfter, JINGLE_MS, stopSpeak, sfx, haptic } from '../audio.js';
 import { icon } from '../icons.js';
 import { parentGate } from '../screens/shared.js';
 import { overLimit } from '../screens/timeout.js';
@@ -160,7 +160,8 @@ export function storyScreen(id, onClean) {
       sfx.reward();
       save();
       // 2) suara pengajaran & ganjaran: masuk giliran selepas suara tahniah (tiada pertindihan)
-      if (alive) speak(`${st.lesson} ${res.first ? `${PLANTS[CATS[st.cat].plant].n} ditanam di kebun kamu!` : ''}${res.milestone ? ` ${res.milestone.n}` : ''}`, { mood: 'pujian', interrupt: false });
+      //    tunggu lagu ganjaran tamat dahulu
+      if (alive) speakAfter(JINGLE_MS, `${st.lesson} ${res.first ? `${PLANTS[CATS[st.cat].plant].n} ditanam di kebun kamu!` : ''}${res.milestone ? ` ${res.milestone.n}` : ''}`, { mood: 'pujian', interrupt: false });
       if (p && overLimit(p)) later(() => go('/'), 4000);
     } else {
       busy = btn;
