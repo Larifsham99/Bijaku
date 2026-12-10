@@ -1,7 +1,7 @@
 // Ujian TEKA SILANG CILIK: 450 level (data) + permainan sebenar dalam pelayar
 // node tests/silang.test.mjs          -> data + pelayar
 // node tests/silang.test.mjs --data   -> data sahaja
-import { CHAPTERS, LEVELS_PER_CHAPTER } from '../js/tekasilang/data.js';
+import { CHAPTERS, LEVELS_PER_CHAPTER, VISIBLE_CI, chapterHidden } from '../js/tekasilang/data.js';
 import { buildLevel, TOTAL, isPlate } from '../js/tekasilang/levels.js';
 import { ART } from '../js/tekasilang/art.js';
 import { NABI, PRAISE, ENCOURAGE, ISLAMIC_PRAISE, ISLAMIC_ENCOURAGE } from '../js/data/content.js';
@@ -62,7 +62,7 @@ for (let ci = 0; ci < CHAPTERS.length; ci++) for (let n = 1; n <= LEVELS_PER_CHA
   const sig = JSON.stringify(L.rounds);
   if (sigs.has(sig)) bad(id, `sama dengan ${sigs.get(sig)}`); sigs.set(sig, id);
 }
-ok(ids.size === TOTAL && TOTAL === 450, `${ids.size} level tersedia (15 chapter × 30)`);
+ok(ids.size === 450 && TOTAL === VISIBLE_CI.length * 30, `${ids.size} level tersedia (15 chapter × 30); ${TOTAL} dipaparkan (bab ditangguh disembunyikan)`);
 ok(probs.length === 0, `semua level sah: jawapan ada dalam pilihan huruf, grid silang konsisten, tiada pendua${probs.length ? '\n   ' + probs.slice(0, 12).join('\n   ') : ''}`);
 ok(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'I', 'J'].every((m) => modes[m] > 0) && buildLevel(0, 17).mode === 'H', `10 mekanik digunakan: ${JSON.stringify(modes)} + H (campuran)`);
 // kepelbagaian kosa kata: banyak perkataan berbeza, tiada pengulangan berlebihan
@@ -126,7 +126,7 @@ try {
   ok(await page.locator('.mode-card').count() === 15, '15 permainan asal kekal');
   await page.locator('.ts-entry:visible').click();
   await page.waitForSelector('.ts-home .ts-chap');
-  ok(await page.locator('.ts-chap').count() === 15, 'kad Teka Silang membuka 15 chapter');
+  ok(await page.locator('.ts-chap').count() === VISIBLE_CI.length, `kad Teka Silang membuka ${VISIBLE_CI.length} chapter (bab ditangguh disembunyikan)`);
   // rakam sebarang suara (permainan ini mesti tanpa suara)
   await page.evaluate(() => { const o = speechSynthesis.speak.bind(speechSynthesis); speechSynthesis.speak = (u) => { (window.__spoken ||= []).push(u.text); }; window.__spokenStart = 1; });
   const play = async (ci, n, label) => {
@@ -156,19 +156,19 @@ try {
   const want = { B: 'huruf hilang', I: 'cari huruf', D: 'silang mini', G: 'bayang', C: 'huruf terapung', F: 'padan perkataan', H: 'campuran', E: 'silang bergambar', J: 'lengkapkan papan' };
   for (const [m, label] of Object.entries(want)) {
     let f = null;
-    for (let ci = 0; ci < 15 && !f; ci++) for (let n = 2; n < 30 && !f; n++) { const L = buildLevel(ci, n); if (L.mode === m || (m !== 'H' && L.rounds.some((r) => r.mode === m))) f = [ci, n]; }
+    for (let ci = 0; ci < 15 && !f; ci++) if (!chapterHidden(ci)) for (let n = 2; n < 30 && !f; n++) { const L = buildLevel(ci, n); if (L.mode === m || (m !== 'H' && L.rounds.some((r) => r.mode === m))) f = [ci, n]; }
     await play(f[0], f[1], `Mod ${m} – ${label} (${CHAPTERS[f[0]].n} L${f[1]})`);
   }
   if (process.argv.includes('--all')) {
     let n0 = 0;
-    for (let ci = 0; ci < 15; ci++) for (let n = 1; n <= 30; n++) {
+    for (const ci of VISIBLE_CI) for (let n = 1; n <= 30; n++) {
       await page.evaluate(([ci, n]) => { location.hash = `/silang/main/${ci}/${n}`; }, [ci, n]);
       await page.waitForSelector('.ts-pz', { timeout: 8000 });
       for (let i = 0; i < 8 && !(await page.locator('.ts-win').count()); i++) { await page.evaluate(() => window.__tsPlay?.solve()); await page.waitForTimeout(250); }
       if (await page.locator('.ts-win').count()) n0++; else console.log('  tidak selesai: ' + buildLevel(ci, n).id);
       if (n0 % 50 === 0) console.log(`  ... ${n0} level`);
     }
-    ok(n0 === 450, `kesemua 450 level dimainkan hingga tamat dalam pelayar (${n0})`);
+    ok(n0 === TOTAL, `kesemua ${TOTAL} level dimainkan hingga tamat dalam pelayar (${n0})`);
   }
   await play(9, 30, 'Chapter Master 25 Nabi (L30)');
   ok(await page.locator('.ts-win.master').count() === 1, 'level 30 memaparkan pelekat & pingat chapter');

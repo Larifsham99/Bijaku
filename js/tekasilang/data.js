@@ -5,6 +5,7 @@
 //  perkataan ini sentiasa dipaparkan sebahagian supaya anak boleh mengenalnya.
 //  Kandungan agama: istilah asas sahaja (tiada hukum baharu, tiada ayat al-Quran).
 // =====================================================================
+import { ditangguh } from '../tangguh.js';
 const W = (w, art, cat) => ({ w, art, cat });
 
 export const CHAPTERS = [
@@ -75,6 +76,11 @@ const seen = new Set();
 CHAPTERS[14].words = CHAPTERS.slice(0, 14).flatMap((c) => c.words).filter((x) => x.art !== 'plat' && (seen.has(x.w) ? false : seen.add(x.w)));
 
 export const LEVELS_PER_CHAPTER = 30;
+// Bab ditangguh (js/tangguh.js) disembunyikan sementara; datanya kekal & indeks bab tidak berubah.
+export const chapterHidden = (ci) => !!CHAPTERS[ci] && ditangguh(CHAPTERS[ci].id);
+export const VISIBLE_CI = CHAPTERS.map((_, ci) => ci).filter((ci) => !chapterHidden(ci));
+// bab kelihatan sebelum ci (untuk syarat buka bab)
+export const prevVisible = (ci) => VISIBLE_CI.filter((x) => x < ci).pop() ?? -1;
 export const CATEGORY_NAMES = {
   iman: 'Iman', islam: 'Islam', solat: 'Solat', waktu: 'Waktu solat', pakaian: 'Pakaian solat', wuduk: 'Wuduk', anggota: 'Anggota badan', doa: 'Doa harian',
   adab: 'Adab', keluarga: 'Keluarga', masjid: 'Masjid', quran: 'Al-Quran', nabi: 'Nabi', kisah: 'Kisah nabi', makanan: 'Makanan', alam: 'Ciptaan Allah',

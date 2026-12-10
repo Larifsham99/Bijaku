@@ -2,7 +2,9 @@
 // node tests/games.test.mjs [--data]
 globalThis.localStorage = { d: {}, getItem(k) { return this.d[k] ?? null; }, setItem(k, v) { this.d[k] = String(v); } };
 const { makeRng } = await import('../js/rng.js');
-const { GAMES, GAME_IDS, GAME_LEVELS } = await import('../js/games/registry.js');
+const { GAMES, ALL_GAMES, GAME_IDS, GAME_LEVELS } = await import('../js/games/registry.js');
+const { ditangguh } = await import('../js/tangguh.js');
+const HIDDEN_GAMES = Object.keys(ALL_GAMES).filter(ditangguh); // ciri ditangguh (js/tangguh.js)
 const robot = await import('../js/games/robot.js');
 const kedai = await import('../js/games/kedai.js');
 const makmal = await import('../js/games/makmal.js');
@@ -13,7 +15,8 @@ const fs = await import('node:fs');
 let failures = 0;
 const ok = (c, m) => { if (c) console.log('✓ ' + m); else { failures++; console.log('✗ ' + m); } };
 
-ok(GAME_IDS.length === 9 && GAME_IDS.every((id) => GAMES[id].chapters.length === 3 && fs.existsSync(GAMES[id].img)), '9 permainan baharu berdaftar, 3 bab setiap satu, ilustrasi kad wujud');
+ok(Object.keys(ALL_GAMES).length === 9 && Object.values(ALL_GAMES).every((g) => g.chapters.length === 3 && fs.existsSync(g.img)), '9 permainan baharu berdaftar, 3 bab setiap satu, ilustrasi kad wujud');
+ok(GAME_IDS.length === 9 - HIDDEN_GAMES.length && HIDDEN_GAMES.every((id) => !GAMES[id]), `permainan ditangguh disembunyikan daripada aplikasi (${HIDDEN_GAMES.join(', ') || 'tiada'})`);
 
 // ---------- Robot: setiap teka-teki boleh diselesaikan & penyelesaian disahkan dengan simulasi ----------
 const DIRS = { atas: [0, -1], bawah: [0, 1], kiri: [-1, 0], kanan: [1, 0] };
@@ -154,7 +157,7 @@ try {
   await page.click('text=Seterusnya'); await page.click('text=Seterusnya'); await page.click('text=Jom Mula!');
   await page.waitForSelector('.mode-card');
   ok(await page.locator('.mode-card').count() === 15, '15 permainan asal kekal');
-  ok(await page.locator('.bj-xtile', { hasText: 'Robot Kod Cilik' }).count() === 1 && await page.locator('.bj-xtile', { hasText: 'Jom Berwuduk' }).count() === 1, 'kad permainan baharu dalam rak kategori');
+  ok(await page.locator('.bj-xtile', { hasText: 'Robot Kod Cilik' }).count() === 1 && await page.locator('.bj-xtile', { hasText: 'Jom Berwuduk' }).count() === (ditangguh('wuduk') ? 0 : 1), 'kad permainan baharu dalam rak kategori (permainan ditangguh tiada)');
   await page.locator('.bj-xtile', { hasText: 'Kedai Runcit Cilik' }).click();
   await page.waitForSelector('.gm-map .gm-lv');
   ok(await page.locator('.gm-lv').count() === 30 && await page.locator('.gm-lv.locked').count() === 29, 'peta level: 30 level, hanya level 1 terbuka');
@@ -175,7 +178,7 @@ try {
   await page.goto(`http://localhost:${PORT}/index.html#/`);
   await page.reload();
   await page.waitForSelector('.mode-card');
-  for (const [id, n] of [['guling', 14], ['imbang', 22], ['pemburu', 14], ['pemburu', 25], ['lompat', 9], ['lompat', 14], ['lompat', 27], ['bina', 12], ['bina', 22], ['robot', 15], ['robot', 28], ['kedai', 14], ['kedai', 26], ['makmal', 4], ['makmal', 16], ['makmal', 27], ['wuduk', 7], ['wuduk', 13], ['wuduk', 22], ['wuduk', 30]]) {
+  for (const [id, n] of [['guling', 14], ['imbang', 22], ['pemburu', 14], ['pemburu', 25], ['lompat', 9], ['lompat', 14], ['lompat', 27], ['bina', 12], ['bina', 22], ['robot', 15], ['robot', 28], ['kedai', 14], ['kedai', 26], ['makmal', 4], ['makmal', 16], ['makmal', 27], ['wuduk', 7], ['wuduk', 13], ['wuduk', 22], ['wuduk', 30]].filter(([g]) => GAMES[g])) {
     const st = await playLevel(id, n);
     ok(st >= 1, `${GAMES[id].n} L${n} (${GAMES[id].chapters[Math.min(2, Math.floor((n - 1) / 10))]}) dimainkan hingga tamat`);
   }
@@ -189,7 +192,7 @@ try {
   // Dunia: pulau baharu
   await page.evaluate(() => window.__dc.go('/dunia'));
   await page.waitForSelector('.bj-isle');
-  ok(await page.locator('.bj-isle').count() === 27, 'Dunia BIJAKU: 27 pulau');
+  ok(await page.locator('.bj-isle').count() === 27 - HIDDEN_GAMES.length, `Dunia BIJAKU: ${27 - HIDDEN_GAMES.length} pulau`);
   // kunci ibu bapa
   await page.evaluate(() => { window.__dc.getState().settings.disabledModes.push('robot'); window.__dc.go('/'); });
   await page.waitForSelector('.mode-card');

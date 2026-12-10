@@ -10,7 +10,7 @@ import { icon } from '../icons.js';
 import { overLimit } from '../screens/timeout.js';
 import { LIMITED as DEMO, DEMO_MAX } from '../demo.js';
 import { demoUpgrade } from '../screens/shared.js';
-import { CHAPTERS, LEVELS_PER_CHAPTER } from './data.js';
+import { CHAPTERS, LEVELS_PER_CHAPTER, chapterHidden, prevVisible, VISIBLE_CI } from './data.js';
 import { buildLevel, TOTAL, isPlate } from './levels.js';
 import { artSvg } from './art.js';
 import { sfx, unlock } from './sound.js';
@@ -110,23 +110,25 @@ export function homeScreen() {
     h('span', { class: 'ts-cta-tiles' }, tile('A', { cls: 'mini' }), tile('B', { cls: 'mini' }))));
   const grid = h('div', { class: 'ts-chapters' });
   CHAPTERS.forEach((c, ci) => {
-    const open = S.chapterOpen(t, ci), done = S.chapterDone(t, c.id);
-    grid.appendChild(h('button', { class: `ts-chap ${open ? '' : 'locked'}`, type: 'button', style: `--cc:${c.c};--cc2:${c.c2}`, 'aria-label': `${c.n}, ${done} daripada 30`, onclick: () => {
+    if (chapterHidden(ci)) return; // bab ditangguh (js/tangguh.js)
+    const open = S.chapterOpen(t, ci), done = S.chapterDone(t, c.id), pv = prevVisible(ci);
+    const btn = h('button', { class: `ts-chap ${open ? '' : 'locked'}`, type: 'button', style: `--cc:${c.c};--cc2:${c.c2}`, 'aria-label': `${c.n}, ${done} daripada 30`, onclick: () => {
       unlock();
-      if (!open) { wobble(grid.children[ci]); lockNotice(`Bab ${c.n} masih berkunci.`, { sub: `Tamatkan 10 level dalam bab ${CHAPTERS[ci - 1].n} dahulu. Kemajuan disimpan dalam peranti ini.`, action: () => go(`/silang/bab/${ci - 1}`), actionLabel: `Buka ${CHAPTERS[ci - 1].n}` }); return; }
+      if (!open) { wobble(btn); lockNotice(`Bab ${c.n} masih berkunci.`, { sub: `Tamatkan 10 level dalam bab ${CHAPTERS[pv].n} dahulu. Kemajuan disimpan dalam peranti ini.`, action: () => go(`/silang/bab/${pv}`), actionLabel: `Buka ${CHAPTERS[pv].n}` }); return; }
       sfx.tap(); go(`/silang/bab/${ci}`);
     } },
-      h('span', { class: 'ts-chap-num' }, String(ci + 1)),
+      h('span', { class: 'ts-chap-num' }, String(VISIBLE_CI.indexOf(ci) + 1)),
       art(c.icon, 78, 'ts-chap-art'),
       h('b', {}, c.n),
       h('span', { class: 'ts-bar' }, h('i', { style: { width: `${(done / 30) * 100}%` } })),
       h('small', {}, `${done}/30`),
       S.medalOf(t, c.id) ? h('span', { class: 'ts-medal' }, icon('medal')) : null,
-      open ? null : h('span', { class: 'ts-lock' }, icon('lock'))));
+      open ? null : h('span', { class: 'ts-lock' }, icon('lock')));
+    grid.appendChild(btn);
   });
   scr.appendChild(grid);
   scr.appendChild(h('button', { class: 'ts-book-btn', type: 'button', onclick: () => { sfx.tap(); go('/silang/pelekat'); } }, icon('star'), 'Buku Pelekat'));
-  scr.appendChild(h('p', { class: 'ts-foot' }, `${TOTAL} level · ${CHAPTERS.length} chapter · tanpa iklan`));
+  scr.appendChild(h('p', { class: 'ts-foot' }, `${TOTAL} level · ${VISIBLE_CI.length} chapter · tanpa iklan`));
   return scr;
 }
 
@@ -169,7 +171,7 @@ export function stickerScreen() {
   const t = tp();
   const scr = h('div', { class: 'ts-screen ts-stickers' });
   scr.appendChild(top('Buku Pelekat', '/silang', starPill(S.totalStars(t))));
-  scr.appendChild(h('div', { class: 'ts-book' }, ...CHAPTERS.map((c) => {
+  scr.appendChild(h('div', { class: 'ts-book' }, ...CHAPTERS.filter((_, ci) => !chapterHidden(ci)).map((c) => {
     const got = S.medalOf(t, c.id);
     return h('div', { class: `ts-sticker ${got ? 'got' : ''}`, style: `--cc:${c.c};--cc2:${c.c2}` }, art(c.icon, 76), h('small', {}, c.n), got ? h('span', { class: 'ts-medal' }, icon('medal')) : h('span', { class: 'ts-lock' }, icon('lock')));
   })));

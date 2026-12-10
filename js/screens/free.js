@@ -12,6 +12,7 @@ import { picture } from '../engines/puzzle.js';
 import { makeRng } from '../rng.js';
 import { settings } from '../store.js';
 import { checkBadges } from '../rewards.js';
+import { ditangguh } from '../tangguh.js';
 
 const ACTS = [
   { id: 'warna', e: '🖍️', n: 'Mewarna Bebas', c: 'linear-gradient(160deg,#ff8fab,#ff6b6b)' },
@@ -135,6 +136,7 @@ export function freeScreen(act, args = []) {
       bentuk: { n: 'Bentuk', e: '🔷', items: C.SHAPES.map((s) => ({ shape: s.id, n: s.n, en: s.en })) },
       hijaiyah: { n: 'Hijaiyah', e: 'ا', items: C.HIJAIYAH.map((x) => ({ ar: x.a, n: x.n })) },
     };
+    if (ditangguh('hijaiyah')) delete groups.hijaiyah; // ciri ditangguh (js/tangguh.js)
     if (!args[0]) {
       g.say('Pilih kategori untuk diteroka.');
       stage.appendChild(h('div', { class: 'grid-coll', style: { gridTemplateColumns: 'repeat(auto-fill, minmax(130px,1fr))' } }, Object.entries(groups).map(([id, gr]) => h('button', { class: 'explore-card', type: 'button', onclick: () => go('/bebas/teroka/' + id) }, h('div', { class: 'emo' }, gr.e), h('div', { class: 'lbl' }, gr.n)))));

@@ -7,12 +7,13 @@
 // =====================================================================
 import { levelsDone, mastery } from './store.js';
 import { MODES } from './modes/index.js';
+import { ditangguh } from './tangguh.js';
 
 // skill -> permainan
 const SKILL_MODE = { abc: 'abc', bayang: 'bayang', bentuk: 'warna', bunyi: 'bunyi', corak: 'minda', haiwan: 'haiwan', harian: 'harian', ingat: 'ingatan', kelas: 'kelas', minda: 'minda', misi: 'misi', nombor: 'nombor', puzzle: 'puzzle', seni: 'seni', soleh: 'soleh', warna: 'warna' };
 // susunan kesesuaian umur (mudah -> mencabar)
-const ORDER_KECIL = ['warna', 'bunyi', 'haiwan', 'abc', 'nombor', 'ingatan', 'bayang', 'puzzle', 'seni', 'soleh', 'wuduk', 'akhlak', 'kedai', 'harian', 'makmal', 'maze', 'misi', 'pemburu', 'minda', 'kelas', 'lumba', 'lompat', 'silang', 'robot', 'bina', 'guling', 'imbang'];
-const ORDER_BESAR = ['abc', 'nombor', 'kelas', 'kedai', 'makmal', 'robot', 'silang', 'minda', 'misi', 'soleh', 'wuduk', 'akhlak', 'maze', 'pemburu', 'harian', 'puzzle', 'ingatan', 'bayang', 'haiwan', 'warna', 'bunyi', 'seni', 'lumba', 'lompat', 'bina', 'guling', 'imbang'];
+const ORDER_KECIL = ['warna', 'bunyi', 'haiwan', 'abc', 'nombor', 'ingatan', 'bayang', 'puzzle', 'seni', 'soleh', 'wuduk', 'akhlak', 'kedai', 'harian', 'makmal', 'maze', 'misi', 'pemburu', 'minda', 'kelas', 'lumba', 'lompat', 'silang', 'robot', 'bina', 'guling', 'imbang'].filter((id) => !ditangguh(id));
+const ORDER_BESAR = ['abc', 'nombor', 'kelas', 'kedai', 'makmal', 'robot', 'silang', 'minda', 'misi', 'soleh', 'wuduk', 'akhlak', 'maze', 'pemburu', 'harian', 'puzzle', 'ingatan', 'bayang', 'haiwan', 'warna', 'bunyi', 'seni', 'lumba', 'lompat', 'bina', 'guling', 'imbang'].filter((id) => !ditangguh(id));
 
 export const REASONS = {
   teruskan: { t: 'Teruskan!', e: '▶️' },

@@ -17,6 +17,7 @@ import { domainProgress, DOMAINS, UNIT_NAMES, UNITS, gameName } from './path.js'
 import { FEATURES, browserInfo } from '../compat.js';
 import { parentGate, parentOkRecently, lockParent, avatarEl, confirmBox } from './shared.js';
 import { speak, voiceInfo, startMusic, stopMusic, sfx, malayVoices, refreshVoice, VOICE_RATES, VOICE_PITCHES, VOICE_EXPR, voicePack, downloadVoicePack, isFemaleVoice, isMaleVoice, isQualityVoice } from '../audio.js';
+import { ditangguh } from '../tangguh.js';
 
 const TABS = [['panduan', '🧭 Panduan'], ['ringkasan', '📊 Ringkasan'], ['kemahiran', '🎯 Kemahiran'], ['aktiviti', '📅 Aktiviti'], ['tetapan', '⚙️ Tetapan'], ['profil', '👧 Profil']];
 
@@ -81,7 +82,7 @@ function panduanTab(p) {
       h('li', {}, h('b', {}, 'Ikut Laluan Bijak setiap hari. '), `Tekan butang "Mula" di skrin utama. Anak terus dibawa ke langkah seterusnya; tak perlu pilih sendiri daripada 24 permainan. Sasaran ${st.goal} langkah sehari (lebih kurang 10–15 minit).`),
       h('li', {}, h('b', {}, 'Setiap langkah ialah bidang berbeza: '), 'bahasa, nombor, Islam & akhlak, logik, sains dan kreatif, bergilir-gilir. Kesukaran naik sedikit demi sedikit kerana setiap langkah ialah level seterusnya.'),
       h('li', {}, h('b', {}, 'Selepas matlamat tercapai, biar anak main bebas '), 'permainan kegemaran di rak permainan. Rasa "boleh memilih" menambah minat.'),
-      h('li', {}, h('b', {}, 'Duduk bersama untuk '), 'Jom Berwuduk, Taman Akhlak dan doa harian. Tanya: "Apa yang kamu belajar hari ini?"'),
+      h('li', {}, h('b', {}, 'Duduk bersama untuk '), `${ditangguh('wuduk') ? '' : 'Jom Berwuduk, '}Taman Akhlak dan doa harian. Tanya: "Apa yang kamu belajar hari ini?"`),
       h('li', {}, h('b', {}, 'Puji usaha, bukan markah. '), 'Streak 🔥 dan peti harta membina tabiat rajin; jangan jadikan ia tekanan.'))));
   const goals = [2, 3, 5];
   wrap.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🎯 Matlamat harian'),
@@ -274,7 +275,7 @@ function tetapanTab() {
   wrap.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🔐 Akses aplikasi'),
     toggle('Kedai kostum perlu kebenaran ibu bapa', s.lockShop, (v) => { s.lockShop = v; save(); }, 'Syiling hanya mata wang permainan. Tiada pembelian wang sebenar dalam aplikasi ini.'),
     h('div', { class: 'muted', style: { fontSize: '14px', margin: '10px 0 4px' } }, 'Mod permainan yang dibenarkan:'),
-    ...[...MODE_LIST, { id: 'lumba', e: '🏎️', n: 'Cilik Racing' }, { id: 'silang', e: '🧩', n: 'Teka Silang Cilik' }, { id: 'akhlak', e: '🌷', n: 'Taman Akhlak' }, { id: 'kedai', e: '🛒', n: 'Kedai Runcit Cilik' }, { id: 'makmal', e: '🧪', n: 'Makmal Cilik' }, { id: 'wuduk', e: '💧', n: 'Jom Berwuduk' }, { id: 'robot', e: '🤖', n: 'Robot Kod Cilik' }, { id: 'lompat', e: '🟩', n: 'Lompat Blok' }, { id: 'bina', e: '🧱', n: 'Bina Dunia' }, { id: 'pemburu', e: '📷', n: 'Pemburu Warna' }, { id: 'guling', e: '🔵', n: 'Bola Guling' }, { id: 'imbang', e: '🤸', n: 'Titian Imbang' }].map((m) => toggle(`${m.e} ${m.n}`, !s.disabledModes.includes(m.id), (v) => { s.disabledModes = v ? s.disabledModes.filter((x) => x !== m.id) : [...s.disabledModes, m.id]; save(); }))));
+    ...[...MODE_LIST, { id: 'lumba', e: '🏎️', n: 'Cilik Racing' }, { id: 'silang', e: '🧩', n: 'Teka Silang Cilik' }, { id: 'akhlak', e: '🌷', n: 'Taman Akhlak' }, { id: 'kedai', e: '🛒', n: 'Kedai Runcit Cilik' }, { id: 'makmal', e: '🧪', n: 'Makmal Cilik' }, { id: 'wuduk', e: '💧', n: 'Jom Berwuduk' }, { id: 'robot', e: '🤖', n: 'Robot Kod Cilik' }, { id: 'lompat', e: '🟩', n: 'Lompat Blok' }, { id: 'bina', e: '🧱', n: 'Bina Dunia' }, { id: 'pemburu', e: '📷', n: 'Pemburu Warna' }, { id: 'guling', e: '🔵', n: 'Bola Guling' }, { id: 'imbang', e: '🤸', n: 'Titian Imbang' }].filter((m) => !ditangguh(m.id)).map((m) => toggle(`${m.e} ${m.n}`, !s.disabledModes.includes(m.id), (v) => { s.disabledModes = v ? s.disabledModes.filter((x) => x !== m.id) : [...s.disabledModes, m.id]; save(); }))));
   wrap.appendChild(h('div', { class: 'panel' }, h('h3', {}, '💾 Data'),
     h('p', { class: 'muted', style: { fontSize: '14px' } }, 'Semua kemajuan disimpan secara automatik dalam peranti ini sahaja (IndexedDB). Tiada data dihantar ke internet.'),
     h('p', { class: 'muted', style: { fontSize: '14px' } }, h('b', {}, 'Main di peranti lain? '), 'Peranti baharu bermula dari level 1. Untuk memindahkan kemajuan: tekan "Simpan sandaran" di sini, hantar fail itu ke peranti baharu, kemudian tekan "Pulihkan sandaran" di sana. Semua permainan, Laluan Bijak & syiling dipindahkan.'),

@@ -5,7 +5,7 @@
 //       I cari huruf, J lengkapkan papan
 // =====================================================================
 import { makeRng } from '../rng.js';
-import { CHAPTERS, LEVELS_PER_CHAPTER } from './data.js';
+import { CHAPTERS, LEVELS_PER_CHAPTER, VISIBLE_CI } from './data.js';
 
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const COLORS = ['#ff6b6b', '#4dabf7', '#51cf66', '#fcc419', '#b197fc', '#ff922b'];
@@ -224,4 +224,4 @@ function makeLevel(ci, n, state) {
 
   return level;
 }
-export const TOTAL = CHAPTERS.length * LEVELS_PER_CHAPTER;
+export const TOTAL = VISIBLE_CI.length * LEVELS_PER_CHAPTER; // tidak termasuk bab ditangguh

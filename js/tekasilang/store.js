@@ -2,7 +2,7 @@
 //  TEKA SILANG CILIK — kemajuan dalam kunci storan SENDIRI ('dc-silang-v1')
 //  berasingan daripada data permainan lain; sandaran IndexedDB.
 // =====================================================================
-import { CHAPTERS, LEVELS_PER_CHAPTER } from './data.js';
+import { CHAPTERS, LEVELS_PER_CHAPTER, chapterHidden, prevVisible } from './data.js';
 
 const KEY = 'dc-silang-v1';
 let all = null;
@@ -46,9 +46,10 @@ export const stars = (tp, cid, n) => tp.done[cid]?.[n] || 0;
 export const chapterDone = (tp, cid) => Object.keys(tp.done[cid] || {}).length;
 export const totalStars = (tp) => Object.values(tp.done).reduce((s, c) => s + Object.values(c).reduce((a, b) => a + b, 0), 0);
 export const medalOf = (tp, cid) => stars(tp, cid, LEVELS_PER_CHAPTER) > 0;
-export const medals = (tp) => CHAPTERS.filter((c) => medalOf(tp, c.id)).length;
+export const medals = (tp) => CHAPTERS.filter((c, ci) => !chapterHidden(ci) && medalOf(tp, c.id)).length;
 // chapter seterusnya dibuka selepas 10 level chapter sebelumnya
-export const chapterOpen = (tp, ci) => ci === 0 || chapterDone(tp, CHAPTERS[ci - 1].id) >= 10;
+// (bab ditangguh sentiasa tertutup dan dilangkau: bab selepasnya bergantung pada bab kelihatan sebelumnya)
+export const chapterOpen = (tp, ci) => !chapterHidden(ci) && (prevVisible(ci) < 0 || chapterDone(tp, CHAPTERS[prevVisible(ci)].id) >= 10);
 export const levelOpen = (tp, ci, n) => chapterOpen(tp, ci) && (n === 1 || stars(tp, CHAPTERS[ci].id, n - 1) > 0);
 export function nextLevel(tp) {
   for (let ci = CHAPTERS.length - 1; ci >= 0; ci--) {
