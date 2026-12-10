@@ -7,7 +7,7 @@
 - **Domain: `https://bijaku.online`** (dibeli di Namecheap pada 2 Disember 2026; pastikan auto-renew hidup). Aplikasi: `bijaku.online`, laman jualan: `bijaku.online/jualan/`, halaman pasang: `bijaku.online/mula/`.
   - Dihoskan di GitHub Pages (custom domain ditetapkan dalam Settings, Pages). DNS di Namecheap: 4 rekod A `@` ke 185.199.108-111.153, dan CNAME `www` ke `larifsham99.github.io`.
   - Pautan lama `larifsham99.github.io/Bijaku/` dialihkan secara automatik oleh GitHub.
-- Harga jualan: **RM49 harga biasa (dicoret), RM19 promosi pelancaran**, bayar sekali.
+- Harga jualan: **RM49 harga biasa (dicoret), RM29 promosi pelancaran**, bayar sekali.
   - **Satu sumber harga:** `HARGA_SEN` (dicaj) & `HARGA_ASAL_SEN` (coretan) dalam `server/wrangler.toml`, kemudian `npm run deploy` dalam `server/`. Laman jualan membaca `/api/harga` dan mengemas kini semua paparan harga sendiri (teks dalam HTML hanya sandaran). Jika harga asal = harga jualan, coretan & "Promosi Pelancaran" disembunyikan. Meta description (SEO) & skrip iklan perlu dikemas kini dengan tangan.
 
 ---
@@ -81,7 +81,7 @@
 4. **Iklan #2 hingga #20.** Gunakan struktur iklan #1. Senarai tema ada dalam cadangan siri iklan, contohnya "Tak pandai membaca pun boleh main", Taman Akhlak, Wuduk, Teka Bunyi, "Tiada iklan" dan "Luar talian".
 5. **Pautan Learn More**: sahkan URL laman jualan selepas repo ditukar nama.
    - **Pautan pembayaran**: tampal pautan ToyyibPay dalam `PAYMENT_URL` (bahagian `<script>` di hujung `jualan/index.html`). Semua butang beli (`data-buy`) akan menggunakannya secara automatik.
-   - Studio iklan (`studio/iklan.html`) sudah dikemas kini kepada RM49 coret RM19 (10 Dis 2026). Teks skrin dan kapsyen guna coretan Unicode "R̶M̶4̶9̶ RM19" supaya kekal bercoret bila ditampal ke TikTok, IG atau FB. Skrip suara menyebut "sembilan belas ringgit, dari empat puluh sembilan", dan tempohnya masih muat dalam video.
+   - Studio iklan (`studio/iklan.html`) sudah dikemas kini kepada RM49 coret RM29 (10 Dis 2026). Teks skrin dan kapsyen guna coretan Unicode "R̶M̶4̶9̶ RM29" supaya kekal bercoret bila ditampal ke TikTok, IG atau FB. Skrip suara menyebut "sembilan belas ringgit, dari empat puluh sembilan", dan tempohnya masih muat dalam video.
 6. Item audit lain yang belum dimulakan:
    - Mod dwibahasa
    - Domain sendiri
