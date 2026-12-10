@@ -1,9 +1,5 @@
 // =====================================================================
-//  CINCANG KOD AKSES (segerak, sama dalam pelayar & Node)
-//  cincangKod(kod) = 20 aksara hex pertama bagi SHA-256 berlapis 1000 kali:
-//    h0 = SHA256("bijaku-v2:" + KOD)   hN = SHA256(h(N-1) + "bijaku-v2:" + KOD)
-//  Lapisan menjadikan tekaan beramai-ramai sangat perlahan; kod 16 aksara
-//  (80 bit) pula terlalu banyak kombinasi untuk diteka.
+//  SHA-256 SEGERAK (sama dalam pelayar & Node), untuk menyemak kod promosi lama.
 //  Segerak (tanpa crypto.subtle / top-level await) supaya Chrome 85 kekal disokong.
 // =====================================================================
 const K = new Uint32Array([
@@ -52,15 +48,5 @@ export function sha256(bytes) {
 
 const hex = (u8) => Array.from(u8, (b) => b.toString(16).padStart(2, '0')).join('');
 const utf8 = (s) => new TextEncoder().encode(s);
-
-export const LAPISAN = 1000;
-// kod mesti sudah dinormalkan (huruf besar, tanpa sengkang)
-export function cincangKod(kod) {
-  const p = utf8('bijaku-v2:' + kod);
-  let h = sha256(p);
-  const buf = new Uint8Array(32 + p.length); buf.set(p, 32);
-  for (let i = 1; i < LAPISAN; i++) { buf.set(h, 0); h = sha256(buf); }
-  return hex(h).slice(0, 20);
-}
 
 export const sha256Hex = (s) => hex(sha256(utf8(s)));

@@ -53,19 +53,16 @@
   - Halaman `mula/` ialah halaman "Terima kasih, jom pasang". Ia memaparkan langkah Android atau iPhone ikut peranti, butang pasang terus (Chrome), amaran untuk pelayar dalam aplikasi (FB/Gmail), dan kod QR untuk komputer.
   - Nombor WhatsApp bantuan boleh diisi dalam `WHATSAPP` di `mula/index.html`.
 
-### Kod akses peribadi (`js/akses.js`, `js/kod-senarai.js`, `tools/jana-kod.mjs`)
-- Tanpa kod, aplikasi berjalan sebagai **versi percubaan**: level 1 sahaja bagi setiap permainan (`DEMO_MAX = 1` dalam `js/demo.js`), dengan sepanduk "🔒 Versi percubaan · 🔑 Masukkan kod".
-- **Setiap pembeli ada kod unik 16 aksara** (`XXXX-XXXX-XXXX-XXXX`, kira-kira 78 bit). Repo hanya menyimpan cincang berlapis (SHA-256 × 1000, `js/kod-hash.js`) dalam `js/kod-senarai.js`. Kod sebenar ada dalam `kod-rahsia/*.csv`, yang **tidak di-commit** (`.gitignore`). Simpan CSV itu di Google Drive peribadi.
-- `localStorage` menyimpan kod itu sendiri, dan kod disemak semula setiap kali aplikasi dibuka. Menampal cincang dari kod sumber tidak membuka apa-apa (diuji dalam `npm run test:akses`).
-- **Aliran jualan (manual):** pembeli bayar di ToyyibPay → pemilik semak bayaran di papan pemuka ToyyibPay → ambil kod seterusnya dari CSV → hantar lajur `mesej_whatsapp` melalui WhatsApp atau emel → isi nama, telefon dan tarikh dalam CSV.
-  - ToyyibPay hanya boleh menghantar teks emel yang sama kepada semua pembeli, jadi **jangan letak kod dalam "Extra Email Content"**. Tulis sahaja: "Kod akses peribadi anda akan dihantar melalui WhatsApp atau emel selepas bayaran disahkan."
-- **Jana kod tambahan:** `node tools/jana-kod.mjs --bilangan 200`, kemudian `node tools/build-sw.mjs`, commit dan push.
-- **Kod dikongsi atau bocor:** `node tools/jana-kod.mjs --batal KOD --sebab "dikongsi di FB"`, kemudian build-sw, commit dan push. Pembeli itu kembali ke versi percubaan selepas aplikasinya dikemas kini (ketika dalam talian). Hantar kod baharu kepada pembeli sebenar jika perlu.
-- Semak kod: `node tools/jana-kod.mjs --semak KOD`.
-- **Kod promosi lama** (satu kod untuk semua, Dis 2026) diterima sehingga `TARIKH_TAMAT_LAMA = '2027-01-15'`. Pengguna kod lama nampak peringatan "Kod promosi lama sah hingga …". Hantar kod peribadi kepada semua pembeli awal sebelum tarikh itu.
-- Had: ini masih kunci di peranti. Tiada had bilangan peranti, dan orang yang mahir masih boleh mengubah suai JS. Had peranti dan kod automatik memerlukan pelayan (contohnya Cloudflare Worker dengan callback ToyyibPay).
-- **localhost** dianggap sudah dibuka untuk pembangunan dan ujian. Tambah `?kunci` untuk menguji versi percubaan. Ujian menyuntik senarai kod palsu, jadi tiada kod sebenar dalam repo.
-- iPhone/iPad: aplikasi di skrin utama ada storan berasingan daripada Safari, jadi kod perlu dimasukkan dalam aplikasi yang sudah dipasang.
+### Jualan automatik & kod akses (`server/`, `js/akses.js`, `js/konfig.js`)
+- **Panduan deploy & kerja harian: `server/README.md`.** Status: kod siap & diuji (`node tests/jualan-auto.test.mjs`), **belum deploy**. Selagi `API_URL` dalam `js/konfig.js` kosong, laman jualan guna pautan ToyyibPay tetap lama.
+- Aliran: borang di laman jualan → Worker cipta bil ToyyibPay → bayar → `/mula/?pesanan=ID` (halaman Tahniah) papar kod **selepas** Worker sahkan bayaran dengan `getBillTransactions` → "Buka BIJAKU" → token lesen Ed25519 (had **10 peranti** setiap kod) → main luar talian.
+- Callback & URL Tahniah TIDAK dipercayai; jumlah bayaran disemak. Cron 15 minit menyelamatkan callback yang terlepas.
+- Aplikasi menyimpan token bertandatangan (`bijaku-lesen`) terikat pada ID peranti (`bijaku-peranti`). Menampal apa-apa ke localStorage tidak membuka versi penuh. Semakan semula setiap 3 hari bila dalam talian; kod dibatalkan → versi percubaan.
+- Admin: `https://<worker>/admin` (ADMIN_TOKEN): statistik, cari, salin/hantar semula kod, reset peranti, batal/pulih, kod manual, semak bayaran.
+- Tanpa token sah: **versi percubaan** (level 1 sahaja, `DEMO_MAX = 1` dalam `js/demo.js`).
+- **Kod promosi lama** (satu kod untuk semua, Dis 2026) diterima sehingga `TARIKH_TAMAT_LAMA = '2027-01-15'` (`js/akses.js`), dengan peringatan dalam aplikasi. Beri pembeli awal kod manual dari /admin.
+- **localhost** dianggap sudah dibuka untuk pembangunan & ujian. Tambah `?kunci` untuk menguji kunci sebenar. Ujian: `npm run test:akses`, `npm run test:jualan`.
+- iPhone/iPad: aplikasi di skrin utama ada storan berasingan daripada Safari (dikira peranti berasingan), jadi kod perlu dimasukkan dalam aplikasi yang sudah dipasang.
 
 ### Pengiklanan
 - **Iklan #1 siap**: `iklan/bijaku-iklan-01.mp4` (9:16, 1080×1920, kira-kira 50 saat).

@@ -1,18 +1,14 @@
-// Ujian kod akses peribadi:
-//  • tanpa kod = versi percubaan; kod salah ditolak
-//  • menampal cincang dari kod sumber ke localStorage TIDAK membuka versi penuh
-//  • kod peribadi sah membuka versi penuh (tetingkap & pautan ?kod=); kod dibatalkan ditolak
+// Ujian kunci versi percubaan (tanpa pelayan):
+//  • tanpa token = versi percubaan; kod format salah ditolak
+//  • menampal nilai sembarangan ke localStorage TIDAK membuka versi penuh
+//  • API_URL belum diisi: kod 16 aksara memberi mesej "belum dibuka"
 //  • kod promosi lama diterima sehingga tarikh tamat sahaja
-// Kod ujian tidak sah di laman sebenar: senarai cincang ujian disuntik melalui page.route.
+// Aliran penuh (bayar -> kod -> token) diuji dalam tests/jualan-auto.test.mjs.
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const { normKod } = await import('../js/akses.js');
-const { cincangKod, sha256, sha256Hex } = await import('../js/kod-hash.js');
-const { createHash } = await import('node:crypto');
-
-const SAH = 'TEST-2345-ABCD-WXYZ', BATAL = 'TEST-9999-ZZZZ-YYYY';
-const SENARAI = `export const KOD = ['${cincangKod(normKod(SAH))}', '${cincangKod(normKod(BATAL))}'];\nexport const BATAL = ['${cincangKod(normKod(BATAL))}'];\n`;
+const { sha256, sha256Hex } = await import('../js/kod-hash.js');
 const KOD_LAMA = 'dc23400b0f8d21dd9152a2a973bdd9854c8c01ea2de58dc6e1971adccff603c4';
 
 const srv = spawn('python3', ['-m', 'http.server', '8817'], { stdio: 'ignore' });
@@ -22,7 +18,7 @@ let fails = 0; const ok = (c, m) => { console.log(c ? '✓' : '✗', m); if (!c)
 const errs = [];
 async function halaman(opts = {}) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
-  await ctx.route('**/js/kod-senarai.js', (r) => r.fulfill({ contentType: 'text/javascript', body: SENARAI }));
+  await ctx.route('**/js/konfig.js', (r) => r.fulfill({ contentType: 'text/javascript', body: "export const API_URL='';export const KUNCI_AWAM=['11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo'];export const PAYMENT_URL_LAMA='';" }));
   const pg = await ctx.newPage();
   if (opts.masa) await pg.clock.install({ time: new Date(opts.masa) });
   pg.on('pageerror', (e) => errs.push(e.message));
@@ -35,14 +31,15 @@ async function daftar(pg) {
 }
 const percubaan = async (pg) => (await pg.locator('.bj-trial').count()) === 1;
 const U = 'http://localhost:8817/index.html?kunci';
+async function cubaKod(pg, kod) {
+  await pg.fill('input[aria-label="Kod akses"]', kod);
+  await pg.click('.modal-back >> text=Buka');
+  await pg.waitForTimeout(400);
+}
 
 try {
-  // pelaksanaan SHA-256 sendiri mesti sama dengan Node
-  ok(['', 'abc', 'x'.repeat(55), 'y'.repeat(64), 'z'.repeat(300)].every((s) => sha256Hex(s) === createHash('sha256').update(s).digest('hex')), 'SHA-256 segerak sama dengan Node crypto');
-  ok(sha256(new Uint8Array(0)).length === 32 && cincangKod('ABCD').length === 20, 'cincang kod 20 aksara hex');
-  ok(normKod('ab cd-12x') === 'ABCD12X', 'kod dinormalkan (huruf besar, tanpa jarak/sengkang)');
+  ok(['', 'abc', 'x'.repeat(55), 'y'.repeat(64), 'z'.repeat(300)].every((s) => sha256Hex(s) === createHash('sha256').update(s).digest('hex')) && sha256(new Uint8Array(0)).length === 32, 'SHA-256 segerak sama dengan Node crypto');
 
-  // 1. tanpa kod
   let pg = await halaman();
   await pg.goto(U);
   ok(await percubaan(pg), 'tanpa kod: sepanduk versi percubaan di skrin pendaftaran');
@@ -52,44 +49,24 @@ try {
   await pg.waitForTimeout(1200);
   ok(await pg.locator('text=Saya ada kod akses').count() === 1, 'level 5 disekat dengan pilihan "Saya ada kod akses"');
   await pg.click('text=Saya ada kod akses');
-  await pg.fill('input[aria-label="Kod akses"]', 'SALAH-0000-0000-0000');
-  await pg.click('.modal-back >> text=Buka');
-  await pg.waitForTimeout(500);
-  ok(await pg.locator('text=Kod tidak sah').count() === 1, 'kod salah ditolak');
-  await pg.fill('input[aria-label="Kod akses"]', BATAL);
-  await pg.click('.modal-back >> text=Buka');
-  await pg.waitForTimeout(500);
-  ok(await pg.locator('text=Kod tidak sah').count() === 1, 'kod yang dibatalkan ditolak');
+  await cubaKod(pg, 'SALAH-0000');
+  ok(await pg.locator('text=Kod akses ada 16 aksara').count() === 1, 'kod format salah ditolak');
+  await cubaKod(pg, 'ABCD-EFGH-JKMN-PQRS');
+  ok(await pg.locator('text=Pengaktifan kod belum dibuka').count() === 1, 'API_URL kosong: mesej "belum dibuka"');
 
-  // 2. lubang lama: tampal cincang dari kod sumber -> mesti kekal percubaan
-  await pg.evaluate((t) => localStorage.setItem('bijaku-akses', t), cincangKod(normKod(SAH)));
+  // tampal nilai sembarangan ke localStorage
+  await pg.evaluate(() => { localStorage.setItem('bijaku-lesen', 'eyJ2IjoxfQ.AAAA'); localStorage.setItem('bijaku-akses', 'ABCDEFGHJKMNPQRS'); });
   await pg.evaluate(() => { location.hash = '#/'; }); await pg.reload(); await pg.waitForSelector('.mode-card');
-  ok(await percubaan(pg), 'tampal cincang ke localStorage: TIDAK membuka versi penuh');
-  await pg.evaluate((t) => localStorage.setItem('bijaku-akses', t), normKod(BATAL));
-  await pg.reload(); await pg.waitForSelector('.mode-card');
-  ok(await percubaan(pg), 'kod dibatalkan yang sudah tersimpan: kembali ke versi percubaan');
+  ok(await percubaan(pg), 'token/kod palsu dalam localStorage: TIDAK membuka versi penuh');
 
-  // 3. kod sah melalui tetingkap
-  await pg.click('.bj-trial >> text=Masukkan kod');
-  await pg.fill('input[aria-label="Kod akses"]', SAH.toLowerCase().replace(/-/g, ' '));
-  await pg.click('.modal-back >> text=Buka');
-  await pg.waitForSelector('.mode-card'); await pg.waitForTimeout(1500);
-  ok(!(await percubaan(pg)), 'kod peribadi sah: versi penuh');
-  ok(await pg.evaluate(() => localStorage.getItem('bijaku-akses')) === normKod(SAH), 'localStorage menyimpan kod (bukan cincang)');
-  await pg.evaluate(() => { location.hash = '#/main/abc/5'; });
-  await pg.waitForTimeout(1200);
-  ok(await pg.locator('text=Saya ada kod akses').count() === 0, 'kod sah: level tidak lagi disekat oleh kunci');
-
-  // 4. pautan ?kod=
+  // ?kod= salah: dibuang dari URL & tetingkap menerangkan
   pg = await halaman();
   await pg.goto(U + '&kod=SALAH-0000');
   await pg.waitForTimeout(1500);
-  ok(!pg.url().includes('kod=') && !(await pg.evaluate(() => localStorage.getItem('bijaku-akses'))), 'pautan ?kod= salah: tidak dibuka, kod dibuang dari URL');
-  await pg.goto(U + '&kod=' + SAH);
-  await pg.waitForTimeout(1500);
-  ok(!pg.url().includes('kod=') && await pg.evaluate(() => localStorage.getItem('bijaku-akses')) === normKod(SAH), 'pautan ?kod= sah: dibuka, kod dibuang dari URL');
+  ok(!pg.url().includes('kod=') && !(await pg.evaluate(() => localStorage.getItem('bijaku-lesen'))), 'pautan ?kod= salah: tidak dibuka, kod dibuang dari URL');
+  ok(await pg.locator('text=Kod akses ada 16 aksara').count() === 1, 'pautan ?kod= salah: tetingkap kod menerangkan sebabnya');
 
-  // 5. kod promosi lama: sah sebelum tarikh tamat, tamat selepasnya
+  // kod promosi lama
   pg = await halaman({ masa: '2026-12-20T10:00:00+08:00' });
   await pg.goto(U); await pg.evaluate((t) => localStorage.setItem('bijaku-akses', t), KOD_LAMA);
   await pg.reload(); await daftar(pg);

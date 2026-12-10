@@ -27,6 +27,7 @@
     "voice:script": "node tools/gen-voice.mjs --export-script",
     "voice:import": "node tools/gen-voice.mjs --from-zip=rakaman/",
     "test:demo": "node tests/demo.test.mjs",
-    "test:akses": "node tests/akses.test.mjs"
+    "test:akses": "node tests/akses.test.mjs",
+    "test:jualan": "node tests/jualan-auto.test.mjs"
   }
 }

@@ -18,7 +18,7 @@ crons = ["*/15 * * * *"]   # semak semula pesanan yang belum disahkan (callback 
 
 [vars]
 HARGA_SEN = "1900"                 # RM19.00
-MAX_PERANTI = "3"
+MAX_PERANTI = "10"
 TOYYIBPAY_URL = "https://toyyibpay.com"   # sandbox: https://dev.toyyibpay.com
 LAMAN = "https://bijaku.online"
 ASAL_DIBENARKAN = "https://bijaku.online,https://www.bijaku.online"

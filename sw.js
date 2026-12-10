@@ -1,5 +1,5 @@
 // Service worker: sokongan luar talian (cache-first) untuk semua kandungan aplikasi
-const VERSION = 'dunia-cilik-1b3cd127a9';
+const VERSION = 'dunia-cilik-a6ec397dfd';
 // Cache audio berasingan: TIDAK dipadam ketika versi aplikasi bertukar (deploy), supaya VO luar talian kekal.
 const AUDIO = 'dc-audio-v1';
 const ASSETS = [
@@ -65,7 +65,7 @@ const ASSETS = [
   './js/games/wuduk.js',
   './js/icons.js',
   './js/kod-hash.js',
-  './js/kod-senarai.js',
+  './js/konfig.js',
   './js/main.js',
   './js/malay-text.js',
   './js/modes/helpers.js',
@@ -116,6 +116,8 @@ const ASSETS = [
   './js/tekasilang/ui.js',
   './js/theme.js',
   './js/ui.js',
+  './js/vendor/nacl.min.js',
+  './js/vendor/self-shim.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

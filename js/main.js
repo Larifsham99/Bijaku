@@ -5,7 +5,8 @@ import { initStore, profile, getState, settings, flush, save } from './store.js'
 import { markPlayed } from './recommend.js';
 import { unlockAudio, startMusic, loadVoicePack, speak, sfx } from './audio.js';
 import { clear, toast, confetti } from './ui.js';
-import { tryKod } from './akses.js';
+import { tryKod, semakBerkala } from './akses.js';
+import { kodModal } from './screens/shared.js';
 import { homeScreen, onboardingScreen, profilesScreen } from './screens/home.js';
 import { worldScreen } from './screens/world.js';
 import { pathScreen, pathIntercept } from './screens/path.js';
@@ -212,9 +213,12 @@ async function boot() {
   // pautan dengan kod akses (cth. dari emel): ?kod=XXXX-XXXX -> buka versi penuh, buang kod dari URL
   const qk = new URLSearchParams(location.search).get('kod');
   if (qk) {
-    const ok = await tryKod(qk).catch(() => false);
+    const r = await tryKod(qk).catch(() => ({ ok: false, sebab: 'luar-talian' }));
     const u = new URL(location.href); u.searchParams.delete('kod');
-    try { if (ok) sessionStorage.setItem('bijaku-baru-buka', '1'); } catch { /* */ }
+    try {
+      if (r.ok) sessionStorage.setItem('bijaku-baru-buka', '1');
+      else sessionStorage.setItem('bijaku-kod-gagal', JSON.stringify({ kod: qk, sebab: r.sebab, had: r.had, whatsapp: r.whatsapp }));
+    } catch { /* */ }
     location.replace(u.pathname + u.search + u.hash);
     return;
   }
@@ -254,7 +258,10 @@ async function boot() {
       sessionStorage.removeItem('bijaku-baru-buka');
       setTimeout(() => { toast('Versi penuh BIJAKU dibuka! Selamat bermain', 'good', '🎉'); confetti(40); }, 600);
     }
+    const gagal = sessionStorage.getItem('bijaku-kod-gagal');
+    if (gagal) { sessionStorage.removeItem('bijaku-kod-gagal'); setTimeout(() => kodModal(JSON.parse(gagal)), 700); }
   } catch { /* */ }
+  setTimeout(() => { semakBerkala().catch(() => {}); }, 5000);
   if (!DEMO && 'serviceWorker' in navigator && location.protocol !== 'file:') {
     // Kemas kini automatik: apabila versi baharu diterbitkan, ia diaktifkan terus
     // dan aplikasi dimuat semula (tetapi tidak di tengah-tengah permainan).

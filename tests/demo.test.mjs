@@ -61,7 +61,7 @@ ok(!(await pg.locator('#demo-wuduk').isVisible()), 'demo Jom Berwuduk (ditangguh
   const m = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   m.on('pageerror', (e) => errs.push('mula: ' + e.message));
   await m.goto('http://localhost:8816/mula/');
-  ok(await m.locator('a[href="../index.html"]').count() === 1, '/mula: butang "Buka BIJAKU"');
+  ok(await m.locator('a[href="../index.html"]:not(#tBuka)').count() === 1, '/mula: butang "Buka BIJAKU"');
   ok(await m.locator('[role=tab][aria-selected=true]').count() === 1, '/mula: langkah pemasangan ikut peranti');
   ok(!errs.length, 'tiada ralat JavaScript ' + errs.join(' | '));
 } finally {

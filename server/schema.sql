@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS pesanan (
   rujukan TEXT,                      -- no. invois / refno ToyyibPay
   dicipta INTEGER NOT NULL,
   dibayar INTEGER,
-  emel_dihantar INTEGER NOT NULL DEFAULT 0
+  emel_dihantar INTEGER NOT NULL DEFAULT 0,
+  semak_terakhir INTEGER            -- had kadar semakan ToyyibPay
 );
 CREATE INDEX IF NOT EXISTS pesanan_emel ON pesanan(emel);
 CREATE INDEX IF NOT EXISTS pesanan_telefon ON pesanan(telefon);
