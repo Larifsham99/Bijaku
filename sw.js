@@ -1,5 +1,5 @@
 // Service worker: sokongan luar talian (cache-first) untuk semua kandungan aplikasi
-const VERSION = 'dunia-cilik-782f5c8a0e';
+const VERSION = 'dunia-cilik-bd8ea9317f';
 // Cache audio berasingan: TIDAK dipadam ketika versi aplikasi bertukar (deploy), supaya VO luar talian kekal.
 const AUDIO = 'dc-audio-v1';
 const ASSETS = [
