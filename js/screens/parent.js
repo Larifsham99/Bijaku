@@ -15,7 +15,8 @@ import { MODE_LIST, MODES, ALL_SKILLS } from '../modes/index.js';
 import { AVATARS } from '../data/content.js';
 import { domainProgress, DOMAINS, UNIT_NAMES, UNITS, gameName } from './path.js';
 import { FEATURES, browserInfo } from '../compat.js';
-import { parentGate, parentOkRecently, lockParent, avatarEl, confirmBox } from './shared.js';
+import { parentGate, parentOkRecently, lockParent, avatarEl, confirmBox, kodModal } from './shared.js';
+import { KOD_SEMASA, BEBAS, UNLOCKED } from '../akses.js';
 import { speak, voiceInfo, startMusic, stopMusic, sfx, malayVoices, refreshVoice, VOICE_RATES, VOICE_PITCHES, VOICE_EXPR, voicePack, downloadVoicePack, isFemaleVoice, isMaleVoice, isQualityVoice } from '../audio.js';
 import { ditangguh } from '../tangguh.js';
 
@@ -249,6 +250,52 @@ function toggle(label, on, onChange, sub = '') {
   return h('div', { class: 'toggle-row' }, h('div', {}, label, sub ? h('div', { class: 'muted', style: { fontSize: '13px' } }, sub) : null), b);
 }
 
+// ---- Kod akses (token lesen) & kongsi aplikasi ----
+const LAMAN = 'https://bijaku.online/';
+function pautanKongsi(kod) { return kod ? `${LAMAN}?kod=${kod}` : LAMAN; }
+async function salin(teks) {
+  try { await navigator.clipboard.writeText(teks); return true; } catch { /* pelayar lama */ }
+  try {
+    const t = h('textarea', { style: { position: 'fixed', opacity: '0' } }); t.value = teks;
+    document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok;
+  } catch { return false; }
+}
+async function kongsiAplikasi(kod) {
+  const url = pautanKongsi(kod);
+  const teks = kod
+    ? `BIJAKU – permainan pendidikan untuk anak 4–6 tahun. Buka pautan ini untuk terus guna versi penuh (kod akses: ${kod}):`
+    : 'BIJAKU – permainan pendidikan untuk anak 4–6 tahun. Cuba di sini:';
+  if (navigator.share) {
+    try { await navigator.share({ title: 'BIJAKU', text: teks, url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  if (await salin(`${teks} ${url}`)) toast('Pautan disalin. Tampal dalam WhatsApp.', 'good', '📋');
+  else window.open('https://wa.me/?text=' + encodeURIComponent(`${teks} ${url}`), '_blank', 'noopener');
+}
+export function kodPanel() {
+  const kod = KOD_SEMASA;
+  const panel = h('div', { class: 'panel' }, h('h3', {}, '🔑 Kod akses & kongsi aplikasi'));
+  if (kod) {
+    let tunjuk = false;
+    const paparan = h('code', { style: { display: 'inline-block', fontSize: '20px', letterSpacing: '1px', fontWeight: '700', whiteSpace: 'nowrap', margin: '6px 0', padding: '6px 12px', background: '#f3edfb', borderRadius: '10px' } }, '••••-••••-••••-' + kod.slice(-4));
+    panel.append(
+      h('div', {}, 'Kod akses anda', h('div', { class: 'muted', style: { fontSize: '13px' } }, 'Simpan kod ini. Ia membuka versi penuh di telefon/tablet keluarga anda.')),
+      paparan,
+      h('div', { class: 'row-wrap', style: { justifyContent: 'flex-start', marginTop: '8px' } },
+        h('button', { class: 'btn small ghost', type: 'button', onclick: (e) => { tunjuk = !tunjuk; paparan.textContent = tunjuk ? kod : '••••-••••-••••-' + kod.slice(-4); e.currentTarget.textContent = tunjuk ? '🙈 Sorok' : '👁️ Tunjuk'; } }, '👁️ Tunjuk'),
+        h('button', { class: 'btn small blue', type: 'button', onclick: async () => toast(await salin(kod) ? 'Kod disalin' : 'Tidak dapat menyalin', 'good', '📋') }, '📋 Salin kod'),
+        h('button', { class: 'btn small green', type: 'button', onclick: () => kongsiAplikasi(kod) }, '📤 Kongsi aplikasi')),
+      h('div', { class: 'muted', style: { fontSize: '13px', marginTop: '8px' } }, 'Pautan yang dikongsi terus membuka versi penuh di peranti lain. Satu kod untuk satu keluarga, dengan had bilangan peranti. Kod yang dikongsi secara terbuka boleh dibatalkan.'));
+  } else {
+    panel.append(
+      h('div', { class: 'muted', style: { fontSize: '14px' } }, BEBAS ? 'Versi penuh dibuka secara percuma.' : UNLOCKED ? 'Versi penuh sedang aktif di peranti ini.' : 'Anda sedang menggunakan versi percubaan. Masukkan kod akses untuk membuka versi penuh.'),
+      h('div', { class: 'row-wrap', style: { justifyContent: 'flex-start', marginTop: '8px' } },
+        !UNLOCKED ? h('button', { class: 'btn small purple', type: 'button', onclick: () => kodModal() }, '🔑 Masukkan kod') : null,
+        h('button', { class: 'btn small green', type: 'button', onclick: () => kongsiAplikasi(null) }, '📤 Kongsi aplikasi')));
+  }
+  return panel;
+}
+
 function tetapanTab() {
   const s = settings();
   const wrap = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } });
@@ -273,6 +320,7 @@ function tetapanTab() {
   wrap.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🌐 Bahasa'),
     h('div', { class: 'toggle-row' }, h('div', {}, 'Bahasa permainan', h('div', { class: 'muted', style: { fontSize: '13px' } }, 'Dwibahasa memaparkan dan menyebut nama objek dalam Bahasa Inggeris juga.')),
       sel([['ms', 'Bahasa Melayu'], ['dual', 'Dwibahasa (BM + English)']], s.lang, (v) => { s.lang = v; save(); toast('Disimpan', 'good', '✅'); }))));
+  wrap.appendChild(kodPanel());
   wrap.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🔐 Akses aplikasi'),
     toggle('Kedai kostum perlu kebenaran ibu bapa', s.lockShop, (v) => { s.lockShop = v; save(); }, 'Syiling hanya mata wang permainan. Tiada pembelian wang sebenar dalam aplikasi ini.'),
     h('div', { class: 'muted', style: { fontSize: '14px', margin: '10px 0 4px' } }, 'Mod permainan yang dibenarkan:'),
