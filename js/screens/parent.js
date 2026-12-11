@@ -19,6 +19,8 @@ import { parentGate, parentOkRecently, lockParent, avatarEl, confirmBox, kodModa
 import { KOD_SEMASA, BEBAS, UNLOCKED } from '../akses.js';
 import { speak, voiceInfo, startMusic, stopMusic, sfx, malayVoices, refreshVoice, VOICE_RATES, VOICE_PITCHES, VOICE_EXPR, voicePack, downloadVoicePack, isFemaleVoice, isMaleVoice, isQualityVoice } from '../audio.js';
 import { ditangguh } from '../tangguh.js';
+import { kemasKursor } from '../kursor.js';
+import { mintaTutor } from '../tutor.js';
 
 const TABS = [['panduan', '🧭 Panduan'], ['ringkasan', '📊 Ringkasan'], ['kemahiran', '🎯 Kemahiran'], ['aktiviti', '📅 Aktiviti'], ['tetapan', '⚙️ Tetapan'], ['profil', '👧 Profil']];
 
@@ -317,6 +319,10 @@ function tetapanTab() {
     enginePanel(s),
     h('div', { class: 'row-wrap', style: { justifyContent: 'flex-start', marginTop: '8px' } }, h('button', { class: 'btn small blue', type: 'button', onclick: () => speak(SAMPLE) }, '▶ Uji suara'), h('button', { class: 'btn small ghost', type: 'button', onclick: () => sfx.win() }, '▶ Uji bunyi'))));
   wrap.appendChild(voicePanel(s));
+  wrap.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🖱️ Paparan & panduan'),
+    toggle('Kursor comel (PC)', s.kursor !== false, (v) => { s.kursor = v; save(); kemasKursor(); }, 'Anak panah merah jambu, tapak kucing atas butang dan bintang bila klik. Hanya apabila tetikus digunakan.'),
+    h('div', { class: 'toggle-row' }, h('div', {}, 'Tutorial permainan', h('div', { class: 'muted', style: { fontSize: '13px' } }, 'Tunjuk semula cara menggunakan skrin utama kepada anak (tanpa suara).')),
+      h('button', { class: 'btn small blue', type: 'button', onclick: () => { mintaTutor(); go('/'); } }, '▶ Tunjuk tutorial semula'))));
   wrap.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🌐 Bahasa'),
     h('div', { class: 'toggle-row' }, h('div', {}, 'Bahasa permainan', h('div', { class: 'muted', style: { fontSize: '13px' } }, 'Dwibahasa memaparkan dan menyebut nama objek dalam Bahasa Inggeris juga.')),
       sel([['ms', 'Bahasa Melayu'], ['dual', 'Dwibahasa (BM + English)']], s.lang, (v) => { s.lang = v; save(); toast('Disimpan', 'good', '✅'); }))));

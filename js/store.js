@@ -56,6 +56,7 @@ export function defaultSettings() {
     voiceRateLvl: 'sederhana', voicePitchLvl: 'sederhana', voiceExpr: 'sederhana', // kawalan suara
     voiceEngine: 'auto', // 'auto' = suara neural jika pakej dipasang, 'peranti' = suara telefon
     voiceName: '', // kosong = pilih suara wanita terbaik secara automatik
+    kursor: true, // kursor comel pada PC (js/kursor.js)
     islamic: true, // ucapan Islamik: Bismillah, Alhamdulillah, Insya-Allah
     lang: 'ms', // 'ms' atau 'dual' (BM + English)
     timeLimit: 0, // minit sehari, 0 = tiada had

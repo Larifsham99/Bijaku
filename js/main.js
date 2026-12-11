@@ -26,6 +26,7 @@ import { applyTheme, ensureThemeFields } from './theme.js';
 import { DEMO, soloRedirect } from './demo.js';
 import { demoSplash, demoEnd } from './screens/demosplash.js';
 import { addProfile } from './store.js';
+import { kemasKursor } from './kursor.js';
 
 let pendingReload = false;
 const inGame = () => /^#\/(main|harian\/|lumba\/main|silang\/main|akhlak\/kisah\/|g\/[a-z]+\/\d)/.test(location.hash);
@@ -227,6 +228,7 @@ async function boot() {
     return;
   }
   await initStore();
+  try { kemasKursor(); } catch { /* kursor comel hanya hiasan */ }
   loadVoicePack(); // pakej suara neural (jika dipasang)
   addEventListener('hashchange', route);
   // ---- butang kembali telefon: bukan "undo" berantai ----
