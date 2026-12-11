@@ -9,10 +9,12 @@
 //    POST /api/semak                {kod, peranti} -> {sah} (semakan berkala aplikasi)
 //    GET  /api/harga                harga semasa + {bebas} (laman jualan memaparkan harga dari sini)
 //    POST /api/bebas                {peranti} -> token lesen percuma (HANYA dalam mod bebas)
-//  Admin (Authorization: Bearer ADMIN_TOKEN):
-//    GET  /admin                    papan pemuka
-//    GET  /api/admin/ringkasan | /api/admin/cari?q=
+//  Admin (Authorization: Bearer ADMIN_TOKEN, atau Bearer <token sesi> dari log-masuk):
+//    GET  /admin                    papan pemuka (boleh dipasang di skrin utama fon/PC)
+//    POST /api/admin/log-masuk      (ADMIN_TOKEN sahaja) -> {sesi}: token peranti, sah SESI_HARI hari sejak guna terakhir
+//    GET  /api/admin/ringkasan | /api/admin/cari?q=&f= | /api/admin/templat | /api/admin/sesi
 //    POST /api/admin/kod | batal | pulih | reset-peranti | hantar-semula | semak-bayaran
+//    POST /api/admin/templat | catatan | hubungan | log-keluar | tamat-sesi
 //  Cron (setiap 15 minit): sahkan pesanan yang callbacknya terlepas.
 //
 //  MOD BEBAS (suis automatik, "dead man's switch"):
@@ -26,6 +28,7 @@
 //  Secret Key) melaporkan billpaymentStatus = 1 dan jumlahnya cukup.
 // =====================================================================
 import ADMIN_HTML from './admin.html';
+import { IKON_PNG_B64 } from './ikon.js';
 
 const ABJAD = '23456789ABCDEFGHJKMNPQRSTVWXYZ'; // tanpa 0/O, 1/I/L, U
 const HARI = 86400000;
@@ -242,13 +245,49 @@ async function bebas(req, env) {
 }
 
 // ---------- admin ----------
-function adminSah(req, env) {
-  const t = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+const bearer = (req) => (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+function tokenUtamaSah(t, env) {
   const s = env.ADMIN_TOKEN || '';
   if (s.length < 16 || t.length !== s.length) return false;
   let d = 0; for (let i = 0; i < s.length; i++) d |= s.charCodeAt(i) ^ t.charCodeAt(i);
   return d === 0;
 }
+// Sesi peranti admin: token rawak disimpan dalam pelayar (bukan ADMIN_TOKEN); pelayan simpan cincangannya sahaja.
+const PREFIKS_SESI = 'sesi_';
+const sesiHari = (env) => Math.max(1, parseInt(env.SESI_HARI || '180', 10));
+async function cincang(t) {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+  return [...h].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+let jadualAdminSedia = false;
+async function jadualAdmin(env) {
+  if (jadualAdminSedia) return;
+  await env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS sesi_admin (hash TEXT PRIMARY KEY, nama TEXT, ua TEXT, dicipta INTEGER NOT NULL, terakhir INTEGER NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS hubungan (rujukan TEXT NOT NULL, templat TEXT NOT NULL, masa INTEGER NOT NULL)'),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS hubungan_rujukan ON hubungan(rujukan, masa)'),
+  ]);
+  jadualAdminSedia = true;
+}
+// -> null (ditolak) | { utama: true } | { hash } (sesi peranti)
+async function adminSah(req, env) {
+  const t = bearer(req);
+  if (tokenUtamaSah(t, env)) return { utama: true };
+  if (!t.startsWith(PREFIKS_SESI) || t.length < 30 || t.length > 80 || (env.ADMIN_TOKEN || '').length < 16) return null;
+  await jadualAdmin(env);
+  const hash = await cincang(t), kini = Date.now();
+  const s = await env.DB.prepare('SELECT terakhir FROM sesi_admin WHERE hash = ?').bind(hash).first();
+  if (!s) return null;
+  if (kini - s.terakhir > sesiHari(env) * HARI) { await env.DB.prepare('DELETE FROM sesi_admin WHERE hash = ?').bind(hash).run(); return null; }
+  if (kini - s.terakhir > 3600000) await env.DB.prepare('UPDATE sesi_admin SET terakhir = ? WHERE hash = ?').bind(kini, hash).run();
+  return { hash };
+}
+const namaPeranti = (ua) => {
+  const u = String(ua || '');
+  const os = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac OS X|Macintosh/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'Peranti';
+  const br = /Edg\//.test(u) ? 'Edge' : /SamsungBrowser/.test(u) ? 'Samsung' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : '';
+  return br ? `${os} · ${br}` : os;
+};
 // permulaan hari & bulan dalam waktu Malaysia (UTC+8)
 function sempadan() {
   const myt = new Date(Date.now() + 8 * 3600000);
@@ -256,11 +295,62 @@ function sempadan() {
   const bulan = Date.UTC(myt.getUTCFullYear(), myt.getUTCMonth(), 1) - 8 * 3600000;
   return { hari, bulan };
 }
-async function admin(laluan, req, env, ctx) {
+async function admin(laluan, req, env, ctx, sesi) {
   const DB = env.DB, b = req.method === 'POST' ? await bacaJson(req) : {};
   const kod = normKod(b.kod);
   const satu = async (sql, ...v) => DB.prepare(sql).bind(...v).first();
+  await jadualAdmin(env);
   switch (laluan) {
+    case 'log-masuk': {
+      if (!sesi.utama) return json({ ok: false, ralat: 'Perlu token admin.' }, 401);
+      const t = PREFIKS_SESI + rawak(40, 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'), kini = Date.now();
+      const ua = req.headers.get('user-agent') || '';
+      await DB.prepare('INSERT INTO sesi_admin (hash, nama, ua, dicipta, terakhir) VALUES (?, ?, ?, ?, ?)')
+        .bind(await cincang(t), String(b.nama || '').slice(0, 40) || namaPeranti(ua), ua.slice(0, 200), kini, kini).run();
+      await DB.prepare('DELETE FROM sesi_admin WHERE terakhir < ?').bind(kini - sesiHari(env) * HARI).run();
+      return json({ ok: true, sesi: t, hari: sesiHari(env) });
+    }
+    case 'sesi': {
+      const { results } = await DB.prepare('SELECT hash, nama, dicipta, terakhir FROM sesi_admin ORDER BY terakhir DESC').all();
+      return json({ ok: true, hari: sesiHari(env), sesi: results.map((s) => ({ id: s.hash.slice(0, 12), nama: s.nama, dicipta: s.dicipta, terakhir: s.terakhir, ini: s.hash === sesi.hash })) });
+    }
+    case 'log-keluar': {
+      if (sesi.hash) await DB.prepare('DELETE FROM sesi_admin WHERE hash = ?').bind(sesi.hash).run();
+      return json({ ok: true });
+    }
+    case 'tamat-sesi': { // {id} = satu peranti; {lain: true} = semua kecuali peranti ini
+      const r = b.lain
+        ? await DB.prepare('DELETE FROM sesi_admin WHERE hash != ?').bind(sesi.hash || '').run()
+        : await DB.prepare('DELETE FROM sesi_admin WHERE substr(hash, 1, 12) = ? AND hash != ?').bind(String(b.id || '').slice(0, 12), sesi.hash || '').run();
+      return json({ ok: true, dipadam: r.meta.changes });
+    }
+    case 'templat': { // templat mesej WhatsApp dikongsi antara semua peranti admin
+      const t = await tetapan(env);
+      if (req.method === 'POST') {
+        if (b.reset) { await DB.prepare("DELETE FROM tetapan WHERE kunci = 'templat_wa'").run(); return json({ ok: true, templat: null }); }
+        if (!Array.isArray(b.templat) || b.templat.length > 30) return json({ ok: false, ralat: 'Senarai templat tidak sah.' }, 400);
+        const bersih = b.templat.map((x, i) => ({
+          id: String(x.id || 't' + i).replace(/[^\w-]/g, '').slice(0, 30) || 't' + i,
+          tajuk: String(x.tajuk || '').trim().slice(0, 40) || 'Templat ' + (i + 1),
+          teks: String(x.teks || '').slice(0, 2000),
+          perlu: ['kod', 'menunggu'].includes(x.perlu) ? x.perlu : '',
+        })).filter((x) => x.teks.trim());
+        await t.tulis('templat_wa', JSON.stringify(bersih));
+        return json({ ok: true, templat: bersih });
+      }
+      const s = await t.baca('templat_wa');
+      return json({ ok: true, templat: s ? JSON.parse(s) : null });
+    }
+    case 'hubungan': { // rekod mesej WhatsApp dihantar (untuk "terakhir dihubungi")
+      const ruj = String(b.rujukan || '').replace(/[^\w-]/g, '').slice(0, 30);
+      if (!ruj) return json({ ok: false, ralat: 'Tiada rujukan.' }, 400);
+      await DB.prepare('INSERT INTO hubungan (rujukan, templat, masa) VALUES (?, ?, ?)').bind(normKod(ruj).length === 16 ? normKod(ruj) : ruj, String(b.templat || '').slice(0, 40), Date.now()).run();
+      return json({ ok: true });
+    }
+    case 'catatan': {
+      const r = await DB.prepare('UPDATE kod SET catatan = ? WHERE kod = ?').bind(String(b.catatan || '').slice(0, 200), kod).run();
+      return json({ ok: r.meta.changes === 1 });
+    }
     case 'ringkasan': {
       const { hari, bulan } = sempadan();
       const q = (dari) => satu("SELECT COUNT(*) AS n, COALESCE(SUM(jumlah_sen),0) AS s FROM pesanan WHERE status = 'dibayar' AND dibayar >= ?", dari);
@@ -268,20 +358,26 @@ async function admin(laluan, req, env, ctx) {
         satu("SELECT COUNT(*) AS n FROM pesanan WHERE status = 'menunggu' AND billcode IS NOT NULL AND dicipta > ?", Date.now() - 2 * HARI),
         satu('SELECT COUNT(*) AS n FROM kod WHERE batal = 0'), satu("SELECT COUNT(*) AS n FROM kod WHERE sumber = 'manual'")]);
       const sb = await statusBebas(env);
-      return json({ ok: true, hari: h, bulan: bl, jumlah: j, menunggu: m.n, kodAktif: ak.n, manual: mn.n, had: maxPeranti(env), bebas: sb.bebas, bakiHariBebas: sb.bakiHari, hariBebas: hariBebas(env) });
+      return json({ ok: true, hari: h, bulan: bl, jumlah: j, menunggu: m.n, kodAktif: ak.n, manual: mn.n, had: maxPeranti(env), bebas: sb.bebas, bakiHariBebas: sb.bakiHari, hariBebas: hariBebas(env),
+        laman: env.LAMAN, toyyibpay: env.TOYYIBPAY_URL, harga_sen: parseInt(env.HARGA_SEN, 10), whatsapp: env.WHATSAPP, emel: !!env.RESEND_API_KEY });
     }
     case 'cari': {
       const q = (new URL(req.url).searchParams.get('q') || '').trim();
       const qk = normKod(q), like = `%${q.toLowerCase()}%`, likeKod = qk.length >= 4 ? `%${qk}%` : '__tiada__';
       const tel = q.replace(/\D/g, ''), likeTel = tel.length >= 4 ? `%${tel.replace(/^60/, '0')}%` : '__tiada__';
-      const syarat = q ? 'WHERE lower(x.nama) LIKE ?1 OR lower(x.emel) LIKE ?1 OR x.kod LIKE ?2 OR x.telefon LIKE ?3 OR x.billcode = ?4 OR x.id = ?4' : '';
-      const sql = `SELECT x.*, (SELECT COUNT(*) FROM peranti p WHERE p.kod = x.kod) AS peranti_n FROM (
+      const f = new URL(req.url).searchParams.get('f') || '';
+      const tapis = { dibayar: "x.status = 'dibayar' AND x.sumber = 'toyyibpay' AND COALESCE(x.batal, 0) = 0", menunggu: "x.status = 'menunggu'", gagal: "x.status NOT IN ('dibayar', 'menunggu')", manual: "x.sumber = 'manual' AND COALESCE(x.batal, 0) = 0", batal: 'x.batal = 1', 'belum-dihubungi': "x.kod IS NOT NULL AND COALESCE(x.batal, 0) = 0 AND NOT EXISTS (SELECT 1 FROM hubungan h WHERE h.rujukan IN (x.kod, x.id))" }[f];
+      const syarat = [q ? '(lower(x.nama) LIKE ?1 OR lower(x.emel) LIKE ?1 OR x.kod LIKE ?2 OR x.telefon LIKE ?3 OR x.billcode = ?4 OR x.id = ?4)' : '', tapis || ''].filter(Boolean);
+      const sql = `SELECT x.*, (SELECT COUNT(*) FROM peranti p WHERE p.kod = x.kod) AS peranti_n,
+          (SELECT h.templat FROM hubungan h WHERE h.rujukan IN (x.kod, x.id) ORDER BY h.masa DESC LIMIT 1) AS wa_templat,
+          (SELECT MAX(h.masa) FROM hubungan h WHERE h.rujukan IN (x.kod, x.id)) AS wa_masa,
+          (SELECT COUNT(*) FROM hubungan h WHERE h.rujukan IN (x.kod, x.id)) AS wa_n FROM (
           SELECT p.id, p.nama, p.emel, p.telefon, p.kod, p.billcode, p.status, p.dicipta, p.rujukan, p.jumlah_sen, p.emel_dihantar, 'toyyibpay' AS sumber, k.batal, k.sebab_batal, k.catatan, k.had_peranti
             FROM pesanan p LEFT JOIN kod k ON k.kod = p.kod
           UNION ALL
           SELECT NULL, k.nama, k.emel, k.telefon, k.kod, NULL, 'dibayar', k.dicipta, NULL, 0, 0, 'manual', k.batal, k.sebab_batal, k.catatan, k.had_peranti
             FROM kod k WHERE k.sumber = 'manual'
-        ) x ${syarat} ORDER BY x.dicipta DESC LIMIT 60`;
+        ) x ${syarat.length ? 'WHERE ' + syarat.join(' AND ') : ''} ORDER BY x.dicipta DESC LIMIT ${Math.min(500, Math.max(20, parseInt(new URL(req.url).searchParams.get('had'), 10) || 100))}`;
       const st = DB.prepare(sql);
       const { results } = await (q ? st.bind(like, likeKod, likeTel, q) : st).all();
       return json({ ok: true, had: maxPeranti(env), baris: results.map((r) => ({ ...r, kod: r.kod ? cantik(r.kod) : null })) });
@@ -320,6 +416,12 @@ async function admin(laluan, req, env, ctx) {
   return json({ ok: false, ralat: 'Tidak dijumpai' }, 404);
 }
 
+const MANIFEST = {
+  name: 'BIJAKU Admin', short_name: 'BIJAKU Admin', start_url: '/admin', scope: '/admin', display: 'standalone',
+  background_color: '#f6f3fc', theme_color: '#2a2350',
+  icons: [{ src: '/admin/ikon.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }],
+};
+
 // ---------- penghala ----------
 export default {
   async fetch(req, env, ctx) {
@@ -329,10 +431,13 @@ export default {
     const tambah = (r) => { for (const [k, v] of Object.entries(c)) r.headers.set(k, v); return r; };
     try {
       if (p === '/admin' || p === '/admin/') return new Response(ADMIN_HTML, { headers: { 'content-type': 'text/html; charset=utf-8', 'x-frame-options': 'DENY', 'cache-control': 'no-store', 'content-security-policy': "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'" } });
+      if (p === '/admin/app.webmanifest') return new Response(JSON.stringify(MANIFEST), { headers: { 'content-type': 'application/manifest+json', 'cache-control': 'public, max-age=86400' } });
+      if (p === '/admin/ikon.png') return new Response(Uint8Array.from(atob(IKON_PNG_B64), (c) => c.charCodeAt(0)), { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=604800' } });
       if (p.startsWith('/api/admin/')) {
-        if (!adminSah(req, env)) return json({ ok: false, ralat: 'Token admin salah.' }, 401);
+        const sesi = await adminSah(req, env);
+        if (!sesi) return json({ ok: false, ralat: 'Sesi tamat atau token admin salah. Sila log masuk semula.' }, 401);
         await catatAdmin(env); // suis mod bebas: admin masih aktif
-        return await admin(p.slice('/api/admin/'.length), req, env, ctx);
+        return await admin(p.slice('/api/admin/'.length), req, env, ctx, sesi);
       }
       if (p === '/api/beli' && req.method === 'POST') return tambah(await beli(req, env));
       if (p === '/api/toyyibpay/callback' && req.method === 'POST') return await callback(req, env, ctx);

@@ -2,170 +2,489 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a2350">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BIJAKU Admin">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/admin/app.webmanifest">
+<link rel="icon" href="/admin/ikon.png">
+<link rel="apple-touch-icon" href="/admin/ikon.png">
 <title>BIJAKU · Admin</title>
 <style>
-  :root { --ink:#2a2350; --soft:#5e5880; --p:#8d5cff; --g:#1fa45f; }
+  :root { --ink:#2a2350; --soft:#5e5880; --p:#8d5cff; --g:#1fa45f; --wa:#25d366; --line:#ece7f7; --bg:#f6f3fc; }
   * { box-sizing: border-box; }
-  body { margin:0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#f6f3fc; }
-  header { background:var(--ink); color:#fff; padding:12px 20px; display:flex; align-items:center; gap:12px; }
-  header h1 { font-size:20px; margin:0; } header span { opacity:.7; } header button { margin-left:auto; }
-  main { padding:16px 20px; max-width:1400px; margin:auto; }
-  button { font:700 13px system-ui, sans-serif; border:1px solid #e3dcf3; background:#fff; color:var(--ink); border-radius:9px; padding:6px 10px; cursor:pointer; }
+  [hidden] { display:none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { position:sticky; top:0; z-index:5; background:var(--ink); color:#fff; padding:10px 14px; padding-top:max(10px, env(safe-area-inset-top)); display:flex; align-items:center; gap:8px; }
+  header h1 { font-size:18px; margin:0; white-space:nowrap; } header .sp { flex:1; }
+  header button { background:rgba(255,255,255,.12); border-color:transparent; color:#fff; }
+  main { padding:12px 14px 90px; max-width:1300px; margin:auto; }
+  button, .btn { font:700 14px system-ui, sans-serif; border:1px solid #e3dcf3; background:#fff; color:var(--ink); border-radius:10px; padding:8px 12px; cursor:pointer; min-height:38px; display:inline-flex; align-items:center; justify-content:center; gap:5px; text-decoration:none; white-space:nowrap; }
   button.p { background:var(--p); border-color:var(--p); color:#fff; } button.g { background:var(--g); border-color:var(--g); color:#fff; }
-  button.r { color:#d33; border-color:#ffd0d0; } button:disabled { opacity:.5; }
-  input, textarea { font: 15px system-ui, sans-serif; padding:9px 12px; border-radius:11px; border:2px solid #e3dcf3; background:#fff; color:var(--ink); width:100%; }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
-  .st { background:#fff; border-radius:14px; padding:12px 16px; box-shadow:0 2px 10px rgba(42,35,80,.07); }
-  .st small { color:var(--soft); font-weight:700; } .st b { display:block; font-size:26px; } .st.g b { color:var(--g); }
-  .bar { display:flex; gap:8px; margin:14px 0 10px; } .bar input { flex:1; }
-  .tw { overflow-x:auto; background:#fff; border-radius:14px; box-shadow:0 2px 10px rgba(42,35,80,.07); }
-  table { width:100%; border-collapse:collapse; min-width:900px; }
-  th { background:#f3f0fa; text-align:left; padding:8px 10px; font-size:11px; color:var(--soft); text-transform:uppercase; letter-spacing:.5px; }
-  td { padding:8px 10px; border-top:1px solid #f0ecf8; vertical-align:top; }
-  .k { font-family:ui-monospace, Menlo, monospace; font-weight:700; white-space:nowrap; }
-  .m { color:var(--soft); font-size:12px; }
-  .pill { display:inline-block; padding:2px 9px; border-radius:99px; font-weight:800; font-size:12px; }
+  .wa { background:var(--wa) !important; border-color:var(--wa) !important; color:#073b1c !important; }
+  button.r { color:#d33; border-color:#ffd0d0; } button:disabled, .btn[aria-disabled="true"] { opacity:.5; pointer-events:none; }
+  button.kecil { min-height:32px; padding:5px 9px; font-size:13px; }
+  input, textarea, select { font: 16px system-ui, sans-serif; padding:9px 12px; border-radius:11px; border:2px solid #e3dcf3; background:#fff; color:var(--ink); width:100%; }
+  textarea { resize:vertical; min-height:150px; line-height:1.4; }
+  .m { color:var(--soft); font-size:13px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+  .st { background:#fff; border-radius:14px; padding:10px 14px; box-shadow:0 2px 10px rgba(42,35,80,.07); }
+  .st small { color:var(--soft); font-weight:700; font-size:12px; display:block; } .st b { display:block; font-size:24px; line-height:1.2; } .st.g b { color:var(--g); }
+  @media (max-width: 600px) { .stats { grid-template-columns:repeat(3,1fr); gap:6px; } .st { padding:8px 10px; border-radius:12px; } .st b { font-size:19px; } .st small { font-size:11px; } }
+  .amaran { background:#fff6d6; color:#7a5a00; border-radius:12px; padding:10px 14px; margin-top:10px; font-weight:700; }
+  .bar { display:flex; gap:8px; margin:12px 0 8px; flex-wrap:wrap; } .bar input { flex:1 1 220px; }
+  .cip { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .cip button { border-radius:99px; min-height:34px; padding:5px 12px; font-size:13px; }
+  .cip button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  #senarai { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+  .kad { background:#fff; border-radius:14px; padding:12px 14px; box-shadow:0 2px 10px rgba(42,35,80,.07); display:grid; gap:4px 14px; grid-template-columns:1fr auto; grid-template-areas:"a s" "b b" "c c" "d d" "e e"; }
+  .kad .ka { grid-area:a; min-width:0; } .kad .ks { grid-area:s; text-align:right; } .kad .kb { grid-area:b; } .kad .kc { grid-area:c; } .kad .kd { grid-area:d; } .kad .ke { grid-area:e; margin-top:6px; }
+  .kad .nama { font-weight:800; font-size:16px; overflow-wrap:anywhere; }
+  .kad.batal { opacity:.75; }
+  @media (min-width: 960px) {
+    .kad { grid-template-columns: minmax(180px,1.3fr) minmax(150px,1fr) minmax(200px,1.2fr) minmax(130px,.8fr) auto; grid-template-areas:"a b c d e" "s b c d e"; align-items:center; }
+    .kad .ks { text-align:left; } .kad .ke { margin-top:0; justify-self:end; }
+  }
+  .k { font-family:ui-monospace, Menlo, Consolas, monospace; font-weight:800; letter-spacing:.3px; }
+  .pill { display:inline-block; padding:2px 9px; border-radius:99px; font-weight:800; font-size:12px; white-space:nowrap; }
   .ok { background:#e9fbf3; color:var(--g); } .w { background:#fff6d6; color:#a77b00; } .x { background:#ffecec; color:#d33; } .mn { background:#efe9ff; color:#6b3fd6; }
-  .act { display:flex; gap:5px; flex-wrap:wrap; }
-  .card { background:#fff; border-radius:16px; padding:18px; box-shadow:0 2px 10px rgba(42,35,80,.07); max-width:420px; margin:60px auto; }
+  .hub { font-size:12px; font-weight:700; color:var(--soft); } .hub.belum { color:#c47a00; } .hub.ya { color:var(--g); }
+  .act { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  details.lagi { position:relative; } details.lagi summary { list-style:none; } details.lagi summary::-webkit-details-marker { display:none; }
+  details.lagi .menu { position:absolute; right:0; top:calc(100% + 4px); background:#fff; border-radius:12px; box-shadow:0 12px 40px rgba(42,35,80,.25); padding:6px; display:flex; flex-direction:column; gap:4px; z-index:4; min-width:190px; }
+  details.lagi .menu button { justify-content:flex-start; border-color:transparent; }
+  .card { background:#fff; border-radius:16px; padding:18px; box-shadow:0 2px 10px rgba(42,35,80,.07); max-width:420px; margin:40px auto; }
   .card h2 { margin-top:0; }
-  dialog { border:0; border-radius:18px; padding:20px; width:min(440px,92vw); box-shadow:0 30px 80px rgba(0,0,0,.3); }
-  dialog label { display:block; font-weight:700; margin:10px 0 4px; }
-  .row { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; }
-  #msg { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:12px; font-weight:700; display:none; z-index:9; }
+  dialog { border:0; border-radius:18px; padding:18px; width:min(560px,96vw); max-height:92vh; box-shadow:0 30px 80px rgba(0,0,0,.3); color:var(--ink); }
+  dialog::backdrop { background:rgba(42,35,80,.45); }
+  dialog h3 { margin:0 0 6px; }
+  @media (max-width: 600px) { dialog { width:100vw; max-width:100vw; max-height:94vh; margin:auto auto 0; border-radius:18px 18px 0 0; padding-bottom:max(18px, env(safe-area-inset-bottom)); } }
+  label.l { display:block; font-weight:700; margin:10px 0 4px; }
+  .row { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; flex-wrap:wrap; }
+  .row .sp { flex:1; }
+  #msg { position:fixed; bottom:max(16px, env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:12px; font-weight:700; display:none; z-index:99; max-width:92vw; text-align:center; }
   .big { font:800 22px ui-monospace, Menlo, monospace; background:#f3f0fa; border:2px dashed var(--p); border-radius:12px; padding:10px; text-align:center; margin:10px 0; }
+  .tpl { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
+  .tpl button { border-radius:99px; font-size:13px; min-height:34px; }
+  .tpl button[aria-pressed="true"] { background:var(--wa); border-color:var(--wa); color:#073b1c; }
+  .tab { display:flex; gap:6px; margin:6px 0 10px; flex-wrap:wrap; }
+  .tab button[aria-selected="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .ted { border:2px solid var(--line); border-radius:14px; padding:10px; margin-bottom:10px; }
+  .ted .h { display:flex; gap:6px; } .ted .h input { flex:1; } .ted select { margin-top:6px; } .ted textarea { margin-top:6px; min-height:120px; }
+  .ses { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); } .ses div { flex:1; }
+  code { background:#f3f0fa; padding:1px 5px; border-radius:6px; font-size:13px; }
+  .lagi-bawah { text-align:center; margin:14px 0; }
+  .kosong { text-align:center; padding:30px; color:var(--soft); background:#fff; border-radius:14px; }
 </style>
 </head>
 <body>
-<header><h1>BIJAKU · Admin</h1><span>Jualan automatik</span><button id="keluar" hidden>Log keluar</button></header>
+<header>
+  <h1>BIJAKU · Admin</h1><span class="sp"></span>
+  <button id="pasang" hidden title="Pasang di skrin utama">📲 Pasang</button>
+  <button id="segar" hidden title="Muat semula">⟳</button>
+  <button id="tetapan" hidden title="Tetapan">⚙</button>
+</header>
 
-<div id="login" class="card" hidden>
+<form id="login" class="card" hidden autocomplete="on">
   <h2>🔐 Log masuk admin</h2>
-  <p class="m">Masukkan ADMIN_TOKEN (rahsia yang ditetapkan dengan <code>wrangler secret put ADMIN_TOKEN</code>).</p>
-  <input id="tok" type="password" autocomplete="current-password" placeholder="Token admin">
-  <div class="row"><button class="p" id="masuk">Masuk</button></div>
+  <p class="m">Masukkan ADMIN_TOKEN. Pada peranti ini anda akan kekal log masuk, jadi tak perlu taip lagi (token sebenar tidak disimpan dalam pelayar).</p>
+  <input type="text" name="username" value="admin" autocomplete="username" hidden>
+  <input id="tok" name="password" type="password" autocomplete="current-password" placeholder="Token admin" required>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700"><input type="checkbox" id="kekal" checked style="width:auto"> Kekal log masuk pada peranti ini</label>
+  <div class="row"><button class="p" id="masuk" type="submit">Masuk</button></div>
   <p id="lerr" class="m" style="color:#d33"></p>
-</div>
+</form>
 
 <main id="app" hidden>
   <div class="stats" id="stats"></div>
+  <div id="amaran"></div>
   <div class="bar">
-    <input id="q" placeholder="Cari nama, emel, no. telefon, kod, billcode atau ID pesanan…">
+    <input id="q" type="search" placeholder="Cari nama, emel, telefon, kod, billcode…" enterkeyhint="search">
     <button class="p" id="cari">Cari</button>
     <button class="g" id="baru">+ Kod manual</button>
   </div>
-  <div class="tw"><table>
-    <thead><tr><th>Tarikh</th><th>Pembeli</th><th>Telefon</th><th>Kod</th><th>Status</th><th>Peranti</th><th>Tindakan</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table></div>
-  <p class="m">Menunjukkan 60 rekod terkini yang sepadan. Pesanan "Menunggu" disemak semula dengan ToyyibPay secara automatik setiap 15 minit (selama 2 hari).</p>
+  <div class="cip" id="tapis">
+    <button data-f="" aria-pressed="true">Semua</button>
+    <button data-f="dibayar">Dibayar</button>
+    <button data-f="belum-dihubungi">Belum dihubungi</button>
+    <button data-f="menunggu">Belum bayar</button>
+    <button data-f="manual">Manual</button>
+    <button data-f="batal">Dibatalkan</button>
+    <button data-f="gagal">Gagal</button>
+  </div>
+  <div id="senarai"></div>
+  <div class="lagi-bawah"><button id="lagi" hidden>Tunjuk lebih banyak</button> <button id="csv">⬇ Eksport CSV</button></div>
+  <p class="m">Pesanan "Belum bayar" disemak semula dengan ToyyibPay secara automatik setiap 15 minit (selama 2 hari). Senarai dimuat semula sendiri setiap 2 minit.</p>
 </main>
 
 <dialog id="dlgKod">
-  <h3 style="margin-top:0">+ Kod manual</h3>
+  <h3>+ Kod manual</h3>
   <p class="m">Untuk jualan tunai/WhatsApp, hadiah atau ganti kod. Kod ini tidak melalui ToyyibPay.</p>
-  <label>Nama</label><input id="mNama">
-  <label>Emel (pilihan)</label><input id="mEmel">
-  <label>Telefon (pilihan)</label><input id="mTel">
-  <label>Catatan (cth. "tunai", "hadiah giveaway")</label><input id="mCat">
-  <label><input type="checkbox" id="mHantar" style="width:auto"> Hantar kod ke emel</label>
+  <label class="l">Nama</label><input id="mNama" autocomplete="off">
+  <label class="l">Telefon (untuk WhatsApp)</label><input id="mTel" type="tel" inputmode="tel" autocomplete="off">
+  <label class="l">Emel (pilihan)</label><input id="mEmel" type="email" autocomplete="off">
+  <label class="l">Catatan (cth. "tunai", "hadiah giveaway")</label><input id="mCat" autocomplete="off">
+  <label style="display:flex;gap:8px;align-items:center;margin-top:10px" id="mHantarL"><input type="checkbox" id="mHantar" style="width:auto"> Hantar kod ke emel</label>
   <div id="mHasil"></div>
-  <div class="row"><button id="mTutup">Tutup</button><button class="g" id="mJana">Jana kod</button></div>
+  <div class="row"><button id="mTutup" type="button">Tutup</button><button class="g" id="mJana" type="button">Jana kod</button></div>
 </dialog>
-<div id="msg"></div>
+
+<dialog id="dlgWa">
+  <h3>💬 WhatsApp <span id="waNama"></span></h3>
+  <div id="waNoBox"><label class="l" for="waNo">Nombor WhatsApp</label><input id="waNo" type="tel" inputmode="tel" placeholder="cth. 012-345 6789"></div>
+  <div class="m" id="waInfo"></div>
+  <div class="tpl" id="waTpl"></div>
+  <textarea id="waTeks" aria-label="Teks mesej"></textarea>
+  <div class="m">Teks boleh diubah sebelum dihantar. <a href="#" id="waUbahTpl">Ubah templat</a></div>
+  <div class="row"><button id="waTutup" type="button">Tutup</button><span class="sp"></span><button id="waSalin" type="button">📋 Salin</button><a class="btn wa" id="waBuka" target="_blank" rel="noopener">💬 Buka WhatsApp</a></div>
+</dialog>
+
+<dialog id="dlgSet">
+  <h3>⚙ Tetapan</h3>
+  <div class="tab" role="tablist">
+    <button role="tab" data-tab="tTpl" aria-selected="true">Templat WhatsApp</button>
+    <button role="tab" data-tab="tSesi">Peranti log masuk</button>
+    <button role="tab" data-tab="tPasang">Pasang di fon/PC</button>
+  </div>
+  <section id="tTpl">
+    <p class="m">Templat dikongsi antara semua peranti admin anda. Kata kunci yang diganti sendiri:
+      <code>{nama}</code> <code>{kod}</code> <code>{pautan}</code> (buka terus dengan kod) <code>{mula}</code> (cara pasang) <code>{pesanan}</code> (halaman pesanan) <code>{bayar}</code> (pautan bayaran tertunda) <code>{had}</code> <code>{harga}</code>. Guna <code>*teks*</code> untuk tebal.</p>
+    <div id="tedSenarai"></div>
+    <div class="row"><button id="tedTambah" type="button">+ Tambah templat</button><span class="sp"></span><button id="tedAsal" class="r" type="button">Set semula asal</button><button id="tedSimpan" class="g" type="button">Simpan</button></div>
+  </section>
+  <section id="tSesi" hidden>
+    <p class="m">Peranti yang sedang log masuk. Sesi tamat sendiri jika tidak digunakan selama <b id="sHari">180</b> hari. Jika fon hilang, log keluarkan di sini.</p>
+    <div id="sSenarai"></div>
+    <div class="row"><button id="sLain" class="r" type="button">Log keluar semua peranti lain</button></div>
+  </section>
+  <section id="tPasang" hidden>
+    <p>Pasang papan pemuka ini seperti aplikasi supaya boleh dibuka terus dari skrin utama:</p>
+    <ul>
+      <li><b>Android (Chrome):</b> menu ⋮ → <i>Tambah ke skrin utama</i> / <i>Pasang aplikasi</i>.</li>
+      <li><b>iPhone/iPad (Safari):</b> butang Kongsi ⬆ → <i>Tambah ke Skrin Utama</i>. (Log masuk sekali lagi selepas dibuka dari skrin utama.)</li>
+      <li><b>PC (Chrome/Edge):</b> ikon pasang ⊕ di hujung bar alamat.</li>
+    </ul>
+    <p class="m">Pautan butang WhatsApp membuka aplikasi WhatsApp di fon, dan WhatsApp Web/Desktop di PC.</p>
+  </section>
+  <div class="row"><button id="keluar" class="r" type="button">Log keluar peranti ini</button><span class="sp"></span><button id="setTutup" type="button">Tutup</button></div>
+</dialog>
+<div id="msg" role="status"></div>
 
 <script>
 const $ = (s) => document.querySelector(s);
-const KEY = 'bijaku-admin';
-let token = sessionStorage.getItem(KEY) || '';
+const KEY = 'bijaku-admin-sesi';
+let token = localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || '';
+let K = { laman: 'https://bijaku.online', toyyibpay: 'https://toyyibpay.com', had: 10, harga_sen: 2900, emel: false };
+let TEMPLAT = null, tapisan = '', had = 100, segarTerakhir = 0, jualanHari = null;
+
+const TEMPLAT_ASAL = [
+  { id: 'kod', tajuk: 'Hantar kod', perlu: 'kod', teks: 'Assalamualaikum {nama} 😊\n\nTerima kasih kerana membeli BIJAKU! Ini kod akses peribadi anda:\n\n*{kod}*\n\n▶ Tekan untuk buka terus: {pautan}\n📲 Cara pasang di telefon/tablet: {mula}\n\nKod boleh digunakan pada {had} peranti keluarga anda. Mohon jangan kongsi ya. Ada apa-apa soalan, WhatsApp sahaja di sini 🙏' },
+  { id: 'semula', tajuk: 'Hantar semula kod', perlu: 'kod', teks: 'Assalamualaikum {nama}, ini kod BIJAKU anda seperti yang diminta:\n\n*{kod}*\n\n▶ Buka terus: {pautan}\n\nPada telefon/tablet baharu, tekan pautan di atas dan BIJAKU akan aktif sendiri 😊' },
+  { id: 'feedback', tajuk: 'Minta feedback', perlu: 'kod', teks: 'Assalamualaikum {nama} 😊\n\nDah beberapa hari anak guna BIJAKU, macam mana setakat ini? Permainan mana yang paling anak suka?\n\nAda apa-apa yang boleh kami tambah baik? Pendapat anda sangat membantu kami. Terima kasih! 🙏' },
+  { id: 'testimoni', tajuk: 'Minta testimoni', perlu: 'kod', teks: 'Assalamualaikum {nama} 😊\n\nTerima kasih kerana menyokong BIJAKU! Kalau anak seronok belajar dengan BIJAKU, boleh kongsikan sedikit testimoni (1–2 ayat) atau gambar/video anak bermain?\n\nKami akan kongsikan tanpa nama penuh dan tanpa wajah anak kecuali dengan izin anda. Jazakallahu khairan 🙏' },
+  { id: 'tertunda', tajuk: 'Bayaran belum selesai', perlu: 'menunggu', teks: 'Assalamualaikum {nama} 😊\n\nKami dapati pesanan BIJAKU anda ({harga}) belum selesai dibayar. Jika ada masalah semasa pembayaran, boleh sambung di sini:\n{bayar}\n\nSelepas bayaran berjaya, kod akses akan dipaparkan terus. Perlukan bantuan? Balas sahaja mesej ini 🙏' },
+  { id: 'peranti', tajuk: 'Slot peranti direset', perlu: 'kod', teks: 'Assalamualaikum {nama}, slot peranti bagi kod BIJAKU anda telah dikosongkan ✅\n\nSila buka pautan ini pada setiap telefon/tablet yang ingin digunakan (maksimum {had} peranti):\n{pautan}' },
+  { id: 'pasang', tajuk: 'Cara pasang', perlu: 'kod', teks: 'Assalamualaikum {nama}, ini cara pasang BIJAKU 😊\n\n1️⃣ Buka {pautan}\n   (Android: guna Chrome · iPhone/iPad: guna Safari)\n2️⃣ Tekan menu → *Tambah ke Skrin Utama*\n3️⃣ Buka BIJAKU dari ikon di skrin utama\n\nPanduan bergambar: {mula}\nKod anda: *{kod}*' },
+  { id: 'sendiri', tajuk: 'Mesej sendiri', perlu: '', teks: 'Assalamualaikum {nama}, ' },
+];
+
 const el = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
-  for (const c of kids.flat()) if (c != null) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  for (const [k, v] of Object.entries(attrs)) { if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
   return e;
 };
-const rm = (sen) => 'RM' + (sen / 100).toLocaleString('ms-MY', { minimumFractionDigits: 2 });
+const rm = (sen) => 'RM' + (sen / 100).toLocaleString('ms-MY', { minimumFractionDigits: sen % 100 ? 2 : 0 });
 const tarikh = (ms) => new Date(ms).toLocaleString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur', day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
-function mesej(t) { const m = $('#msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(mesej.t); mesej.t = setTimeout(() => { m.style.display = 'none'; }, 3000); }
+function lalu(ms) {
+  const d = (Date.now() - ms) / 60000;
+  if (d < 2) return 'baru tadi'; if (d < 60) return Math.round(d) + ' min lalu';
+  if (d < 1440) return Math.round(d / 60) + ' jam lalu'; if (d < 1440 * 60) return Math.round(d / 1440) + ' hari lalu';
+  return tarikh(ms).split(',')[0];
+}
+function mesej(t, ms = 3000) { const m = $('#msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(mesej.t); mesej.t = setTimeout(() => { m.style.display = 'none'; }, ms); }
+const normKod = (k) => String(k || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+// 012-345 6789 -> 60123456789 (format wa.me)
+function noWa(t) {
+  let d = String(t || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.startsWith('0')) d = '6' + d; else if (d.startsWith('1') && d.length <= 10) d = '60' + d;
+  return d.length >= 10 && d.length <= 15 ? d : '';
+}
+const cantikTel = (n) => n.startsWith('60') ? '+60 ' + n.slice(2, 4) + '-' + n.slice(4, 7) + ' ' + n.slice(7) : '+' + n;
 
-async function api(laluan, data) {
-  const r = await fetch('/api/admin/' + laluan, { method: data ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: data ? JSON.stringify(data) : undefined });
-  if (r.status === 401) { keluar(); throw new Error('Token admin salah.'); }
+async function api(laluan, data, auth = token) {
+  const r = await fetch('/api/admin/' + laluan, { method: data ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + auth, 'content-type': 'application/json' }, body: data ? JSON.stringify(data) : undefined });
+  if (r.status === 401) { if (auth === token) tamat(); const j = await r.json().catch(() => ({})); throw new Error(j.ralat || 'Sila log masuk semula.'); }
   const j = await r.json();
   if (!j.ok) throw new Error(j.ralat || 'Gagal');
   return j;
 }
-function keluar() { token = ''; sessionStorage.removeItem(KEY); $('#app').hidden = true; $('#keluar').hidden = true; $('#login').hidden = false; }
-async function masuk() {
-  token = $('#tok').value.trim();
-  try { await api('ringkasan'); sessionStorage.setItem(KEY, token); $('#lerr').textContent = ''; mula(); }
-  catch (e) { $('#lerr').textContent = e.message; }
+function tamat() {
+  token = ''; localStorage.removeItem(KEY); sessionStorage.removeItem(KEY);
+  document.querySelectorAll('dialog[open]').forEach((d) => d.close());
+  $('#app').hidden = true; ['#segar', '#tetapan'].forEach((s) => { $(s).hidden = true; }); $('#login').hidden = false;
+}
+async function masuk(e) {
+  e?.preventDefault();
+  const utama = $('#tok').value.trim();
+  if (!utama) return;
+  $('#masuk').disabled = true;
+  try {
+    const j = await api('log-masuk', {}, utama);
+    token = j.sesi;
+    ($('#kekal').checked ? localStorage : sessionStorage).setItem(KEY, token);
+    $('#tok').value = ''; $('#lerr').textContent = '';
+    await mula();
+  } catch (x) { $('#lerr').textContent = x.message.includes('log masuk') || x.message.includes('salah') ? 'Token admin salah.' : x.message; }
+  $('#masuk').disabled = false;
 }
 async function mula() {
-  $('#login').hidden = true; $('#app').hidden = false; $('#keluar').hidden = false;
-  await Promise.all([statistik(), cari()]);
+  $('#login').hidden = true; $('#app').hidden = false; ['#segar', '#tetapan'].forEach((s) => { $(s).hidden = false; });
+  await Promise.all([statistik(), cari(), muatTemplat()]);
 }
-async function statistik() {
+async function segar(senyap) {
+  if (!token || document.hidden || document.querySelector('dialog[open], details.lagi[open]')) return;
+  try { await Promise.all([statistik(senyap), cari()]); } catch (e) { if (!senyap) mesej('✗ ' + e.message); }
+}
+
+async function statistik(senyap) {
   const s = await api('ringkasan');
-  const kad = (t, n, sub, cls = '') => el('div', { class: 'st ' + cls }, el('small', {}, t), el('b', {}, n.toLocaleString('ms-MY')), el('small', {}, sub));
+  Object.assign(K, { laman: s.laman || K.laman, toyyibpay: s.toyyibpay || K.toyyibpay, had: s.had, harga_sen: s.harga_sen || K.harga_sen, emel: !!s.emel });
+  if (senyap && jualanHari != null && s.hari.n > jualanHari) { mesej('🎉 Jualan baharu masuk!', 5000); navigator.vibrate?.(200); }
+  jualanHari = s.hari.n; segarTerakhir = Date.now();
+  const kad = (t, n, sub, cls = '') => el('div', { class: 'st ' + cls }, el('small', {}, t), el('b', {}, typeof n === 'number' ? n.toLocaleString('ms-MY') : n), el('small', {}, sub));
   $('#stats').replaceChildren(
     kad('Jualan hari ini', s.hari.n, rm(s.hari.s), 'g'),
     kad('Bulan ini', s.bulan.n, rm(s.bulan.s)),
-    kad('Jumlah jualan ToyyibPay', s.jumlah.n, rm(s.jumlah.s)),
-    kad('Kod aktif', s.kodAktif, `${s.manual} kod manual · had ${s.had} peranti`),
-    kad('Menunggu pengesahan', s.menunggu, 'disemak automatik setiap 15 minit'),
-    kad('Mod percuma automatik', s.bakiHariBebas, `hari lagi jika tiada log masuk admin (dikira semula setiap kali log masuk)`));
-}
-async function cari() {
-  const j = await api('cari?q=' + encodeURIComponent($('#q').value.trim()));
-  $('#rows').replaceChildren(...(j.baris.length ? j.baris.map((r) => baris(r, j.had)) : [el('tr', {}, el('td', { colspan: 7, class: 'm' }, 'Tiada rekod.'))]));
-}
-function tindakan(label, cls, fn) {
-  const b = el('button', { class: cls }, label);
-  b.addEventListener('click', async () => { b.disabled = true; try { await fn(); } catch (e) { mesej('✗ ' + e.message); } b.disabled = false; });
-  return b;
-}
-function baris(r, had) {
-  const status = r.status !== 'dibayar' ? el('span', { class: 'pill w' }, r.status === 'menunggu' ? 'Menunggu' : r.status)
-    : r.batal ? [el('span', { class: 'pill x' }, 'Dibatalkan'), r.sebab_batal ? el('div', { class: 'm' }, r.sebab_batal) : null]
-    : r.sumber === 'manual' ? el('span', { class: 'pill mn' }, 'Manual') : el('span', { class: 'pill ok' }, 'Dibayar');
-  const act = el('div', { class: 'act' });
-  if (r.status === 'menunggu' && r.id) act.append(tindakan('⟳ Semak bayaran', '', async () => { const x = await api('semak-bayaran', { pesanan: r.id }); mesej(x.status === 'dibayar' ? '✓ Dibayar: ' + x.kod : 'Masih belum dibayar'); cari(); statistik(); }));
-  if (r.kod) {
-    act.append(tindakan('📋 Salin', '', async () => { await navigator.clipboard.writeText(r.kod); mesej('Kod disalin'); }));
-    if (r.emel) act.append(tindakan('✉ Hantar semula', '', async () => { await api('hantar-semula', { kod: r.kod }); mesej('✓ Emel dihantar ke ' + r.emel); }));
-    act.append(tindakan('↺ Reset peranti', '', async () => { if (!confirm(`Kosongkan semua slot peranti bagi ${r.kod}? Peranti lama masih boleh main, tetapi slot dikira semula dari 0.`)) return; await api('reset-peranti', { kod: r.kod }); mesej('✓ Slot peranti dikosongkan'); cari(); }));
-    if (r.batal) act.append(tindakan('Pulihkan', '', async () => { await api('pulih', { kod: r.kod }); mesej('✓ Kod dipulihkan'); cari(); statistik(); }));
-    else act.append(tindakan('Batal', 'r', async () => { const sebab = prompt(`Batalkan ${r.kod}? Peranti yang menggunakannya kembali ke versi percubaan bila dalam talian.\n\nSebab (cth. "dikongsi di FB", "refund"):`); if (sebab === null) return; await api('batal', { kod: r.kod, sebab }); mesej('✓ Kod dibatalkan'); cari(); statistik(); }));
-  }
-  return el('tr', {},
-    el('td', {}, tarikh(r.dicipta), r.rujukan ? el('div', { class: 'm' }, r.rujukan) : null),
-    el('td', {}, el('b', {}, r.nama), el('div', { class: 'm' }, r.emel || ''), r.catatan ? el('div', { class: 'm' }, '📝 ' + r.catatan) : null, r.sumber === 'manual' ? el('div', { class: 'm' }, 'manual') : null),
-    el('td', {}, r.telefon || ''),
-    el('td', { class: 'k' }, r.kod || '—', r.billcode ? el('div', { class: 'm' }, 'bil ' + r.billcode) : null),
-    el('td', {}, status),
-    el('td', {}, r.kod ? `${r.peranti_n} / ${r.had_peranti || had}` : '—'),
-    el('td', {}, act));
+    kad('Jumlah ToyyibPay', s.jumlah.n, rm(s.jumlah.s)),
+    kad('Kod aktif', s.kodAktif, `${s.manual} manual · had ${s.had} peranti`),
+    kad('Belum bayar', s.menunggu, 'disemak setiap 15 minit'),
+    kad('Mod percuma', s.bakiHariBebas + ' hari', 'jika tiada log masuk admin'));
+  $('#amaran').replaceChildren(...(s.bebas ? [el('div', { class: 'amaran' }, '⚠ BIJAKU kini dalam MOD PERCUMA (jualan ditutup).')] : s.bakiHariBebas < 60 ? [el('div', { class: 'amaran' }, `⚠ Mod percuma automatik bermula dalam ${s.bakiHariBebas} hari.`)] : []));
 }
 
-$('#masuk').addEventListener('click', masuk);
-$('#tok').addEventListener('keydown', (e) => { if (e.key === 'Enter') masuk(); });
-$('#keluar').addEventListener('click', keluar);
-$('#cari').addEventListener('click', () => cari().catch((e) => mesej(e.message)));
-$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') cari().catch((x) => mesej(x.message)); });
-$('#baru').addEventListener('click', () => { $('#mHasil').replaceChildren(); $('#dlgKod').showModal(); });
+async function cari() {
+  const j = await api(`cari?q=${encodeURIComponent($('#q').value.trim())}&f=${tapisan}&had=${had}`);
+  K.had = j.had;
+  $('#senarai').replaceChildren(...(j.baris.length ? j.baris.map(baris) : [el('div', { class: 'kosong' }, 'Tiada rekod.')]));
+  $('#lagi').hidden = j.baris.length < had;
+  return j;
+}
+function tindakan(label, cls, fn, title) {
+  const b = el('button', { class: cls, type: 'button', title });
+  b.append(label);
+  b.addEventListener('click', async (e) => { e.stopPropagation(); b.closest('details')?.removeAttribute('open'); b.disabled = true; try { await fn(); } catch (x) { mesej('✗ ' + x.message); } b.disabled = false; });
+  return b;
+}
+const namaTpl = (id) => (TEMPLAT || TEMPLAT_ASAL).find((t) => t.id === id)?.tajuk || id;
+function baris(r) {
+  const status = r.status !== 'dibayar' ? el('span', { class: 'pill w' }, r.status === 'menunggu' ? 'Belum bayar' : r.status)
+    : r.batal ? el('span', { class: 'pill x' }, 'Dibatalkan')
+    : r.sumber === 'manual' ? el('span', { class: 'pill mn' }, 'Manual') : el('span', { class: 'pill ok' }, 'Dibayar ' + rm(r.jumlah_sen));
+  const no = noWa(r.telefon);
+  const hub = r.wa_masa ? el('div', { class: 'hub ya' }, `💬 ${namaTpl(r.wa_templat)} · ${lalu(r.wa_masa)}${r.wa_n > 1 ? ` (${r.wa_n}×)` : ''}`)
+    : r.kod && !r.batal ? el('div', { class: 'hub belum' }, '● Belum dihubungi') : null;
+  const menu = el('div', { class: 'menu' });
+  const act = el('div', { class: 'act' }, tindakan('💬 WhatsApp', 'wa', async () => bukaWa(r), 'Hantar mesej WhatsApp'));
+  if (r.status === 'menunggu' && r.id) menu.append(tindakan('⟳ Semak bayaran', '', async () => { const x = await api('semak-bayaran', { pesanan: r.id }); mesej(x.status === 'dibayar' ? '✓ Dibayar: ' + x.kod : 'Masih belum dibayar'); cari(); statistik(); }));
+  if (r.kod) {
+    act.append(tindakan('📋', 'kecil', async () => { await salin(r.kod); mesej('Kod disalin'); }, 'Salin kod'));
+    menu.append(tindakan('🔗 Salin pautan terus', '', async () => { await salin(`${K.laman}/?kod=${r.kod}`); mesej('Pautan disalin'); }));
+    if (r.emel) menu.append(tindakan('✉ Hantar semula emel', '', async () => { await api('hantar-semula', { kod: r.kod }); mesej('✓ Emel dihantar ke ' + r.emel); }));
+    if (r.sumber === 'manual' || r.kod) menu.append(tindakan('📝 Catatan', '', async () => { const c = prompt('Catatan untuk ' + r.nama + ':', r.catatan || ''); if (c === null) return; await api('catatan', { kod: r.kod, catatan: c }); mesej('✓ Catatan disimpan'); cari(); }));
+    menu.append(tindakan('↺ Reset peranti', '', async () => {
+      if (!confirm(`Kosongkan semua slot peranti bagi ${r.kod}? Peranti lama masih boleh main, tetapi slot dikira semula dari 0.`)) return;
+      await api('reset-peranti', { kod: r.kod }); mesej('✓ Slot peranti dikosongkan'); await cari();
+      if (no && confirm('Maklumkan pembeli melalui WhatsApp?')) bukaWa(r, 'peranti');
+    }));
+    if (r.batal) menu.append(tindakan('Pulihkan kod', '', async () => { await api('pulih', { kod: r.kod }); mesej('✓ Kod dipulihkan'); cari(); statistik(); }));
+    else menu.append(tindakan('⛔ Batalkan kod', 'r', async () => { const sebab = prompt(`Batalkan ${r.kod}? Peranti yang menggunakannya kembali ke versi percubaan bila dalam talian.\n\nSebab (cth. "dikongsi di FB", "refund"):`); if (sebab === null) return; await api('batal', { kod: r.kod, sebab }); mesej('✓ Kod dibatalkan'); cari(); statistik(); }));
+  }
+  if (menu.children.length) act.append(el('details', { class: 'lagi' }, el('summary', { class: 'btn kecil', role: 'button', 'aria-label': 'Tindakan lain' }, '⋯'), menu));
+  return el('div', { class: 'kad' + (r.batal ? ' batal' : '') },
+    el('div', { class: 'ka' }, el('div', { class: 'nama' }, r.nama), el('div', { class: 'm' }, tarikh(r.dicipta), r.rujukan ? ' · ' + r.rujukan : '')),
+    el('div', { class: 'ks' }, status, r.batal && r.sebab_batal ? el('div', { class: 'm' }, r.sebab_batal) : null),
+    el('div', { class: 'kb' }, no ? el('div', {}, '📱 ' + cantikTel(no)) : el('div', { class: 'm' }, r.telefon || 'tiada telefon'), r.emel ? el('div', { class: 'm', style: 'overflow-wrap:anywhere' }, r.emel) : null),
+    el('div', { class: 'kc' }, r.kod ? el('div', { class: 'k' }, r.kod) : el('div', { class: 'm' }, r.billcode ? 'bil ' + r.billcode : '—'), r.kod ? el('div', { class: 'm' }, `📱 ${r.peranti_n} / ${r.had_peranti || K.had} peranti`) : null, r.catatan ? el('div', { class: 'm' }, '📝 ' + r.catatan) : null),
+    el('div', { class: 'kd' }, hub),
+    el('div', { class: 'ke' }, act));
+}
+async function salin(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch { const a = el('textarea', { style: 'position:fixed;opacity:0' }); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+}
+
+// ---------- WhatsApp ----------
+let waR = null, waTpl = null;
+function isiTemplat(teks, r) {
+  const kod = r.kod || '';
+  const nilai = {
+    nama: r.nama || '', kod, pautan: kod ? `${K.laman}/?kod=${kod}` : K.laman, mula: `${K.laman}/mula/`,
+    pesanan: r.id ? `${K.laman}/mula/?pesanan=${r.id}` : '', bayar: r.billcode ? `${K.toyyibpay}/${r.billcode}` : (r.id ? `${K.laman}/mula/?pesanan=${r.id}` : ''),
+    had: K.had, harga: rm(r.jumlah_sen || K.harga_sen),
+  };
+  return teks.replace(/\{(\w+)\}/g, (m, k) => (k in nilai ? nilai[k] : m));
+}
+function templatSesuai(r) {
+  return (TEMPLAT || TEMPLAT_ASAL).filter((t) => !t.perlu || (t.perlu === 'kod' && r.kod && !r.batal) || (t.perlu === 'menunggu' && r.status === 'menunggu'));
+}
+function templatLalai(r, senarai) {
+  const ada = (id) => senarai.some((t) => t.id === id) && id;
+  if (r.status === 'menunggu') return ada('tertunda');
+  if (r.kod && !r.wa_masa) return ada('kod');
+  if (r.kod && r.wa_templat === 'kod' && Date.now() - r.wa_masa > 3 * 86400000) return ada('feedback');
+  if (r.kod) return ada('semula');
+  return null;
+}
+function bukaWa(r, pilih) {
+  waR = r;
+  const senarai = templatSesuai(r);
+  waTpl = (pilih && senarai.find((t) => t.id === pilih)) || senarai.find((t) => t.id === templatLalai(r, senarai)) || senarai[0];
+  $('#waNama').textContent = '· ' + r.nama;
+  const no = noWa(r.telefon);
+  $('#waNo').value = no ? cantikTel(no) : (r.telefon || '');
+  $('#waNoBox').hidden = !!no;
+  $('#waInfo').textContent = no ? `Kepada ${cantikTel(no)}${r.kod ? ' · kod ' + r.kod : ''}` : 'Tiada nombor telefon yang sah. Masukkan nombor di atas.';
+  $('#waTpl').replaceChildren(...senarai.map((t) => el('button', { type: 'button', 'aria-pressed': String(t === waTpl), onclick: () => { waTpl = t; pilihTpl(); } }, t.tajuk)));
+  pilihTpl();
+  $('#dlgWa').showModal();
+}
+function pilihTpl() {
+  [...$('#waTpl').children].forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === waTpl?.tajuk)));
+  $('#waTeks').value = waTpl ? isiTemplat(waTpl.teks, waR) : `Assalamualaikum ${waR.nama}, `;
+  pautanWa();
+}
+function pautanWa() {
+  const no = noWa($('#waNo').value);
+  const a = $('#waBuka');
+  a.href = no ? `https://wa.me/${no}?text=${encodeURIComponent($('#waTeks').value)}` : '#';
+  a.setAttribute('aria-disabled', String(!no));
+}
+$('#waTeks').addEventListener('input', pautanWa);
+$('#waNo').addEventListener('input', () => { pautanWa(); $('#waInfo').textContent = noWa($('#waNo').value) ? 'Kepada ' + cantikTel(noWa($('#waNo').value)) : 'Nombor belum lengkap.'; });
+$('#waBuka').addEventListener('click', (e) => {
+  if ($('#waBuka').getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+  const ruj = normKod(waR.kod) || waR.id;
+  if (ruj) api('hubungan', { rujukan: ruj, templat: waTpl?.id || 'sendiri' }).then(() => cari()).catch(() => {});
+  setTimeout(() => $('#dlgWa').close(), 300);
+});
+$('#waSalin').addEventListener('click', async () => { await salin($('#waTeks').value); mesej('Teks disalin'); });
+$('#waTutup').addEventListener('click', () => $('#dlgWa').close());
+$('#waUbahTpl').addEventListener('click', (e) => { e.preventDefault(); $('#dlgWa').close(); bukaTetapan('tTpl'); });
+
+// ---------- templat ----------
+async function muatTemplat() { try { TEMPLAT = (await api('templat')).templat; } catch { TEMPLAT = null; } }
+function editorTemplat(senarai) {
+  const kotak = $('#tedSenarai');
+  kotak.replaceChildren(...senarai.map((t) => {
+    const perlu = el('select', {}, el('option', { value: '' }, 'Papar untuk semua pembeli'), el('option', { value: 'kod' }, 'Hanya bila ada kod'), el('option', { value: 'menunggu' }, 'Hanya bila belum bayar'));
+    perlu.value = t.perlu || '';
+    const tajuk = el('input', { value: t.tajuk, 'aria-label': 'Tajuk templat' });
+    const teks = el('textarea', { 'aria-label': 'Teks templat' }); teks.value = t.teks;
+    const box = el('div', { class: 'ted', 'data-id': t.id },
+      el('div', { class: 'h' }, tajuk,
+        el('button', { type: 'button', class: 'kecil', title: 'Naik', onclick: () => box.previousElementSibling?.before(box) }, '↑'),
+        el('button', { type: 'button', class: 'kecil', title: 'Turun', onclick: () => box.nextElementSibling?.after(box) }, '↓'),
+        el('button', { type: 'button', class: 'kecil r', title: 'Padam', onclick: () => confirm(`Padam templat "${tajuk.value}"?`) && box.remove() }, '🗑')),
+      perlu, teks);
+    return box;
+  }));
+}
+function bacaEditor() {
+  return [...document.querySelectorAll('#tedSenarai .ted')].map((b) => ({ id: b.dataset.id, tajuk: b.querySelector('input').value, perlu: b.querySelector('select').value, teks: b.querySelector('textarea').value }));
+}
+$('#tedTambah').addEventListener('click', () => { const s = bacaEditor(); s.push({ id: 't' + Date.now().toString(36), tajuk: 'Templat baharu', perlu: '', teks: 'Assalamualaikum {nama}, ' }); editorTemplat(s); $('#tedSenarai').lastElementChild.querySelector('input').select(); });
+$('#tedSimpan').addEventListener('click', async () => { try { TEMPLAT = (await api('templat', { templat: bacaEditor() })).templat; mesej('✓ Templat disimpan untuk semua peranti'); } catch (e) { mesej('✗ ' + e.message); } });
+$('#tedAsal').addEventListener('click', async () => { if (!confirm('Kembalikan semua templat kepada versi asal? Perubahan anda akan hilang.')) return; await api('templat', { reset: true }); TEMPLAT = null; editorTemplat(TEMPLAT_ASAL); mesej('✓ Templat asal dipulihkan'); });
+
+// ---------- tetapan & sesi ----------
+function bukaTetapan(tab = 'tTpl') {
+  editorTemplat(TEMPLAT || TEMPLAT_ASAL);
+  tukarTab(tab); $('#dlgSet').showModal();
+}
+function tukarTab(id) {
+  document.querySelectorAll('#dlgSet [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
+  ['tTpl', 'tSesi', 'tPasang'].forEach((s) => { $('#' + s).hidden = s !== id; });
+  if (id === 'tSesi') senaraiSesi().catch((e) => mesej('✗ ' + e.message));
+}
+async function senaraiSesi() {
+  const j = await api('sesi');
+  $('#sHari').textContent = j.hari;
+  $('#sSenarai').replaceChildren(...(j.sesi.length ? j.sesi.map((s) => el('div', { class: 'ses' },
+    el('div', {}, el('b', {}, s.nama || 'Peranti'), s.ini ? el('span', { class: 'pill ok', style: 'margin-left:6px' }, 'peranti ini') : null,
+      el('div', { class: 'm' }, `Aktif ${lalu(s.terakhir)} · log masuk ${tarikh(s.dicipta)}`)),
+    s.ini ? null : tindakan('Log keluar', 'r kecil', async () => { await api('tamat-sesi', { id: s.id }); mesej('✓ Peranti dilog keluar'); senaraiSesi(); }))) : [el('p', { class: 'm' }, 'Tiada sesi.')]));
+}
+document.querySelectorAll('#dlgSet [role=tab]').forEach((b) => b.addEventListener('click', () => tukarTab(b.dataset.tab)));
+$('#sLain').addEventListener('click', async () => { if (!confirm('Log keluar semua peranti lain?')) return; const j = await api('tamat-sesi', { lain: true }); mesej(`✓ ${j.dipadam} peranti dilog keluar`); senaraiSesi(); });
+$('#keluar').addEventListener('click', async () => { if (!confirm('Log keluar dari peranti ini?')) return; try { await api('log-keluar', {}); } catch {} tamat(); });
+$('#setTutup').addEventListener('click', () => $('#dlgSet').close());
+$('#tetapan').addEventListener('click', () => bukaTetapan());
+
+// ---------- pasang (PWA) ----------
+let promptPasang = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); promptPasang = e; $('#pasang').hidden = false; });
+$('#pasang').addEventListener('click', async () => { if (!promptPasang) return; promptPasang.prompt(); await promptPasang.userChoice; promptPasang = null; $('#pasang').hidden = true; });
+
+// ---------- CSV ----------
+$('#csv').addEventListener('click', async () => {
+  try {
+    const j = await api(`cari?q=${encodeURIComponent($('#q').value.trim())}&f=${tapisan}&had=500`);
+    const lajur = [['Tarikh', (r) => tarikh(r.dicipta)], ['Nama', 'nama'], ['Emel', 'emel'], ['Telefon', 'telefon'], ['Kod', 'kod'], ['Status', (r) => r.batal ? 'dibatalkan' : r.sumber === 'manual' ? 'manual' : r.status],
+      ['Jumlah (RM)', (r) => (r.jumlah_sen / 100).toFixed(2)], ['Peranti', 'peranti_n'], ['Rujukan', 'rujukan'], ['Billcode', 'billcode'], ['Catatan', 'catatan'], ['WhatsApp terakhir', (r) => r.wa_masa ? tarikh(r.wa_masa) + ' ' + namaTpl(r.wa_templat) : '']];
+    const sel = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const csv = '﻿' + [lajur.map((l) => l[0]).join(','), ...j.baris.map((r) => lajur.map(([, f]) => sel(typeof f === 'function' ? f(r) : r[f])).join(','))].join('\r\n');
+    const a = el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: `bijaku-${new Date().toISOString().slice(0, 10)}.csv` });
+    document.body.append(a); a.click(); a.remove();
+  } catch (e) { mesej('✗ ' + e.message); }
+});
+
+// ---------- kod manual ----------
+$('#baru').addEventListener('click', () => { $('#mHasil').replaceChildren(); $('#mHantarL').hidden = !K.emel; $('#dlgKod').showModal(); });
 $('#mTutup').addEventListener('click', () => $('#dlgKod').close());
 $('#mJana').addEventListener('click', async () => {
+  const b = $('#mJana'); b.disabled = true;
   try {
-    const j = await api('kod', { nama: $('#mNama').value, emel: $('#mEmel').value, telefon: $('#mTel').value, catatan: $('#mCat').value, hantar: $('#mHantar').checked });
-    $('#mHasil').replaceChildren(el('div', { class: 'big' }, j.kod), el('p', { class: 'm' }, 'Hantar kepada pembeli. Pautan terus: https://bijaku.online/?kod=' + j.kod));
+    const d = { nama: $('#mNama').value, emel: $('#mEmel').value, telefon: $('#mTel').value, catatan: $('#mCat').value };
+    const j = await api('kod', { ...d, hantar: $('#mHantar').checked });
+    const r = { ...d, kod: j.kod, sumber: 'manual', status: 'dibayar' };
+    $('#mHasil').replaceChildren(el('div', { class: 'big' }, j.kod),
+      el('div', { class: 'row' }, tindakan('📋 Salin kod', '', async () => { await salin(j.kod); mesej('Kod disalin'); }),
+        tindakan('💬 Hantar melalui WhatsApp', 'wa', async () => { $('#dlgKod').close(); bukaWa(r, 'kod'); })));
     ['#mNama', '#mEmel', '#mTel', '#mCat'].forEach((s) => { $(s).value = ''; });
     cari(); statistik();
   } catch (e) { mesej('✗ ' + e.message); }
+  b.disabled = false;
 });
-if (token) mula().catch(() => keluar()); else keluar();
+
+// ---------- carian & tapisan ----------
+const cariSekarang = () => { had = 100; cari().catch((e) => mesej(e.message)); };
+$('#cari').addEventListener('click', cariSekarang);
+$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); cariSekarang(); } });
+$('#q').addEventListener('search', cariSekarang);
+$('#tapis').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-f]'); if (!b) return;
+  tapisan = b.dataset.f;
+  [...$('#tapis').children].forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  cariSekarang();
+});
+$('#lagi').addEventListener('click', () => { had += 100; cari().catch((e) => mesej(e.message)); });
+$('#segar').addEventListener('click', () => segar(false).then(() => mesej('✓ Dikemas kini', 1200)));
+document.addEventListener('click', (e) => { document.querySelectorAll('details.lagi[open]').forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); }); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - segarTerakhir > 30000) segar(true); });
+setInterval(() => segar(true), 120000);
+
+$('#login').addEventListener('submit', masuk);
+// pindah: versi lama menyimpan ADMIN_TOKEN dalam sessionStorage -> tukar kepada sesi peranti
+const lama = sessionStorage.getItem('bijaku-admin');
+if (lama && !token) { sessionStorage.removeItem('bijaku-admin'); api('log-masuk', {}, lama).then((j) => { token = j.sesi; localStorage.setItem(KEY, token); return mula(); }).catch(tamat); }
+else if (token) mula().catch((e) => { if (token) mesej('✗ ' + e.message); else tamat(); });
+else tamat();
 </script>
 </body>
 </html>

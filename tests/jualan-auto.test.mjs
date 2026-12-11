@@ -264,6 +264,70 @@ try {
   ok(await pb.locator('.bj-trial').count() === 0, 'token percuma yang sudah diberi kekal sah selepas admin kembali');
   await ctxB.close();
 
+  // ---------- PAPAN PEMUKA ADMIN: sesi peranti, templat & WhatsApp ----------
+  const lm = await post('/api/admin/log-masuk', {}, adm);
+  const sesiH = { authorization: 'Bearer ' + lm.j.sesi };
+  ok(lm.j.ok && lm.j.sesi.startsWith('sesi_') && lm.j.sesi !== ADMIN && (await get('/api/admin/ringkasan', sesiH)).j.ok, 'admin: log masuk memberi token sesi peranti (bukan ADMIN_TOKEN) yang diterima');
+  ok((await post('/api/admin/log-masuk', {}, sesiH)).s === 401 && (await get('/api/admin/ringkasan', { authorization: 'Bearer sesi_palsupalsupalsupalsupalsupalsu' })).s === 401, 'admin: sesi tidak boleh cipta sesi lain; sesi palsu ditolak');
+  ok((await get('/api/admin/templat', sesiH)).j.templat === null, 'templat: lalai (tiada simpanan)');
+  const tsimpan = await post('/api/admin/templat', { templat: [{ id: 'kod', tajuk: 'Kod', perlu: 'kod', teks: 'Hai {nama}: {kod}' }, { id: 'x<y>', tajuk: '', teks: 'Salam', perlu: 'jahat' }, { id: 'kosong', teks: '  ' }] }, sesiH);
+  const tbaca = (await get('/api/admin/templat', adm)).j.templat;
+  ok(tsimpan.j.ok && tbaca.length === 2 && tbaca[1].id === 'xy' && tbaca[1].perlu === '' && tbaca[1].tajuk === 'Templat 2', 'templat: disimpan di pelayan (dikongsi antara peranti) & dibersihkan');
+  await post('/api/admin/templat', { reset: true }, sesiH);
+  ok((await get('/api/admin/templat', sesiH)).j.templat === null, 'templat: set semula ke asal');
+  const sebelumHub = (await get('/api/admin/cari?f=belum-dihubungi&q=siti', sesiH)).j.baris.length;
+  await post('/api/admin/hubungan', { rujukan: KOD, templat: 'feedback' }, sesiH);
+  const sh = (await get('/api/admin/cari?q=siti', sesiH)).j.baris[0];
+  ok(sebelumHub === 1 && sh.wa_templat === 'feedback' && sh.wa_n === 1 && sh.wa_masa > 0 && (await get('/api/admin/cari?f=belum-dihubungi&q=siti', sesiH)).j.baris.length === 0, 'WhatsApp: rekod "terakhir dihubungi" & tapisan "belum dihubungi"');
+  const pm = (await get('/api/admin/cari?f=menunggu', sesiH)).j.baris;
+  ok(pm.length > 0 && pm.every((r) => r.status === 'menunggu'), 'tapisan: belum bayar');
+  ok((await post('/api/admin/catatan', { kod: KOD, catatan: 'pelanggan setia' }, sesiH)).j.ok && (await get('/api/admin/cari?q=siti', sesiH)).j.baris[0].catatan === 'pelanggan setia', 'catatan pembeli disimpan');
+  const mf = await fetch(API + '/admin/app.webmanifest'), ik = await fetch(API + '/admin/ikon.png');
+  ok((await mf.json()).display === 'standalone' && ik.headers.get('content-type') === 'image/png' && (await ik.arrayBuffer()).byteLength > 1000, 'admin boleh dipasang (manifest + ikon)');
+
+  // pelayar: fon (390px) — log masuk sekali, kekal selepas dibuka semula, WhatsApp dengan templat
+  const ctxA = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctxA.route('https://wa.me/**', (r) => r.fulfill({ contentType: 'text/html', body: 'wa' }));
+  const pa = await ctxA.newPage(); globalThis.__pg = pa;
+  pa.on('pageerror', (e) => errs.push('admin: ' + e.message));
+  await pa.goto(API + '/admin');
+  await pa.fill('#tok', ADMIN); await pa.click('#masuk');
+  await pa.waitForSelector('.kad');
+  ok(!(await pa.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }))).includes(ADMIN), 'admin pelayar: ADMIN_TOKEN tidak disimpan dalam pelayar');
+  await pa.close();
+  const pa2 = await ctxA.newPage(); globalThis.__pg = pa2;
+  pa2.on('pageerror', (e) => errs.push('admin: ' + e.message));
+  await pa2.goto(API + '/admin');
+  await pa2.waitForSelector('.kad');
+  ok(await pa2.locator('#login').isHidden(), 'admin pelayar: buka semula tanpa log masuk lagi');
+  await pa2.screenshot({ path: join(ROOT, 'tests/out-admin-fon-senarai.png'), fullPage: true });
+  await pa2.fill('#q', 'siti'); await pa2.click('#cari');
+  await pa2.waitForFunction(() => document.querySelectorAll('.kad').length === 1);
+  await pa2.click('.kad >> text=WhatsApp');
+  const href1 = await pa2.getAttribute('#waBuka', 'href');
+  ok(href1.startsWith('https://wa.me/60123456789?text=') && decodeURIComponent(href1).includes(KOD) && decodeURIComponent(href1).includes('Siti Aminah'), 'WhatsApp: pautan wa.me ke nombor pembeli (60…) dengan kod & nama');
+  await pa2.click('#waTpl >> text=Minta feedback');
+  ok((await pa2.inputValue('#waTeks')).includes('paling anak suka') && decodeURIComponent(await pa2.getAttribute('#waBuka', 'href')).includes('paling anak suka'), 'WhatsApp: tukar templat (feedback) mengemas kini teks & pautan');
+  await pa2.fill('#waTeks', 'Mesej ujian khas');
+  ok(decodeURIComponent(await pa2.getAttribute('#waBuka', 'href')).endsWith('text=Mesej ujian khas'), 'WhatsApp: teks boleh disunting sebelum dihantar');
+  const [tabWa] = await Promise.all([ctxA.waitForEvent('page'), pa2.click('#waBuka')]);
+  await tabWa.close();
+  await pa2.waitForFunction(() => /\(2×\)/.test(document.querySelector('.kad .hub')?.textContent || ''), null, { timeout: 8000 });
+  ok(true, 'WhatsApp dibuka: kad menunjukkan "terakhir dihubungi" (2×)');
+  await pa2.screenshot({ path: join(ROOT, 'tests/out-admin-fon.png') });
+  await pa2.setViewportSize({ width: 1280, height: 800 });
+  await pa2.click('#tapis >> text=Semua'); await pa2.waitForTimeout(500);
+  await pa2.screenshot({ path: join(ROOT, 'tests/out-admin-pc.png') });
+  await pa2.click('#tetapan'); await pa2.click('text=Peranti log masuk');
+  await pa2.waitForSelector('#sSenarai .ses');
+  ok((await pa2.locator('#sSenarai .ses').count()) >= 2 && (await pa2.locator('#sSenarai >> text=peranti ini').count()) === 1, 'tetapan: senarai peranti log masuk');
+  pa2.on('dialog', (d) => d.accept());
+  await pa2.click('#sLain'); await pa2.waitForTimeout(600);
+  ok((await get('/api/admin/ringkasan', sesiH)).s === 401 && (await get('/api/admin/ringkasan', adm)).j.ok, 'log keluar peranti lain: sesi lain ditamatkan, ADMIN_TOKEN masih sah');
+  await pa2.click('#keluar'); await pa2.waitForSelector('#login:not([hidden])');
+  ok(!(await pa2.evaluate(() => localStorage.getItem('bijaku-admin-sesi'))), 'log keluar: sesi dibuang dari peranti');
+  await ctxA.close();
+
   ok(!errs.length, 'tiada ralat JavaScript ' + errs.join(' | '));
 } catch (e) {
   fails++; console.error('✗ Ralat ujian:', e.message.split('\n')[0]); try { console.error('URL:', globalThis.__pg?.url()); await globalThis.__pg?.screenshot({ path: join(ROOT, 'tests/out-gagal.png') }); } catch { /* */ } if (process.env.LOG) console.error(log.slice(-3000));
