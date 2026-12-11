@@ -1,0 +1,33 @@
+/* ===== Kursor comel (PC) — lihat js/kursor.js ===== */
+html.kc body { cursor: var(--kc-def); }
+html.kc.kc-down [data-kc=grab] { cursor: var(--kc-grabbing) !important; }
+.kc-spark { position: fixed; z-index: 9999; width: 0; height: 0; pointer-events: none; }
+.kc-spark i { position: absolute; width: 12px; height: 12px; margin: -6px; background: var(--c); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: kcSp .6s ease-out forwards; }
+@keyframes kcSp { to { transform: translate(var(--x), var(--y)) scale(.3) rotate(90deg); opacity: 0; } }
+
+/* ===== Tutorial pertama (senyap) — lihat js/tutor.js ===== */
+.tt-layer { position: fixed; inset: 0; z-index: 900; font-family: var(--font); }
+.tt-hole { position: fixed; left: 50%; top: 45%; width: 0; height: 0; border-radius: 26px; box-shadow: 0 0 0 200vmax rgba(28, 23, 71, .72); transition: left .4s, top .4s, width .4s, height .4s; pointer-events: none; }
+.tt-hole.on::after { content: ""; position: absolute; inset: -6px; border: 4px solid #feca57; border-radius: 30px; animation: ttPulse 1.2s ease-in-out infinite; }
+@keyframes ttPulse { 50% { inset: -12px; opacity: .4; } }
+.tt-hand { position: fixed; left: 0; top: 0; width: 52px; height: 52px; pointer-events: none; transition: transform .4s, opacity .3s; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .3)); }
+.tt-hand svg { width: 100%; height: 100%; animation: ttTap 1.1s ease-in-out infinite; }
+@keyframes ttTap { 50% { transform: translate(-4px, -6px) scale(.9); } }
+.tt-bub { position: fixed; left: 50%; transform: translateX(-50%); width: min(460px, calc(100vw - 24px)); display: flex; gap: 10px; align-items: flex-end; transition: top .4s; }
+.tt-pal { flex: none; animation: ttBob 2.4s ease-in-out infinite; }
+.tt-pal .avatar { width: 68px; height: 68px; font-size: 42px; }
+@keyframes ttBob { 50% { transform: translateY(-5px) rotate(-3deg); } }
+.tt-box { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.tt-say { background: #fff; color: #3d3256; border-radius: 22px 22px 22px 6px; padding: 12px 16px; font-weight: 700; font-size: 17px; line-height: 1.3; box-shadow: 0 6px 0 rgba(0, 0, 0, .15); }
+.tt-say b { display: block; font-size: 20px; color: #9b5cff; }
+.tt-ctrl { display: flex; align-items: center; gap: 4px; background: #fff; border-radius: 18px; padding: 5px 5px 5px 14px; box-shadow: 0 4px 0 rgba(0, 0, 0, .15); }
+.tt-dots { display: flex; gap: 4px; margin-right: auto; }
+.tt-dots i { width: 7px; height: 7px; border-radius: 50%; background: #e1d8ef; }
+.tt-dots i.on { width: 16px; border-radius: 4px; background: #9b5cff; }
+.tt-skip, .tt-ok { font: 800 15px var(--font); border: 0; border-radius: 14px; padding: 9px 14px; min-height: 44px; white-space: nowrap; cursor: pointer; }
+.tt-skip { background: transparent; color: #7a6f93; }
+.tt-ok { background: #4cd18a; color: #fff; box-shadow: 0 4px 0 #2e9e63; }
+.tt-conf { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.tt-conf i { position: absolute; top: -14px; width: 10px; height: 15px; border-radius: 3px; animation: ttFall 2s linear forwards; }
+@keyframes ttFall { to { transform: translateY(110vh) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { .tt-hand svg, .tt-pal, .tt-hole.on::after, .tt-conf i { animation: none; } .tt-hole, .tt-hand, .tt-bub { transition: none; } }

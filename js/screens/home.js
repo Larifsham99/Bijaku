@@ -17,6 +17,7 @@ import { BRAND, brandLogo, shade } from '../brand.js';
 import { EXTRAS, SHELVES, ALL_IDS, gameInfo, openGame, gameArt, isOff, lockIc } from './catalog.js';
 import { recommend, REASONS } from '../recommend.js';
 import { pathHeroInfo, startNode, DOMAINS } from './path.js';
+import { mungkinTutor } from '../tutor.js';
 
 const greet = (name) => {
   const hr = new Date().getHours();
@@ -207,6 +208,7 @@ export function homeScreen() {
     h('button', { class: 'tile-btn parent-link', type: 'button', onclick: () => { sfx.tap(); parentGate(() => go('/ibubapa/ringkasan')); } }, h('span', { class: 'tb-ico' }, icon('parent')), 'Ruang Ibu Bapa')));
   scr.appendChild(h('footer', { class: 'bj-foot' }, brandLogo({ size: 'sm' }), h('p', {}, `${BRAND.tagline}`), h('p', {}, 'Tiada iklan · tiada sembang · data disimpan dalam peranti ini sahaja')));
   scr.appendChild(tabBar('main'));
+  mungkinTutor(scr, { baru: !!welcome }); // tutorial senyap: sekali sahaja untuk profil baharu
   return scr;
 }
 
