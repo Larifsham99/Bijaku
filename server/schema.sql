@@ -38,3 +38,11 @@ CREATE TABLE IF NOT EXISTS peranti (
   terakhir INTEGER NOT NULL,
   PRIMARY KEY (kod, peranti)
 );
+
+-- Jadual di bawah juga dicipta sendiri oleh Worker jika belum ada.
+CREATE TABLE IF NOT EXISTS tetapan (kunci TEXT PRIMARY KEY, nilai TEXT NOT NULL);
+-- sesi peranti admin (cincangan SHA-256 token; token sebenar hanya dalam pelayar admin)
+CREATE TABLE IF NOT EXISTS sesi_admin (hash TEXT PRIMARY KEY, nama TEXT, ua TEXT, dicipta INTEGER NOT NULL, terakhir INTEGER NOT NULL);
+-- rekod mesej WhatsApp yang dihantar dari /admin (rujukan = kod atau id pesanan)
+CREATE TABLE IF NOT EXISTS hubungan (rujukan TEXT NOT NULL, templat TEXT NOT NULL, masa INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS hubungan_rujukan ON hubungan(rujukan, masa);
