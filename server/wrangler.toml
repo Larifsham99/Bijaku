@@ -17,8 +17,9 @@ database_id = "e6e1fb7d-faaf-4531-891e-e4834879953a"
 crons = ["*/15 * * * *"]   # semak semula pesanan yang belum disahkan (callback terlepas)
 
 [vars]
-HARGA_SEN = "2900"                 # harga dicaj: RM29.00 (SATU-SATUNYA sumber harga)
-HARGA_ASAL_SEN = "4900"            # harga coret di laman jualan: RM49.00 (sama/kurang = tiada coretan)
+HARGA_SEN = "3990"                 # harga perintis dicaj: RM39.90 (SATU-SATUNYA sumber harga)
+HARGA_NAIK_SEN = "4900"            # harga selepas kuota perintis habis: RM49.00 (kosong = tiada kenaikan)
+PERINTIS_KUOTA = "100"             # bilangan pesanan DIBAYAR pada HARGA_SEN sebelum harga naik automatik
 MAX_PERANTI = "10"
 CAJ_PEMBELI = "1"                  # caj ToyyibPay: kosong=pembeli tanggung semua, 0=FPX pembeli/kad penjual, 1=FPX penjual/kad pembeli, 2=penjual tanggung semua
 TOYYIBPAY_URL = "https://toyyibpay.com"   # sandbox: https://dev.toyyibpay.com

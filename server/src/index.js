@@ -69,6 +69,16 @@ async function statusBebas(env) {
   const tamat = a + hariBebas(env) * HARI;
   return { bebas: Date.now() >= tamat, adminTerakhir: a, bakiHari: Math.max(0, Math.ceil((tamat - Date.now()) / HARI)) };
 }
+// Harga perintis: HARGA_SEN untuk PERINTIS_KUOTA pembeli pertama (pesanan dibayar pada harga itu),
+// kemudian naik automatik ke HARGA_NAIK_SEN. Tiada harga coret: harga dipapar ialah harga yang dicaj.
+async function hargaSemasa(env) {
+  const asas = parseInt(env.HARGA_SEN, 10), naik = parseInt(env.HARGA_NAIK_SEN || '0', 10), kuota = parseInt(env.PERINTIS_KUOTA || '0', 10);
+  if (!(naik > asas) || !(kuota > 0)) return { harga_sen: asas, perintis: null };
+  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM pesanan WHERE status = 'dibayar' AND jumlah_sen = ?").bind(asas).first();
+  const terjual = +(r && r.n) || 0;
+  if (terjual >= kuota) return { harga_sen: naik, perintis: null };
+  return { harga_sen: asas, perintis: { kuota, terjual, baki: kuota - terjual, naik_sen: naik } };
+}
 async function catatAdmin(env) { await (await tetapan(env)).tulis('admin_terakhir', Date.now()); }
 
 function json(data, status = 200, headers = {}) {
@@ -169,7 +179,7 @@ async function beli(req, env) {
   if (!nama) return json({ ok: false, ralat: 'Sila isi nama penuh.' }, 400);
   if (!emel) return json({ ok: false, ralat: 'Alamat emel tidak sah.' }, 400);
   if (!telefon) return json({ ok: false, ralat: 'Nombor telefon tidak sah (cth. 012-345 6789).' }, 400);
-  const id = idPesanan(), harga = parseInt(env.HARGA_SEN, 10), kini = Date.now();
+  const id = idPesanan(), harga = (await hargaSemasa(env)).harga_sen, kini = Date.now();
   await env.DB.prepare('INSERT INTO pesanan (id, nama, emel, telefon, jumlah_sen, dicipta) VALUES (?, ?, ?, ?, ?, ?)').bind(id, nama, emel, telefon, harga, kini).run();
   let r;
   try {
@@ -359,7 +369,7 @@ async function admin(laluan, req, env, ctx, sesi) {
         satu('SELECT COUNT(*) AS n FROM kod WHERE batal = 0'), satu("SELECT COUNT(*) AS n FROM kod WHERE sumber = 'manual'")]);
       const sb = await statusBebas(env);
       return json({ ok: true, hari: h, bulan: bl, jumlah: j, menunggu: m.n, kodAktif: ak.n, manual: mn.n, had: maxPeranti(env), bebas: sb.bebas, bakiHariBebas: sb.bakiHari, hariBebas: hariBebas(env),
-        laman: env.LAMAN, toyyibpay: env.TOYYIBPAY_URL, harga_sen: parseInt(env.HARGA_SEN, 10), whatsapp: env.WHATSAPP, emel: !!env.RESEND_API_KEY });
+        laman: env.LAMAN, toyyibpay: env.TOYYIBPAY_URL, harga_sen: (await hargaSemasa(env)).harga_sen, whatsapp: env.WHATSAPP, emel: !!env.RESEND_API_KEY });
     }
     case 'cari': {
       const q = (new URL(req.url).searchParams.get('q') || '').trim();
@@ -442,7 +452,7 @@ export default {
       if (p === '/api/beli' && req.method === 'POST') return tambah(await beli(req, env));
       if (p === '/api/toyyibpay/callback' && req.method === 'POST') return await callback(req, env, ctx);
       if (p.startsWith('/api/pesanan/') && req.method === 'GET') return tambah(await pesanan(p.slice('/api/pesanan/'.length), env, ctx));
-      if (p === '/api/harga' && req.method === 'GET') return tambah(json({ ok: true, harga_sen: parseInt(env.HARGA_SEN, 10), asal_sen: parseInt(env.HARGA_ASAL_SEN || env.HARGA_SEN, 10), bebas: (await statusBebas(env)).bebas }, 200, { 'cache-control': 'public, max-age=60' }));
+      if (p === '/api/harga' && req.method === 'GET') { const h = await hargaSemasa(env); return tambah(json({ ok: true, harga_sen: h.harga_sen, asal_sen: h.harga_sen, perintis: h.perintis, bebas: (await statusBebas(env)).bebas }, 200, { 'cache-control': 'public, max-age=60' })); }
       if (p === '/api/bebas' && req.method === 'POST') return tambah(await bebas(req, env));
       if (p === '/api/aktif' && req.method === 'POST') return tambah(await aktif(req, env));
       if (p === '/api/semak' && req.method === 'POST') return tambah(await semak(req, env));
