@@ -403,6 +403,39 @@ try {
   await pv.screenshot({ path: join(ROOT, 'tests/out-baucar-admin-pc.png') });
   await ctxV.close();
 
+  // ---------- HARGA DIUBAH DARI ADMIN ----------
+  ok((await post('/api/admin/harga', { harga: 39.9, asal: 30 }, adm)).s === 400 && (await post('/api/admin/harga', { harga: 0.5 }, adm)).s === 400, 'harga: harga asal <= jualan / bawah RM1 ditolak');
+  const hs = await post('/api/admin/harga', { harga: 39.9, asal: 49, naik: 49, kuota: 100 }, adm);
+  const ha = await (await fetch(API + '/api/harga')).json();
+  ok(hs.j.ok && hs.j.tetapan.sumber === 'admin' && ha.harga_sen === 3990 && ha.asal_sen === 4900 && ha.perintis.kuota === 100 && ha.perintis.terjual >= 3, 'harga: disimpan dari admin, /api/harga RM39.90 dengan harga asal RM49 & kuota baharu');
+  const bh = await post('/api/beli', { nama: 'Harga Baru', emel: 'hb@contoh.my', telefon: '0133333336' });
+  ok(bh.j.ok && createLog.at(-1).billAmount === '3990', 'harga: bil ToyyibPay ikut harga dari admin');
+  const ctxH = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
+  await ctxH.route('**/js/konfig.js', (r) => r.fulfill({ contentType: 'text/javascript', body: `export const API_URL='${API}';export const KUNCI_AWAM=['${AWAM}'];export const PAYMENT_URL_LAMA='';` }));
+  const ph = await ctxH.newPage(); globalThis.__pg = ph;
+  ph.on('pageerror', (e) => errs.push('harga: ' + e.message));
+  await ph.goto(`${WEB}/jualan/sehari.html`);
+  await ph.waitForFunction(() => [...document.querySelectorAll('[data-h="asal"]')].some((e) => !e.hidden && e.textContent === 'RM49'));
+  await ph.evaluate(() => { document.getElementById('buyModal').hidden = false; });
+  await ph.locator('#buyForm').screenshot({ path: join(ROOT, 'tests/out-harga-jualan.png') });
+  await ph.goto(`${WEB}/jualan/sehari.html?promo=RAMADHAN26`);
+  await ph.evaluate(() => { document.getElementById('buyModal').hidden = false; });
+  await ph.waitForFunction(() => document.getElementById('promoMsg').textContent.includes('jimat'));
+  const hp = await ph.evaluate(() => ({ go: document.getElementById('buyGo').textContent, coret: [...document.querySelectorAll('.buy-price s')].filter((e) => !e.hidden).map((e) => e.textContent) }));
+  ok(hp.go.includes('RM35.91') && hp.coret.join() === 'RM39.90', 'promo + harga asal: satu coretan sahaja (harga semasa), bayar RM35.91');
+  await ph.goto(API + '/admin');
+  await ph.fill('#tok', ADMIN); await ph.click('#masuk'); await ph.waitForSelector('.kad');
+  await ph.click('#bukaBaucar'); await ph.waitForFunction(() => document.getElementById('hHarga').value === '39.90');
+  ok((await ph.inputValue('#hAsal')) === '49' && (await ph.textContent('#hPra')).includes('~RM49~ RM39.90 untuk 100 pembeli pertama'), 'admin: borang harga dimuatkan dengan pratonton');
+  await ph.fill('#hHarga', '35'); await ph.click('#hSimpan');
+  await ph.waitForFunction(() => document.getElementById('vAsas').textContent === 'RM35');
+  ok((await (await fetch(API + '/api/admin/harga', { headers: adm })).json()).semasa.harga_sen === 3500, 'admin pelayar: ubah harga ke RM35 & simpan');
+  await ph.fill('#hHarga', '39.90'); await ph.click('#hSimpan'); await ph.waitForFunction(() => document.getElementById('vAsas').textContent === 'RM39.90');
+  await ph.screenshot({ path: join(ROOT, 'tests/out-harga-admin.png') });
+  await ctxH.close();
+  const rs = await post('/api/admin/harga', { reset: true }, adm);
+  ok(rs.j.tetapan.sumber === 'lalai' && (await (await fetch(API + '/api/harga')).json()).asal_sen === 4900, 'harga: set semula ke lalai (wrangler.toml)');
+
   ok(!errs.length, 'tiada ralat JavaScript ' + errs.join(' | '));
 } catch (e) {
   fails++; console.error('✗ Ralat ujian:', e.message.split('\n')[0]); try { console.error('URL:', globalThis.__pg?.url()); await globalThis.__pg?.screenshot({ path: join(ROOT, 'tests/out-gagal.png') }); } catch { /* */ } if (process.env.LOG) console.error(log.slice(-3000));

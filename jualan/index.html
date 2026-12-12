@@ -300,16 +300,17 @@
   });
   // HARGA: satu sumber sahaja (HARGA_SEN, HARGA_NAIK_SEN & PERINTIS_KUOTA di pelayan, server/wrangler.toml).
   // Teks dalam HTML hanyalah sandaran jika pelayan tidak dapat dihubungi.
+  let hargaAsalAda = false;
   const rmTeks = (sen) => 'RM' + (sen % 100 ? (sen / 100).toFixed(2) : String(sen / 100));
   function paparHarga(h) {
     if (h.bebas) return paparBebas();
     const baru = +h.harga_sen, asal = +h.asal_sen;
     if (!(baru > 0)) return;
-    const diskaun = asal > baru;
+    const diskaun = asal > baru; hargaAsalAda = diskaun;
     const nilai = { baru: rmTeks(baru), asal: rmTeks(asal), angka: rmTeks(baru).slice(2), jimat: rmTeks(asal - baru), perlevel: `${Math.max(1, Math.round(baru / 2000))} sen` };
     document.querySelectorAll('[data-h]').forEach((el) => {
       const k = el.dataset.h;
-      if (k === 'asal' && !diskaun) { el.hidden = true; return; }
+      if (k === 'asal' && !diskaun) { el.hidden = true; return; } if (k === 'asal' && el.dataset.sorok) { el.textContent = nilai[k]; return; }
       el.hidden = false; if (el.dataset.promo) el.dataset.asal = nilai[k]; else el.textContent = nilai[k];
     });
     document.querySelectorAll('[data-h-diskaun]').forEach((el) => { el.hidden = !diskaun; });
@@ -346,6 +347,7 @@
     let was = box.querySelector('.buy-was');
     if (promo && !was) { was = document.createElement('s'); was.className = 'buy-was'; box.querySelector('.buy-price').prepend(was); }
     if (was) { was.hidden = !promo; if (promo) was.textContent = rmTeks(promo.asal_sen); }
+    box.querySelectorAll('.buy-price [data-h="asal"]').forEach((el) => { if (promo) { el.dataset.sorok = '1'; el.hidden = true; } else if (el.dataset.sorok) { delete el.dataset.sorok; el.hidden = !(el.textContent && hargaAsalAda); } });
   }
   async function gunaPromo(senyap) {
     const kod = document.getElementById('bPromo').value.toUpperCase().replace(/[^A-Z0-9]/g, '');

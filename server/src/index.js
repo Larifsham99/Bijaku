@@ -69,17 +69,28 @@ async function statusBebas(env) {
   const tamat = a + hariBebas(env) * HARI;
   return { bebas: Date.now() >= tamat, adminTerakhir: a, bakiHari: Math.max(0, Math.ceil((tamat - Date.now()) / HARI)) };
 }
-// Harga perintis: HARGA_SEN untuk PERINTIS_KUOTA pembeli pertama (pesanan dibayar pada harga itu,
-// termasuk yang guna baucar: dikira ikut harga_asas_sen), kemudian naik automatik ke HARGA_NAIK_SEN.
-// Tiada harga coret: harga dipapar ialah harga yang dicaj.
+// Tetapan harga: diubah dari /admin (tetapan.harga, JSON); jika tiada, guna vars wrangler.toml.
+//   harga_sen  = harga jualan (perintis jika naik_sen & kuota diisi)
+//   asal_sen   = harga asal/biasa yang dipapar bercoret (0 = tiada coretan). Mesti harga sebenar.
+//   naik_sen   = harga selepas kuota perintis habis (0 = tiada kenaikan); kuota = bilangan pembeli perintis
+async function tetapanHarga(env) {
+  const asal = { harga_sen: parseInt(env.HARGA_SEN, 10), asal_sen: parseInt(env.HARGA_ASAL_SEN || '0', 10) || 0, naik_sen: parseInt(env.HARGA_NAIK_SEN || '0', 10) || 0, kuota: parseInt(env.PERINTIS_KUOTA || '0', 10) || 0 };
+  let t = null;
+  try { t = JSON.parse((await (await tetapan(env)).baca('harga')) || 'null'); } catch { t = null; }
+  return t && t.harga_sen > 0 ? { ...asal, ...t, sumber: 'admin' } : { ...asal, sumber: 'lalai' };
+}
+// Harga perintis: harga_sen untuk `kuota` pembeli pertama, kemudian naik automatik ke naik_sen.
+// Kiraan = pesanan dibayar di bawah harga naik (harga sebelum baucar; pesanan lama: jumlah = harga perintis).
 async function hargaSemasa(env) {
-  const asas = parseInt(env.HARGA_SEN, 10), naik = parseInt(env.HARGA_NAIK_SEN || '0', 10), kuota = parseInt(env.PERINTIS_KUOTA || '0', 10);
-  if (!(naik > asas) || !(kuota > 0)) return { harga_sen: asas, perintis: null };
+  const t = await tetapanHarga(env);
+  const asas = t.harga_sen, naik = t.naik_sen, kuota = t.kuota;
+  const coret = (h) => (t.asal_sen > h ? t.asal_sen : h);
+  if (!(naik > asas) || !(kuota > 0)) return { harga_sen: asas, asal_sen: coret(asas), perintis: null };
   await jadualBaucar(env);
-  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM pesanan WHERE status = 'dibayar' AND COALESCE(harga_asas_sen, jumlah_sen) = ?").bind(asas).first();
+  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM pesanan WHERE status = 'dibayar' AND (CASE WHEN harga_asas_sen IS NULL THEN jumlah_sen = ?1 ELSE harga_asas_sen < ?2 END)").bind(asas, naik).first();
   const terjual = +(r && r.n) || 0;
-  if (terjual >= kuota) return { harga_sen: naik, perintis: null };
-  return { harga_sen: asas, perintis: { kuota, terjual, baki: kuota - terjual, naik_sen: naik } };
+  if (terjual >= kuota) return { harga_sen: naik, asal_sen: coret(naik), perintis: null };
+  return { harga_sen: asas, asal_sen: coret(asas), perintis: { kuota, terjual, baki: kuota - terjual, naik_sen: naik } };
 }
 
 // ---------- baucar / kod promo ----------
@@ -405,6 +416,23 @@ async function admin(laluan, req, env, ctx, sesi) {
       await DB.prepare('INSERT INTO hubungan (rujukan, templat, masa) VALUES (?, ?, ?)').bind(normKod(ruj).length === 16 ? normKod(ruj) : ruj, String(b.templat || '').slice(0, 40), Date.now()).run();
       return json({ ok: true });
     }
+    case 'harga': {
+      const t = await tetapan(env);
+      if (req.method === 'POST') {
+        if (b.reset) { await DB.prepare("DELETE FROM tetapan WHERE kunci = 'harga'").run(); }
+        else {
+          const sen = (v) => { const n = Math.round(parseFloat(v) * 100); return n > 0 ? n : 0; };
+          const h = { harga_sen: sen(b.harga), asal_sen: sen(b.asal), naik_sen: sen(b.naik), kuota: Math.max(0, parseInt(b.kuota, 10) || 0) };
+          if (h.harga_sen < 100) return json({ ok: false, ralat: 'Harga jualan sekurang-kurangnya RM1.' }, 400);
+          if (h.asal_sen && h.asal_sen <= h.harga_sen) return json({ ok: false, ralat: 'Harga asal mesti lebih tinggi daripada harga jualan (atau kosongkan).' }, 400);
+          if (h.naik_sen && h.naik_sen <= h.harga_sen) return json({ ok: false, ralat: 'Harga selepas perintis mesti lebih tinggi daripada harga jualan (atau kosongkan).' }, 400);
+          if (h.naik_sen && !h.kuota) return json({ ok: false, ralat: 'Isi bilangan pembeli perintis.' }, 400);
+          if (h.kuota > 100000) return json({ ok: false, ralat: 'Kuota terlalu besar.' }, 400);
+          await t.tulis('harga', JSON.stringify({ ...h, dikemas: Date.now() }));
+        }
+      }
+      return json({ ok: true, tetapan: await tetapanHarga(env), semasa: await hargaSemasa(env) });
+    }
     case 'baucar': {
       if (req.method === 'POST') {
         const kb = normBaucar(b.kod), nama = String(b.nama || '').replace(/\s+/g, ' ').trim().slice(0, 60);
@@ -533,7 +561,7 @@ export default {
       if (p === '/api/beli' && req.method === 'POST') return tambah(await beli(req, env));
       if (p === '/api/toyyibpay/callback' && req.method === 'POST') return await callback(req, env, ctx);
       if (p.startsWith('/api/pesanan/') && req.method === 'GET') return tambah(await pesanan(p.slice('/api/pesanan/'.length), env, ctx));
-      if (p === '/api/harga' && req.method === 'GET') { const h = await hargaSemasa(env); return tambah(json({ ok: true, harga_sen: h.harga_sen, asal_sen: h.harga_sen, perintis: h.perintis, bebas: (await statusBebas(env)).bebas }, 200, { 'cache-control': 'public, max-age=60' })); }
+      if (p === '/api/harga' && req.method === 'GET') { const h = await hargaSemasa(env); return tambah(json({ ok: true, harga_sen: h.harga_sen, asal_sen: h.asal_sen, perintis: h.perintis, bebas: (await statusBebas(env)).bebas }, 200, { 'cache-control': 'public, max-age=60' })); }
       if (p === '/api/baucar' && req.method === 'GET') return tambah(await baucarAwam(req, env));
       if (p === '/api/bebas' && req.method === 'POST') return tambah(await bebas(req, env));
       if (p === '/api/aktif' && req.method === 'POST') return tambah(await aktif(req, env));
