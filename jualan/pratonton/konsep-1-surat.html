@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRATONTON Konsep 1 · Surat untuk Ibu — BIJAKU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito:wght@600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* KONSEP 1 · "Surat untuk Ibu": halaman berbentuk surat peribadi daripada pembuat BIJAKU.
+   Tenang, banyak ruang putih, sesuai untuk trafik iklan Facebook yang mahu membaca. */
+:root { --paper:#fbf6ec; --ink:#2b2622; --soft:#6d645b; --accent:#c2410c; --green:#3f7d4e; --line:#e7dccb; }
+* { box-sizing:border-box; }
+body { margin:0; background:#efe6d6; color:var(--ink); font-family:Lora, Georgia, serif; font-size:19px; line-height:1.75; }
+.banner { position:sticky; top:0; z-index:9; background:#2b2622; color:#fbf6ec; font:800 13px Nunito, sans-serif; text-align:center; padding:7px; letter-spacing:.4px; }
+.letter { width:min(720px, 94vw); margin:34px auto 60px; background:var(--paper); padding:clamp(26px, 6vw, 70px); border-radius:6px;
+  box-shadow:0 1px 0 #d8cbb5, 0 30px 60px -30px rgba(60,40,20,.35); position:relative; }
+.letter::before { content:""; position:absolute; inset:0 auto 0 clamp(14px,3vw,34px); width:2px; background:#f1c9b8; }
+.from { display:flex; align-items:center; gap:12px; font:800 14px Nunito, sans-serif; color:var(--soft); }
+.from img { width:44px; height:44px; border-radius:12px; }
+.date { font:600 14px Nunito, sans-serif; color:var(--soft); margin:6px 0 30px; }
+h1 { font-size:clamp(30px, 5vw, 44px); line-height:1.2; margin:0 0 22px; font-weight:700; }
+h2 { font-size:26px; line-height:1.3; margin:46px 0 10px; }
+p { margin:0 0 18px; }
+em { color:var(--accent); font-style:italic; }
+.hand { font-family:Caveat, cursive; font-size:30px; color:var(--accent); line-height:1.2; }
+figure { margin:30px -10px; }
+figure img { width:100%; border-radius:10px; border:8px solid #fff; box-shadow:0 14px 30px -18px rgba(0,0,0,.4); rotate:-1deg; }
+figcaption { font-family:Caveat, cursive; font-size:24px; text-align:center; color:var(--soft); margin-top:6px; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:28px 0; }
+.pair img { width:100%; border-radius:18px; border:6px solid #fff; box-shadow:0 14px 26px -16px rgba(0,0,0,.4); }
+.pair img:nth-child(1) { rotate:-2deg; } .pair img:nth-child(2) { rotate:2deg; }
+ul.tick { list-style:none; padding:0; margin:0 0 20px; }
+ul.tick li { padding-left:34px; position:relative; margin-bottom:10px; }
+ul.tick li::before { content:"✓"; position:absolute; left:4px; top:0; color:var(--green); font:800 20px Nunito, sans-serif; }
+.ps { border-top:1px dashed var(--line); margin-top:36px; padding-top:20px; font-size:17px; color:var(--soft); }
+.offer { margin:40px -10px 10px; background:#fff; border:2px solid var(--ink); border-radius:14px; padding:26px; font-family:Nunito, sans-serif; }
+.offer .tag { display:inline-block; background:#fde68a; font-weight:800; font-size:13px; padding:4px 10px; border-radius:6px; }
+.offer .price { font:700 54px Lora, serif; margin:8px 0 0; line-height:1; }
+.offer .price small { font:800 16px Nunito, sans-serif; color:var(--soft); }
+.offer p { font-size:16px; color:var(--soft); margin:10px 0 18px; }
+.btn { display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font:800 20px Nunito, sans-serif; padding:17px; border-radius:10px; box-shadow:0 5px 0 #8a2d08; }
+.btn.ghost { background:#fff; color:var(--ink); border:2px solid var(--ink); box-shadow:none; margin-top:10px; font-size:17px; padding:13px; }
+.fine { font:600 13px Nunito, sans-serif; color:var(--soft); text-align:center; margin-top:12px; }
+.sign { margin-top:30px; }
+.sticky { position:fixed; left:0; right:0; bottom:0; background:rgba(251,246,236,.96); border-top:1px solid var(--line); padding:10px 16px; display:flex; gap:12px; align-items:center; justify-content:center; font-family:Nunito, sans-serif; backdrop-filter:blur(6px); }
+.sticky b { font-size:18px; } .sticky a { background:var(--accent); color:#fff; text-decoration:none; font-weight:800; padding:10px 18px; border-radius:8px; }
+@media (max-width:520px) { body { font-size:18px; } .pair { gap:10px; } }
+</style>
+</head>
+<body>
+<div class="banner">PRATONTON KONSEP 1 · “SURAT UNTUK IBU” · bukan laman jualan sebenar</div>
+
+<article class="letter">
+  <div class="from"><img src="../../icons/icon-192.png" alt="">Daripada pasukan BIJAKU · Mawar Ikhlas Digital</div>
+  <div class="date">Untuk ibu dan ayah yang sedang membaca ini</div>
+
+  <h1>Kepada ibu yang pernah rasa bersalah bila hulurkan telefon kepada anak,</h1>
+
+  <p>Saya faham rasa itu. Waktu masak, waktu solat, waktu kerja dari rumah: kadang-kadang telefon sahaja yang boleh buat si kecil duduk diam lima belas minit.</p>
+  <p>Masalahnya bukan telefon itu. Masalahnya <em>apa yang ada di dalamnya</em>: video yang tak berhenti, iklan yang muncul di tengah permainan, dan hampir semuanya dalam bahasa Inggeris.</p>
+  <p>Jadi kami bina sesuatu yang kami sendiri mahu beri kepada anak kami.</p>
+
+  <figure>
+    <img src="../img/tablet-home.jpg" alt="Skrin utama BIJAKU di tablet">
+    <figcaption>Ini BIJAKU. Tiada iklan, tiada video, tiada sembang.</figcaption>
+  </figure>
+
+  <h2>Apa sebenarnya BIJAKU?</h2>
+  <p>Sebuah aplikasi permainan pendidikan dalam <b>Bahasa Melayu</b> untuk anak <b>4–6 tahun</b>. Ada <b>27 permainan</b> dan <b>2,000 level</b> yang mengajar huruf, nombor, logik, doa dan adab. Setiap arahan dibacakan dengan suara Bahasa Melayu, jadi anak yang belum pandai membaca pun boleh main sendiri.</p>
+
+  <div class="pair">
+    <img src="../img/abc.jpg" alt="Permainan ABC Ceria">
+    <img src="../img/soleh.jpg" alt="Si Cilik Soleh">
+  </div>
+
+  <p>Anak tak sekadar menekan jawapan. Mereka menyeret, memadan, mewarna, mengira, malah mengarahkan robot kecil dengan anak panah. Kalau salah? BIJAKU kata <span class="hand">“Bagus, cuba sekali lagi!”</span></p>
+
+  <h2>Yang saya mahu ibu tahu</h2>
+  <ul class="tick">
+    <li><b>Tiada iklan</b> dan <b>tiada pembelian dalam aplikasi</b>. Anak tak akan tertekan butang yang membawa mereka entah ke mana.</li>
+    <li><b>Ibu pegang had masa.</b> Bila masa tamat, BIJAKU sendiri ajak anak berehat.</li>
+    <li><b>Main tanpa internet</b>, dalam kereta atau di rumah atuk di kampung.</li>
+    <li><b>Doa harian</b> hanya menggunakan lafaz daripada al-Quran dan hadis sahih, dengan sumber dipaparkan.</li>
+    <li><b>Satu pembelian untuk ramai anak.</b> Setiap anak ada profil dan kemajuan sendiri.</li>
+  </ul>
+
+  <figure>
+    <img src="../img/tablet-parent.jpg" alt="Ruang Ibu Bapa">
+    <figcaption>Malam-malam, ibu boleh lihat apa yang anak dah kuasai.</figcaption>
+  </figure>
+
+  <h2>Cubalah dahulu, percuma</h2>
+  <p>Saya tak mahu ibu beli sesuatu yang anak tak suka. Sebab itu ada demo percuma. Biar anak cuba sendiri. Kalau matanya bersinar, barulah ibu buat keputusan.</p>
+
+  <div class="offer" id="harga">
+    <span class="tag">🚀 Harga perintis · 100 pembeli pertama</span>
+    <div class="price">RM39.90 <small>sekali bayar</small></div>
+    <p>Semua 27 permainan dan 2,000 level. Tiada langganan bulanan. Selepas 100 pembeli pertama, harga naik ke RM49.</p>
+    <a class="btn" href="#">Beli BIJAKU · RM39.90</a>
+    <a class="btn ghost" href="#">▶ Biar anak cuba demo dahulu</a>
+    <div class="fine">Bayaran FPX melalui ToyyibPay · Kod akses terpapar sebaik bayaran berjaya</div>
+  </div>
+
+  <div class="sign">
+    <p>Terima kasih kerana membaca sampai ke sini. Semoga masa skrin anak kita menjadi masa yang bermanfaat.</p>
+    <p class="hand">Ikhlas, pasukan BIJAKU</p>
+  </div>
+
+  <div class="ps">
+    <p><b>P.S.</b> Tak perlu Play Store atau App Store. BIJAKU dibuka di Chrome atau Safari, kemudian “Tambah ke skrin utama”. Berfungsi di Android, iPhone dan iPad.</p>
+    <p><b>P.P.S.</b> Jika kod akses tidak dapat diberikan atau ada masalah teknikal yang gagal kami selesaikan, wang anda dipulangkan (permohonan dalam 7 hari).</p>
+  </div>
+</article>
+
+<div class="sticky"><b>RM39.90</b><span>sekali bayar</span><a href="#harga">Lihat tawaran</a></div>
+<div style="height:70px"></div>
+</body>
+</html>
