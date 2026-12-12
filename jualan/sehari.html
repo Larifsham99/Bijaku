@@ -365,6 +365,34 @@
   .conf { position: fixed; z-index: 90; pointer-events: none; font-size: 22px; animation: conf 1.6s ease-out forwards; }
   @keyframes conf { to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
   @media (max-width: 760px) { .stats { grid-template-columns: repeat(3, 1fr); } .ribbon { margin: 26px -20px; } .fl { font-size: 28px; } }
+
+  /* ===== KEMASAN ===== */
+  html, body { overflow-x: hidden; overflow-x: clip; }
+  .ribbon { margin-left: -12px !important; margin-right: -12px !important; } .ribbon-wrap { overflow: hidden; padding: 8px 0; }
+  .calm.decide { grid-template-columns: repeat(2, 1fr); }
+  .calm.decide div { border: 2px solid #ece8ff; }
+  .best .b h3 { letter-spacing: -.01em; }
+  .best .b .q { display: inline-block; background: #ffe7ef; padding: 3px 10px; border-radius: 99px; font-size: 11.5px; margin: 6px 0 6px; }
+  .best .b.hl .q { background: #ffe9a6; color: #7a4a00; }
+  .stats .stat { border: 2px solid #fff; background: linear-gradient(180deg, #fff, #fff6fa); }
+  .fl { z-index: 0; opacity: .95; }
+  .pricing > .wrap, #bestnya > .wrap { position: relative; z-index: 1; }
+  @media (max-width: 760px) {
+    .fl { display: none; }
+    .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .stats .stat { flex: 0 0 calc(33.33% - 7px); padding: 12px 4px; }
+    .stats .stat span { font-size: 12px; display: block; line-height: 1.25; }
+    .calm.decide { grid-template-columns: 1fr; }
+    .best { gap: 10px; }
+    .best .b { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; padding: 14px 14px 16px; border-radius: 20px; box-shadow: 0 4px 0 #ffe0ea; }
+    .best .b.hl { box-shadow: 0 4px 0 #ffd54a; }
+    .best .b .e { grid-row: 1 / 4; font-size: 30px; align-self: start; padding-top: 4px; }
+    .best .b .q { justify-self: start; margin: 0 0 4px; }
+    .best .b h3 { font-size: 18px; }
+    .best .b p { font-size: 14.5px; line-height: 1.45; }
+    .vs thead th { font-size: 14px; }
+    .vs { font-size: 13px; } .vs td:first-child { width: 30%; } .vs th, .vs td { padding: 9px 8px; }
+  }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; translate: none !important; rotate: none !important; transition: none !important; scroll-behavior: auto !important; } .reveal, .price-card { opacity: 1; transform: none; } }
 </style>
 </head>
@@ -381,7 +409,7 @@
     <span class="pill reveal">☀️ Kisah sehari Adik, 5 tahun</span>
     <h1 class="reveal">Setiap hari, satu langkah kecil menjadi anak yang bijak dan soleh.</h1>
     <p class="lead reveal"><b>BIJAKU</b> ialah aplikasi permainan pendidikan dalam <b>Bahasa Melayu</b> untuk anak <b>4–6 tahun</b>: 27 permainan dan 2,000 level yang mengajar huruf, nombor, logik, doa dan adab. Tanpa iklan, tanpa langganan bulanan.</p>
-    <ul class="chips reveal"><li>🎮 27 permainan</li><li>⭐ 2,000 level</li><li>🗣️ Suara Bahasa Melayu</li><li>📴 Main tanpa internet</li><li>🚫 Tiada iklan</li><li>💰 Tiada bayaran bulanan</li><li>📱 10 peranti</li></ul>
+    <ul class="chips reveal"><li>🎮 27 permainan</li><li>🗣️ Bersuara Bahasa Melayu</li><li>🚫 Tiada iklan</li><li>💰 Tiada bayaran bulanan</li><li>📱 10 peranti</li></ul>
     <div class="hero-cta reveal">
       <a class="btn btn-buy btn-big" data-buy href="#harga"><span>Dapatkan Sekarang</span><span class="bp"><s class="was" data-h="asal" hidden></s><span data-h="baru">RM39.90</span></span></a>
       <a class="btn btn-ghost" href="#main">▶ Main demo sekarang</a>
@@ -409,9 +437,9 @@
       <div class="stat"><b data-count="0">0</b><span>iklan &amp; langganan</span></div>
     </div>
   </div>
-  <div class="ribbon" aria-hidden="true"><div class="tr" id="tr">
+  <div class="ribbon-wrap"><div class="ribbon" aria-hidden="true"><div class="tr" id="tr">
     <span>🚫 Tiada iklan</span><span>💰 Tiada bayaran bulanan</span><span>📴 Main tanpa internet</span><span>🗣️ Semua arahan bersuara</span><span>📱 10 peranti satu kod</span><span>🕌 Nilai moral &amp; doa</span><span>🌱 Permainan baharu insyaAllah</span><span>🎒 Mudah dibawa</span>
-  </div></div>
+  </div></div></div>
 </section>
 
 <!-- ===================== MASALAH ===================== -->
@@ -602,23 +630,6 @@
   </div>
 </section>
 
-<!-- ===================== TENANG HATI ===================== -->
-<section>
-  <div class="wrap">
-    <div class="sheet reveal">
-      <div class="center"><span class="eyebrow">Selamat untuk anak</span><h2 class="h2">Tenang hati bila anak bermain sendiri</h2></div>
-      <div class="calm">
-        <div><span class="e">🚫</span><p style="margin:0"><b>Tiada iklan</b><span>Tiada pautan ke YouTube, tiada sembang.</span></p></div>
-        <div><span class="e">🛒</span><p style="margin:0"><b>Tiada pembelian dalam aplikasi</b><span>Syiling hanya dikumpul dengan bermain.</span></p></div>
-        <div><span class="e">⏰</span><p style="margin:0"><b>Had masa oleh ibu bapa</b><span>Anak diminta berehat bila masa tamat.</span></p></div>
-        <div><span class="e">🤗</span><p style="margin:0"><b>Tiada hukuman</b><span>Salah jawab? "Bagus, cuba sekali lagi!"</span></p></div>
-        <div><span class="e">📴</span><p style="margin:0"><b>Tanpa internet</b><span>Main dalam kereta atau di kampung.</span></p></div>
-        <div><span class="e">👨‍👩‍👧‍👦</span><p style="margin:0"><b>Ramai anak, satu pembelian</b><span>Profil &amp; kemajuan berasingan.</span></p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ===================== TESTIMONI =====================
      Disembunyikan sehingga testimoni SEBENAR dimasukkan (jangan terbitkan testimoni rekaan).
      Pratonton: tambah ?pratonton pada URL. Untuk memaparkan: buang atribut hidden
@@ -641,15 +652,13 @@
       <div class="center">
         <span class="eyebrow">Sebelum anda bayar</span>
         <h2 class="h2">Anak dah cuba. Ini yang ibu bapa perlu tahu.</h2>
-        <p class="lead">Tiga permainan tadi hanya level 1. Selebihnya, 27 permainan dan 2,000 level, terbuka dengan satu kod akses.</p>
+        <p class="lead">Tiga permainan tadi hanya level 1. Selebihnya, 27 permainan dan 2,000 level, terbuka dengan satu kod akses. Cuma empat perkara lagi:</p>
       </div>
       <div class="calm decide">
         <div><span class="e">💳</span><p style="margin:0"><b>Sekali bayar, tiada langganan</b><span><span data-h="baru">RM39.90</span> sahaja. Kira-kira <span data-h="perlevel">2 sen</span> setiap level.</span></p></div>
         <div><span class="e">⚡</span><p style="margin:0"><b>Terus dapat kod</b><span>Kod akses terpapar sebaik bayaran berjaya. Pasang dalam beberapa minit.</span></p></div>
         <div><span class="e">🛡️</span><p style="margin:0"><b>Jaminan akses</b><span>Kod tak dapat diberikan atau masalah teknikal tak selesai? Wang dipulangkan.</span></p></div>
-        <div><span class="e">🗣️</span><p style="margin:0"><b>Bersuara, tak perlu membaca</b><span>Hampir 4,000 arahan Bahasa Melayu. Anak 4 tahun boleh main sendiri.</span></p></div>
-        <div><span class="e">📴</span><p style="margin:0"><b>Tanpa internet, tanpa iklan</b><span>Main dalam kereta atau di kampung. Tiada pautan ke luar.</span></p></div>
-        <div><span class="e">👨‍👩‍👧‍👦</span><p style="margin:0"><b>Ramai anak, satu pembelian</b><span>Setiap anak ada profil dan laporan sendiri.</span></p></div>
+        <div><span class="e">💬</span><p style="margin:0"><b>Ada orang untuk ditanya</b><span>Tersekat semasa pasang? WhatsApp kami di <a href="https://wa.me/60107708277" style="color:var(--pk-d);font-weight:800">010-770 8277</a>.</span></p></div>
       </div>
       <div class="decide-cta">
         <a class="btn btn-buy btn-big" data-buy href="#harga"><span>Ya, saya mahu BIJAKU</span><span class="bp"><s class="was" data-h="asal" hidden></s><span data-h="baru">RM39.90</span></span></a>
