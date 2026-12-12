@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRATONTON TikTok B · Leret ke Atas — BIJAKU</title>
+<style>
+/* TIKTOK B · "Leret ke Atas": laman terasa macam sambungan video. Setiap skrin penuh
+   satu mesej besar + satu gambar, leret ke atas seperti feed. Butang beli sentiasa
+   di zon ibu jari. Tiada font luar supaya laju. */
+:root { --pk:#ff2d6f; --pkd:#c3124d; --yel:#ffe14d; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; height:100%; background:#000; }
+body { font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:#fff; }
+.pv { position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(0,0,0,.6); font:700 11px system-ui; text-align:center; padding:4px; }
+.feed { height:100svh; overflow-y:auto; scroll-snap-type:y mandatory; }
+.s { height:100svh; scroll-snap-align:start; position:relative; overflow:hidden; isolation:isolate; display:flex; flex-direction:column; justify-content:flex-end; padding:0 20px calc(118px + env(safe-area-inset-bottom)); }
+.bg { position:absolute; inset:0; z-index:-1; }
+.ph { position:absolute; left:50%; top:34%; translate:-50% -50%; width:min(46vw, 210px); border-radius:30px; border:7px solid #111; box-shadow:0 30px 60px rgba(0,0,0,.5); }
+.cap { position:relative; }
+.cap .k { display:inline-block; background:#fff; color:#111; font-weight:900; font-size:13px; padding:4px 10px; border-radius:6px; margin-bottom:10px; }
+.cap h2 { font-size:clamp(30px, 8.6vw, 40px); line-height:1.05; margin:0 0 8px; font-weight:900; text-shadow:0 3px 18px rgba(0,0,0,.6); }
+.cap h2 mark { background:var(--yel); color:#111; padding:0 6px; border-radius:6px; }
+.cap p { margin:0; font-weight:600; font-size:17px; opacity:.92; text-shadow:0 2px 10px rgba(0,0,0,.6); max-width:340px; }
+.shade { position:absolute; inset:auto 0 0 0; height:62%; background:linear-gradient(transparent, rgba(0,0,0,.82)); z-index:-1; }
+.rail { position:fixed; right:8px; top:50%; translate:0 -50%; display:flex; flex-direction:column; gap:6px; z-index:20; }
+.rail i { width:4px; height:22px; border-radius:4px; background:rgba(255,255,255,.35); transition:.2s; } .rail i.on { background:#fff; height:34px; }
+.hint { position:absolute; left:0; right:0; bottom:calc(92px + env(safe-area-inset-bottom)); text-align:center; font-weight:800; font-size:13px; opacity:.85; animation:up 1.4s infinite; }
+@keyframes up { 50% { translate:0 -6px; opacity:.5 } }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; } .chips span { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); backdrop-filter:blur(6px); padding:6px 11px; border-radius:99px; font-weight:800; font-size:14px; }
+.grid { position:absolute; inset:60px 14px auto; display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
+.grid div { aspect-ratio:1; background:rgba(255,255,255,.12); border-radius:18px; display:grid; place-items:center; }
+.grid img { width:78%; }
+.pc { text-align:center; justify-content:center; padding-top:40px; }
+.pc .big { font-size:72px; font-weight:900; line-height:1; margin:10px 0 4px; }
+.pc ul { list-style:none; padding:0; margin:18px auto 0; text-align:left; max-width:320px; font-weight:700; }
+.pc li { padding:7px 0; border-bottom:1px solid rgba(255,255,255,.15); }
+.bar { position:fixed; left:0; right:0; bottom:0; z-index:30; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:linear-gradient(transparent, rgba(0,0,0,.7) 35%); display:flex; gap:10px; }
+.bar a { flex:1; text-align:center; text-decoration:none; font-weight:900; border-radius:14px; padding:15px 8px; font-size:17px; }
+.buy { background:linear-gradient(180deg, #ff5a8f, var(--pkd)); color:#fff; box-shadow:0 4px 0 #8e0d39; flex:1.5 !important; }
+.demo { background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.35); backdrop-filter:blur(8px); }
+</style>
+</head>
+<body>
+<div class="pv">PRATONTON TIKTOK B · “LERET KE ATAS”</div>
+<div class="rail" id="rail"></div>
+
+<main class="feed" id="feed">
+  <section class="s">
+    <div class="bg" style="background:radial-gradient(90% 60% at 50% 35%, #ff7aa6, #6b1fd1 75%)"></div>
+    <img class="ph" src="../img/home.jpg" alt="">
+    <div class="shade"></div>
+    <div class="cap"><span class="k">BIJAKU · 4–6 tahun</span>
+      <h2>Ini app yang anak tengah main dalam video tadi</h2>
+      <p>Belajar huruf, nombor, doa &amp; adab. Semua dalam Bahasa Melayu.</p></div>
+    <div class="hint">⌃ leret ke atas</div>
+  </section>
+
+  <section class="s">
+    <div class="bg" style="background:radial-gradient(90% 60% at 50% 35%, #ffd36b, #e0582a 80%)"></div>
+    <img class="ph" src="../img/abc.jpg" alt="">
+    <div class="shade"></div>
+    <div class="cap"><span class="k">Anak belum pandai baca?</span>
+      <h2><mark>Tak apa.</mark> Setiap arahan dibacakan.</h2>
+      <p>Hampir 4,000 arahan suara Bahasa Melayu. Anak boleh main sendiri.</p></div>
+  </section>
+
+  <section class="s">
+    <div class="bg" style="background:radial-gradient(90% 60% at 50% 35%, #7fe3b1, #11795a 80%)"></div>
+    <img class="ph" src="../img/soleh.jpg" alt="">
+    <div class="shade"></div>
+    <div class="cap"><span class="k">Bukan sekadar ABC</span>
+      <h2>Doa harian, adab &amp; kisah nabi</h2>
+      <p>Lafaz doa hanya daripada al-Quran dan hadis sahih, dengan sumber dipaparkan.</p></div>
+  </section>
+
+  <section class="s">
+    <div class="bg" style="background:radial-gradient(90% 60% at 50% 30%, #6fb4ff, #1b2f8f 80%)"></div>
+    <div class="grid">
+      <div><img src="../../visual-assets/racing/kereta.png" alt=""></div><div><img src="../../visual-assets/games/robot.svg" alt=""></div><div><img src="../../visual-assets/games/makmal.svg" alt=""></div><div><img src="../../visual-assets/games/kedai.svg" alt=""></div>
+      <div><img src="../../visual-assets/games/bina.svg" alt=""></div><div><img src="../../visual-assets/games/lompat.svg" alt=""></div><div><img src="../../visual-assets/games/guling.svg" alt=""></div><div><img src="../../visual-assets/games/pemburu.svg" alt=""></div>
+    </div>
+    <div class="shade"></div>
+    <div class="cap"><span class="k">Tak cepat bosan</span>
+      <h2><mark>27 permainan</mark>, 2,000 level</h2>
+      <p>Racing, robot kod, makmal sains, kedai runcit, blok 3D dan banyak lagi.</p></div>
+  </section>
+
+  <section class="s">
+    <div class="bg" style="background:radial-gradient(90% 60% at 50% 35%, #c3a6ff, #3b1d8f 80%)"></div>
+    <img class="ph" src="../img/trofi.jpg" alt="">
+    <div class="shade"></div>
+    <div class="cap"><span class="k">Untuk hati ibu ayah</span>
+      <h2>Selamat untuk anak main sendiri</h2>
+      <div class="chips"><span>🚫 Tiada iklan</span><span>🛒 Tiada beli dalam app</span><span>⏰ Had masa</span><span>📴 Tanpa internet</span><span>👨‍👩‍👧 Ramai anak</span></div></div>
+  </section>
+
+  <section class="s pc">
+    <div class="bg" style="background:radial-gradient(90% 60% at 50% 30%, #ff5a8f, #2b0d4f 80%)"></div>
+    <span class="k" style="display:inline-block;background:var(--yel);color:#111;font-weight:900;font-size:13px;padding:5px 11px;border-radius:6px;margin:0 auto">🚀 Harga perintis · 100 pembeli pertama</span>
+    <div class="big">RM39.90</div>
+    <div style="font-weight:700;opacity:.85">sekali bayar · tiada langganan · selepas itu RM49</div>
+    <ul>
+      <li>✅ Semua 27 permainan &amp; 2,000 level</li>
+      <li>✅ Android, iPhone &amp; iPad</li>
+      <li>✅ Tak perlu Play Store / App Store</li>
+      <li>✅ FPX melalui ToyyibPay, kod terus keluar</li>
+    </ul>
+  </section>
+</main>
+
+<div class="bar"><a class="demo" href="#">▶ Cuba demo</a><a class="buy" href="#">Beli · RM39.90</a></div>
+
+<script>
+const feed = document.getElementById("feed"), ss = [...document.querySelectorAll(".s")], rail = document.getElementById("rail");
+rail.innerHTML = ss.map(() => "<i></i>").join("");
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const k = ss.indexOf(e.target); rail.querySelectorAll("i").forEach((d, j) => d.classList.toggle("on", j === k)); } }), { root:feed, threshold:.6 });
+ss.forEach(s => io.observe(s));
+</script>
+</body>
+</html>
