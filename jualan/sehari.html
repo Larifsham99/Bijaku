@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   /* KONSEP C · "Sehari Bersama Adik": langit berubah dari pagi ke malam ikut skrol,
-     garis masa sehari dengan 2 demo sebenar (level 1), kotak hadiah mendedahkan harga. */
+     garis masa sehari dengan 3 demo sebenar (level 1), kotak hadiah mendedahkan harga. */
   :root {
     --ink: #24224a; --soft: #5f5d82; --card: #fff;
     --pk: #ff4f86; --pk-d: #d93269; --green: #2fc77a; --green-d: #1fa45f; --yellow: #ffd84d; --purple: #8d5cff;
@@ -134,6 +134,28 @@
   @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
   .stk { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 18px auto 0; width: fit-content; max-width: 100%; background: #fff; border-radius: 99px; padding: 8px 16px; font-weight: 800; font-size: 14.5px; color: var(--soft); box-shadow: var(--shadow-s); border: 2px dashed #f3c7d6; transition: background .3s, color .3s; }
   .stk-e { font-size: 20px; filter: grayscale(1); opacity: .6; transition: filter .3s, opacity .3s; }
+  .after { display: none; margin: 10px auto 0; width: fit-content; max-width: 100%; text-align: center; background: var(--pk); color: #fff; border-radius: 99px; padding: 9px 18px; font-family: Fredoka; font-weight: 600; font-size: 15.5px; text-decoration: none; box-shadow: 0 5px 0 var(--pk-d); }
+  .after.show { display: block; animation: pop .5s; }
+  .baki-pill { display: inline-block; background: #fff3bf; color: #7a4a00; border: 2px solid #ffd54a; border-radius: 999px; padding: 4px 14px; font-weight: 800; font-size: 14px; margin-top: 12px; }
+  .sticky .baki { display: block; font-family: Nunito; font-weight: 800; font-size: 11.5px; color: #7a4a00; margin-top: 2px; }
+  .decide { margin-top: 22px; }
+  .best { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 28px; }
+  .best .b { background: #fff; border: 2px solid #ffe0ea; border-radius: 24px; padding: 18px 18px 20px; position: relative; box-shadow: 0 6px 0 #ffe0ea; }
+  .best .b .e { font-size: 34px; }
+  .best .b .q { display: block; font-family: Fredoka; font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--pk-d); margin-top: 4px; }
+  .best .b h3 { font-size: 21px; margin: 2px 0 6px; line-height: 1.2; }
+  .best .b p { margin: 0; color: var(--soft); font-size: 15.5px; }
+  .best .b.hl { background: #fff8d6; border-color: #ffd54a; box-shadow: 0 6px 0 #ffd54a; }
+  .vs { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 30px; font-size: 15px; overflow: hidden; border-radius: 20px; border: 2px solid #e5e1ff; }
+  .vs th, .vs td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid #efecff; }
+  .vs thead th { font-family: Fredoka; font-size: 16px; background: #f6f4ff; }
+  .vs thead th:last-child { background: var(--pk); color: #fff; }
+  .vs td:last-child { background: #fff8fb; font-weight: 700; }
+  .vs td:first-child { font-weight: 800; color: var(--ink); }
+  .vs tr:last-child td { border-bottom: 0; }
+  .vs-note { font-size: 13.5px; color: var(--soft); margin: 10px 0 0; text-align: center; }
+  @media (max-width: 760px) { .best { grid-template-columns: 1fr; } .vs { font-size: 13.5px; } .vs th, .vs td { padding: 9px 9px; } }
+  .decide-cta { text-align: center; margin-top: 24px; }
   .stk.got { background: #fff8d6; color: #7a4a00; border: 2px solid var(--yellow); }
   .stk.got .stk-e { filter: none; opacity: 1; animation: pop .5s; }
   @keyframes pop { 0% { transform: scale(.4); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
@@ -309,7 +331,41 @@
     .price-body { padding: 22px 20px 24px; }
     .sticky .btn { padding: 11px 18px; font-size: 17px; }
   }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .reveal, .price-card { opacity: 1; transform: none; } }
+
+  /* ===== EFEK HIDUP: stat berkira, reben bergerak, ikon terapung, kad condong, telefon parallax ===== */
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 0 auto; max-width: 980px; }
+  .stat { background: #fff; border-radius: 22px; padding: 16px 8px; text-align: center; box-shadow: var(--shadow-s); }
+  .stat b { display: block; font-family: Fredoka; font-weight: 700; font-size: clamp(26px, 4.4vw, 40px); color: var(--pk-d); line-height: 1.05; }
+  .stat span { font-weight: 800; font-size: 13.5px; color: var(--soft); }
+  .ribbon { overflow: hidden; background: var(--ink); color: #fff; transform: rotate(-1.2deg); margin: 34px -20px; padding: 12px 0; box-shadow: 0 8px 0 rgba(36,34,74,.18); }
+  .ribbon .tr { display: flex; width: max-content; gap: 34px; animation: marq 32s linear infinite; font-family: Fredoka; font-weight: 600; font-size: 18px; white-space: nowrap; }
+  .ribbon:hover .tr { animation-play-state: paused; }
+  @keyframes marq { to { transform: translateX(-50%); } }
+  .fl { position: absolute; font-size: clamp(30px, 5vw, 56px); pointer-events: none; z-index: 0; will-change: transform; filter: drop-shadow(0 6px 6px rgba(36,34,74,.15)); animation: bobf 5s ease-in-out infinite; }
+  .fl > i { display: block; font-style: normal; translate: 0 var(--fy, 0px); }
+  @keyframes bobf { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-14px) rotate(6deg); } }
+  header.hero, section { position: relative; }
+  .rv-l { transform: translateX(-40px) !important; } .rv-r { transform: translateX(40px) !important; } .rv-z { transform: scale(.8) !important; }
+  .reveal.in.rv-l, .reveal.in.rv-r, .reveal.in.rv-z { transform: none !important; }
+  .best .b.in { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out, opacity .7s; }
+  .best .b.in.rv-l, .best .b.in.rv-r { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important; }
+  .best .b.in:hover { box-shadow: 0 14px 0 #ffe0ea, 0 22px 36px rgba(36,34,74,.14); }
+  .best .b .e { display: inline-block; transition: transform .4s cubic-bezier(.3,1.8,.5,1); }
+  .best .b.in .e { animation: pop .6s both; animation-delay: inherit; }
+  .best .b:hover .e { transform: scale(1.25) rotate(-8deg); }
+  .ev .vis .phone, .ev .vis .tablet { translate: 0 var(--py, 0px); rotate: var(--pr, 0deg); }
+  .ev.in-view .dot { animation: ring 1.6s ease-out infinite; }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(255,79,134,.6); } 100% { box-shadow: 0 0 0 20px rgba(255,79,134,0); } }
+  .ev .gain span { animation: none; }
+  .ev.in-view .gain span { animation: pop .5s both; } .ev.in-view .gain span:nth-child(2) { animation-delay: .12s; } .ev.in-view .gain span:nth-child(3) { animation-delay: .24s; } .ev.in-view .gain span:nth-child(4) { animation-delay: .36s; }
+  .btn-buy.shine { position: relative; overflow: hidden; }
+  .btn-buy.shine::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); animation: shine 3.2s ease-in-out infinite; }
+  @keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  .btn-big.beat { animation: beat 2.4s ease-in-out infinite; } @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  .conf { position: fixed; z-index: 90; pointer-events: none; font-size: 22px; animation: conf 1.6s ease-out forwards; }
+  @keyframes conf { to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(3, 1fr); } .ribbon { margin: 26px -20px; } .fl { font-size: 28px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; translate: none !important; rotate: none !important; transition: none !important; scroll-behavior: auto !important; } .reveal, .price-card { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -325,12 +381,13 @@
     <span class="pill reveal">☀️ Kisah sehari Adik, 5 tahun</span>
     <h1 class="reveal">Setiap hari, satu langkah kecil menjadi anak yang bijak dan soleh.</h1>
     <p class="lead reveal"><b>BIJAKU</b> ialah aplikasi permainan pendidikan dalam <b>Bahasa Melayu</b> untuk anak <b>4–6 tahun</b>: 27 permainan dan 2,000 level yang mengajar huruf, nombor, logik, doa dan adab. Tanpa iklan, tanpa langganan bulanan.</p>
-    <ul class="chips reveal"><li>🎮 27 permainan</li><li>⭐ 2,000 level</li><li>🗣️ Suara Bahasa Melayu</li><li>📴 Main tanpa internet</li><li>🚫 Tiada iklan</li></ul>
+    <ul class="chips reveal"><li>🎮 27 permainan</li><li>⭐ 2,000 level</li><li>🗣️ Suara Bahasa Melayu</li><li>📴 Main tanpa internet</li><li>🚫 Tiada iklan</li><li>💰 Tiada bayaran bulanan</li><li>📱 10 peranti</li></ul>
     <div class="hero-cta reveal">
       <a class="btn btn-buy btn-big" data-buy href="#harga"><span>Dapatkan Sekarang</span><span class="bp"><s class="was" data-h="asal" hidden></s><span data-h="baru">RM39.90</span></span></a>
       <a class="btn btn-ghost" href="#main">▶ Main demo sekarang</a>
     </div>
     <div class="cta-note">Sekali bayar · Telefon &amp; tablet · Bayaran FPX selamat melalui ToyyibPay</div>
+    <div class="baki-pill" data-perintis hidden>🚀 Harga perintis: tinggal <b data-p="baki"></b> tempat sebelum naik ke <span data-p="naik">RM49</span></div>
     <div class="duo" id="duo">
       <div class="tablet"><div class="scr"><img src="img/tablet-home.jpg" alt="BIJAKU di tablet" width="1180" height="820"></div></div>
       <div class="phone"><div class="scr" id="heroCycle"><img src="img/home.jpg" alt="BIJAKU di telefon" width="390" height="844"><img class="off" src="img/soleh.jpg" alt="" width="390" height="844"><img class="off" src="img/abc.jpg" alt="" width="390" height="844"></div></div>
@@ -338,6 +395,24 @@
     <div class="scrollhint"><i></i>Tatal untuk ikut hari Adik</div>
   </div>
 </header>
+
+<!-- ===================== STAT + REBEN ===================== -->
+<section style="padding-top:10px;padding-bottom:0">
+  <span class="fl" style="left:3%;top:-10px" data-sp="-.12" aria-hidden="true"><i>🎈</i></span>
+  <span class="fl" style="right:4%;top:30px;animation-delay:-2s" data-sp=".1" aria-hidden="true"><i>⭐</i></span>
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b data-count="27">27</b><span>permainan</span></div>
+      <div class="stat"><b data-count="2000" data-fmt="1">2,000</b><span>level</span></div>
+      <div class="stat"><b data-count="4000" data-fmt="1" data-plus="1">4,000+</b><span>arahan bersuara</span></div>
+      <div class="stat"><b data-count="10">10</b><span>peranti, satu kod</span></div>
+      <div class="stat"><b data-count="0">0</b><span>iklan &amp; langganan</span></div>
+    </div>
+  </div>
+  <div class="ribbon" aria-hidden="true"><div class="tr" id="tr">
+    <span>🚫 Tiada iklan</span><span>💰 Tiada bayaran bulanan</span><span>📴 Main tanpa internet</span><span>🗣️ Semua arahan bersuara</span><span>📱 10 peranti satu kod</span><span>🕌 Nilai moral &amp; doa</span><span>🌱 Permainan baharu insyaAllah</span><span>🎒 Mudah dibawa</span>
+  </div></div>
+</section>
 
 <!-- ===================== MASALAH ===================== -->
 <section>
@@ -357,7 +432,7 @@
       <div class="turn">
         <div class="e">🌈</div>
         <div><h3>Jadi, macam mana hari Adik bersama BIJAKU?</h3>
-        <p>Jom ikut dari pagi hingga malam. Dua permainan di bawah boleh terus dimainkan di halaman ini.</p></div>
+        <p>Jom ikut dari pagi hingga malam. Tiga permainan di bawah boleh terus dimainkan di halaman ini, lengkap dengan suara.</p></div>
       </div>
     </div>
   </div>
@@ -376,7 +451,7 @@
 
       <section class="ev flip" id="main">
         <span class="dot"></span>
-        <div class="txt reveal"><span class="time">10:00 pagi</span><span class="live">▶ Main terus · 1/2</span><h3>A untuk Ayam, B untuk Bola</h3><p>Ibu sibuk mengemas. Adik main <b>ABC Ceria</b>: Mimi sebut huruf, Adik tekan yang betul. Ini aplikasi sebenar, bukan video. Cuba level 1 sekarang!</p><div class="gain"><span>🔤 Kenal huruf</span><span>🗣️ Arahan bersuara</span><span>😊 Salah? Cuba lagi</span></div></div>
+        <div class="txt reveal"><span class="time">10:00 pagi</span><span class="live">▶ Main terus · 1/3</span><h3>A untuk Ayam, B untuk Bola</h3><p>Ibu sibuk mengemas. Adik main <b>ABC Ceria</b>: Mimi sebut huruf, Adik tekan yang betul. Ini aplikasi sebenar, bukan video. Cuba level 1 sekarang!</p><div class="gain"><span>🔤 Kenal huruf</span><span>🗣️ Arahan bersuara</span><span>😊 Salah? Cuba lagi</span></div></div>
         <div class="vis reveal">
           <div class="play" data-game="abc">
             <div class="phone"><div class="scr">
@@ -385,19 +460,36 @@
               </button>
             </div></div>
             <div class="stk"><span class="stk-e">🏅</span><span class="stk-t">Habiskan level 1, dapat pelekat!</span></div>
+            <a class="after" data-buy href="#harga">Anak suka? Dapatkan semua 27 permainan →</a>
           </div>
         </div>
       </section>
 
-      <article class="ev">
+      <section class="ev" id="demo-haiwan">
+        <span class="dot"></span>
+        <div class="txt reveal"><span class="time">12:30 tengah hari</span><span class="live">▶ Main terus · 2/3</span><h3>“Mana ayam?” Adik terus tunjuk!</h3><p>Sambil menunggu makan tengah hari, Adik jalan-jalan dalam <b>Dunia Haiwan</b>. Dino sebut nama haiwan, tanya mana ibu panda dan apa tikus suka makan. <b>Setiap soalan dibacakan dengan suara Bahasa Melayu</b>, jadi anak yang belum pandai membaca pun boleh main sendiri. Tekan, dengar dan cuba!</p><div class="gain"><span>🦁 Nama haiwan</span><span>🔊 Semua soalan bersuara</span><span>🐼 Anak &amp; ibu haiwan</span><span>🥕 Makanan haiwan</span></div></div>
+        <div class="vis reveal">
+          <div class="play" data-game="haiwan">
+            <div class="phone"><div class="scr">
+              <button class="poster" type="button" style="--img:url(img/demo-haiwan.jpg)" aria-label="Main demo Dunia Haiwan">
+                <span class="pc"><span class="play-btn">▶</span><span class="pc-t">Tekan untuk main</span><small>🔊 Hidupkan bunyi</small></span>
+              </button>
+            </div></div>
+            <div class="stk"><span class="stk-e">🏅</span><span class="stk-t">Habiskan level 1, dapat pelekat!</span></div>
+            <a class="after" data-buy href="#harga">Anak suka? Dapatkan semua 27 permainan →</a>
+          </div>
+        </div>
+      </section>
+
+      <article class="ev flip">
         <span class="dot"></span>
         <div class="txt reveal"><span class="time">2:00 petang</span><h3>Ibu masak, Adik berfikir</h3><p><b>Puzzle Pintar</b> dan <b>Maze</b> buat Adik fokus. Ibu tetapkan had masa bermain, dan bila tamat, BIJAKU sendiri ajak Adik berehat.</p><div class="gain"><span>Logik</span><span>Fokus</span><span>Had masa</span></div></div>
         <div class="vis reveal pop"><div class="phone"><div class="scr"><img loading="lazy" src="img/puzzle.jpg" alt="Puzzle Pintar" width="390" height="844"></div></div></div>
       </article>
 
-      <section class="ev flip" id="demo-bunyi">
+      <section class="ev" id="demo-bunyi">
         <span class="dot"></span>
-        <div class="txt reveal"><span class="time">4:30 petang</span><span class="live">▶ Main terus · 2/2</span><h3>Bunyi apa tu, Adik?</h3><p>Belum pandai membaca? Tak apa! Dalam <b>Teka Bunyi</b>, Adik dengar bunyi haiwan sebenar dan teka siapa yang berbunyi. Setiap arahan dibacakan.</p><div class="gain"><span>👂 Latih pendengaran</span><span>🐘 Bunyi sebenar</span><span>📖 Tak perlu membaca</span></div></div>
+        <div class="txt reveal"><span class="time">4:30 petang</span><span class="live">▶ Main terus · 3/3</span><h3>Bunyi apa tu, Adik?</h3><p>Belum pandai membaca? Tak apa! Dalam <b>Teka Bunyi</b>, Adik dengar bunyi haiwan sebenar dan teka siapa yang berbunyi. Setiap arahan dibacakan.</p><div class="gain"><span>👂 Latih pendengaran</span><span>🐘 Bunyi sebenar</span><span>📖 Tak perlu membaca</span></div></div>
         <div class="vis reveal">
           <div class="play" data-game="bunyi">
             <div class="phone"><div class="scr">
@@ -406,16 +498,60 @@
               </button>
             </div></div>
             <div class="stk"><span class="stk-e">🏅</span><span class="stk-t">Habiskan level 1, dapat pelekat!</span></div>
+            <a class="after" data-buy href="#harga">Anak suka? Dapatkan semua 27 permainan →</a>
           </div>
         </div>
       </section>
 
-      <article class="ev">
+      <article class="ev flip">
         <span class="dot"></span>
         <div class="txt reveal"><span class="time">8:30 malam</span><h3>Ibu lihat apa Adik capai hari ini</h3><p>Di <b>Ruang Ibu Bapa</b>, ibu nampak kemahiran yang sudah dikuasai dan yang perlu dilatih. Adik pula tunjuk trofi barunya dengan bangga.</p>
           <ul class="ticks"><li><b>77 kemahiran</b> dengan tahap penguasaan</li><li>Cadangan permainan untuk kemahiran yang lemah</li><li>Rekod masa bermain harian &amp; mingguan</li></ul></div>
         <div class="vis reveal pop"><div class="tablet"><div class="scr"><img loading="lazy" src="img/tablet-parent.jpg" alt="Ruang Ibu Bapa pada tablet" width="1180" height="820"></div></div></div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APA YANG BESTNYA ===================== -->
+<section id="bestnya">
+  <span class="fl" style="left:1%;top:40px" data-sp="-.1" aria-hidden="true"><i>🦁</i></span><span class="fl" style="right:2%;top:50%;animation-delay:-1.5s" data-sp=".12" aria-hidden="true"><i>🕌</i></span><span class="fl" style="left:3%;bottom:6%;animation-delay:-3s" data-sp=".08" aria-hidden="true"><i>🔤</i></span>
+  <div class="wrap">
+    <div class="sheet reveal">
+      <div class="center">
+        <span class="eyebrow">Selepas anak cuba demo</span>
+        <h2 class="h2">Jadi, apa yang bestnya BIJAKU?</h2>
+        <p class="lead">Bukan sekadar permainan. Ini yang ibu bapa paling suka.</p>
+      </div>
+      <div class="best">
+        <div class="b hl"><div class="e">🚫</div><span class="q">Apa yang bestnya?</span><h3>Tiada iklan langsung</h3><p>Tiada iklan muncul tiba-tiba, tiada pautan ke YouTube, tiada pembelian dalam aplikasi. Ibu boleh letak telefon di tangan anak dengan hati yang tenang.</p></div>
+        <div class="b hl"><div class="e">💰</div><span class="q">Apa yang bestnya?</span><h3>Tiada bayaran bulanan</h3><p>Bayar sekali sahaja. Tiada langganan yang tertinggal dan tiada kad yang dicaj setiap bulan. Anak boleh main selama mana dia mahu.</p></div>
+        <div class="b"><div class="e">📱</div><span class="q">Sesuai anak zaman digital</span><h3>Anak sudah biasa skrin, jadi biar skrin itu bermanfaat</h3><p>Anak zaman sekarang belajar paling cepat dengan menyentuh, menyeret dan mendengar. BIJAKU jadikan masa skrin itu masa belajar, lengkap dengan had masa yang ibu tetapkan.</p></div>
+        <div class="b"><div class="e">🎒</div><span class="q">Mudah dibawa</span><h3>Satu telefon, satu “beg sekolah” penuh</h3><p>Dalam kereta, di klinik, di rumah nenek atau di kampung. 27 permainan ada dalam poket, dan <b>boleh dimain tanpa internet</b>.</p></div>
+        <div class="b hl"><div class="e">👨‍👩‍👧‍👦</div><span class="q">Apa yang bestnya?</span><h3>Satu kod, sehingga 10 peranti</h3><p>Telefon ibu, telefon ayah, tablet di rumah, telefon nenek. Satu kod akses boleh digunakan pada <b>sehingga 10 peranti</b> milik keluarga anda, dan setiap anak ada profil sendiri.</p></div>
+        <div class="b"><div class="e">🕌</div><span class="q">Alhamdulillah</span><h3>Nilai moral diselitkan dalam permainan</h3><p>Doa harian, adab, rukun Islam dan 30 kisah akhlak. Anak belajar berkongsi, berterima kasih dan berkata benar sambil bermain, bukan dengan dileteri.</p></div>
+        <div class="b"><div class="e">🌱</div><span class="q">InsyaAllah, bertambah</span><h3>Permainan baharu akan datang</h3><p>BIJAKU terus dikembangkan, insyaAllah dengan permainan baharu dari semasa ke semasa. Kemas kini diberikan <b>tanpa bayaran tambahan</b>, jadi pembelian anda bertambah nilai.</p></div>
+        <div class="b"><div class="e">📝</div><span class="q">Alternatif lain</span><h3>Selain buku latihan, kini ada yang bersuara</h3><p>Buku latihan memang bagus. BIJAKU pelengkap yang anak <i>nak</i> buat sendiri: dengar arahan, sentuh jawapan, dapat pujian terus. Salah jawab? “Bagus, cuba lagi!”</p></div>
+        <div class="b"><div class="e">🗣️</div><span class="q">Tak perlu pandai membaca</span><h3>Semua arahan dibacakan</h3><p>Hampir 4,000 arahan dirakam dalam Bahasa Melayu yang lembut. Anak 4 tahun pun boleh main tanpa menunggu ibu menerangkan.</p></div>
+        <div class="b"><div class="e">📊</div><span class="q">Ibu pun tenang</span><h3>Nampak apa yang anak dah kuasai</h3><p>Ruang Ibu Bapa tunjuk kemajuan, kemahiran yang lemah dan masa bermain. Tak perlu meneka anak sudah belajar apa.</p></div>
+      </div>
+
+      <table class="vs" aria-label="Buku latihan dan BIJAKU">
+        <thead><tr><th></th><th>Buku latihan sahaja</th><th>BIJAKU</th></tr></thead>
+        <tbody>
+          <tr><td>Anak nak buat sendiri?</td><td>Selalunya perlu ditemani</td><td>Ya, arahan bersuara</td></tr>
+          <tr><td>Maklum balas</td><td>Tunggu ibu semak</td><td>Pujian &amp; jawapan terus</td></tr>
+          <tr><td>Dibawa bila bepergian</td><td>Berat, mudah renyuk</td><td>Dalam telefon</td></tr>
+          <tr><td>Nilai &amp; doa</td><td>Bergantung buku</td><td>Doa, adab &amp; 30 kisah akhlak</td></tr>
+          <tr><td>Bila habis?</td><td>Beli buku baharu</td><td>2,000 level, ditambah dari semasa ke semasa</td></tr>
+        </tbody>
+      </table>
+      <p class="vs-note">BIJAKU bukan pengganti ibu bapa atau buku. Ia pelengkap supaya masa belajar anak lebih seronok.</p>
+
+      <div class="decide-cta">
+        <a class="btn btn-buy btn-big" data-buy href="#harga"><span>Saya mahu semua ini</span><span class="bp"><s class="was" data-h="asal" hidden></s><span data-h="baru">RM39.90</span></span></a>
+        <div class="cta-note">Sekali bayar · Tiada iklan · Tiada langganan · 10 peranti</div>
+      </div>
     </div>
   </div>
 </section>
@@ -498,8 +634,34 @@
   </div>
 </section>
 
+<!-- ===================== KEPUTUSAN MUDAH (sebelum harga) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sheet reveal">
+      <div class="center">
+        <span class="eyebrow">Sebelum anda bayar</span>
+        <h2 class="h2">Anak dah cuba. Ini yang ibu bapa perlu tahu.</h2>
+        <p class="lead">Tiga permainan tadi hanya level 1. Selebihnya, 27 permainan dan 2,000 level, terbuka dengan satu kod akses.</p>
+      </div>
+      <div class="calm decide">
+        <div><span class="e">💳</span><p style="margin:0"><b>Sekali bayar, tiada langganan</b><span><span data-h="baru">RM39.90</span> sahaja. Kira-kira <span data-h="perlevel">2 sen</span> setiap level.</span></p></div>
+        <div><span class="e">⚡</span><p style="margin:0"><b>Terus dapat kod</b><span>Kod akses terpapar sebaik bayaran berjaya. Pasang dalam beberapa minit.</span></p></div>
+        <div><span class="e">🛡️</span><p style="margin:0"><b>Jaminan akses</b><span>Kod tak dapat diberikan atau masalah teknikal tak selesai? Wang dipulangkan.</span></p></div>
+        <div><span class="e">🗣️</span><p style="margin:0"><b>Bersuara, tak perlu membaca</b><span>Hampir 4,000 arahan Bahasa Melayu. Anak 4 tahun boleh main sendiri.</span></p></div>
+        <div><span class="e">📴</span><p style="margin:0"><b>Tanpa internet, tanpa iklan</b><span>Main dalam kereta atau di kampung. Tiada pautan ke luar.</span></p></div>
+        <div><span class="e">👨‍👩‍👧‍👦</span><p style="margin:0"><b>Ramai anak, satu pembelian</b><span>Setiap anak ada profil dan laporan sendiri.</span></p></div>
+      </div>
+      <div class="decide-cta">
+        <a class="btn btn-buy btn-big" data-buy href="#harga"><span>Ya, saya mahu BIJAKU</span><span class="bp"><s class="was" data-h="asal" hidden></s><span data-h="baru">RM39.90</span></span></a>
+        <div class="cta-note">Masih ragu? Main demo sekali lagi di atas. <a href="#main" style="color:var(--pk-d)">Kembali ke demo ↑</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== HARGA ===================== -->
 <section class="pricing" id="harga">
+  <span class="fl" style="left:5%;top:90px" data-sp="-.1" aria-hidden="true"><i>🎁</i></span><span class="fl" style="right:6%;top:140px;animation-delay:-2s" data-sp=".12" aria-hidden="true"><i>🌟</i></span><span class="fl" style="right:12%;bottom:200px;animation-delay:-3.5s" data-sp=".08" aria-hidden="true"><i>🎉</i></span>
   <div class="wrap center">
     <h2 class="h2 on-sky reveal">Hadiah yang Adik buka setiap hari</h2>
     <p class="lead on-sky reveal" style="color:#fff">Satu pembelian untuk semua 27 permainan dan 2,000 level. Sekali bayar, tiada langganan bulanan.</p>
@@ -522,6 +684,8 @@
           <li>Doa harian, adab &amp; <b>30 kisah akhlak</b></li>
           <li>Trofi, sijil, pelekat, kostum &amp; 7 tema</li>
           <li><b>Ruang Ibu Bapa</b>: laporan kemahiran &amp; had masa</li>
+          <li>Satu kod untuk <b>sehingga 10 peranti</b> keluarga anda</li>
+          <li><b>Kemas kini permainan baharu</b> tanpa bayaran tambahan, insyaAllah</li>
           <li>Profil untuk <b>ramai anak</b>, main <b>tanpa internet</b></li>
           <li>Telefon &amp; tablet Android, iPhone &amp; iPad</li>
         </ul>
@@ -551,6 +715,8 @@
     <details><summary>Boleh main tanpa internet?</summary><p>Boleh. Internet hanya diperlukan semasa membuka aplikasi buat kali pertama. Selepas itu semua permainan berfungsi tanpa data.</p></details>
     <details><summary>Takut anak ketagih skrin.</summary><p>Ibu bapa tetapkan had masa bermain dalam Ruang Ibu Bapa. Bila masa tamat, BIJAKU ajak anak berehat dengan lembut.</p></details>
     <details><summary>Suaranya dalam Bahasa Melayu?</summary><p>Ya. Hampir 4,000 arahan dirakam dengan suara Bahasa Melayu yang lembut dan mesra kanak-kanak, jadi sebutannya sama pada semua telefon dan tablet, termasuk tanpa internet. Semua arahan juga dipaparkan sebagai teks.</p></details>
+    <details><summary>Satu kod boleh guna di berapa peranti?</summary><p>Sehingga 10 peranti milik keluarga anda, contohnya telefon ibu, telefon ayah dan tablet di rumah. Jika menukar peranti dan sudah mencapai had, hubungi kami untuk menetapkan semula senarai peranti.</p></details>
+    <details><summary>Akan ada permainan baharu?</summary><p>InsyaAllah. Kami berusaha menambah dan menambah baik permainan dari semasa ke semasa, dan kemas kini diberikan tanpa bayaran tambahan. Baca <a href="terma.html">Terma Penggunaan</a>.</p></details>
     <details><summary>Boleh guna untuk lebih daripada seorang anak?</summary><p>Boleh. Tambah profil untuk setiap anak dalam Ruang Ibu Bapa. Setiap anak ada bintang, level dan laporan masing-masing.</p></details>
     <details><summary>Kalau tukar telefon, kemajuan anak hilang?</summary><p>Kemajuan disimpan dalam peranti untuk menjaga privasi. Sebelum tukar telefon, gunakan “Simpan sandaran” dalam Ruang Ibu Bapa, kemudian “Pulihkan sandaran” pada telefon baharu.</p></details>
     <details><summary>Ada bayaran tersembunyi atau langganan?</summary><p>Tiada. Sekali bayar sahaja: <span data-h="baru">RM39.90</span><span data-perintis hidden> (harga perintis untuk <span data-p="kuota">100</span> pembeli pertama; selepas itu <span data-p="naik">RM49</span>)</span><span data-h-diskaun hidden> semasa promosi pelancaran (harga biasa <span data-h="asal" hidden></span>)</span>. Tiada iklan dan tiada pembelian dalam aplikasi. Syiling dalam permainan hanya dikumpul dengan bermain.</p></details>
@@ -613,11 +779,11 @@
   </form>
 </div>
 
-<a class="tracker" id="tracker" href="#main" aria-label="Pelekat demo dikumpul"><span class="tr-e">🏅</span><b id="trk">0/2</b><span class="tr-t">pelekat</span></a>
+<a class="tracker" id="tracker" href="#main" aria-label="Pelekat demo dikumpul"><span class="tr-e">🏅</span><b id="trk">0/3</b><span class="tr-t">pelekat</span></a>
 <div class="burst" id="burst" role="status" aria-live="polite"></div>
 
 <div class="sticky" id="sticky">
-  <div class="p">BIJAKU<br><s class="was" data-h="asal" hidden></s><b data-h="baru">RM39.90</b></div>
+  <div class="p">BIJAKU<br><s class="was" data-h="asal" hidden></s><b data-h="baru">RM39.90</b><span class="baki" data-perintis hidden>Tinggal <span data-p="baki"></span> tempat perintis</span></div>
   <a class="btn btn-buy" data-buy href="#harga">Beli Sekarang</a>
 </div>
 
@@ -717,13 +883,14 @@
 
   // ============================================================
   //  STESEN DEMO: aplikasi sebenar (mod demo SOLO, level 1 sahaja) dalam bingkai telefon.
-  //  2 demo dalam garis masa: ABC Ceria (#main) & Teka Bunyi (#demo-bunyi).
+  //  3 demo dalam garis masa: ABC Ceria (#main), Dunia Haiwan (#demo-haiwan) & Teka Bunyi (#demo-bunyi).
   //  Hanya satu demo berjalan pada satu masa; demo yang ditatal keluar
   //  dari skrin dihentikan (jimat bateri & tiada suara bertindih).
   //  Habiskan level 1 -> pelekat (disimpan dalam pelayar ini sahaja).
   // ============================================================
   const PELEKAT = {
     abc: { n: 'Pelekat Huruf', e: '🔤' },
+    haiwan: { n: 'Pelekat Sahabat Haiwan', e: '🦁' },
     bunyi: { n: 'Pelekat Telinga Tajam', e: '👂' },
   };
   const TOTAL = Object.keys(PELEKAT).length;
@@ -769,6 +936,7 @@
       stk.classList.toggle('got', on);
       stk.querySelector('.stk-e').textContent = on ? pk.e : '🏅';
       stk.querySelector('.stk-t').textContent = on ? `${pk.n} dikumpul!` : 'Habiskan level 1, dapat pelekat!';
+      c.querySelector('.after').classList.toggle('show', on);
     });
     return n;
   }
@@ -801,7 +969,7 @@
     const n = render();
     fly(card.querySelector('.stk'), pk.e);
     tracker.classList.remove('bump'); void tracker.offsetWidth; tracker.classList.add('bump');
-    if (n >= TOTAL) say(`🎉 Wah, ${TOTAL}/${TOTAL} pelekat! Anak anda Juara Demo!<small>Ada ${27 - TOTAL} lagi permainan &amp; 2,000 level menunggu.</small><a href="#harga">Lihat harga</a>`, 6500);
+    if (n >= TOTAL) say(`🎉 Wah, ${TOTAL}/${TOTAL} pelekat! Anak anda Juara Demo!<small>Ada ${27 - TOTAL} lagi permainan &amp; 2,000 level menunggu.</small><a href="#harga" data-buy>Dapatkan BIJAKU sekarang</a>`, 9000);
     else {
       const next = cards.find((c) => !got[c.dataset.game]);
       say(`${pk.e} ${pk.n} dikumpul! (${n}/${TOTAL})<small>Teruskan bermain, atau cuba demo seterusnya ↓</small>${next ? `<a href="#${next.closest('section').id}">Demo seterusnya</a>` : ''}`);
@@ -859,6 +1027,58 @@
   if (!reduce) {
     const imgs = [...document.querySelectorAll('#heroCycle img')]; let i = 0;
     setInterval(() => { imgs[i].classList.add('off'); i = (i + 1) % imgs.length; imgs[i].classList.remove('off'); }, 2800);
+  }
+
+
+  // ============================================================
+  //  EFEK HIDUP: muncul berperingkat, kiraan angka, parallax, kad condong, konfeti
+  // ============================================================
+  {
+    const mq = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 1) muncul berperingkat untuk kad dalam kumpulan
+    const groups = ['.best .b', '.calm > div', '.pain-card', '.how > div', '.stats .stat', '.ticks li'];
+    groups.forEach((sel) => document.querySelectorAll(sel).forEach((el, i) => {
+      if (!el.classList.contains('reveal')) { el.classList.add('reveal'); (io ? io.observe(el) : el.classList.add('in')); }
+      const n = i % 4; el.style.transitionDelay = (n * 90) + 'ms'; el.style.animationDelay = (n * 90 + 250) + 'ms';
+      if (el.matches('.best .b')) el.classList.add(i % 2 ? 'rv-r' : 'rv-l');
+      if (el.matches('.stats .stat')) el.classList.add('rv-z');
+    }));
+    // 2) kiraan angka
+    const fmt = (n, el) => (el.dataset.fmt ? n.toLocaleString('en-US') : String(n)) + (el.dataset.plus && n >= +el.dataset.count ? '+' : '');
+    const cio = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; cio.unobserve(e.target);
+      const el = e.target, to = +el.dataset.count; if (mq || !to) return;
+      const t0 = performance.now(), dur = 1400;
+      (function tick(t) { const k = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = fmt(v, el); if (k < 1) requestAnimationFrame(tick); })(t0);
+    }), { threshold: .6 }) : null;
+    document.querySelectorAll('[data-count]').forEach((el) => { if (cio && !mq && +el.dataset.count) el.textContent = '0'; cio && cio.observe(el); });
+    // 3) reben bergerak: gandakan kandungan untuk gelung tanpa putus
+    const tr = document.getElementById('tr'); if (tr) tr.innerHTML += tr.innerHTML;
+    // 4) garis masa: tandakan kejadian yang sedang dilihat
+    const evIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting)), { rootMargin: '-25% 0px -25% 0px' }) : null;
+    document.querySelectorAll('.ev').forEach((el) => evIO && evIO.observe(el));
+    // 5) parallax: ikon terapung & telefon dalam garis masa
+    const fls = [...document.querySelectorAll('.fl')], vis = [...document.querySelectorAll('.ev .vis .phone, .ev .vis .tablet')];
+    let pt = false;
+    function par() {
+      pt = false; const h = innerHeight;
+      fls.forEach((el) => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -100 || r.top > h + 100) return; el.firstElementChild.style.setProperty('--fy', ((r.top + r.height / 2 - h / 2) * (+el.dataset.sp)).toFixed(1) + 'px'); });
+      vis.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > h + 100) return; const d = (r.top + r.height / 2 - h / 2) / h; el.style.setProperty('--py', (d * -26).toFixed(1) + 'px'); el.style.setProperty('--pr', (d * 3).toFixed(2) + 'deg'); });
+    }
+    if (!mq) { addEventListener('scroll', () => { if (!pt) { pt = true; requestAnimationFrame(par); } }, { passive: true }); addEventListener('resize', par); par(); }
+    // 6) kad condong ikut kursor (desktop)
+    if (!mq && matchMedia('(hover: hover)').matches) document.querySelectorAll('.best .b').forEach((c) => {
+      c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 9).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 9).toFixed(2) + 'deg'); });
+      c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+    // 7) butang beli berkilau; butang besar berdenyut bila terlihat
+    document.querySelectorAll('.btn-buy').forEach((b) => b.classList.add('shine'));
+    const bigIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('beat', e.isIntersecting && !mq))) : null;
+    document.querySelectorAll('.btn-big').forEach((b) => bigIO && bigIO.observe(b));
+    // 8) konfeti bila kotak hadiah dibuka
+    const confetti = (x, y) => { if (mq) return; for (let i = 0; i < 26; i++) { const e = document.createElement('span'); e.className = 'conf'; e.textContent = ['🎉', '⭐', '✨', '💖', '🎈', '🟡'][i % 6]; e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.setProperty('--dx', ((Math.random() - .5) * 460) + 'px'); e.style.setProperty('--dy', (-80 - Math.random() * 300) + 'px'); e.style.setProperty('--r', ((Math.random() - .5) * 720) + 'deg'); document.body.appendChild(e); setTimeout(() => e.remove(), 1700); } };
+    const gb = document.getElementById('gift');
+    if (gb && 'MutationObserver' in window) new MutationObserver(() => { if (gb.classList.contains('open')) { const r = gb.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + 40); } }).observe(gb, { attributes: true, attributeFilter: ['class'] });
   }
 
   // TESTIMONI: dipaparkan hanya dengan ?pratonton sehingga mesej SEBENAR dimasukkan di sini.

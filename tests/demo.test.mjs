@@ -1,4 +1,4 @@
-// Ujian demo halaman jualan: 2 stesen demo, level 1 sahaja (mod SOLO) -> skrin sambutan -> permainan -> pelekat.
+// Ujian demo halaman jualan: 3 stesen demo, level 1 sahaja (mod SOLO) -> skrin sambutan -> permainan -> pelekat.
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -11,8 +11,8 @@ try {
   const errs = []; pg.on('pageerror', (e) => errs.push(e.message));
   await pg.goto('http://localhost:8816/jualan/sehari.html');
   const ids = await pg.$$eval('.play[data-game]', (els) => els.map((e) => e.dataset.game));
-  // 2 stesen demo dalam garis masa "Sehari Bersama Adik" (Jom Berwuduk ditangguh: js/tangguh.js)
-  ok(ids.join() === 'abc,bunyi', `2 stesen demo (${ids.join(', ')})`);
+  // 3 stesen demo dalam garis masa "Sehari Bersama Adik" (Jom Berwuduk ditangguh: js/tangguh.js)
+  ok(ids.join() === 'abc,haiwan,bunyi', `3 stesen demo (${ids.join(', ')})`);
   ok(await pg.locator('.play iframe').count() === 0, 'tiada aplikasi dimuatkan sebelum poster ditekan');
 
   const main = async (id, sel) => {
@@ -42,20 +42,23 @@ try {
     ok((await fa.evaluate(() => location.hash)) === '#/demo-tamat/abc', 'demo terkunci: Rumah/Peta dibawa ke skrin penutup demo');
     ok(await fa.locator('.ds-end .ds-go').count() === 1, 'skrin penutup demo dengan butang "Main lagi"');
   }
-  ok((await pg.locator('#trk').innerText()) === '1/2', 'penjejak pelekat 1/2');
+  ok((await pg.locator('#trk').innerText()) === '1/3', 'penjejak pelekat 1/3');
   // mesej palsu daripada tetingkap lain tidak memberi pelekat
   await pg.evaluate(() => window.postMessage({ bijakuDemo: 'done', game: 'bunyi', solo: 'bunyi' }, '*'));
   await pg.waitForTimeout(300);
   ok(await pg.locator('#demo-bunyi .stk.got').count() === 0, 'mesej bukan daripada bingkai demo diabaikan');
+  await main('haiwan', '#demo-haiwan');
+  ok((await pg.locator('#trk').innerText()) === '2/3', 'penjejak pelekat 2/3');
+  ok(await pg.locator('#demo-haiwan .after.show').count() === 1, 'haiwan: butang beli muncul selepas demo siap');
   await main('bunyi', '#demo-bunyi');
-  ok((await pg.locator('#trk').innerText()) === '2/2', 'penjejak pelekat 2/2');
+  ok((await pg.locator('#trk').innerText()) === '3/3', 'penjejak pelekat 3/3');
   // demo yang ditatal keluar dihentikan
   await pg.locator('#harga').scrollIntoViewIfNeeded();
   await pg.waitForTimeout(500);
   ok(await pg.locator('.play iframe').count() === 0, 'demo dihentikan apabila ditatal keluar');
   // pelekat kekal selepas muat semula
   await pg.reload();
-  ok((await pg.locator('#trk').innerText()) === '2/2', 'pelekat kekal selepas muat semula');
+  ok((await pg.locator('#trk').innerText()) === '3/3', 'pelekat kekal selepas muat semula');
   // aliran bayar: tetingkap 'sebelum bayar' -> ToyyibPay; pembeli kembali nampak sepanduk ke /mula
   ok(!(await pg.locator('#paidBar').isVisible()), 'tiada sepanduk "Sudah bayar?" sebelum membeli');
   await pg.evaluate(() => { window.__BIJAKU_PAY_TEST = location.origin + '/jualan/sehari.html?bayar-ujian'; });
