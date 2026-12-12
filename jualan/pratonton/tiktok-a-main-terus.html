@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRATONTON TikTok A · Main Terus — BIJAKU</title>
+<style>
+/* TIKTOK A · "Main Terus": pelawat dari video TikTok terus disambut dengan permainan,
+   bukan teks. Skrin pertama = permainan Teka Bunyi (bunyi sebenar). Selepas 3 soalan,
+   baru tawaran muncul. Tiada font luar supaya laju dalam pelayar TikTok. */
+:root { --ink:#24224a; --pk:#ff2d6f; --pkd:#c3124d; --yel:#ffd84d; --grn:#1fc77a; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; }
+body { font-family:ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#ffe8a8; }
+.pv { position:fixed; top:0; left:0; right:0; z-index:50; background:#000; color:#fff; font:700 11px system-ui; text-align:center; padding:4px; opacity:.75; }
+/* SKRIN PERMAINAN */
+.game { min-height:100svh; display:flex; flex-direction:column; padding:30px 18px 22px; background:radial-gradient(120% 70% at 50% 0%, #fff6d6, #ffd36b 70%, #ffb547); }
+.hdr { display:flex; align-items:center; justify-content:space-between; font-weight:800; }
+.hdr .logo { display:flex; align-items:center; gap:8px; font-size:18px; }
+.hdr .logo img { width:30px; height:30px; border-radius:8px; }
+.dots { display:flex; gap:6px; } .dots i { width:12px; height:12px; border-radius:50%; background:rgba(36,34,74,.18); } .dots i.ok { background:var(--grn); }
+.hook { text-align:center; font-weight:900; font-size:clamp(26px, 7.5vw, 34px); line-height:1.1; margin:22px 0 4px; }
+.sub { text-align:center; font-weight:700; opacity:.75; margin:0 0 14px; }
+.mimi { display:flex; align-items:center; gap:10px; background:#fff; border-radius:20px; padding:10px 14px; box-shadow:0 4px 0 rgba(36,34,74,.1); font-weight:800; font-size:17px; }
+.mimi img { width:54px; height:54px; flex:none; }
+.speaker { margin:18px auto; width:132px; height:132px; border-radius:50%; border:0; background:linear-gradient(180deg, #5aa6ff, #2f6fe0); color:#fff; font-size:56px; box-shadow:0 8px 0 #1d4fb0, 0 0 0 0 rgba(47,111,224,.5); animation:ping 1.6s infinite; cursor:pointer; }
+.speaker:active { transform:translateY(4px); box-shadow:0 4px 0 #1d4fb0; }
+@keyframes ping { 100% { box-shadow:0 8px 0 #1d4fb0, 0 0 0 26px rgba(47,111,224,0); } }
+.choices { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:auto; }
+.ch { aspect-ratio:1; border:0; border-radius:24px; background:#fff; font-size:clamp(44px, 13vw, 60px); box-shadow:0 6px 0 rgba(36,34,74,.15); cursor:pointer; transition:transform .1s; }
+.ch:active { transform:scale(.94); }
+.ch.wrong { animation:shake .4s; background:#ffe0e0; }
+.ch.right { background:#d7ffe9; box-shadow:0 6px 0 var(--grn); }
+@keyframes shake { 25% { translate:-8px } 75% { translate:8px } }
+.tip { text-align:center; font-size:13px; font-weight:700; opacity:.6; margin-top:14px; }
+/* TAHNIAH + TAWARAN */
+.win { display:none; }
+.won .game { display:none; } .won .win { display:block; }
+.win .top { background:linear-gradient(180deg, #2b1f6e, #4b2fb5); color:#fff; text-align:center; padding:44px 20px 70px; position:relative; overflow:hidden; }
+.win .top img.m { width:110px; margin:0 auto 6px; display:block; animation:hop 1s ease-in-out infinite; }
+@keyframes hop { 50% { translate:0 -10px } }
+.win h1 { font-size:34px; line-height:1.05; margin:6px 0 8px; }
+.win h1 b { color:var(--yel); }
+.win .top p { margin:0; font-weight:700; opacity:.85; font-size:17px; }
+.conf { position:absolute; inset:0; pointer-events:none; }
+.conf i { position:absolute; top:-10px; width:8px; height:14px; border-radius:2px; animation:fall 2.6s linear infinite; }
+@keyframes fall { to { transform:translateY(420px) rotate(540deg) } }
+.card { background:#fff; margin:-46px 14px 0; border-radius:26px; padding:20px; box-shadow:0 20px 40px -20px rgba(36,34,74,.5); position:relative; }
+.stat { display:grid; grid-template-columns:repeat(3, 1fr); text-align:center; gap:6px; }
+.stat b { display:block; font-size:24px; } .stat span { font-size:12px; font-weight:700; opacity:.65; }
+.shots { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; margin:18px -20px 6px; padding:0 20px 8px; }
+.shots img { width:120px; flex:none; border-radius:16px; border:3px solid var(--ink); scroll-snap-align:start; }
+.list { list-style:none; padding:0; margin:12px 0 0; font-weight:700; font-size:16px; }
+.list li { padding:7px 0; border-bottom:1px dashed #eee; }
+.price { text-align:center; margin:20px 0 6px; }
+.price .tag { display:inline-block; background:#fff1c2; font-weight:800; font-size:13px; padding:5px 11px; border-radius:99px; }
+.price .p { font-size:56px; font-weight:900; line-height:1; margin-top:8px; }
+.price .s { font-weight:700; opacity:.65; font-size:14px; }
+.foot { height:110px; }
+.bar { position:fixed; left:0; right:0; bottom:0; padding:12px 14px calc(12px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.96); box-shadow:0 -6px 20px rgba(0,0,0,.08); display:none; }
+.won .bar { display:block; }
+.btn { display:block; text-align:center; text-decoration:none; background:linear-gradient(180deg, #ff5a8f, var(--pkd)); color:#fff; font-weight:900; font-size:20px; padding:16px; border-radius:18px; box-shadow:0 5px 0 #8e0d39; }
+.bar small { display:block; text-align:center; font-size:12px; font-weight:700; opacity:.6; margin-top:7px; }
+</style>
+</head>
+<body>
+<div class="pv">PRATONTON TIKTOK A · “MAIN TERUS”</div>
+
+<section class="game">
+  <div class="hdr"><span class="logo"><img src="../../icons/icon-192.png" alt="">BIJAKU</span><span class="dots"><i></i><i></i><i></i></span></div>
+  <div class="hook">Yang dalam video tu? Cuba sekarang 👇</div>
+  <p class="sub">Hulur telefon pada anak. 3 soalan je.</p>
+  <div class="mimi"><img src="../../visual-assets/mascots/mimi.svg" alt=""><span id="say">Dengar bunyi ni. Siapa yang berbunyi?</span></div>
+  <button class="speaker" id="spk" aria-label="Main bunyi">🔊</button>
+  <div class="choices" id="ch"></div>
+  <div class="tip">Hidupkan bunyi telefon 🔈 · Ini permainan sebenar dalam BIJAKU</div>
+</section>
+
+<section class="win">
+  <div class="top">
+    <div class="conf" id="conf"></div>
+    <img class="m" src="../../visual-assets/mascots/bobo.svg" alt="">
+    <h1>Pandai! <b>3/3</b> 🎉</h1>
+    <p>Itu baru 3 soalan. Ada 1,997 level lagi menunggu.</p>
+  </div>
+  <div class="card">
+    <div class="stat"><div><b>27</b><span>permainan</span></div><div><b>2,000</b><span>level</span></div><div><b>0</b><span>iklan</span></div></div>
+    <div class="shots">
+      <img src="../img/abc.jpg" alt="ABC Ceria"><img src="../img/nombor.jpg" alt="Dunia Nombor"><img src="../img/soleh.jpg" alt="Si Cilik Soleh"><img src="../img/puzzle.jpg" alt="Puzzle"><img src="../img/seni.jpg" alt="Mewarna"><img src="../img/maze.jpg" alt="Maze">
+    </div>
+    <ul class="list">
+      <li>🗣️ Semua arahan bersuara Bahasa Melayu</li>
+      <li>🔤 Huruf, nombor, logik, doa &amp; adab</li>
+      <li>⏰ Ibu tetapkan had masa bermain</li>
+      <li>📴 Main tanpa internet, ramai anak satu beli</li>
+      <li>📲 Tak perlu Play Store, terus dari Chrome/Safari</li>
+    </ul>
+    <div class="price">
+      <span class="tag">🚀 Harga perintis · 100 pembeli pertama</span>
+      <div class="p">RM39.90</div>
+      <div class="s">sekali bayar · tiada langganan · selepas itu RM49</div>
+    </div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<div class="bar"><a class="btn" href="#">Buka semua level · RM39.90</a><small>FPX melalui ToyyibPay · kod akses terus keluar</small></div>
+
+<script>
+const Q = [
+  { s:"kucing", a:"🐱", o:["🐶","🐱","🐮"] },
+  { s:"lembu",  a:"🐮", o:["🐮","🐔","🐸"] },
+  { s:"gajah",  a:"🐘", o:["🦁","🐒","🐘"] }
+];
+let n = 0; const aud = new Audio();
+const $ = id => document.getElementById(id);
+function main() { aud.src = "../../audio/sfx/" + Q[n].s + ".mp3"; aud.currentTime = 0; aud.play().catch(()=>{}); }
+function papar() {
+  document.querySelectorAll(".dots i").forEach((d, k) => d.classList.toggle("ok", k < n));
+  $("ch").innerHTML = "";
+  Q[n].o.forEach(e => { const b = document.createElement("button"); b.className = "ch"; b.textContent = e;
+    b.onclick = () => {
+      if (e !== Q[n].a) { b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong"); $("say").textContent = "Hampir! Dengar sekali lagi 🔊"; main(); return; }
+      b.classList.add("right"); $("say").textContent = "Betul! Hebat! ⭐"; n++;
+      setTimeout(() => n < Q.length ? (papar(), $("say").textContent = "Yang ini pula. Siapa berbunyi?", main()) : menang(), 700);
+    }; $("ch").appendChild(b); });
+}
+function menang() {
+  document.body.classList.add("won"); scrollTo(0, 0);
+  const c = ["#ffd84d","#ff4f86","#2fd28a","#5aa6ff","#fff"];
+  $("conf").innerHTML = Array.from({length:40}, (_, k) => `<i style="left:${Math.random()*100}%;background:${c[k%5]};animation-delay:${Math.random()*2.6}s"></i>`).join("");
+}
+$("spk").onclick = main; papar();
+if (location.hash === "#menang") { n = 3; menang(); }
+</script>
+</body>
+</html>

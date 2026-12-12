@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRATONTON Konsep 3 · Kuiz 30 Saat — BIJAKU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* KONSEP 3 · "Kuiz 30 Saat": ibu bapa jawab 3 soalan ringkas tentang anak, kemudian
+   BIJAKU cadangkan permainan yang sesuai dan terus tunjuk tawaran. Mesra telefon, laju. */
+:root { --bg:#1b1446; --bg2:#2b1f6e; --ink:#fff; --soft:#c9c3f2; --pk:#ff4f86; --yel:#ffd84d; --grn:#2fd28a; --card:#fff; --cink:#24224a; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; color:var(--ink); font-family:Nunito, sans-serif; font-size:17px; line-height:1.5;
+  background:radial-gradient(900px 500px at 80% -10%, #5b2bd6 0%, transparent 60%), radial-gradient(700px 500px at -10% 110%, #c0266b 0%, transparent 55%), var(--bg); }
+.banner { background:var(--yel); color:var(--cink); text-align:center; font-weight:800; font-size:13px; padding:7px; letter-spacing:.4px; }
+.wrap { width:min(560px, 100%); margin:0 auto; padding:22px 18px 60px; }
+.top { display:flex; align-items:center; gap:10px; font:600 22px Fredoka; }
+.top img { width:38px; height:38px; border-radius:10px; }
+h1, h2, h3 { font-family:Fredoka, sans-serif; font-weight:600; line-height:1.12; margin:0; }
+h1 { font-size:clamp(34px, 8vw, 46px); margin:26px 0 12px; }
+h1 span { color:var(--yel); }
+.lead { color:var(--soft); font-size:18px; margin:0 0 22px; }
+.mascots { display:flex; gap:6px; margin:10px 0 22px; }
+.mascots img { width:58px; height:58px; animation:bob 2.4s ease-in-out infinite; }
+.mascots img:nth-child(2) { animation-delay:.3s } .mascots img:nth-child(3) { animation-delay:.6s } .mascots img:nth-child(4) { animation-delay:.9s } .mascots img:nth-child(5) { animation-delay:1.2s }
+@keyframes bob { 50% { transform:translateY(-8px) } }
+.btn { display:flex; width:100%; justify-content:center; align-items:center; gap:10px; border:0; cursor:pointer; text-decoration:none;
+  font:600 21px Fredoka; padding:17px; border-radius:18px; background:linear-gradient(180deg, #ff6c9b, #d93269); color:#fff; box-shadow:0 6px 0 #9c1f4b; }
+.btn:active { transform:translateY(3px); box-shadow:0 3px 0 #9c1f4b; }
+.btn.ghost { background:rgba(255,255,255,.1); box-shadow:none; border:2px solid rgba(255,255,255,.3); font-size:18px; padding:14px; margin-top:12px; }
+.small { color:var(--soft); font-size:14px; text-align:center; margin-top:12px; font-weight:700; }
+.card { background:var(--card); color:var(--cink); border-radius:26px; padding:22px; box-shadow:0 24px 50px -20px rgba(0,0,0,.6); }
+.prog { display:flex; gap:6px; margin-bottom:16px; } .prog i { flex:1; height:8px; border-radius:6px; background:#e9e6fb; } .prog i.on { background:var(--pk); }
+.q { font-size:26px; margin-bottom:16px; }
+.opts { display:grid; gap:10px; }
+.opt { display:flex; gap:12px; align-items:center; text-align:left; width:100%; border:2px solid #e3dff7; background:#faf9ff; border-radius:16px; padding:14px; font:800 17px Nunito; color:var(--cink); cursor:pointer; transition:.15s; }
+.opt:hover { border-color:var(--pk); transform:translateX(3px); }
+.opt .e { font-size:28px; }
+.hide { display:none !important; }
+.res h2 { font-size:30px; margin:6px 0 8px; }
+.res .tag { display:inline-block; background:#ffe7ef; color:#c2185b; font-weight:800; font-size:13px; padding:5px 11px; border-radius:99px; }
+.picks { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:16px 0; }
+.pick { text-align:center; font-weight:800; font-size:13px; }
+.pick img { width:100%; aspect-ratio:9/13; object-fit:cover; background:#fff6e0; object-position:top; border-radius:14px; border:3px solid #24224a; margin-bottom:6px; }
+.res p { color:#5f5d82; margin:0 0 14px; }
+.facts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:26px 0; }
+.fact { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:18px; padding:14px; }
+.fact b { font:600 26px Fredoka; color:var(--yel); display:block; }
+.fact span { color:var(--soft); font-size:14px; font-weight:700; }
+.offer { margin-top:26px; text-align:center; background:linear-gradient(160deg, #fff, #fff4f8); color:var(--cink); }
+.offer .p { font:700 60px Fredoka; line-height:1; margin:8px 0 4px; }
+.offer ul { list-style:none; padding:0; margin:16px 0 18px; text-align:left; font-size:15px; font-weight:700; }
+.offer li { padding:6px 0; border-bottom:1px dashed #eee; } .offer li::before { content:"✅ "; }
+.offer .small { color:#6c6a8f; }
+.again { background:none; border:0; color:#8d5cff; font:800 14px Nunito; cursor:pointer; margin-top:6px; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="banner">PRATONTON KONSEP 3 · “KUIZ 30 SAAT” · bukan laman jualan sebenar</div>
+<div class="wrap">
+  <div class="top"><img src="../../icons/icon-192.png" alt="">BIJAKU</div>
+
+  <!-- MULA -->
+  <div id="intro">
+    <h1>Anak anda jenis <span>pelajar</span> yang mana?</h1>
+    <p class="lead">Jawab 3 soalan ringkas. Kami tunjukkan permainan BIJAKU yang paling sesuai untuk si kecil anda.</p>
+    <div class="mascots">
+      <img src="../../visual-assets/mascots/mimi.svg" alt=""><img src="../../visual-assets/mascots/bobo.svg" alt=""><img src="../../visual-assets/mascots/coco.svg" alt=""><img src="../../visual-assets/mascots/dino.svg" alt=""><img src="../../visual-assets/mascots/lala.svg" alt="">
+    </div>
+    <button class="btn" onclick="mula()">Mula kuiz ✨</button>
+    <div class="small">30 saat · tiada pendaftaran · tiada emel diperlukan</div>
+    <div class="facts">
+      <div class="fact"><b>27</b><span>permainan pendidikan</span></div>
+      <div class="fact"><b>2,000</b><span>level, mudah ke mencabar</span></div>
+      <div class="fact"><b>BM</b><span>arahan bersuara</span></div>
+      <div class="fact"><b>0</b><span>iklan &amp; langganan</span></div>
+    </div>
+  </div>
+
+  <!-- SOALAN -->
+  <div id="quiz" class="card hide">
+    <div class="prog"><i></i><i></i><i></i></div>
+    <h3 class="q" id="q"></h3>
+    <div class="opts" id="opts"></div>
+  </div>
+
+  <!-- KEPUTUSAN -->
+  <div id="res" class="hide">
+    <div class="card res">
+      <span class="tag" id="rtag"></span>
+      <h2 id="rtitle"></h2>
+      <p id="rdesc"></p>
+      <div class="picks" id="picks"></div>
+      <p>Semua 27 permainan ada dalam satu pembelian, jadi bila minat anak berubah, BIJAKU ikut sekali.</p>
+      <a class="btn" href="#">▶ Biar anak cuba demo percuma</a>
+      <button class="again" onclick="mula()">Ulang kuiz</button>
+    </div>
+
+    <div class="card offer">
+      <span class="tag">🚀 Harga perintis · 100 pembeli pertama</span>
+      <div class="p">RM39.90</div>
+      <div style="font-weight:800;color:#5f5d82">sekali bayar · selepas itu RM49</div>
+      <ul>
+        <li>27 permainan &amp; 2,000 level</li>
+        <li>Tiada iklan, tiada pembelian dalam aplikasi</li>
+        <li>Had masa &amp; laporan 77 kemahiran untuk ibu bapa</li>
+        <li>Main tanpa internet · ramai anak, satu pembelian</li>
+        <li>Android, iPhone &amp; iPad, tanpa Play Store</li>
+      </ul>
+      <a class="btn" href="#">Beli Sekarang · RM39.90</a>
+      <div class="small">Bayaran FPX melalui ToyyibPay · Kod akses terpapar sebaik bayaran berjaya</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const S = [
+  { q: "Berapa umur si kecil?", o: [["🐣","4 tahun","muda"],["🌱","5 tahun","tengah"],["🌳","6 tahun","besar"]] },
+  { q: "Apa yang paling dia suka buat?", o: [["🎨","Melukis & mewarna","seni"],["🧩","Menyusun & menyelesaikan","logik"],["🐾","Bertanya tentang dunia","teroka"],["🏃","Bergerak & berlumba","aksi"]] },
+  { q: "Apa yang ibu bapa paling mahu?", o: [["🔤","Kenal huruf & membaca","baca"],["🔢","Pandai mengira","kira"],["🤲","Doa & adab","soleh"]] }
+];
+const R = {
+  seni:  ["Si Kreatif", "Anak yang belajar melalui tangan dan warna. Mula dengan Seni & Mewarna, kemudian Warna & Bentuk.", [["seni.jpg","Seni & Mewarna"],["ingatan.jpg","Ingatan Hebat"]]],
+  logik: ["Si Pemikir", "Suka cabaran dan tak cepat putus asa. Puzzle Pintar dan Maze akan buat dia fokus lama.", [["puzzle.jpg","Puzzle Pintar"],["maze.jpg","Maze"]]],
+  teroka:["Si Peneroka", "Penuh soalan tentang dunia. Makmal Cilik dan Pemburu Warna mengajaknya mencuba dan mencari sendiri.", [["../../visual-assets/games/makmal.svg","Makmal Cilik"],["../../visual-assets/games/pemburu.svg","Pemburu Warna"]]],
+  aksi:  ["Si Lincah", "Belajar paling baik bila bergerak. Cilik Racing: jawab soalan, pecut ke garisan penamat.", [["../../visual-assets/racing/kereta.png","Cilik Racing"],["../../visual-assets/games/lompat.svg","Lompat Blok"]]]
+};
+const G = { baca:["abc.jpg","ABC Ceria"], kira:["nombor.jpg","Dunia Nombor"], soleh:["soleh.jpg","Si Cilik Soleh"] };
+const U = { muda:"Untuk 4 tahun: level awal yang mudah", tengah:"Untuk 5 tahun: tahap sederhana", besar:"Untuk 6 tahun: level lebih mencabar" };
+let i = 0, a = [];
+const $ = id => document.getElementById(id);
+function mula() { i = 0; a = []; $("intro").classList.add("hide"); $("res").classList.add("hide"); $("quiz").classList.remove("hide"); tunjuk(); scrollTo(0,0); }
+function tunjuk() {
+  document.querySelectorAll(".prog i").forEach((b, k) => b.classList.toggle("on", k <= i));
+  $("q").textContent = S[i].q;
+  $("opts").innerHTML = "";
+  S[i].o.forEach(([e, t, v]) => {
+    const b = document.createElement("button"); b.className = "opt"; b.innerHTML = `<span class="e">${e}</span>${t}`;
+    b.onclick = () => { a.push(v); i++; i < S.length ? tunjuk() : hasil(); }; $("opts").appendChild(b);
+  });
+}
+function hasil() {
+  const [umur, minat, matlamat] = a, r = R[minat], picks = [G[matlamat], ...r[2]];
+  $("rtag").textContent = U[umur]; $("rtitle").textContent = "Anak anda: " + r[0]; $("rdesc").textContent = r[1] + " Untuk matlamat ibu bapa, tambah " + G[matlamat][1] + ".";
+  $("picks").innerHTML = picks.map(([f, n]) => `<div class="pick"><img src="${f.includes("/")?f:"../img/"+f}" alt="">${n}</div>`).join("");
+  $("quiz").classList.add("hide"); $("res").classList.remove("hide"); scrollTo(0,0);
+}
+if (location.hash === "#hasil") { a = ["tengah","logik","baca"]; $("intro").classList.add("hide"); hasil(); }
+</script>
+</body>
+</html>

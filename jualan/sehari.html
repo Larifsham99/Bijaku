@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIJAKU oleh Mawar Ikhlas Digital — Aplikasi Belajar Sambil Bermain untuk Anak 4–6 Tahun</title>
+<meta name="author" content="Mawar Ikhlas Digital">
+<meta name="description" content="27 permainan pendidikan, 2,000 level, suara Bahasa Melayu, tanpa iklan dan boleh dimainkan tanpa internet. Harga perintis RM39.90 untuk 100 pembeli pertama, sekali bayar.">
+<meta name="theme-color" content="#ffb88c">
+<meta property="og:title" content="BIJAKU oleh Mawar Ikhlas Digital — Belajar Sambil Bermain, Bijak Sambil Meneroka">
+<meta property="og:description" content="27 permainan · 2,000 level · Bahasa Melayu · Tanpa iklan · Harga perintis RM39.90 sekali bayar">
+<meta property="og:image" content="img/home.jpg">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  /* KONSEP C · "Sehari Bersama Adik": langit berubah dari pagi ke malam ikut skrol,
+     garis masa sehari dengan 2 demo sebenar (level 1), kotak hadiah mendedahkan harga. */
+  :root {
+    --ink: #24224a; --soft: #5f5d82; --card: #fff;
+    --pk: #ff4f86; --pk-d: #d93269; --green: #2fc77a; --green-d: #1fa45f; --yellow: #ffd84d; --purple: #8d5cff;
+    --r: 26px; --shadow: 0 20px 50px -24px rgba(36,34,74,.45); --shadow-s: 0 4px 0 rgba(36,34,74,.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 70px; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--ink); background: #ffb88c; line-height: 1.55; font-size: 17px; overflow-x: clip; }
+  h1, h2, h3, .display { font-family: Fredoka, Nunito, sans-serif; font-weight: 600; line-height: 1.1; margin: 0; text-wrap: balance; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100%); margin: 0 auto; padding: 0 20px; }
+  section { padding: 72px 0; position: relative; }
+  .h2 { font-size: clamp(30px, 5vw, 46px); margin: 14px 0 12px; }
+  .lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--soft); max-width: 720px; }
+  .center { text-align: center; }
+  .center .lead { margin: 0 auto; }
+  .eyebrow { display: inline-block; font-weight: 800; font-size: 14px; color: var(--pk-d); background: #fff; padding: 6px 14px; border-radius: 99px; box-shadow: var(--shadow-s); }
+  .on-sky { color: #fff; text-shadow: 0 2px 14px rgba(20,18,50,.45); }
+
+  /* langit, matahari/bulan, bintang (berubah ikut skrol) */
+  .sky { position: fixed; inset: 0; z-index: -3; background: linear-gradient(180deg, var(--s1, #ffb88c), var(--s2, #ffe3c2)); }
+  .stars { position: fixed; inset: 0; z-index: -2; opacity: 0; transition: opacity .8s; background-image: radial-gradient(2px 2px at 10% 20%, #fff, transparent), radial-gradient(1.5px 1.5px at 30% 70%, #fff, transparent), radial-gradient(2px 2px at 55% 15%, #fff, transparent), radial-gradient(1.5px 1.5px at 80% 40%, #fff, transparent), radial-gradient(2px 2px at 90% 80%, #fff, transparent), radial-gradient(1.5px 1.5px at 45% 50%, #fff, transparent), radial-gradient(1.5px 1.5px at 20% 90%, #fff, transparent), radial-gradient(2px 2px at 70% 60%, #fff, transparent); }
+  .orb { position: fixed; z-index: -1; width: clamp(70px, 10vw, 120px); aspect-ratio: 1; border-radius: 50%; left: calc(8% + var(--p, 0) * 78%); top: calc(22% - sin(calc(var(--p, 0) * 180deg)) * 14%); background: radial-gradient(circle at 35% 35%, #fff7c2, #ffd84d 55%, #ffb100); box-shadow: 0 0 80px 30px rgba(255,216,77,.45); opacity: .85; transition: background .6s, box-shadow .6s; }
+  .night .stars { opacity: 1; }
+  .night .orb { background: radial-gradient(circle at 35% 35%, #fff, #e8ecff 60%, #c7cff5); box-shadow: 0 0 60px 20px rgba(220,228,255,.35); }
+  .prog { position: fixed; inset: 0 0 auto; height: 5px; z-index: 90; background: var(--pk); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+  /* butang */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; text-decoration: none; border: 0; cursor: pointer; padding: 16px 30px; border-radius: 999px; transition: transform .12s, box-shadow .12s; }
+  .btn:active { transform: translateY(3px); }
+  .btn-buy { background: linear-gradient(180deg, #ff6c9b, var(--pk-d)); color: #fff; box-shadow: 0 7px 0 #a8204f, 0 14px 30px rgba(217,50,105,.35); flex-wrap: wrap; row-gap: 0; }
+  .btn-buy:active { box-shadow: 0 3px 0 #a8204f; }
+  .btn-ghost { background: #fff; color: var(--ink); box-shadow: 0 6px 0 rgba(36,34,74,.12); }
+  .btn-big { font-size: 23px; padding: 19px 38px; animation: glow 2s infinite; }
+  @keyframes glow { 0% { box-shadow: 0 7px 0 #a8204f, 0 0 0 0 rgba(255,79,134,.55); } 100% { box-shadow: 0 7px 0 #a8204f, 0 0 0 18px rgba(255,79,134,0); } }
+  .btn .bp { white-space: nowrap; background: rgba(255,255,255,.2); border-radius: 999px; padding: 0 12px; }
+  .cta-note { font-size: 14px; color: var(--soft); margin-top: 12px; font-weight: 700; }
+  :focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+
+  /* hero */
+  .hero { padding: 22px 0 40px; text-align: center; }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: Fredoka; font-weight: 600; font-size: 24px; text-decoration: none; }
+  .brand img { width: 42px; height: 42px; border-radius: 12px; }
+  .brand-t { display: flex; flex-direction: column; line-height: 1; letter-spacing: .5px; }
+  .brand-t small { font-family: Nunito, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .3px; opacity: .7; margin-top: 3px; }
+  .nav .btn { font-size: 17px; padding: 10px 20px; }
+  .pill { display: inline-block; margin-top: clamp(26px, 5vw, 50px); background: rgba(255,255,255,.8); border-radius: 99px; padding: 8px 16px; font-weight: 800; font-size: 15px; }
+  .hero h1 { font-size: clamp(36px, 6vw, 68px); max-width: 900px; margin: 16px auto 14px; }
+  .hero .lead { color: #3d3a66; margin: 0 auto 26px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; justify-content: center; }
+  .chips li { background: rgba(255,255,255,.85); border-radius: 99px; padding: 7px 14px; font-weight: 800; font-size: 15px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; }
+  .duo { position: relative; margin: 40px auto 0; width: min(660px, 94vw); height: clamp(250px, 44vw, 400px); }
+  .duo .tablet { position: absolute; left: 0; top: 0; width: min(540px, 80vw); rotate: -3deg; }
+  .duo .phone { position: absolute; right: 0; bottom: -10px; width: clamp(120px, 21vw, 190px); rotate: 5deg; border-radius: clamp(20px, 3.4vw, 36px); padding: clamp(5px, .9vw, 9px); }
+  .duo .phone::before { top: clamp(9px, 1.5vw, 16px); width: 30%; height: clamp(10px, 1.6vw, 17px); }
+  .duo .phone .scr { border-radius: clamp(16px, 2.8vw, 28px); }
+  .duo .scr img { transition: opacity .6s; position: absolute; inset: 0; }
+  .duo .scr img.off { opacity: 0; }
+  .scrollhint { margin-top: 40px; font-weight: 800; font-size: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .scrollhint i { width: 24px; height: 38px; border: 2.5px solid var(--ink); border-radius: 14px; position: relative; }
+  .scrollhint i::after { content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 8px; border-radius: 2px; background: var(--ink); translate: -50% 0; animation: bob 1.4s infinite reverse; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* mockup telefon & tablet */
+  .phone { position: relative; width: 290px; aspect-ratio: 390 / 844; border-radius: 44px; background: #1d1a2b; padding: 11px; box-shadow: 0 30px 60px rgba(29,26,43,.35), inset 0 0 0 2px #3a3550; margin: 0 auto; flex: none; }
+  .phone::before { content: ""; position: absolute; top: 19px; left: 50%; transform: translateX(-50%); width: 84px; height: 22px; background: #1d1a2b; border-radius: 99px; z-index: 3; }
+  .phone .scr { width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #cdeeff; position: relative; }
+  .phone .scr img, .phone .scr iframe { width: 100%; height: 100%; object-fit: cover; object-position: top; border: 0; }
+  .tablet { width: 100%; max-width: 680px; aspect-ratio: 1180 / 820; border-radius: 30px; background: #1d1a2b; padding: 14px; box-shadow: 0 30px 60px rgba(29,26,43,.3); margin: 0 auto; }
+  .tablet .scr { width: 100%; height: 100%; border-radius: 18px; overflow: hidden; position: relative; }
+  .tablet .scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  /* kad biasa di atas langit */
+  .sheet { background: #fff; border-radius: 34px; padding: clamp(24px, 4vw, 44px); box-shadow: var(--shadow); }
+  .pain-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px; }
+  .pain-card { background: #fff5f8; border-radius: 22px; padding: 18px; border: 2px solid #ffe0ea; }
+  .pain-card .e { font-size: 32px; }
+  .pain-card h3 { font-size: 19px; margin: 6px 0 4px; }
+  .pain-card p { margin: 0; color: var(--soft); font-size: 15px; }
+  .turn { margin-top: 22px; background: linear-gradient(135deg, #2fc77a, #1fa45f); color: #fff; border-radius: 22px; padding: 22px 24px; display: flex; gap: 18px; align-items: center; }
+  .turn .e { font-size: 46px; }
+  .turn h3 { font-size: 24px; }
+  .turn p { margin: 6px 0 0; opacity: .95; }
+
+  /* garis masa sehari */
+  .tl { position: relative; max-width: 1060px; margin: 40px auto 0; }
+  .tl::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; background: rgba(255,255,255,.6); translate: -50% 0; border-radius: 4px; }
+  .tl .fill { position: absolute; left: 50%; top: 0; width: 4px; translate: -50% 0; background: var(--pk); border-radius: 4px; height: var(--tf, 0%); }
+  .ev { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 70px; align-items: center; margin: 0 0 90px; padding: 0; position: relative; }
+  .ev .dot { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 5px solid var(--pk); z-index: 2; }
+  .ev.flip .txt { order: 2; }
+  .ev .txt { background: #fff; border-radius: 28px; padding: clamp(20px, 3vw, 32px); box-shadow: var(--shadow); }
+  .time { display: inline-block; font: 600 16px Fredoka; background: var(--ink); color: #fff; border-radius: 99px; padding: 5px 14px; margin-bottom: 12px; }
+  .live { display: inline-block; font: 600 15px Fredoka; background: var(--green); color: #fff; border-radius: 99px; padding: 5px 14px; margin: 0 0 12px 6px; animation: blink 1.6s infinite; }
+  @keyframes blink { 50% { opacity: .65; } }
+  .ev h3 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 10px; }
+  .ev p { margin: 0; color: var(--soft); }
+  .gain { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .gain span { background: #fff0f5; color: var(--pk-d); font-weight: 800; font-size: 14px; border-radius: 99px; padding: 5px 12px; }
+  .ev .vis { display: grid; place-items: center; }
+  .ev .vis > .phone { width: clamp(190px, 20vw, 240px); }
+
+  /* stesen demo (aplikasi sebenar, mod SOLO, level 1) */
+  .play { position: relative; }
+  .play .phone { width: min(320px, calc(100vw - 100px)); }
+  .poster { position: absolute; inset: 0; border: 0; padding: 0; cursor: pointer; background: var(--img) top / cover; display: grid; align-items: end; justify-items: center; font: inherit; }
+  .poster::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(36,34,74,0) 35%, rgba(36,34,74,.75)); }
+  .pc { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 16px 42px; color: #fff; font-family: Fredoka; font-weight: 600; font-size: 23px; text-shadow: 0 2px 6px rgba(0,0,0,.3); }
+  .pc small { font-family: Nunito; font-size: 14px; font-weight: 700; opacity: .95; }
+  .play-btn { width: 84px; height: 84px; border-radius: 50%; background: var(--green); display: grid; place-items: center; font-size: 36px; padding-left: 6px; box-shadow: 0 6px 0 #158048, 0 0 0 10px rgba(255,255,255,.35); animation: pulse 1.6s infinite; }
+  .poster:hover .play-btn { transform: scale(1.06); }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  .stk { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 18px auto 0; width: fit-content; max-width: 100%; background: #fff; border-radius: 99px; padding: 8px 16px; font-weight: 800; font-size: 14.5px; color: var(--soft); box-shadow: var(--shadow-s); border: 2px dashed #f3c7d6; transition: background .3s, color .3s; }
+  .stk-e { font-size: 20px; filter: grayscale(1); opacity: .6; transition: filter .3s, opacity .3s; }
+  .stk.got { background: #fff8d6; color: #7a4a00; border: 2px solid var(--yellow); }
+  .stk.got .stk-e { filter: none; opacity: 1; animation: pop .5s; }
+  @keyframes pop { 0% { transform: scale(.4); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+  /* penjejak pelekat + toast */
+  .paid-bar:not([hidden]) ~ .tracker { top: 56px; }
+  .tracker { position: fixed; top: 12px; right: 12px; z-index: 60; display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 99px; padding: 6px 14px 6px 10px; box-shadow: 0 6px 20px rgba(36,34,74,.18); font-family: Fredoka; font-weight: 600; font-size: 16px; text-decoration: none; transform: translateY(-160px); transition: transform .35s; }
+  .tracker.show { transform: none; }
+  .tracker .tr-e { font-size: 22px; }
+  .tracker .tr-t { font-size: 13px; color: var(--soft); }
+  .tracker.bump { animation: pop .5s; }
+  .burst { position: fixed; left: 50%; top: 64px; z-index: 70; transform: translate(-50%, -20px) scale(.9); opacity: 0; pointer-events: none; background: #fff; border-radius: 22px; padding: 12px 18px; box-shadow: 0 14px 40px rgba(36,34,74,.25); font-family: Fredoka; font-weight: 600; font-size: 18px; text-align: center; width: max-content; max-width: calc(100vw - 32px); transition: opacity .3s, transform .3s; border: 3px solid var(--yellow); }
+  .burst.show { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
+  .burst small { display: block; font-family: Nunito; font-size: 14px; color: var(--soft); font-weight: 700; }
+  .burst a { display: inline-block; margin-top: 8px; font-size: 15px; color: #fff; background: var(--pk-d); border-radius: 99px; padding: 6px 14px; text-decoration: none; }
+  .fly { position: fixed; z-index: 69; font-size: 28px; pointer-events: none; animation: fly 1.1s ease-out forwards; }
+  @keyframes fly { to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+
+  /* 27 permainan */
+  .modes { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: 172px; gap: 14px; margin-top: 26px; overflow-x: auto; padding: 4px 4px 14px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .modes .mode { scroll-snap-align: start; }
+  .mode { background: #fffaf4; border-radius: 22px; padding: 16px 12px; text-align: center; border-top: 6px solid var(--c); }
+  .mode .e { font-size: 38px; height: 64px; display: grid; place-items: center; }
+  .mode .e svg { filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 4px 4px rgba(36,34,74,.15)); }
+  .mode h3 { font-size: 18px; margin: 4px 0; }
+  .mode p { margin: 0; font-size: 13.5px; color: var(--soft); line-height: 1.35; }
+  .scroll-hint { font-size: 14px; color: var(--soft); margin: 2px 0 0; }
+  .ladder { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-top: 22px; }
+  .ladder span { background: var(--c); color: #fff; font-family: Fredoka; font-weight: 600; font-size: 16px; padding: 6px 14px; border-radius: 99px; }
+  .ladder i { font-style: normal; color: var(--soft); font-weight: 800; }
+  .ladder-note { color: var(--soft); margin: 10px 0 0; font-size: 15px; }
+
+  /* tenang hati */
+  .calm { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 26px; }
+  .calm div { background: #f6f4ff; border-radius: 18px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .calm .e { font-size: 26px; flex: none; }
+  .calm b { display: block; font-family: Fredoka; font-weight: 600; font-size: 17px; }
+  .calm span { font-size: 14.5px; color: var(--soft); }
+  .ticks { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+  .ticks li { padding-left: 34px; position: relative; }
+  .ticks li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 900; font-size: 14px; display: grid; place-items: center; }
+
+  /* testimoni (gaya WhatsApp) */
+  .chat { max-width: 560px; margin: 30px auto 0; background: #e9ddd2; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); }
+  .chat .top { background: #0b6b5a; color: #fff; padding: 14px 18px; display: flex; gap: 12px; align-items: center; font-weight: 800; }
+  .chat .top i { width: 40px; height: 40px; border-radius: 50%; background: #fff url(../visual-assets/mascots/mimi.svg) center / 80% no-repeat; }
+  .chat .top small { display: block; font-weight: 600; opacity: .8; }
+  .msgs { padding: 18px; display: grid; gap: 10px; min-height: 320px; align-content: start; }
+  .m { max-width: 82%; background: #fff; border-radius: 16px 16px 16px 4px; padding: 10px 14px; font-size: 16px; box-shadow: 0 1px 1px rgba(0,0,0,.12); opacity: 0; translate: 0 10px; transition: opacity .35s, translate .35s; }
+  .m.me { justify-self: end; background: #d9fdd3; border-radius: 16px 16px 4px 16px; }
+  .m.show { opacity: 1; translate: 0; }
+  .m small { display: block; text-align: right; font-size: 12px; color: #7a8a80; }
+  .typing { justify-self: start; background: #fff; border-radius: 16px; padding: 12px 16px; display: none; gap: 4px; }
+  .typing.on { display: flex; }
+  .typing b { width: 7px; height: 7px; border-radius: 50%; background: #9aa; animation: bob .9s infinite; }
+  .typing b:nth-child(2) { animation-delay: .15s; } .typing b:nth-child(3) { animation-delay: .3s; }
+  .contoh { display: inline-block; font: 800 12px/1 Nunito, sans-serif; background: #fff3c4; color: #7a5a00; border: 1.5px dashed #d9a400; border-radius: 99px; padding: 6px 10px; }
+
+  /* harga: kotak hadiah */
+  .gift { position: relative; width: min(260px, 64vw); height: 190px; margin: 70px auto 0; }
+  .gift .box { position: absolute; inset: auto 0 0; height: 120px; background: var(--pk); border-radius: 12px; box-shadow: inset 0 -12px 0 rgba(0,0,0,.12); }
+  .gift .box::before, .gift .lid::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 34px; translate: -50% 0; background: var(--yellow); }
+  .gift .lid { position: absolute; left: -12px; right: -12px; top: 46px; height: 44px; background: #ff6f9b; border-radius: 10px; z-index: 2; transition: transform .9s cubic-bezier(.3,1.6,.5,1); transform-origin: 10% 100%; }
+  .gift .lid::after { content: ""; position: absolute; left: 50%; top: -34px; width: 70px; height: 40px; translate: -50% 0; border: 9px solid var(--yellow); border-radius: 50% 50% 0 0; border-bottom: 0; }
+  .gift.open .lid { transform: translate(-30px, -34px) rotate(-16deg); }
+  .price-card { max-width: 560px; margin: -30px auto 0; background: #fff; border-radius: 34px; box-shadow: 0 30px 70px -30px rgba(36,34,74,.6); overflow: hidden; border: 4px solid var(--yellow); position: relative; z-index: 3; transform: translateY(40px) scale(.95); opacity: .001; transition: transform .8s .3s cubic-bezier(.2,.8,.2,1), opacity .8s .3s; }
+  .gift.open + .price-card { transform: none; opacity: 1; }
+  .price-head { background: linear-gradient(135deg, #ffd84d, #ff9f43); padding: 26px; text-align: center; }
+  .price-head h3 { font-size: 26px; }
+  .price-amt { font-family: Fredoka; font-weight: 700; font-size: 80px; line-height: 1; margin: 6px 0 2px; }
+  .price-amt sup { font-size: 30px; vertical-align: top; position: relative; top: 14px; }
+  .price-sub { font-weight: 800; }
+  .promo-tag { display: inline-block; background: #e03131; color: #fff; font-weight: 800; font-size: 14px; border-radius: 999px; padding: 5px 14px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(224,49,49,.3); }
+  .perintis-baki { display: inline-block; margin-top: 6px; background: #fff3bf; color: #7a4a00; border-radius: 999px; padding: 3px 12px; font-size: 15px; }
+  .price-was { font-weight: 800; font-size: 18px; color: #7a4a00; margin-top: 4px; }
+  .price-was s, s.was { text-decoration-thickness: 2px; text-decoration-color: #e03131; }
+  s.was { opacity: .75; font-weight: 700; font-size: .85em; margin-right: 2px; }
+  .price-body { padding: 26px 30px 30px; }
+  .price-body .ticks { margin: 0 0 24px; }
+  .price-body .btn { width: 100%; }
+  .per-level { text-align: center; background: #f4fff8; border-radius: 16px; padding: 12px; margin: 18px 0 0; font-weight: 700; color: #167a45; }
+  .guar { display: flex; gap: 12px; align-items: flex-start; background: #fff8ef; border-radius: 16px; padding: 12px 14px; margin-top: 12px; font-size: 14.5px; text-align: left; }
+  .guar .e { font-size: 24px; }
+  .pay-icons { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: var(--soft); }
+  .pay-icons span { background: #f3f0fa; border-radius: 8px; padding: 4px 10px; font-weight: 700; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+  .how div { background: #fff; border-radius: 22px; padding: 18px; box-shadow: var(--shadow-s); text-align: center; }
+  .how .e { font-size: 36px; }
+  .how h3 { font-size: 19px; margin: 6px 0 4px; }
+  .how p { margin: 0; font-size: 15px; color: var(--soft); }
+
+  /* soalan lazim */
+  .faq { max-width: 800px; margin: 30px auto 0; display: grid; gap: 12px; }
+  .faq details { background: rgba(255,255,255,.96); border-radius: 18px; padding: 4px 20px; }
+  .faq summary { cursor: pointer; font-family: Fredoka; font-weight: 600; font-size: 18px; padding: 14px 0; list-style: none; display: flex; gap: 10px; align-items: center; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before { content: "?"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--pk); color: #fff; font-size: 16px; }
+  .faq details[open] summary::before { content: "✓"; background: var(--green); }
+  .faq p { margin: 0 0 16px; color: var(--soft); }
+
+  .final { text-align: center; color: #fff; }
+  .final .lead { color: #e4e6ff; margin: 0 auto 26px; }
+  .final .masc { display: flex; justify-content: center; gap: clamp(6px, 2vw, 18px); margin-bottom: 18px; }
+  .final .masc img { width: clamp(52px, 10vw, 92px); animation: bob 3s ease-in-out infinite; }
+  .final .masc img:nth-child(2n) { animation-delay: -1.5s; }
+  footer { padding: 30px 0 110px; text-align: center; font-size: 14px; color: #d8dbff; }
+  footer a { color: #fff; }
+
+  /* sebelum bayar & pembeli kembali */
+  .paid-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 55; display: block; text-align: center; background: #2fc77a; color: #fff; padding: 10px 14px; font-weight: 700; text-decoration: none; font-size: 15px; box-shadow: 0 4px 14px rgba(31,164,95,.3); }
+  .paid-bar[hidden] { display: none; }
+  .pay-back { position: fixed; inset: 0; z-index: 80; background: rgba(36,34,74,.55); display: grid; place-items: center; padding: 16px; }
+  .pay-back[hidden] { display: none; }
+  .pay-box { position: relative; background: #fff; border-radius: 28px; padding: 24px 22px 22px; width: min(420px, 100%); text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.3); animation: pop .3s ease-out; max-height: calc(100vh - 32px); overflow-y: auto; }
+  .pay-box h3 { font-size: 24px; margin: 4px 0 12px; }
+  .pay-x { position: absolute; top: 10px; right: 12px; border: 0; background: #f3f0fa; width: 36px; height: 36px; border-radius: 50%; font-size: 22px; cursor: pointer; color: var(--soft); }
+  .pay-steps { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 8px; text-align: left; }
+  .pay-steps li { display: flex; gap: 10px; align-items: flex-start; }
+  .pay-steps b { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--pk); color: #fff; display: grid; place-items: center; font-family: Fredoka; }
+  .pay-note { font-size: 14px; color: var(--soft); margin: 10px 0 16px; }
+  [data-h][hidden], [data-h-diskaun][hidden], [data-perintis][hidden] { display: none !important; }
+  .buy-f { display: grid; gap: 4px; text-align: left; margin: 6px 0 12px; }
+  .buy-f label { font-weight: 800; font-size: 14px; margin-top: 8px; }
+  .buy-f input { width: 100%; font: 700 17px Nunito, sans-serif; padding: 11px 13px; border-radius: 14px; border: 2px solid #e3dcf3; background: #fbf9ff; color: var(--ink); }
+  .buy-f input:focus { outline: none; border-color: var(--pk); }
+  .buy-price { display: flex; justify-content: center; align-items: baseline; gap: 8px; margin: 0 0 4px; }
+  .buy-price b { font: 700 30px Fredoka, sans-serif; color: var(--pk-d); }
+  .buy-err { color: #d33; font-weight: 800; font-size: 14px; min-height: 20px; margin: 4px 0 8px; }
+
+  /* bar CTA melekat */
+  .sticky { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 50; max-width: 620px; margin: auto; background: #fff; border-radius: 22px; box-shadow: 0 18px 50px -12px rgba(36,34,74,.45); padding: 10px 10px 10px 18px; display: flex; align-items: center; gap: 12px; justify-content: space-between; transform: translateY(160%); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .sticky.show { transform: none; }
+  .sticky .p { font-family: Fredoka; font-weight: 600; line-height: 1.1; }
+  .sticky .p b { font-size: 24px; color: var(--pk-d); }
+  .sticky .btn { font-size: 18px; padding: 12px 22px; }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.pop { transform: scale(.85) rotate(-3deg); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    .pain-grid { grid-template-columns: repeat(2, 1fr); }
+    .calm { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .tl::before, .tl .fill { left: 14px; }
+    .ev { grid-template-columns: minmax(0,1fr); gap: 22px; padding-left: 38px; margin-bottom: 60px; }
+    .ev .dot { left: 14px; top: 30px; }
+    .ev.flip .txt { order: 0; }
+  }
+  @media (max-width: 800px) {
+    section { padding: 52px 0; }
+    .nav .btn { display: none; }
+    .turn { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    .modes { grid-auto-columns: 150px; margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+    .pain-grid { gap: 10px; }
+    .pain-card { padding: 14px; }
+    .pain-card h3 { font-size: 17px; }
+    .pain-card p { font-size: 13.5px; line-height: 1.4; }
+    .calm { grid-template-columns: 1fr; }
+    .how { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .how div { padding: 12px 8px; }
+    .how .e { font-size: 30px; }
+    .how h3 { font-size: 15px; }
+    .how p { display: none; }
+    .btn-big { font-size: 21px; padding: 18px 26px; width: 100%; }
+    .hero-cta .btn { width: 100%; }
+    .price-amt { font-size: 66px; }
+    .price-body { padding: 22px 20px 24px; }
+    .sticky .btn { padding: 11px 18px; font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .reveal, .price-card { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div class="sky"></div><div class="stars"></div><div class="orb"></div><div class="prog"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#"><img src="../icons/icon-192.png" alt=""><span class="brand-t">BIJAKU<small>oleh Mawar Ikhlas Digital</small></span></a>
+      <a class="btn btn-buy" data-buy href="#harga"><span>Dapatkan</span><span class="bp"><s class="was" data-h="asal" hidden></s><span data-h="baru">RM39.90</span></span></a>
+    </nav>
+    <span class="pill reveal">☀️ Kisah sehari Adik, 5 tahun</span>
+    <h1 class="reveal">Setiap hari, satu langkah kecil menjadi anak yang bijak dan soleh.</h1>
+    <p class="lead reveal"><b>BIJAKU</b> ialah aplikasi permainan pendidikan dalam <b>Bahasa Melayu</b> untuk anak <b>4–6 tahun</b>: 27 permainan dan 2,000 level yang mengajar huruf, nombor, logik, doa dan adab. Tanpa iklan, tanpa langganan bulanan.</p>
+    <ul class="chips reveal"><li>🎮 27 permainan</li><li>⭐ 2,000 level</li><li>🗣️ Suara Bahasa Melayu</li><li>📴 Main tanpa internet</li><li>🚫 Tiada iklan</li></ul>
+    <div class="hero-cta reveal">
+      <a class="btn btn-buy btn-big" data-buy href="#harga"><span>Dapatkan Sekarang</span><span class="bp"><s class="was" data-h="asal" hidden></s><span data-h="baru">RM39.90</span></span></a>
+      <a class="btn btn-ghost" href="#main">▶ Main demo sekarang</a>
+    </div>
+    <div class="cta-note">Sekali bayar · Telefon &amp; tablet · Bayaran FPX selamat melalui ToyyibPay</div>
+    <div class="duo" id="duo">
+      <div class="tablet"><div class="scr"><img src="img/tablet-home.jpg" alt="BIJAKU di tablet" width="1180" height="820"></div></div>
+      <div class="phone"><div class="scr" id="heroCycle"><img src="img/home.jpg" alt="BIJAKU di telefon" width="390" height="844"><img class="off" src="img/soleh.jpg" alt="" width="390" height="844"><img class="off" src="img/abc.jpg" alt="" width="390" height="844"></div></div>
+    </div>
+    <div class="scrollhint"><i></i>Tatal untuk ikut hari Adik</div>
+  </div>
+</header>
+
+<!-- ===================== MASALAH ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sheet reveal">
+      <div class="center">
+        <span class="eyebrow">Biasa berlaku?</span>
+        <h2 class="h2">Telefon di tangan anak, tapi apa yang mereka tonton?</h2>
+        <p class="lead">Kita bukan tidak mahu beri telefon. Kita cuma mahu masa skrin itu ada manfaatnya.</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain-card"><div class="e">📺</div><h3>Video tanpa henti</h3><p>Satu video jadi sepuluh. Anak menonton tetapi tidak berfikir.</p></div>
+        <div class="pain-card"><div class="e">📢</div><h3>Iklan di mana-mana</h3><p>Aplikasi percuma penuh iklan dan butang yang membawa anak entah ke mana.</p></div>
+        <div class="pain-card"><div class="e">🇬🇧</div><h3>Semuanya dalam Inggeris</h3><p>Susah cari permainan yang mengajar dalam Bahasa Melayu, dengan nilai yang kita mahu.</p></div>
+        <div class="pain-card"><div class="e">💸</div><h3>Langganan bulanan</h3><p>Bayar setiap bulan, dan kandungan dikunci di sebalik paywall.</p></div>
+      </div>
+      <div class="turn">
+        <div class="e">🌈</div>
+        <div><h3>Jadi, macam mana hari Adik bersama BIJAKU?</h3>
+        <p>Jom ikut dari pagi hingga malam. Dua permainan di bawah boleh terus dimainkan di halaman ini.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SEHARI BERSAMA ADIK (garis masa + 2 demo) ===================== -->
+<section id="sehari" style="padding-top:20px">
+  <div class="wrap">
+    <div class="tl" id="tl"><div class="fill"></div>
+
+      <article class="ev">
+        <span class="dot"></span>
+        <div class="txt reveal"><span class="time">7:00 pagi</span><h3>Bangun tidur, baca doa</h3><p>Sebelum sarapan, Adik buka <b>Si Cilik Soleh</b> dan ikut suara membaca doa harian. Lafaz doa hanya daripada al-Quran dan hadis sahih, dengan sumber dipaparkan.</p><div class="gain"><span>Doa harian</span><span>Adab</span><span>Rukun Islam &amp; Iman</span></div></div>
+        <div class="vis reveal pop"><div class="phone"><div class="scr"><img loading="lazy" src="img/soleh.jpg" alt="Si Cilik Soleh" width="390" height="844"></div></div></div>
+      </article>
+
+      <section class="ev flip" id="main">
+        <span class="dot"></span>
+        <div class="txt reveal"><span class="time">10:00 pagi</span><span class="live">▶ Main terus · 1/2</span><h3>A untuk Ayam, B untuk Bola</h3><p>Ibu sibuk mengemas. Adik main <b>ABC Ceria</b>: Mimi sebut huruf, Adik tekan yang betul. Ini aplikasi sebenar, bukan video. Cuba level 1 sekarang!</p><div class="gain"><span>🔤 Kenal huruf</span><span>🗣️ Arahan bersuara</span><span>😊 Salah? Cuba lagi</span></div></div>
+        <div class="vis reveal">
+          <div class="play" data-game="abc">
+            <div class="phone"><div class="scr">
+              <button class="poster" type="button" style="--img:url(img/demo-abc.jpg)" aria-label="Main demo ABC Ceria">
+                <span class="pc"><span class="play-btn">▶</span><span class="pc-t">Tekan untuk main</span><small>🔊 Hidupkan bunyi</small></span>
+              </button>
+            </div></div>
+            <div class="stk"><span class="stk-e">🏅</span><span class="stk-t">Habiskan level 1, dapat pelekat!</span></div>
+          </div>
+        </div>
+      </section>
+
+      <article class="ev">
+        <span class="dot"></span>
+        <div class="txt reveal"><span class="time">2:00 petang</span><h3>Ibu masak, Adik berfikir</h3><p><b>Puzzle Pintar</b> dan <b>Maze</b> buat Adik fokus. Ibu tetapkan had masa bermain, dan bila tamat, BIJAKU sendiri ajak Adik berehat.</p><div class="gain"><span>Logik</span><span>Fokus</span><span>Had masa</span></div></div>
+        <div class="vis reveal pop"><div class="phone"><div class="scr"><img loading="lazy" src="img/puzzle.jpg" alt="Puzzle Pintar" width="390" height="844"></div></div></div>
+      </article>
+
+      <section class="ev flip" id="demo-bunyi">
+        <span class="dot"></span>
+        <div class="txt reveal"><span class="time">4:30 petang</span><span class="live">▶ Main terus · 2/2</span><h3>Bunyi apa tu, Adik?</h3><p>Belum pandai membaca? Tak apa! Dalam <b>Teka Bunyi</b>, Adik dengar bunyi haiwan sebenar dan teka siapa yang berbunyi. Setiap arahan dibacakan.</p><div class="gain"><span>👂 Latih pendengaran</span><span>🐘 Bunyi sebenar</span><span>📖 Tak perlu membaca</span></div></div>
+        <div class="vis reveal">
+          <div class="play" data-game="bunyi">
+            <div class="phone"><div class="scr">
+              <button class="poster" type="button" style="--img:url(img/demo-bunyi.jpg)" aria-label="Main demo Teka Bunyi">
+                <span class="pc"><span class="play-btn">▶</span><span class="pc-t">Tekan untuk main</span><small>🔊 Hidupkan bunyi</small></span>
+              </button>
+            </div></div>
+            <div class="stk"><span class="stk-e">🏅</span><span class="stk-t">Habiskan level 1, dapat pelekat!</span></div>
+          </div>
+        </div>
+      </section>
+
+      <article class="ev">
+        <span class="dot"></span>
+        <div class="txt reveal"><span class="time">8:30 malam</span><h3>Ibu lihat apa Adik capai hari ini</h3><p>Di <b>Ruang Ibu Bapa</b>, ibu nampak kemahiran yang sudah dikuasai dan yang perlu dilatih. Adik pula tunjuk trofi barunya dengan bangga.</p>
+          <ul class="ticks"><li><b>77 kemahiran</b> dengan tahap penguasaan</li><li>Cadangan permainan untuk kemahiran yang lemah</li><li>Rekod masa bermain harian &amp; mingguan</li></ul></div>
+        <div class="vis reveal pop"><div class="tablet"><div class="scr"><img loading="lazy" src="img/tablet-parent.jpg" alt="Ruang Ibu Bapa pada tablet" width="1180" height="820"></div></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 27 PERMAINAN ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sheet reveal">
+      <div class="center">
+        <span class="eyebrow">27 permainan · 2,000 level</span>
+        <h2 class="h2">Esok, Adik boleh pilih permainan lain pula</h2>
+        <p class="lead">Bukan sekadar soalan dan jawapan. Anak menyeret, memadan, menyusun, mewarna, mengira dan meneroka.</p>
+      </div>
+      <div class="modes">
+        <div class="mode" style="--c:#ff6b6b"><div class="e">🔤</div><h3>ABC Ceria</h3><p>Huruf A–Z, huruf besar &amp; kecil, eja perkataan</p></div>
+        <div class="mode" style="--c:#54a0ff"><div class="e">🔢</div><h3>Dunia Nombor</h3><p>Kira 1–20, banding, tambah &amp; tolak bergambar</p></div>
+        <div class="mode" style="--c:#feca57"><div class="e">🎨</div><h3>Warna &amp; Bentuk</h3><p>Kenal warna &amp; bentuk, kelaskan, lengkapkan corak</p></div>
+        <div class="mode" style="--c:#48dbfb"><div class="e">🎵</div><h3>Teka Bunyi</h3><p>Bunyi haiwan, kenderaan &amp; alam</p></div>
+        <div class="mode" style="--c:#1dd1a1"><div class="e">🧩</div><h3>Puzzle Pintar</h3><p>Jigsaw 2 hingga 12 keping</p></div>
+        <div class="mode" style="--c:#a77bff"><div class="e">🧠</div><h3>Ingatan Hebat</h3><p>Kad memori, ingat kedudukan &amp; susunan</p></div>
+        <div class="mode" style="--c:#ff8fab"><div class="e">🖍️</div><h3>Seni &amp; Mewarna</h3><p>Mewarna, sambung titik, surih &amp; lukis dengan jari</p></div>
+        <div class="mode" style="--c:#576574"><div class="e">👤</div><h3>Cari Bayang</h3><p>Siluet, objek tersembunyi, cari perbezaan</p></div>
+        <div class="mode" style="--c:#ff9f43"><div class="e">🧭</div><h3>Maze</h3><p>Bantu arnab cari lobak, elak halangan</p></div>
+        <div class="mode" style="--c:#10ac84"><div class="e">🏡</div><h3>Kehidupan Harian</h3><p>Anggota badan, pakaian, rutin &amp; kebersihan</p></div>
+        <div class="mode" style="--c:#5f27cd"><div class="e">🗂️</div><h3>Bijak Mengelaskan</h3><p>Buah &amp; sayur, besar &amp; kecil, kategori</p></div>
+        <div class="mode" style="--c:#00b894"><div class="e">🕌</div><h3>Si Cilik Soleh</h3><p>Rukun Islam &amp; Iman, 25 nabi, adab, doa</p></div>
+        <div class="mode" style="--c:#e17055"><div class="e">🦁</div><h3>Dunia Haiwan</h3><p>Nama, habitat, makanan &amp; anak haiwan</p></div>
+        <div class="mode" style="--c:#fd9644"><div class="e">💡</div><h3>Asah Minda</h3><p>Teka-teki, corak, urutan &amp; logik</p></div>
+        <div class="mode" style="--c:#6c5ce7"><div class="e">🚀</div><h3>Misi Pengembaraan</h3><p>Misi bercerita ke hutan, laut, angkasa &amp; ladang</p></div>
+        <div class="mode" style="--c:#3d6bff"><div class="e"><img src="../visual-assets/racing/kereta.png" alt="" width="64" height="64" style="object-fit:contain"></div><h3>Cilik Racing</h3><p>500 level: jawab soalan, pecut ke garisan penamat</p></div>
+        <div class="mode" style="--c:#ff9f1c"><div class="e"><img src="../visual-assets/tekasilang/papan.svg" alt="" width="64" height="64"></div><h3>Teka Silang Cilik</h3><p>450 teka silang kata bergambar untuk pembaca awal</p></div>
+        <div class="mode" style="--c:#ff5fa2"><div class="e"><img src="../visual-assets/akhlak/kebun.svg" alt="" width="64" height="64"></div><h3>Taman Akhlak</h3><p>30 kisah pilihan baik &amp; Kebun Amal yang mekar</p></div>
+        <div class="mode" style="--c:#ff8a3d"><div class="e"><img src="../visual-assets/games/kedai.svg" alt="" width="64" height="64"></div><h3>Kedai Runcit Cilik</h3><p>Kenal duit Ringgit, bayar tepat &amp; campur harga</p></div>
+        <div class="mode" style="--c:#18b7c9"><div class="e"><img src="../visual-assets/games/makmal.svg" alt="" width="64" height="64"></div><h3>Makmal Cilik</h3><p>Campur warna, timbul atau tenggelam &amp; magnet</p></div>
+        <div class="mode" style="--c:#7c5cff"><div class="e"><img src="../visual-assets/games/robot.svg" alt="" width="64" height="64"></div><h3>Robot Kod Cilik</h3><p>Asas pengekodan: susun anak panah, robot bergerak</p></div>
+        <div class="mode" style="--c:#3d8bff"><div class="e"><img src="../visual-assets/games/guling.svg" alt="" width="64" height="64"></div><h3>Bola Guling</h3><p>Senget telefon, golek guli melalui spiral &amp; jambatan</p></div>
+        <div class="mode" style="--c:#ff9f1c"><div class="e"><img src="../visual-assets/games/imbang.svg" alt="" width="64" height="64"></div><h3>Titian Imbang</h3><p>Seimbangkan Si Bulat di titian sempit &amp; jongkang</p></div>
+        <div class="mode" style="--c:#2fbf71"><div class="e"><img src="../visual-assets/games/lompat.svg" alt="" width="64" height="64"></div><h3>Lompat Blok</h3><p>Laluan rintangan 3D: lompat, elak duri, kutip permata</p></div>
+        <div class="mode" style="--c:#ff7a45"><div class="e"><img src="../visual-assets/games/bina.svg" alt="" width="64" height="64"></div><h3>Bina Dunia</h3><p>Bina rumah, istana &amp; roket dari blok 3D ikut pelan</p></div>
+        <div class="mode" style="--c:#ff5fa2"><div class="e"><img src="../visual-assets/games/pemburu.svg" alt="" width="64" height="64"></div><h3>Pemburu Warna</h3><p>Guna kamera: cari objek sebenar di rumah ikut warna</p></div>
+      </div>
+      <p class="scroll-hint center">← Leret untuk lihat semua →</p>
+      <div class="ladder" aria-label="Tahap kesukaran">
+        <span style="--c:#2fc77a">🌱 Kenali</span><i>→</i><span style="--c:#3d8bff">🌿 Fahami</span><i>→</i><span style="--c:#ff9f43">🌳 Cekap</span><i>→</i><span style="--c:#8d5cff">🦉 Bijak</span><i>→</i><span style="--c:#ff6b6b">🏆 Juara Cilik</span>
+      </div>
+      <p class="center ladder-note">50 level setiap permainan. Kesukaran naik sedikit demi sedikit, ikut tahap anak.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TENANG HATI ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sheet reveal">
+      <div class="center"><span class="eyebrow">Selamat untuk anak</span><h2 class="h2">Tenang hati bila anak bermain sendiri</h2></div>
+      <div class="calm">
+        <div><span class="e">🚫</span><p style="margin:0"><b>Tiada iklan</b><span>Tiada pautan ke YouTube, tiada sembang.</span></p></div>
+        <div><span class="e">🛒</span><p style="margin:0"><b>Tiada pembelian dalam aplikasi</b><span>Syiling hanya dikumpul dengan bermain.</span></p></div>
+        <div><span class="e">⏰</span><p style="margin:0"><b>Had masa oleh ibu bapa</b><span>Anak diminta berehat bila masa tamat.</span></p></div>
+        <div><span class="e">🤗</span><p style="margin:0"><b>Tiada hukuman</b><span>Salah jawab? "Bagus, cuba sekali lagi!"</span></p></div>
+        <div><span class="e">📴</span><p style="margin:0"><b>Tanpa internet</b><span>Main dalam kereta atau di kampung.</span></p></div>
+        <div><span class="e">👨‍👩‍👧‍👦</span><p style="margin:0"><b>Ramai anak, satu pembelian</b><span>Profil &amp; kemajuan berasingan.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONI =====================
+     Disembunyikan sehingga testimoni SEBENAR dimasukkan (jangan terbitkan testimoni rekaan).
+     Pratonton: tambah ?pratonton pada URL. Untuk memaparkan: buang atribut hidden
+     dan ganti MESEJ di bawah (dalam skrip) dengan mesej pelanggan sebenar (dengan izin). -->
+<section id="testimoni" hidden>
+  <div class="wrap center">
+    <span class="contoh">Contoh: ganti dengan tangkapan WhatsApp pelanggan sebenar</span>
+    <h2 class="h2 on-sky">Mesej yang kami terima</h2>
+    <div class="chat" id="chat">
+      <div class="top"><i></i><div style="text-align:left">Ibu Sarah<small>dalam talian</small></div></div>
+      <div class="msgs"><div class="typing"><b></b><b></b><b></b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HARGA ===================== -->
+<section class="pricing" id="harga">
+  <div class="wrap center">
+    <h2 class="h2 on-sky reveal">Hadiah yang Adik buka setiap hari</h2>
+    <p class="lead on-sky reveal" style="color:#fff">Satu pembelian untuk semua 27 permainan dan 2,000 level. Sekali bayar, tiada langganan bulanan.</p>
+    <div class="gift" id="gift" aria-hidden="true"><div class="lid"></div><div class="box"></div></div>
+    <div class="price-card" style="text-align:left">
+      <div class="price-head">
+        <div class="promo-tag" data-h-diskaun hidden>🎉 Promosi Pelancaran</div>
+        <div class="promo-tag" data-perintis hidden>🚀 Harga Perintis</div>
+        <h3>BIJAKU · Akses Penuh</h3>
+        <div class="price-was" data-h-diskaun hidden>Harga biasa <s data-h="asal" hidden></s></div>
+        <div class="price-amt"><sup>RM</sup><span data-h="angka">39.90</span></div>
+        <div class="price-sub">sekali bayar<span data-h-diskaun hidden> · jimat <span data-h="jimat"></span></span></div>
+        <div class="price-was" data-perintis hidden>Untuk <span data-p="kuota">100</span> pembeli pertama sahaja. Selepas itu harga naik ke <span data-p="naik">RM49</span>.<br><span class="perintis-baki">Tinggal <b data-p="baki"></b> tempat lagi</span></div>
+      </div>
+      <div class="price-body">
+        <ul class="ticks">
+          <li><b>27 permainan</b> pendidikan dengan <b>2,000 level</b></li>
+          <li>Termasuk <b>Cilik Racing</b>, <b>Teka Silang Cilik</b>, <b>Taman Akhlak</b>, <b>Kedai Runcit Cilik</b>, <b>Makmal Cilik</b>, <b>Robot Kod Cilik</b>, <b>Lompat Blok</b>, <b>Bina Dunia</b> &amp; banyak lagi</li>
+          <li>Hampir <b>4,000 arahan suara Bahasa Melayu</b></li>
+          <li>Doa harian, adab &amp; <b>30 kisah akhlak</b></li>
+          <li>Trofi, sijil, pelekat, kostum &amp; 7 tema</li>
+          <li><b>Ruang Ibu Bapa</b>: laporan kemahiran &amp; had masa</li>
+          <li>Profil untuk <b>ramai anak</b>, main <b>tanpa internet</b></li>
+          <li>Telefon &amp; tablet Android, iPhone &amp; iPad</li>
+        </ul>
+        <a class="btn btn-buy btn-big" data-buy href="#harga"><span>Beli Sekarang</span><span class="bp"><s class="was" data-h="asal" hidden></s><span data-h="baru">RM39.90</span></span></a>
+        <div class="pay-icons"><span>FPX</span><span>Perbankan dalam talian</span><span>ToyyibPay</span></div>
+        <div class="per-level"><span data-h="baru">RM39.90</span> ÷ 2,000 level = lebih kurang <b data-h="perlevel">2 sen</b> setiap level 🎉</div>
+        <div class="guar"><span class="e">🛡️</span><span><b>Jaminan akses:</b> jika kod akses tidak dapat diberikan atau ada masalah teknikal yang gagal kami selesaikan, wang anda dipulangkan. <a href="pulangan-wang.html">Dasar Pulangan Wang</a></span></div>
+      </div>
+    </div>
+
+    <h3 class="display on-sky reveal" style="font-size:clamp(24px,3.6vw,32px);margin-top:56px">Cara mendapatkan</h3>
+    <div class="how">
+      <div class="reveal"><div class="e">💳</div><h3>1. Bayar</h3><p>Tekan “Beli Sekarang” dan bayar dengan FPX melalui ToyyibPay.</p></div>
+      <div class="reveal"><div class="e">📩</div><h3>2. Terima kod</h3><p><b>Kod akses peribadi</b> terpapar sebaik bayaran berjaya. Resit di emel anda juga mengandungi pautan untuk melihat kod semula.</p></div>
+      <div class="reveal"><div class="e">📲</div><h3>3. Pasang &amp; main</h3><p>“Tambah ke skrin utama”, masukkan kod akses, dan semua level terbuka.</p></div>
+    </div>
+    <p style="margin-top:22px"><a class="btn btn-ghost" href="../mula/">✅ Sudah bayar? Pasang BIJAKU di sini</a></p>
+  </div>
+</section>
+
+<!-- ===================== SOALAN LAZIM ===================== -->
+<section>
+  <div class="wrap center"><h2 class="h2 on-sky reveal">Soalan sebelum tidur</h2></div>
+  <div class="wrap faq">
+    <details><summary>Sesuai untuk umur berapa?</summary><p>Direka untuk kanak-kanak 4–6 tahun. Level awal mudah untuk anak 4 tahun (malah anak 3 tahun yang sudah biasa menyentuh skrin), dan level akhir masih mencabar untuk anak 6 tahun.</p></details>
+    <details><summary>Perlu muat turun dari Play Store atau App Store?</summary><p>Tidak. BIJAKU dibuka melalui pelayar (Chrome atau Safari). Selepas itu anda boleh pilih “Tambah ke skrin utama” dan ia akan muncul sebagai ikon seperti aplikasi biasa.</p></details>
+    <details><summary>Boleh main tanpa internet?</summary><p>Boleh. Internet hanya diperlukan semasa membuka aplikasi buat kali pertama. Selepas itu semua permainan berfungsi tanpa data.</p></details>
+    <details><summary>Takut anak ketagih skrin.</summary><p>Ibu bapa tetapkan had masa bermain dalam Ruang Ibu Bapa. Bila masa tamat, BIJAKU ajak anak berehat dengan lembut.</p></details>
+    <details><summary>Suaranya dalam Bahasa Melayu?</summary><p>Ya. Hampir 4,000 arahan dirakam dengan suara Bahasa Melayu yang lembut dan mesra kanak-kanak, jadi sebutannya sama pada semua telefon dan tablet, termasuk tanpa internet. Semua arahan juga dipaparkan sebagai teks.</p></details>
+    <details><summary>Boleh guna untuk lebih daripada seorang anak?</summary><p>Boleh. Tambah profil untuk setiap anak dalam Ruang Ibu Bapa. Setiap anak ada bintang, level dan laporan masing-masing.</p></details>
+    <details><summary>Kalau tukar telefon, kemajuan anak hilang?</summary><p>Kemajuan disimpan dalam peranti untuk menjaga privasi. Sebelum tukar telefon, gunakan “Simpan sandaran” dalam Ruang Ibu Bapa, kemudian “Pulihkan sandaran” pada telefon baharu.</p></details>
+    <details><summary>Ada bayaran tersembunyi atau langganan?</summary><p>Tiada. Sekali bayar sahaja: <span data-h="baru">RM39.90</span><span data-perintis hidden> (harga perintis untuk <span data-p="kuota">100</span> pembeli pertama; selepas itu <span data-p="naik">RM49</span>)</span><span data-h-diskaun hidden> semasa promosi pelancaran (harga biasa <span data-h="asal" hidden></span>)</span>. Tiada iklan dan tiada pembelian dalam aplikasi. Syiling dalam permainan hanya dikumpul dengan bermain.</p></details>
+    <details><summary>Boleh minta wang dikembalikan?</summary><p>BIJAKU ialah produk digital yang diserahkan serta-merta, jadi sila cuba demo percuma dahulu. Semua jualan adalah muktamad, kecuali jika kod akses tidak dapat diberikan atau ada masalah teknikal yang gagal kami selesaikan, dan permohonan dibuat dalam tempoh 7 hari. Permohonan yang diluluskan dibayar balik dalam tempoh 14 hari bekerja. Baca <a href="pulangan-wang.html">Dasar Pulangan Wang</a>.</p></details>
+    <details><summary>Kalau BIJAKU berhenti beroperasi, anak masih boleh main?</summary><p>Boleh. BIJAKU yang sudah dipasang berfungsi tanpa internet. Jika BIJAKU tidak lagi diurus selama 12 bulan, semua level dibuka secara percuma kepada semua pengguna secara automatik. Baca <a href="terma.html">Terma Penggunaan</a>.</p></details>
+    <details><summary>Bagaimana kandungan agama disemak?</summary><p>Doa harian hanya menggunakan lafaz daripada al-Quran dan hadis sahih, dan sumbernya dipaparkan bersama setiap doa. Suara sintetik tidak membacakan teks Arab, supaya tiada sebutan yang salah.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CTA AKHIR ===================== -->
+<section class="final" id="akhir">
+  <div class="wrap reveal">
+    <div class="masc"><img src="../visual-assets/mascots/mimi.svg" alt=""><img src="../visual-assets/mascots/bobo.svg" alt=""><img src="../visual-assets/mascots/coco.svg" alt=""><img src="../visual-assets/mascots/dino.svg" alt=""><img src="../visual-assets/mascots/lala.svg" alt=""></div>
+    <h2 class="h2 on-sky">Esok pagi, biar hari Adik bermula dengan BIJAKU.</h2>
+    <p class="lead">Mimi, Bobo, Coco, Dino &amp; Lala sudah bersedia.</p>
+    <a class="btn btn-buy btn-big" data-buy href="#harga"><span>Dapatkan BIJAKU</span><span class="bp"><s class="was" data-h="asal" hidden></s><span data-h="baru">RM39.90</span></span></a>
+    <div class="cta-note" style="color:#e4e6ff">Sekali bayar · Tanpa iklan · Bahasa Melayu</div>
+    <p style="margin:18px 0 0"><a href="../index.html?demo" target="_blank" rel="noopener" style="color:#fff;font-weight:800">Masih ragu? Cuba demo penuh (semua permainan) ↗</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><a href="../mula/" style="font-weight:800">Sudah beli? Pasang BIJAKU →</a><br>© <span id="yr"></span> Mawar Ikhlas Digital · BIJAKU — Belajar Sambil Bermain, Bijak Sambil Meneroka.<br><a href="privasi.html">Dasar Privasi</a> · <a href="terma.html">Terma Penggunaan</a> · <a href="pulangan-wang.html">Dasar Pulangan Wang</a> · <a href="https://wa.me/60107708277">WhatsApp 010-770 8277</a><br>SSM: 202603311342 (003911938-A) · <a href="mailto:mawarikhlasbrand@gmail.com">mawarikhlasbrand@gmail.com</a></div>
+</footer>
+
+<a class="paid-bar" id="paidBar" href="../mula/" hidden>🎉 Sudah bayar? <b>Buka &amp; pasang BIJAKU di sini →</b></a>
+
+<div class="pay-back" id="payModal" hidden>
+  <div class="pay-box" role="dialog" aria-modal="true" aria-labelledby="payT">
+    <button class="pay-x" type="button" aria-label="Tutup" data-close>×</button>
+    <div style="font-size:40px">📝</div>
+    <h3 id="payT">Apa berlaku selepas bayar?</h3>
+    <ol class="pay-steps">
+      <li><b>1</b><span>Bayar di halaman ToyyibPay (FPX atau kad).</span></li>
+      <li><b>2</b><span>📩 Selepas bayaran disahkan, kami hantar <b>kod akses peribadi</b> anda melalui emel atau WhatsApp. Semak juga folder Spam atau Promosi.</span></li>
+      <li><b>3</b><span>Buka BIJAKU, tekan <b>🔑 Masukkan kod</b>, dan semua 2,000 level terbuka.</span></li>
+    </ol>
+    <p class="pay-note">Pastikan emel dan nombor telefon yang anda isi di ToyyibPay betul. Bila anda kembali ke laman ini, kami akan tunjukkan jalan ke BIJAKU.</p>
+    <a class="btn btn-buy" id="payGo" href="#" rel="noopener" style="width:100%">Faham, teruskan bayar →</a>
+  </div>
+</div>
+
+<div class="pay-back" id="buyModal" hidden>
+  <form class="pay-box" id="buyForm" role="dialog" aria-modal="true" aria-labelledby="buyT" novalidate>
+    <button class="pay-x" type="button" aria-label="Tutup" data-close>×</button>
+    <div style="font-size:38px">🛒</div>
+    <h3 id="buyT">Dapatkan BIJAKU</h3>
+    <div class="buy-price"><s class="was" data-h="asal" hidden></s><b data-h="baru">RM39.90</b><span style="color:var(--soft);font-size:14px">sekali bayar</span></div>
+    <div class="buy-f">
+      <label for="bNama">Nama ibu / bapa</label><input id="bNama" name="nama" autocomplete="name" required maxlength="60">
+      <label for="bEmel">Emel (resit &amp; pautan kod dihantar ke sini)</label><input id="bEmel" name="emel" type="email" autocomplete="email" inputmode="email" required maxlength="100">
+      <label for="bTel">No. telefon</label><input id="bTel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required placeholder="012-345 6789" maxlength="16">
+    </div>
+    <p class="pay-note" style="margin:0 0 8px;text-align:left">✅ Kod akses terpapar <b>sebaik sahaja</b> bayaran berjaya, di halaman seterusnya.</p>
+    <p class="pay-note" style="margin:0 0 8px;text-align:left;font-size:13px">Dengan membayar, anda bersetuju dengan <a href="terma.html" target="_blank">Terma</a>, <a href="privasi.html" target="_blank">Dasar Privasi</a> dan <a href="pulangan-wang.html" target="_blank">Dasar Pulangan Wang</a>.</p>
+    <p class="buy-err" id="buyErr" role="alert"></p>
+    <button class="btn btn-buy" id="buyGo" type="submit" style="width:100%">Bayar <span data-h="baru">RM39.90</span> di ToyyibPay →</button>
+    <div class="pay-icons"><span>FPX</span><span>Kad</span><span>🔒 ToyyibPay</span></div>
+    <p class="pay-note" style="margin:8px 0 0;font-size:13px">FPX: tiada caj tambahan. Bayaran kad dikenakan caj perkhidmatan ToyyibPay.</p>
+  </form>
+</div>
+
+<a class="tracker" id="tracker" href="#main" aria-label="Pelekat demo dikumpul"><span class="tr-e">🏅</span><b id="trk">0/2</b><span class="tr-t">pelekat</span></a>
+<div class="burst" id="burst" role="status" aria-live="polite"></div>
+
+<div class="sticky" id="sticky">
+  <div class="p">BIJAKU<br><s class="was" data-h="asal" hidden></s><b data-h="baru">RM39.90</b></div>
+  <a class="btn btn-buy" data-buy href="#harga">Beli Sekarang</a>
+</div>
+
+<script>
+  // ============================================================
+  //  PAUTAN PEMBAYARAN — tampal pautan bil ToyyibPay di sini.
+  //  Contoh: 'https://toyyibpay.com/xxxxxxxx'
+  //  Selagi kosong, semua butang beli akan membawa ke bahagian Harga.
+  // ============================================================
+  const PAYMENT_URL = 'https://toyyibpay.com/Bijaku-Edu-Kidz-Promo';
+
+  // Butang beli: tunjuk langkah "selepas bayar" dahulu, kemudian ke ToyyibPay.
+  // (ToyyibPay tidak membawa pembeli kembali ke sini, jadi pautan /mula perlu diingat sebelum bayar.)
+  const payUrl = () => window.__BIJAKU_PAY_TEST || PAYMENT_URL;
+  const payModal = document.getElementById('payModal');
+  const buyModal = document.getElementById('buyModal');
+  // JUALAN AUTOMATIK: bila API_URL diisi dalam js/konfig.js, butang beli membuka borang
+  // -> pelayan mencipta bil ToyyibPay -> selepas bayar, /mula?pesanan=... memaparkan kod.
+  let API = '';
+  const konfig = import('../js/konfig.js').then((k) => { API = k.API_URL || ''; }).catch(() => {});
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest('[data-buy]');
+    if (!a) return;
+    e.preventDefault();
+    await konfig;
+    if (window.__BIJAKU_BEBAS) { location.href = '../'; return; } // mod bebas: terus ke aplikasi
+    if (API && !window.__BIJAKU_PAY_TEST) { buyModal.hidden = false; document.getElementById('bNama').focus(); return; }
+    if (!payUrl()) { location.hash = '#harga'; return; } // tiada pautan bayaran lagi: kekal ke bahagian Harga
+    document.getElementById('payGo').href = payUrl();
+    payModal.hidden = false;
+    document.getElementById('payGo').focus();
+  });
+  // HARGA: satu sumber sahaja (HARGA_SEN, HARGA_NAIK_SEN & PERINTIS_KUOTA di pelayan, server/wrangler.toml).
+  // Teks dalam HTML hanyalah sandaran jika pelayan tidak dapat dihubungi.
+  const rmTeks = (sen) => 'RM' + (sen % 100 ? (sen / 100).toFixed(2) : String(sen / 100));
+  function paparHarga(h) {
+    if (h.bebas) return paparBebas();
+    const baru = +h.harga_sen, asal = +h.asal_sen;
+    if (!(baru > 0)) return;
+    const diskaun = asal > baru;
+    const nilai = { baru: rmTeks(baru), asal: rmTeks(asal), angka: rmTeks(baru).slice(2), jimat: rmTeks(asal - baru), perlevel: `${Math.max(1, Math.round(baru / 2000))} sen` };
+    document.querySelectorAll('[data-h]').forEach((el) => {
+      const k = el.dataset.h;
+      if (k === 'asal' && !diskaun) { el.hidden = true; return; }
+      el.hidden = false; el.textContent = nilai[k];
+    });
+    document.querySelectorAll('[data-h-diskaun]').forEach((el) => { el.hidden = !diskaun; });
+    // harga perintis: kuota & baki sebenar dari pelayan (harga naik automatik bila kuota habis)
+    const pr = h.perintis && h.perintis.baki > 0 ? h.perintis : null;
+    const np = pr && { kuota: String(pr.kuota), naik: rmTeks(pr.naik_sen), baki: String(pr.baki) };
+    document.querySelectorAll('[data-perintis]').forEach((el) => { el.hidden = !pr; });
+    if (np) document.querySelectorAll('[data-p]').forEach((el) => { el.textContent = np[el.dataset.p]; });
+  }
+  // MOD BEBAS (pelayan tidak lagi diurus): BIJAKU percuma untuk semua, jualan ditutup.
+  function paparBebas() {
+    window.__BIJAKU_BEBAS = true;
+    const nilai = { baru: 'PERCUMA', angka: '0', perlevel: '0 sen' };
+    document.querySelectorAll('[data-h]').forEach((el) => { const k = el.dataset.h; if (k in nilai) el.textContent = nilai[k]; else el.hidden = true; });
+    document.querySelectorAll('[data-h-diskaun], [data-perintis]').forEach((el) => { el.hidden = true; });
+    document.querySelectorAll('[data-buy]').forEach((a) => { a.href = '../'; const t = a.querySelector('span'); if (t) t.textContent = 'Buka BIJAKU'; });
+  }
+  konfig.then(() => API && fetch(API + '/api/harga').then((r) => r.json()).then((h) => { if (h.ok) paparHarga(h); })).catch(() => {});
+
+  for (const m of [payModal, buyModal]) m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) m.hidden = true; });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { payModal.hidden = true; buyModal.hidden = true; } });
+  document.getElementById('payGo').addEventListener('click', () => {
+    try { localStorage.setItem('bijaku-beli', String(Date.now())); } catch { /* */ }
+  });
+  document.getElementById('buyForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = document.getElementById('buyErr'), go = document.getElementById('buyGo');
+    const v = (id) => document.getElementById(id).value.trim();
+    const data = { nama: v('bNama'), emel: v('bEmel'), telefon: v('bTel') };
+    if (data.nama.length < 2) { err.textContent = 'Sila isi nama.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.emel)) { err.textContent = 'Sila semak alamat emel.'; return; }
+    if (data.telefon.replace(/\D/g, '').length < 10) { err.textContent = 'Sila semak nombor telefon.'; return; }
+    err.textContent = ''; go.disabled = true; const teksBayar = go.innerHTML; go.textContent = 'Menyediakan bil…';
+    try {
+      const r = await fetch(API + '/api/beli', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.ralat || 'Gagal');
+      try { localStorage.setItem('bijaku-beli', String(Date.now())); localStorage.setItem('bijaku-pesanan', j.pesanan); } catch { /* */ }
+      location.href = j.url;
+    } catch (x) {
+      err.textContent = x.message && x.message !== 'Failed to fetch' ? x.message : 'Tiada sambungan. Sila cuba lagi.';
+      go.disabled = false; go.innerHTML = teksBayar;
+    }
+  });
+  // pembeli kembali (dalam 14 hari selepas ke halaman bayaran): sepanduk ke /mula (atau halaman Tahniah)
+  try {
+    const t = +localStorage.getItem('bijaku-beli') || 0, ps = localStorage.getItem('bijaku-pesanan');
+    const bar = document.getElementById('paidBar');
+    if (ps && /^[A-Za-z0-9]{10,40}$/.test(ps)) bar.href = '../mula/?pesanan=' + ps;
+    if (t && Date.now() - t < 14 * 864e5) bar.hidden = false;
+  } catch { /* */ }
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // ============================================================
+  //  STESEN DEMO: aplikasi sebenar (mod demo SOLO, level 1 sahaja) dalam bingkai telefon.
+  //  2 demo dalam garis masa: ABC Ceria (#main) & Teka Bunyi (#demo-bunyi).
+  //  Hanya satu demo berjalan pada satu masa; demo yang ditatal keluar
+  //  dari skrin dihentikan (jimat bateri & tiada suara bertindih).
+  //  Habiskan level 1 -> pelekat (disimpan dalam pelayar ini sahaja).
+  // ============================================================
+  const PELEKAT = {
+    abc: { n: 'Pelekat Huruf', e: '🔤' },
+    bunyi: { n: 'Pelekat Telinga Tajam', e: '👂' },
+  };
+  const TOTAL = Object.keys(PELEKAT).length;
+  let got = {};
+  try { got = JSON.parse(localStorage.getItem('bijaku-pelekat') || '{}') || {}; } catch { got = {}; }
+  const cards = [...document.querySelectorAll('.play[data-game]')];
+  const posterHTML = new Map(cards.map((c) => [c, c.querySelector('.scr').innerHTML]));
+  const tracker = document.getElementById('tracker');
+  const burst = document.getElementById('burst');
+
+  function start(card) {
+    cards.forEach((c) => c !== card && stop(c));
+    const id = card.dataset.game;
+    const f = document.createElement('iframe');
+    f.src = `../index.html?demo&solo=${id}#/demo/${id}`;
+    f.title = `Demo BIJAKU: ${PELEKAT[id].n.replace('Pelekat ', '')}`;
+    f.allow = 'autoplay';
+    card.querySelector('.scr').replaceChildren(f);
+    card.classList.add('on');
+    tracker.classList.add('show');
+    if (typeof paint === 'function') paint();
+  }
+  function stop(card) {
+    if (!card.classList.contains('on')) return;
+    card.classList.remove('on');
+    card.querySelector('.scr').innerHTML = posterHTML.get(card);
+    const t = card.querySelector('.pc-t');
+    if (t) t.textContent = 'Main lagi';
+  }
+  cards.forEach((c) => c.addEventListener('click', (e) => { if (e.target.closest('.poster')) start(c); }));
+  if ('IntersectionObserver' in window) {
+    const off = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) stop(e.target); }), { threshold: 0 });
+    cards.forEach((c) => off.observe(c));
+  }
+
+  function render() {
+    const n = Object.keys(got).filter((k) => PELEKAT[k]).length;
+    document.getElementById('trk').textContent = `${n}/${TOTAL}`;
+    tracker.href = n >= TOTAL ? '#harga' : '#main';
+    if (n) tracker.classList.add('show');
+    cards.forEach((c) => {
+      const pk = PELEKAT[c.dataset.game], stk = c.querySelector('.stk'), on = !!got[c.dataset.game];
+      stk.classList.toggle('got', on);
+      stk.querySelector('.stk-e').textContent = on ? pk.e : '🏅';
+      stk.querySelector('.stk-t').textContent = on ? `${pk.n} dikumpul!` : 'Habiskan level 1, dapat pelekat!';
+    });
+    return n;
+  }
+  let burstT = 0;
+  function say(html, ms = 3800) {
+    burst.innerHTML = html; burst.classList.add('show');
+    clearTimeout(burstT); burstT = setTimeout(() => burst.classList.remove('show'), ms);
+  }
+  function fly(from, emoji) {
+    const r = from.getBoundingClientRect();
+    for (let i = 0; i < 10; i++) {
+      const e = document.createElement('span');
+      e.className = 'fly'; e.textContent = i % 3 ? ['⭐', '✨', '🎉'][i % 3] : emoji;
+      e.style.left = `${r.left + r.width / 2 - 14}px`; e.style.top = `${r.top}px`;
+      e.style.setProperty('--dx', `${(Math.random() - .5) * 220}px`);
+      e.style.setProperty('--dy', `${-60 - Math.random() * 160}px`);
+      e.style.setProperty('--r', `${(Math.random() - .5) * 360}deg`);
+      document.body.appendChild(e); setTimeout(() => e.remove(), 1200);
+    }
+  }
+  addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d || d.bijakuDemo !== 'done') return;
+    const card = cards.find((c) => c.querySelector('iframe')?.contentWindow === e.source);
+    if (!card) return;
+    const id = card.dataset.game, pk = PELEKAT[id];
+    if (got[id]) return;
+    got[id] = 1;
+    try { localStorage.setItem('bijaku-pelekat', JSON.stringify(got)); } catch { /* storan disekat: pelekat kekal untuk sesi ini */ }
+    const n = render();
+    fly(card.querySelector('.stk'), pk.e);
+    tracker.classList.remove('bump'); void tracker.offsetWidth; tracker.classList.add('bump');
+    if (n >= TOTAL) say(`🎉 Wah, ${TOTAL}/${TOTAL} pelekat! Anak anda Juara Demo!<small>Ada ${27 - TOTAL} lagi permainan &amp; 2,000 level menunggu.</small><a href="#harga">Lihat harga</a>`, 6500);
+    else {
+      const next = cards.find((c) => !got[c.dataset.game]);
+      say(`${pk.e} ${pk.n} dikumpul! (${n}/${TOTAL})<small>Teruskan bermain, atau cuba demo seterusnya ↓</small>${next ? `<a href="#${next.closest('section').id}">Demo seterusnya</a>` : ''}`);
+    }
+  });
+  // penjejak: bawa ke demo yang belum dimainkan
+  tracker.addEventListener('click', (e) => {
+    const next = cards.find((c) => !got[c.dataset.game]);
+    if (next) { e.preventDefault(); next.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  });
+  render();
+
+  // ============================================================
+  //  KESAN SKROL: langit pagi -> malam, garis masa, kotak hadiah, animasi muncul
+  // ============================================================
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+  document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+
+  const gift = document.getElementById('gift');
+  if (io && !reduce) {
+    const giftIO = new IntersectionObserver((es) => { if (es[0].isIntersecting) { gift.classList.add('open'); giftIO.disconnect(); } }, { threshold: .6 });
+    giftIO.observe(gift);
+  } else gift.classList.add('open');
+
+  const KEYS = [[0, '#ffb88c', '#ffe3c2'], [.22, '#7cc8ff', '#d8f0ff'], [.45, '#8fd3ff', '#fff2c4'], [.62, '#ff9a7a', '#ffcf9e'], [.76, '#2d2f6b', '#5b4b8a'], [1, '#17173d', '#2d2f6b']];
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => 'rgb(' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t)).join(',') + ')';
+  const sky = document.querySelector('.sky'), prog = document.querySelector('.prog'), root = document.documentElement;
+  const tl = document.getElementById('tl'), tlFill = tl.querySelector('.fill');
+  const sticky = document.getElementById('sticky'), hero = document.querySelector('.hero'), harga = document.getElementById('harga'), akhir = document.getElementById('akhir');
+  let ticking = false;
+  function paint() {
+    ticking = false;
+    const h = root.scrollHeight - innerHeight, p = h > 0 ? Math.min(1, scrollY / h) : 0;
+    root.style.setProperty('--p', p.toFixed(4));
+    let k = 0; while (k < KEYS.length - 2 && p > KEYS[k + 1][0]) k++;
+    const a = KEYS[k], b = KEYS[k + 1], t = Math.min(1, Math.max(0, (p - a[0]) / (b[0] - a[0])));
+    sky.style.setProperty('--s1', mix(a[1], b[1], t)); sky.style.setProperty('--s2', mix(a[2], b[2], t));
+    document.body.classList.toggle('night', p > .7);
+    const r = tl.getBoundingClientRect();
+    tlFill.style.setProperty('--tf', Math.max(0, Math.min(100, (innerHeight * .6 - r.top) / r.height * 100)) + '%');
+    // bar CTA melekat: muncul selepas hero, sembunyi di bahagian harga & CTA akhir
+    const pastHero = hero.getBoundingClientRect().bottom < 0;
+    const inView = (el) => { const q = el.getBoundingClientRect(); return q.top < innerHeight && q.bottom > 0; };
+    // ...dan sembunyi semasa demo dimainkan (supaya tidak menutup butang permainan)
+    const demoOn = [...document.querySelectorAll('.play.on')].some(inView);
+    sticky.classList.toggle('show', pastHero && !inView(harga) && !inView(akhir) && !demoOn);
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+  addEventListener('resize', paint);
+  paint();
+
+  // skrin telefon di hero bertukar sendiri
+  if (!reduce) {
+    const imgs = [...document.querySelectorAll('#heroCycle img')]; let i = 0;
+    setInterval(() => { imgs[i].classList.add('off'); i = (i + 1) % imgs.length; imgs[i].classList.remove('off'); }, 2800);
+  }
+
+  // TESTIMONI: dipaparkan hanya dengan ?pratonton sehingga mesej SEBENAR dimasukkan di sini.
+  const MESEJ = [
+    ['me', 'Assalamualaikum, nak tanya BIJAKU ni sesuai untuk anak 4 tahun?', '9:12'],
+    ['', 'Waalaikumussalam! Saya dah beli bulan lepas. Anak saya 4 tahun, sekarang dah kenal semua huruf 😊', '9:13'],
+    ['', 'Yang paling saya suka, dia baca doa makan sendiri sebab hari-hari dengar dalam BIJAKU', '9:13'],
+    ['me', 'MasyaAllah, terus beli! Terima kasih kak', '9:15'],
+  ];
+  if (new URLSearchParams(location.search).has('pratonton')) {
+    const sec = document.getElementById('testimoni'); sec.hidden = false;
+    const box = sec.querySelector('.msgs'), typing = box.querySelector('.typing');
+    const chatIO = new IntersectionObserver(async (es) => {
+      if (!es[0].isIntersecting) return; chatIO.disconnect();
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      for (const [who, txt, time] of MESEJ) {
+        typing.classList.add('on'); typing.style.justifySelf = who ? 'end' : 'start'; await wait(reduce ? 0 : 900);
+        typing.classList.remove('on');
+        const m = document.createElement('div'); m.className = 'm ' + who; m.textContent = txt;
+        const s = document.createElement('small'); s.textContent = time; m.append(s);
+        box.insertBefore(m, typing); requestAnimationFrame(() => m.classList.add('show')); await wait(reduce ? 0 : 500);
+      }
+    }, { threshold: .4 });
+    chatIO.observe(document.getElementById('chat'));
+  }
+</script>
+<script type="module">
+  // Gunakan ilustrasi ikon mod yang sama seperti dalam aplikasi
+  import { MODE_ART } from '../js/data/modeart.js';
+  const ids = ['abc', 'nombor', 'warna', 'bunyi', 'puzzle', 'ingatan', 'seni', 'bayang', 'maze', 'harian', 'kelas', 'soleh', 'haiwan', 'minda', 'misi'];
+  document.querySelectorAll('.modes .mode .e').forEach((el, i) => {
+    const art = MODE_ART[ids[i]];
+    if (art) el.innerHTML = `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">${art}</svg>`;
+  });
+</script>
+</body>
+</html>

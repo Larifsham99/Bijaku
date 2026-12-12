@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRATONTON Konsep 2 · Buku Latihan — BIJAKU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* KONSEP 2 · "Buku Latihan Digital": rupa buku latihan sekolah bergaris, pensel warna,
+   pelekat bintang. Untuk ibu bapa yang menimbang nilai: apa anak belajar, berbanding apa. */
+:root { --paper:#fffdf5; --rule:#cfe3f5; --margin:#f5a3a3; --ink:#1f2a44; --soft:#5a6479; --red:#e2412f; --blue:#2563eb; --yel:#ffd43b; --grn:#16a34a; }
+* { box-sizing:border-box; }
+body { margin:0; background:#3b5b8a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='2' cy='2' r='1.2' fill='%23ffffff22'/%3E%3C/svg%3E"); color:var(--ink); font-family:Nunito, sans-serif; font-size:18px; line-height:1.6; }
+.banner { background:var(--yel); text-align:center; font-weight:800; font-size:13px; padding:7px; letter-spacing:.4px; }
+.book { width:min(980px, 95vw); margin:28px auto 60px; background:var(--paper); border-radius:8px 18px 18px 8px; position:relative; overflow:hidden;
+  box-shadow:-10px 0 0 #1e3a66, 0 30px 60px -20px rgba(0,0,0,.5);
+  background-image:linear-gradient(90deg, transparent 62px, var(--margin) 62px, var(--margin) 64px, transparent 64px), repeating-linear-gradient(var(--paper) 0 35px, var(--rule) 35px 36px); }
+.page { padding:36px 28px 40px 90px; }
+@media (max-width:640px) { .page { padding:28px 18px 34px 74px; } .book { background-image:linear-gradient(90deg, transparent 52px, var(--margin) 52px, var(--margin) 54px, transparent 54px), repeating-linear-gradient(var(--paper) 0 35px, var(--rule) 35px 36px); } }
+.label { display:inline-flex; gap:10px; align-items:center; border:2px solid var(--ink); border-radius:10px; padding:8px 14px; background:#fff; font-family:"Patrick Hand"; font-size:20px; rotate:-1deg; }
+.label img { width:32px; height:32px; border-radius:8px; }
+h1, h2 { font-family:"Baloo 2", sans-serif; font-weight:800; line-height:1.1; margin:0; }
+h1 { font-size:clamp(34px, 6vw, 60px); margin:22px 0 14px; }
+h1 .hl { background:linear-gradient(transparent 55%, var(--yel) 55%); }
+h2 { font-size:clamp(28px, 4.4vw, 40px); margin:0 0 14px; }
+.hand { font-family:"Patrick Hand", cursive; font-size:24px; color:var(--blue); }
+.lead { font-size:19px; color:var(--soft); max-width:640px; }
+.hero { display:grid; grid-template-columns:1.2fr .8fr; gap:24px; align-items:center; }
+.hero .shot { position:relative; }
+.hero .shot img { width:min(260px, 70vw); margin:auto; border-radius:28px; border:8px solid #111; rotate:4deg; box-shadow:0 20px 30px -16px rgba(0,0,0,.5); }
+.star { position:absolute; top:-12px; left:0; width:96px; height:96px; background:var(--yel); clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); display:grid; place-items:center; font:800 15px "Baloo 2"; text-align:center; line-height:1; rotate:-12deg; z-index:2; }
+@media (max-width:760px) { .hero { grid-template-columns:1fr; } }
+.btn { display:inline-block; background:var(--red); color:#fff; text-decoration:none; font:800 21px "Baloo 2"; padding:14px 26px; border-radius:12px; box-shadow:0 5px 0 #9e2316; }
+.btn.alt { background:#fff; color:var(--ink); border:2px solid var(--ink); box-shadow:0 5px 0 var(--ink); }
+.ctas { display:flex; gap:14px; flex-wrap:wrap; margin-top:20px; align-items:center; }
+section { margin-top:58px; }
+.subjects { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-top:16px; }
+.sub { background:#fff; border:2px solid var(--ink); border-radius:12px; padding:14px 16px; box-shadow:4px 4px 0 var(--ink); }
+.sub b { font-family:"Baloo 2"; font-size:21px; display:block; }
+.sub span { color:var(--soft); font-size:15px; }
+.sub .bar { height:10px; border-radius:6px; background:#e5e7eb; margin-top:10px; overflow:hidden; }
+.sub .bar i { display:block; height:100%; background:var(--grn); }
+.marks { font-family:"Patrick Hand"; font-size:20px; color:var(--red); float:right; rotate:8deg; }
+table { width:100%; border-collapse:collapse; background:#fff; border:2px solid var(--ink); font-size:16px; margin-top:12px; }
+th, td { border:1px solid #c9d2e0; padding:10px 8px; text-align:center; }
+th { background:#eef4ff; font-family:"Baloo 2"; font-size:16px; }
+td:first-child, th:first-child { text-align:left; font-weight:800; }
+th.us { background:var(--yel); }
+.y { color:var(--grn); font-weight:800; font-size:20px; } .n { color:var(--red); font-weight:800; font-size:20px; }
+.scroll { overflow-x:auto; }
+.note { font-size:13px; color:var(--soft); margin-top:8px; }
+.report { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center; }
+.report img { width:100%; border:2px solid var(--ink); border-radius:12px; }
+@media (max-width:760px) { .report { grid-template-columns:1fr; } }
+.price { background:#fff; border:3px dashed var(--red); border-radius:18px; padding:26px; text-align:center; position:relative; }
+.price .big { font:800 64px "Baloo 2"; line-height:1; margin:10px 0 0; }
+.price .stamp { position:absolute; right:16px; top:-18px; background:var(--grn); color:#fff; font:800 14px Nunito; padding:6px 12px; border-radius:8px; rotate:6deg; }
+.math { font-family:"Patrick Hand"; font-size:24px; color:var(--blue); margin:6px 0 16px; }
+.inc { text-align:left; columns:2 240px; margin:16px 0 20px; padding:0; list-style:none; font-size:16px; }
+.inc li { break-inside:avoid; margin-bottom:6px; } .inc li::before { content:"☑ "; color:var(--grn); }
+.fine { font-size:13px; color:var(--soft); margin-top:12px; }
+</style>
+</head>
+<body>
+<div class="banner">PRATONTON KONSEP 2 · “BUKU LATIHAN DIGITAL” · bukan laman jualan sebenar</div>
+
+<div class="book"><div class="page">
+
+  <span class="label"><img src="../../icons/icon-192.png" alt="">Nama: <b>BIJAKU</b> · Kelas: 4–6 tahun</span>
+
+  <div class="hero">
+    <div>
+      <h1>Buku latihan yang anak <span class="hl">minta</span> untuk buka.</h1>
+      <p class="lead">27 permainan dan 2,000 level dalam Bahasa Melayu: huruf, nombor, logik, doa dan adab. Setiap arahan dibacakan, jadi anak yang belum membaca pun boleh belajar sendiri.</p>
+      <div class="ctas">
+        <a class="btn" href="#harga">Dapatkan · RM39.90</a>
+        <a class="btn alt" href="#">▶ Cuba demo</a>
+      </div>
+      <p class="hand">Sekali bayar · tiada iklan · main tanpa internet</p>
+    </div>
+    <div class="shot"><div class="star">2,000<br>level</div><img src="../img/levels.jpg" alt="Peta level BIJAKU"></div>
+  </div>
+
+  <section>
+    <h2>Mata pelajaran dalam satu aplikasi</h2>
+    <p class="lead">Contoh apa yang anak latih. Setiap permainan ada 50 level, dari mudah ke mencabar.</p>
+    <div class="subjects">
+      <div class="sub"><b>🔤 Bahasa</b><span>Huruf A–Z, huruf besar &amp; kecil, eja perkataan, 450 teka silang kata bergambar</span></div>
+      <div class="sub"><b>🔢 Matematik</b><span>Kira 1–20, banding, tambah &amp; tolak bergambar, kenal duit Ringgit</span></div>
+      <div class="sub"><b>🧠 Logik</b><span>Puzzle 2–12 keping, maze, corak, urutan, asas pengekodan robot</span></div>
+      <div class="sub"><b>🕌 Agama &amp; Adab</b><span>Doa harian, Rukun Islam &amp; Iman, 25 nabi, 30 kisah akhlak</span></div>
+      <div class="sub"><b>🔬 Sains Awal</b><span>Campur warna, timbul atau tenggelam, magnet, haiwan &amp; habitat</span></div>
+      <div class="sub"><b>🎨 Seni &amp; Motor</b><span>Mewarna, sambung titik, surih, bina dunia dengan blok 3D</span></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="marks">Semak!</span>
+    <h2>Bandingkan sendiri</h2>
+    <div class="scroll">
+    <table>
+      <tr><th></th><th class="us">BIJAKU</th><th>Aplikasi percuma biasa</th><th>Aplikasi langganan</th><th>Buku latihan kertas</th></tr>
+      <tr><td>Bahasa Melayu bersuara</td><td class="y">✓</td><td>Jarang</td><td>Jarang</td><td class="n">✗</td></tr>
+      <tr><td>Tanpa iklan</td><td class="y">✓</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>Doa &amp; adab</td><td class="y">✓</td><td>Jarang</td><td>Jarang</td><td>Ada</td></tr>
+      <tr><td>Anak boleh belajar sendiri</td><td class="y">✓</td><td>Kadang</td><td class="y">✓</td><td class="n">✗</td></tr>
+      <tr><td>Laporan kemahiran untuk ibu bapa</td><td class="y">✓</td><td class="n">✗</td><td>Ada</td><td class="n">✗</td></tr>
+      <tr><td>Kos</td><td><b>RM39.90 sekali</b></td><td>Percuma (berbayar dengan iklan)</td><td>Bayar setiap bulan</td><td>Beli buku baharu setiap kali habis</td></tr>
+    </table>
+    </div>
+    <p class="note">Perbandingan umum mengikut jenis produk, bukan jenama tertentu.</p>
+  </section>
+
+  <section class="report">
+    <div>
+      <h2>Kad laporan, setiap hari</h2>
+      <p class="lead">Dalam Ruang Ibu Bapa, ibu nampak <b>77 kemahiran</b> dengan tahap penguasaan, cadangan permainan untuk kemahiran yang masih lemah, dan rekod masa bermain harian &amp; mingguan.</p>
+      <p class="hand">Ibu tetapkan had masa. Bila tamat, BIJAKU ajak anak berehat.</p>
+    </div>
+    <img src="../img/tablet-skills.jpg" alt="Laporan kemahiran dalam Ruang Ibu Bapa">
+  </section>
+
+  <section id="harga">
+    <div class="price">
+      <span class="stamp">🚀 Harga perintis</span>
+      <h2>Akses penuh BIJAKU</h2>
+      <div class="big">RM39.90</div>
+      <div>sekali bayar · untuk 100 pembeli pertama, selepas itu RM49</div>
+      <div class="math">RM39.90 ÷ 2,000 level ≈ 2 sen satu level</div>
+      <ul class="inc">
+        <li>27 permainan, 2,000 level</li>
+        <li>Hampir 4,000 arahan suara BM</li>
+        <li>Doa harian, adab &amp; 30 kisah akhlak</li>
+        <li>Trofi, sijil, pelekat &amp; 7 tema</li>
+        <li>Profil untuk ramai anak</li>
+        <li>Android, iPhone &amp; iPad</li>
+      </ul>
+      <a class="btn" href="#">Beli Sekarang · RM39.90</a>
+      <div class="fine">Bayaran FPX melalui ToyyibPay · Kod akses terpapar sebaik bayaran berjaya<br>Wang dipulangkan jika kod tidak dapat diberikan atau masalah teknikal gagal diselesaikan (dalam 7 hari).</div>
+    </div>
+  </section>
+
+</div></div>
+</body>
+</html>

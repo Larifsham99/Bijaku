@@ -174,6 +174,8 @@ try {
   pg.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errs.push('konsol: ' + m.text()); });
   await pg.goto(`${WEB}/jualan/`);
   await pg.waitForFunction(() => document.querySelector('.price-amt [data-h="angka"]')?.textContent === '39.90');
+  // laman "Main Terus": permainan dahulu; Langkau terus ke tawaran
+  await pg.click('#skip');
   const h = await (await fetch(API + '/api/harga')).json();
   ok(h.harga_sen === 3990 && h.asal_sen === 3990 && h.perintis?.kuota === 3 && h.perintis.terjual === 2 && h.perintis.baki === 1 && h.perintis.naik_sen === 4900, '/api/harga: RM39.90 perintis (2/3 terjual, baki 1, naik ke RM49), tiada harga coret');
   await pg.waitForFunction(() => document.querySelector('[data-p="baki"]')?.textContent === '1');

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRATONTON TikTok C · Jawab Soalan — BIJAKU</title>
+<style>
+/* TIKTOK C · "Jawab Soalan": penonton TikTok datang dengan soalan di kepala
+   ("BM ke? Ada iklan? Berapa?"). Laman ini terus menjawab, satu soalan satu skrin kecil,
+   gaya balasan komen. Harga dijawab paling awal, tak disorok. */
+:root { --ink:#16161d; --soft:#6b6b78; --pk:#fe2c55; --pkd:#c5123a; --cy:#25d1da; --bg:#f4f4f6; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size:16px; line-height:1.5; }
+.pv { background:#000; color:#fff; font:700 11px system-ui; text-align:center; padding:4px; }
+.wrap { width:min(480px, 100%); margin:0 auto; padding:16px 14px 120px; }
+.hero { background:#111; color:#fff; border-radius:24px; padding:20px; position:relative; overflow:hidden; }
+.hero::after { content:""; position:absolute; right:-40px; top:-40px; width:160px; height:160px; border-radius:50%; background:radial-gradient(circle, var(--pk), transparent 70%); opacity:.6; }
+.hero .who { display:flex; gap:10px; align-items:center; font-weight:800; }
+.hero .who img { width:40px; height:40px; border-radius:10px; }
+.hero .who small { display:block; font-weight:600; opacity:.6; font-size:12px; }
+.hero h1 { font-size:28px; line-height:1.1; margin:16px 0 8px; position:relative; z-index:1; }
+.hero p { margin:0; opacity:.8; position:relative; z-index:1; }
+.jump { display:flex; gap:8px; overflow-x:auto; margin:14px -14px 4px; padding:0 14px 6px; }
+.jump a { flex:none; text-decoration:none; color:var(--ink); background:#fff; border:1px solid #e4e4ea; border-radius:99px; padding:8px 13px; font-weight:800; font-size:14px; }
+.qa { margin-top:18px; }
+.q { display:flex; gap:10px; align-items:flex-start; }
+.q .av { width:34px; height:34px; border-radius:50%; flex:none; display:grid; place-items:center; font-size:18px; background:#e9e9ef; }
+.q .b { background:#fff; border-radius:4px 18px 18px 18px; padding:9px 13px; font-weight:700; box-shadow:0 1px 0 #e3e3e8; }
+.q .b small { display:block; color:var(--soft); font-weight:600; font-size:12px; }
+.a { margin:10px 0 0 26px; background:#fff; border-radius:18px; padding:14px; border-left:4px solid var(--pk); box-shadow:0 10px 24px -18px rgba(0,0,0,.35); }
+.a .by { display:flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--pk); margin-bottom:6px; }
+.a .by img { width:20px; height:20px; border-radius:5px; }
+.a p { margin:0 0 8px; } .a p:last-child { margin:0; }
+.a .big { font-size:38px; font-weight:900; line-height:1; margin:4px 0; }
+.a .row { display:flex; gap:8px; overflow-x:auto; margin-top:10px; }
+.a .row img { height:190px; border-radius:14px; border:2px solid #111; flex:none; }
+.a .wide { width:100%; border-radius:12px; border:2px solid #111; margin-top:8px; }
+.ok { color:#0a9f5a; font-weight:900; }
+.mini { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; } .mini span { background:#f1f1f5; border-radius:8px; padding:4px 9px; font-weight:700; font-size:13px; }
+.bar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid #e4e4ea; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:10px; align-items:center; }
+.bar .pr { line-height:1.1; } .bar .pr b { font-size:20px; display:block; } .bar .pr small { color:var(--soft); font-weight:700; font-size:11px; }
+.bar a { flex:1; text-align:center; text-decoration:none; background:var(--pk); color:#fff; font-weight:900; font-size:18px; padding:14px; border-radius:12px; box-shadow:0 4px 0 var(--pkd); }
+.end { text-align:center; margin-top:28px; color:var(--soft); font-size:14px; }
+.end a { color:var(--ink); font-weight:800; }
+</style>
+</head>
+<body>
+<div class="pv">PRATONTON TIKTOK C · “JAWAB SOALAN”</div>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="who"><img src="../../icons/icon-192.png" alt=""><div>BIJAKU<small>App belajar BM · anak 4–6 tahun</small></div></div>
+    <h1>Soalan yang ibu ayah selalu tanya. Kami jawab terus 👇</h1>
+    <p>Tak sempat baca semua? Tekan soalan anda.</p>
+  </div>
+
+  <nav class="jump">
+    <a href="#harga">💰 Berapa?</a><a href="#bm">🗣️ BM ke?</a><a href="#iklan">🚫 Ada iklan?</a><a href="#baca">📖 Belum baca?</a><a href="#pasang">📲 Cara pasang?</a><a href="#ketagih">⏰ Takut ketagih?</a>
+  </nav>
+
+  <div class="qa" id="harga">
+    <div class="q"><span class="av">💬</span><div class="b"><small>Soalan lazim</small>Berapa harga? Langganan bulanan ke?</div></div>
+    <div class="a"><div class="by"><img src="../../icons/icon-192.png" alt="">BIJAKU menjawab</div>
+      <div class="big">RM39.90</div>
+      <p><b>Sekali bayar je</b>, tiada langganan. Ini harga perintis untuk 100 pembeli pertama. Selepas itu RM49.</p>
+      <p>Dapat semua <b>27 permainan, 2,000 level</b>. Lebih kurang 2 sen satu level.</p></div>
+  </div>
+
+  <div class="qa" id="bm">
+    <div class="q"><span class="av">💬</span><div class="b"><small>Soalan lazim</small>Betul ke semua dalam Bahasa Melayu?</div></div>
+    <div class="a"><div class="by"><img src="../../icons/icon-192.png" alt="">BIJAKU menjawab</div>
+      <p><span class="ok">Ya.</span> Hampir 4,000 arahan dirakam dengan suara Bahasa Melayu yang lembut. Semua arahan juga dipaparkan sebagai teks.</p>
+      <div class="row"><img src="../img/abc.jpg" alt=""><img src="../img/nombor.jpg" alt=""><img src="../img/soleh.jpg" alt=""><img src="../img/seni.jpg" alt=""></div></div>
+  </div>
+
+  <div class="qa" id="iklan">
+    <div class="q"><span class="av">💬</span><div class="b"><small>Soalan lazim</small>Ada iklan tak? Takut anak tertekan benda pelik.</div></div>
+    <div class="a"><div class="by"><img src="../../icons/icon-192.png" alt="">BIJAKU menjawab</div>
+      <p><b>Tiada iklan</b>, tiada pautan ke YouTube, tiada sembang, dan <b>tiada pembelian dalam aplikasi</b>. Syiling hanya dikumpul dengan bermain.</p></div>
+  </div>
+
+  <div class="qa" id="baca">
+    <div class="q"><span class="av">💬</span><div class="b"><small>Soalan lazim</small>Anak saya 4 tahun, belum pandai baca. Boleh main?</div></div>
+    <div class="a"><div class="by"><img src="../../icons/icon-192.png" alt="">BIJAKU menjawab</div>
+      <p><span class="ok">Boleh.</span> Setiap arahan dibacakan. Level awal mudah untuk 4 tahun, level akhir masih mencabar untuk 6 tahun. Salah jawab? “Bagus, cuba sekali lagi!”</p>
+      <img class="wide" src="../img/tablet-home.jpg" alt=""></div>
+  </div>
+
+  <div class="qa" id="pasang">
+    <div class="q"><span class="av">💬</span><div class="b"><small>Soalan lazim</small>Nak download kat mana? Tak jumpa kat Play Store.</div></div>
+    <div class="a"><div class="by"><img src="../../icons/icon-192.png" alt="">BIJAKU menjawab</div>
+      <p>Tak perlu Play Store atau App Store. Lepas bayar, kod akses terus keluar. Buka di Chrome/Safari, tekan <b>“Tambah ke skrin utama”</b>, masukkan kod. Siap.</p>
+      <div class="mini"><span>Android</span><span>iPhone</span><span>iPad</span><span>📴 Main tanpa internet</span></div></div>
+  </div>
+
+  <div class="qa" id="ketagih">
+    <div class="q"><span class="av">💬</span><div class="b"><small>Soalan lazim</small>Takut anak ketagih skrin pula.</div></div>
+    <div class="a"><div class="by"><img src="../../icons/icon-192.png" alt="">BIJAKU menjawab</div>
+      <p>Ibu ayah tetapkan <b>had masa</b> dalam Ruang Ibu Bapa. Bila tamat, BIJAKU sendiri ajak anak berehat. Ibu ayah juga nampak laporan 77 kemahiran anak.</p>
+      <img class="wide" src="../img/tablet-parent.jpg" alt=""></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="av">💬</span><div class="b"><small>Soalan lazim</small>Kalau beli tapi tak boleh guna?</div></div>
+    <div class="a"><div class="by"><img src="../../icons/icon-192.png" alt="">BIJAKU menjawab</div>
+      <p>Cuba demo percuma dulu. Jika kod akses tidak dapat diberikan atau ada masalah teknikal yang gagal kami selesaikan, wang dipulangkan (mohon dalam 7 hari).</p></div>
+  </div>
+
+  <p class="end">Ada soalan lain? <a href="#">WhatsApp kami</a> · <a href="#">▶ Cuba demo percuma</a></p>
+</div>
+
+<div class="bar"><div class="pr"><b>RM39.90</b><small>sekali bayar</small></div><a href="#">Beli sekarang</a></div>
+</body>
+</html>
