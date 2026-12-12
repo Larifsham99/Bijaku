@@ -380,7 +380,7 @@ try {
   await pv.waitForFunction(() => document.getElementById('promoMsg').textContent.includes('tamat'));
   ok(!(await pv.textContent('#buyGo')).includes(rmT(gv.j.harga_sen)), 'laman jualan: kod tamat -> harga kembali asal, mesej ralat');
   await pv.locator('#buyForm').screenshot({ path: join(ROOT, 'tests/out-baucar-jualan-ralat.png') });
-  for (const f of ['index.html', 'b.html']) {
+  for (const f of ['index.html', 'a.html']) {
     await pv.goto(`${WEB}/jualan/${f}?promo=RAMADHAN26`);
     await pv.evaluate(() => { document.getElementById('buyModal').hidden = false; });
     await pv.waitForFunction(() => document.getElementById('promoMsg').textContent.includes('jimat'));
