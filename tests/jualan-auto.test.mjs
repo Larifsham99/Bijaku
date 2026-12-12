@@ -23,6 +23,7 @@ const { privateKey } = generateKeyPairSync('ed25519');
 const JWK = privateKey.export({ format: 'jwk' });
 const AWAM = JWK.x;
 
+const rmT = (sen) => 'RM' + (sen % 100 ? (sen / 100).toFixed(2) : String(sen / 100));
 let fails = 0; const ok = (c, m) => { console.log(c ? '✓' : '✗', m); if (!c) fails++; };
 const env = { ...process.env, NO_PROXY: 'localhost,127.0.0.1', no_proxy: 'localhost,127.0.0.1' };
 for (const k of ['HTTPS_PROXY', 'HTTP_PROXY', 'https_proxy', 'http_proxy']) delete env[k];
@@ -334,6 +335,73 @@ try {
   await pa2.click('#keluar'); await pa2.waitForSelector('#login:not([hidden])');
   ok(!(await pa2.evaluate(() => localStorage.getItem('bijaku-admin-sesi'))), 'log keluar: sesi dibuang dari peranti');
   await ctxA.close();
+
+  // ---------- BAUCAR / KOD PROMO ----------
+  const hv = (await (await fetch(API + '/api/harga')).json()).harga_sen; // 4900 (kuota perintis ujian habis)
+  const vb = await post('/api/admin/baucar', { baru: true, kod: 'ramadhan-26', nama: 'Baucar Awal Ramadhan', jenis: 'peratus', nilai: 10, had: 2, tamat: Date.now() + 7 * 864e5 }, adm);
+  ok(vb.j.ok && vb.j.kod === 'RAMADHAN26', 'baucar: admin cipta kod (dinormalkan ke huruf besar)');
+  ok((await post('/api/admin/baucar', { baru: true, kod: 'RAMADHAN26', nama: 'X', jenis: 'peratus', nilai: 5 }, adm)).s === 409, 'baucar: kod pendua ditolak');
+  ok((await post('/api/admin/baucar', { baru: true, kod: 'SALAH', nama: 'X', jenis: 'peratus', nilai: 95 }, adm)).s === 400, 'baucar: peratus > 90 ditolak');
+  const gv = await get('/api/baucar?kod=ramadhan26');
+  ok(gv.j.ok && gv.j.nama === 'Baucar Awal Ramadhan' && gv.j.asal_sen === hv && gv.j.harga_sen === hv - Math.round(hv / 10), 'baucar awam: semak kod, harga selepas diskaun 10%');
+  ok((await get('/api/baucar?kod=TIADAKOD')).j.ralat === 'Kod promo tidak sah.', 'baucar: kod rekaan ditolak');
+  await post('/api/admin/baucar', { baru: true, kod: 'LAMA', nama: 'Promo Lama', jenis: 'rm', nilai: 500, mula: Date.now() - 9e8, tamat: Date.now() - 1000 }, adm);
+  await post('/api/admin/baucar', { baru: true, kod: 'AWAL', nama: 'Belum Mula', jenis: 'rm', nilai: 500, mula: Date.now() + 9e8 }, adm);
+  await post('/api/admin/baucar', { baru: true, kod: 'HADIAH', nama: 'Hampir Percuma', jenis: 'rm', nilai: 999900 }, adm);
+  ok((await get('/api/baucar?kod=LAMA')).j.ralat.includes('tamat') && (await get('/api/baucar?kod=AWAL')).j.ralat.includes('belum'), 'baucar: tamat / belum bermula ditolak');
+  ok((await get('/api/baucar?kod=HADIAH')).j.harga_sen === 100, 'baucar: harga tidak jatuh bawah RM1 (minimum ToyyibPay)');
+  const bxv = await post('/api/beli', { nama: 'Salah Kod', emel: 'sk@contoh.my', telefon: '0133333333', baucar: 'LAMA' });
+  ok(bxv.s === 400 && bxv.j.baucar === false, 'beli dengan baucar tamat: ditolak, tiada bil');
+  const bv = await post('/api/beli', { nama: 'Puan Ramadhan', emel: 'pr@contoh.my', telefon: '0133333334', baucar: 'ramadhan 26' });
+  ok(bv.j.ok && createLog.at(-1).billAmount === String(gv.j.harga_sen) && createLog.at(-1).billDescription.includes('RAMADHAN26'), 'beli dengan baucar: bil ToyyibPay pada harga diskaun');
+  await bayar(bv.j.url.split('/').pop());
+  ok((await get('/api/pesanan/' + bv.j.pesanan)).j.status === 'dibayar', 'pesanan baucar dibayar & kod dijana');
+  const lv = (await get('/api/admin/baucar', adm)).j.baucar.find((x) => x.kod === 'RAMADHAN26');
+  ok(lv.guna === 1 && lv.jualan_sen === gv.j.harga_sen && lv.diskaun_sen === hv - gv.j.harga_sen, 'admin: statistik baucar (1 pembeli, jualan & diskaun)');
+  ok((await get('/api/admin/cari?q=pr@contoh', adm)).j.baris[0].baucar === 'RAMADHAN26', 'admin: pesanan menunjukkan baucar digunakan');
+  ok((await post('/api/admin/baucar-padam', { kod: 'RAMADHAN26' }, adm)).s === 409 && (await post('/api/admin/baucar-padam', { kod: 'AWAL' }, adm)).j.ok, 'baucar: yang sudah digunakan tidak boleh dipadam; yang belum boleh');
+  await post('/api/admin/baucar', { baru: true, kod: 'SEKALI', nama: 'Satu Sahaja', jenis: 'peratus', nilai: 20, had: 1 }, adm);
+  const s1 = await post('/api/beli', { nama: 'Pertama', emel: 'p1@contoh.my', telefon: '0133333335', baucar: 'SEKALI' }); await bayar(s1.j.url.split('/').pop());
+  await get('/api/pesanan/' + s1.j.pesanan);
+  ok((await get('/api/baucar?kod=SEKALI')).j.ralat.includes('habis'), 'baucar: had pembeli dicapai -> habis');
+
+  // pelayar: laman jualan dengan pautan promo & papan admin (pratonton 2x)
+  const ctxV = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
+  await ctxV.route('**/js/konfig.js', (r) => r.fulfill({ contentType: 'text/javascript', body: `export const API_URL='${API}';export const KUNCI_AWAM=['${AWAM}'];export const PAYMENT_URL_LAMA='';` }));
+  const pv = await ctxV.newPage(); globalThis.__pg = pv;
+  pv.on('pageerror', (e) => errs.push('promo: ' + e.message));
+  await pv.goto(`${WEB}/jualan/sehari.html?promo=RAMADHAN26`);
+  await pv.evaluate(() => { document.getElementById('buyModal').hidden = false; });
+  await pv.waitForFunction(() => document.getElementById('promoMsg').textContent.includes('jimat'));
+  const tv = await pv.evaluate(() => ({ go: document.getElementById('buyGo').textContent, was: document.querySelector('.buy-was')?.textContent, m: document.getElementById('promoMsg').textContent }));
+  ok(tv.go.includes(rmT(gv.j.harga_sen)) && tv.was === rmT(hv) && tv.m.includes('Baucar Awal Ramadhan'), 'laman jualan: ?promo= mengisi kod, harga diskaun & harga asal dipaparkan');
+  await pv.locator('#buyForm').screenshot({ path: join(ROOT, 'tests/out-baucar-jualan.png') });
+  await pv.fill('#bPromo', 'LAMA'); await pv.click('#bPromoGo');
+  await pv.waitForFunction(() => document.getElementById('promoMsg').textContent.includes('tamat'));
+  ok(!(await pv.textContent('#buyGo')).includes(rmT(gv.j.harga_sen)), 'laman jualan: kod tamat -> harga kembali asal, mesej ralat');
+  await pv.locator('#buyForm').screenshot({ path: join(ROOT, 'tests/out-baucar-jualan-ralat.png') });
+  for (const f of ['index.html', 'b.html']) {
+    await pv.goto(`${WEB}/jualan/${f}?promo=RAMADHAN26`);
+    await pv.evaluate(() => { document.getElementById('buyModal').hidden = false; });
+    await pv.waitForFunction(() => document.getElementById('promoMsg').textContent.includes('jimat'));
+    ok((await pv.textContent('#buyGo')).includes(rmT(gv.j.harga_sen)), `laman jualan ${f}: baucar berfungsi`);
+  }
+  await pv.goto(API + '/admin');
+  await pv.fill('#tok', ADMIN); await pv.click('#masuk'); await pv.waitForSelector('.kad');
+  await pv.click('#bukaBaucar'); await pv.waitForSelector('#vSenarai .vc');
+  await pv.fill('#vKod', 'MERDEKA'); await pv.fill('#vNama', 'Promo Hari Merdeka'); await pv.selectOption('#vJenis', 'rm'); await pv.fill('#vNilai', '5'); await pv.fill('#vHad', '50');
+  await pv.locator('#vSimpan').scrollIntoViewIfNeeded();
+  await pv.screenshot({ path: join(ROOT, 'tests/out-baucar-admin-borang.png') });
+  await pv.click('#vSimpan'); await pv.waitForSelector('#vSenarai .vc >> text=MERDEKA');
+  ok((await get('/api/baucar?kod=MERDEKA')).j.harga_sen === hv - 500, 'admin pelayar: cipta baucar RM5 dari borang');
+  await pv.evaluate(() => { const d = document.getElementById('vBorangD'); d.open = false; });
+  await pv.screenshot({ path: join(ROOT, 'tests/out-baucar-admin.png') });
+  await pv.click('#vSenarai .vc:has-text("MERDEKA") >> text=Matikan'); await pv.waitForSelector('#vSenarai .vc:has-text("MERDEKA") >> text=Dimatikan');
+  ok((await get('/api/baucar?kod=MERDEKA')).s === 404, 'admin: matikan baucar -> kod tidak lagi diterima');
+  await pv.setViewportSize({ width: 1280, height: 860 });
+  await pv.click('#vSenarai .vc:has-text("MERDEKA") >> text=Hidupkan'); await pv.waitForSelector('#vSenarai .vc:has-text("MERDEKA") >> text=Aktif');
+  await pv.screenshot({ path: join(ROOT, 'tests/out-baucar-admin-pc.png') });
+  await ctxV.close();
 
   ok(!errs.length, 'tiada ralat JavaScript ' + errs.join(' | '));
 } catch (e) {
