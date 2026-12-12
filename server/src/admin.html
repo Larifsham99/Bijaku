@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2a2350">
+<meta name="theme-color" content="#1c1747">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BIJAKU Admin">
@@ -14,82 +14,129 @@
 <link rel="apple-touch-icon" href="/admin/ikon.png">
 <title>BIJAKU · Admin</title>
 <style>
-  :root { --ink:#2a2350; --soft:#5e5880; --p:#8d5cff; --g:#1fa45f; --wa:#25d366; --line:#ece7f7; --bg:#f6f3fc; }
+  @font-face { font-family:"Baloo 2"; src:url(https://bijaku.online/fonts/baloo2-latin.woff2) format("woff2"); font-weight:400 800; font-display:swap; }
+  :root {
+    --n1:#1c1747; --n2:#33267f; --n3:#4b33b0; --gold:#ffd43b; --teal:#1dd1a1; --pink:#ff8fab; --orange:#ff9f43; --wa:#25d366;
+    --ink:#fff; --soft:#c9c0f0; --glass:rgba(255,255,255,.07); --glass2:rgba(255,255,255,.12); --line:rgba(255,255,255,.14); --gelap:#241d52;
+    --font:"Baloo 2", "Nunito", "Segoe UI Rounded", "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
   * { box-sizing: border-box; }
   [hidden] { display:none !important; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin:0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
-  header { position:sticky; top:0; z-index:5; background:var(--ink); color:#fff; padding:10px 14px; padding-top:max(10px, env(safe-area-inset-top)); display:flex; align-items:center; gap:8px; }
-  header h1 { font-size:18px; margin:0; white-space:nowrap; } header .sp { flex:1; }
-  header button { background:rgba(255,255,255,.12); border-color:transparent; color:#fff; }
-  main { padding:12px 14px 90px; max-width:1300px; margin:auto; }
-  button, .btn { font:700 14px system-ui, sans-serif; border:1px solid #e3dcf3; background:#fff; color:var(--ink); border-radius:10px; padding:8px 12px; cursor:pointer; min-height:38px; display:inline-flex; align-items:center; justify-content:center; gap:5px; text-decoration:none; white-space:nowrap; }
-  button.p { background:var(--p); border-color:var(--p); color:#fff; } button.g { background:var(--g); border-color:var(--g); color:#fff; }
-  .wa { background:var(--wa) !important; border-color:var(--wa) !important; color:#073b1c !important; }
-  button.r { color:#d33; border-color:#ffd0d0; } button:disabled, .btn[aria-disabled="true"] { opacity:.5; pointer-events:none; }
-  button.kecil { min-height:32px; padding:5px 9px; font-size:13px; }
-  input, textarea, select { font: 16px system-ui, sans-serif; padding:9px 12px; border-radius:11px; border:2px solid #e3dcf3; background:#fff; color:var(--ink); width:100%; }
-  textarea { resize:vertical; min-height:150px; line-height:1.4; }
+  html { -webkit-text-size-adjust: 100%; background:var(--n1); }
+  body { margin:0; min-height:100vh; font: 15px/1.45 var(--font); color:var(--ink);
+    background: radial-gradient(900px 500px at 0% -10%, rgba(141,92,255,.55), transparent 70%), radial-gradient(700px 500px at 110% 0%, rgba(255,212,59,.18), transparent 70%), radial-gradient(800px 600px at 100% 100%, rgba(29,209,161,.16), transparent 70%), linear-gradient(170deg, var(--n1), var(--n2) 55%, var(--n1)); background-attachment: fixed; }
+  a { color: var(--gold); }
+  header { position:sticky; top:0; z-index:5; background:rgba(28,23,71,.72); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); color:#fff; padding:10px 16px; padding-top:max(10px, env(safe-area-inset-top)); display:flex; align-items:center; gap:8px; }
+  header h1 { font-size:20px; margin:0; white-space:nowrap; font-weight:800; letter-spacing:.2px; display:flex; align-items:center; gap:8px; }
+  header h1 i { width:30px; height:30px; border-radius:10px; background:linear-gradient(135deg, var(--gold), var(--orange)); display:inline-grid; place-items:center; font-style:normal; color:var(--gelap); font-size:16px; box-shadow:0 0 18px rgba(255,212,59,.45); }
+  header h1 span { color:var(--soft); font-weight:600; }
+  header .sp { flex:1; }
+  main { padding:16px 16px 90px; max-width:1240px; margin:auto; }
+  button, .btn { font:700 14px var(--font); border:1px solid var(--line); background:var(--glass2); color:#fff; border-radius:12px; padding:8px 13px; cursor:pointer; min-height:40px; display:inline-flex; align-items:center; justify-content:center; gap:5px; text-decoration:none; white-space:nowrap; }
+  button:hover, .btn:hover { background:rgba(255,255,255,.2); }
+  button:focus-visible, .btn:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  button.p { background:var(--gold); border-color:var(--gold); color:var(--gelap); } button.g { background:var(--teal); border-color:var(--teal); color:#063a2c; }
+  .wa { background:var(--wa) !important; border-color:var(--wa) !important; color:#06321a !important; }
+  button.r { color:#ffb3c4; border-color:rgba(255,143,171,.4); } button:disabled, .btn[aria-disabled="true"] { opacity:.45; pointer-events:none; }
+  button.kecil { min-height:34px; padding:5px 10px; font-size:13px; }
+  input, textarea, select { font: 16px var(--font); padding:10px 13px; border-radius:12px; border:1px solid var(--line); background:rgba(10,8,35,.45); color:#fff; width:100%; }
+  input::placeholder, textarea::placeholder { color:#9f96cf; }
+  option { color:var(--gelap); background:#fff; }
+  textarea { resize:vertical; min-height:150px; line-height:1.45; }
   .m { color:var(--soft); font-size:13px; }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
-  .st { background:#fff; border-radius:14px; padding:10px 14px; box-shadow:0 2px 10px rgba(42,35,80,.07); }
-  .st small { color:var(--soft); font-weight:700; font-size:12px; display:block; } .st b { display:block; font-size:24px; line-height:1.2; } .st.g b { color:var(--g); }
-  @media (max-width: 600px) { .stats { grid-template-columns:repeat(3,1fr); gap:6px; } .st { padding:8px 10px; border-radius:12px; } .st b { font-size:19px; } .st small { font-size:11px; } }
-  .amaran { background:#fff6d6; color:#7a5a00; border-radius:12px; padding:10px 14px; margin-top:10px; font-weight:700; }
-  .bar { display:flex; gap:8px; margin:12px 0 8px; flex-wrap:wrap; } .bar input { flex:1 1 220px; }
+  .gl { background:var(--glass); border:1px solid var(--line); border-radius:20px; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+
+  /* niat harian */
+  .niat { padding:14px 18px; display:flex; gap:14px; align-items:flex-start; margin-bottom:14px; border-color:rgba(255,212,59,.35); background:linear-gradient(135deg, rgba(255,212,59,.13), rgba(255,255,255,.05)); }
+  .niat .ik { flex:none; width:40px; height:40px; border-radius:50%; background:rgba(255,212,59,.18); display:grid; place-items:center; font-size:20px; }
+  .niat h2 { margin:0; font-size:14px; color:var(--gold); font-weight:800; }
+  .niat p { margin:2px 0 4px; font-size:16px; line-height:1.5; max-width:75ch; }
+  .niat small { color:var(--soft); font-size:12px; }
+  .niat button { margin-left:auto; flex:none; }
+
+  /* hero */
+  .hero { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); gap:14px; }
+  .hero > div { padding:18px 20px; min-width:0; }
+  .hero small, .st small { color:var(--soft); font-weight:700; font-size:13px; display:block; }
+  .angka { font-size:clamp(38px, 7vw, 56px); font-weight:800; line-height:1.05; letter-spacing:-.5px; color:#fff; text-shadow:0 0 30px rgba(255,212,59,.25); }
+  .pecah { margin-top:8px; font-size:13px; color:var(--soft); }
+  .pecah b { color:#fff; }
+  .kemajuan { margin-top:12px; height:8px; border-radius:9px; background:rgba(255,255,255,.12); overflow:hidden; }
+  .kemajuan div { height:100%; border-radius:9px; background:linear-gradient(90deg, var(--gold), var(--teal)); }
+  .carta { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; align-items:end; height:130px; margin-top:12px; }
+  .carta div { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:4px; font-size:11px; color:var(--soft); min-width:0; }
+  .carta i { width:100%; max-width:42px; border-radius:8px 8px 3px 3px; background:linear-gradient(180deg, #a77bff, rgba(167,123,255,.35)); min-height:4px; }
+  .carta div.ini i { background:linear-gradient(180deg, var(--gold), rgba(255,212,59,.4)); box-shadow:0 0 18px rgba(255,212,59,.4); }
+  .carta div.ini { color:var(--gold); font-weight:800; }
+  .carta b { color:#fff; font-size:11px; white-space:nowrap; }
+  @media (max-width: 420px) { .carta { gap:4px; } .carta b { font-size:9px; } .carta div:not(.ini):not(:nth-last-child(2)) b { visibility:hidden; } }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-top:14px; }
+  .st { padding:12px 16px; }
+  .st b { display:block; font-size:24px; line-height:1.2; font-weight:800; } .st .m { font-size:12px; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns:1fr; }
+    .stats { grid-template-columns:repeat(2,1fr); gap:8px; } .st { padding:10px 12px; border-radius:16px; } .st b { font-size:20px; }
+    .niat { padding:12px 14px; gap:10px; } .niat p { font-size:15px; } .niat .ik { display:none; }
+    header h1 span { display:none; }
+  }
+  .amaran { background:rgba(255,212,59,.15); border:1px solid rgba(255,212,59,.4); color:var(--gold); border-radius:14px; padding:10px 14px; margin-top:12px; font-weight:700; }
+
+  .bar { display:flex; gap:8px; margin:20px 0 10px; flex-wrap:wrap; } .bar input { flex:1 1 220px; }
   .cip { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
-  .cip button { border-radius:99px; min-height:34px; padding:5px 12px; font-size:13px; }
-  .cip button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
-  #senarai { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
-  .kad { background:#fff; border-radius:14px; padding:12px 14px; box-shadow:0 2px 10px rgba(42,35,80,.07); display:grid; gap:4px 14px; grid-template-columns:1fr auto; grid-template-areas:"a s" "b b" "c c" "d d" "e e"; }
+  .cip button { border-radius:99px; min-height:36px; padding:5px 14px; font-size:13px; flex:none; }
+  .cip button[aria-pressed="true"] { background:#fff; color:var(--gelap); border-color:#fff; }
+  #senarai { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+  .kad { background:var(--glass); border:1px solid var(--line); border-radius:18px; padding:12px 16px; display:grid; gap:4px 14px; grid-template-columns:1fr auto; grid-template-areas:"a s" "b b" "c c" "d d" "e e"; }
   .kad .ka { grid-area:a; min-width:0; } .kad .ks { grid-area:s; text-align:right; } .kad .kb { grid-area:b; } .kad .kc { grid-area:c; } .kad .kd { grid-area:d; } .kad .ke { grid-area:e; margin-top:6px; }
   .kad .nama { font-weight:800; font-size:16px; overflow-wrap:anywhere; }
-  .kad.batal { opacity:.75; }
+  .kad.batal { opacity:.6; }
   @media (min-width: 960px) {
     .kad { grid-template-columns: minmax(180px,1.3fr) minmax(150px,1fr) minmax(200px,1.2fr) minmax(130px,.8fr) auto; grid-template-areas:"a b c d e" "s b c d e"; align-items:center; }
     .kad .ks { text-align:left; } .kad .ke { margin-top:0; justify-self:end; }
   }
-  .k { font-family:ui-monospace, Menlo, Consolas, monospace; font-weight:800; letter-spacing:.3px; }
-  .pill { display:inline-block; padding:2px 9px; border-radius:99px; font-weight:800; font-size:12px; white-space:nowrap; }
-  .ok { background:#e9fbf3; color:var(--g); } .w { background:#fff6d6; color:#a77b00; } .x { background:#ffecec; color:#d33; } .mn { background:#efe9ff; color:#6b3fd6; }
-  .hub { font-size:12px; font-weight:700; color:var(--soft); } .hub.belum { color:#c47a00; } .hub.ya { color:var(--g); }
+  .k { font-family:ui-monospace, Menlo, Consolas, monospace; font-weight:800; letter-spacing:.3px; color:#e4d9ff; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:99px; font-weight:800; font-size:12px; white-space:nowrap; }
+  .ok { background:rgba(29,209,161,.18); color:#6ff0c8; } .w { background:rgba(255,212,59,.16); color:var(--gold); } .x { background:rgba(255,143,171,.18); color:#ffb3c4; } .mn { background:rgba(167,123,255,.22); color:#d4bfff; }
+  .hub { font-size:12px; font-weight:700; color:var(--soft); } .hub.belum { color:var(--orange); } .hub.ya { color:#6ff0c8; }
   .act { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
   details.lagi { position:relative; } details.lagi summary { list-style:none; } details.lagi summary::-webkit-details-marker { display:none; }
-  details.lagi .menu { position:absolute; right:0; top:calc(100% + 4px); background:#fff; border-radius:12px; box-shadow:0 12px 40px rgba(42,35,80,.25); padding:6px; display:flex; flex-direction:column; gap:4px; z-index:4; min-width:190px; }
-  details.lagi .menu button { justify-content:flex-start; border-color:transparent; }
-  .card { background:#fff; border-radius:16px; padding:18px; box-shadow:0 2px 10px rgba(42,35,80,.07); max-width:420px; margin:40px auto; }
+  details.lagi .menu { position:absolute; right:0; top:calc(100% + 4px); background:#2b2262; border:1px solid var(--line); border-radius:14px; box-shadow:0 16px 40px rgba(0,0,0,.45); padding:6px; display:flex; flex-direction:column; gap:4px; z-index:4; min-width:200px; }
+  details.lagi .menu button { justify-content:flex-start; border-color:transparent; background:transparent; }
+  details.lagi .menu button:hover { background:var(--glass2); }
+  .card { padding:22px; max-width:420px; margin:50px auto; }
   .card h2 { margin-top:0; }
-  dialog { border:0; border-radius:18px; padding:18px; width:min(560px,96vw); max-height:92vh; box-shadow:0 30px 80px rgba(0,0,0,.3); color:var(--ink); }
-  dialog::backdrop { background:rgba(42,35,80,.45); }
+  dialog { border:1px solid var(--line); border-radius:22px; padding:18px; width:min(560px,96vw); max-height:92vh; box-shadow:0 30px 80px rgba(0,0,0,.5); color:#fff; background:linear-gradient(170deg, #2b2262, var(--n1)); }
+  dialog::backdrop { background:rgba(10,8,35,.6); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
   dialog h3 { margin:0 0 6px; }
-  @media (max-width: 600px) { dialog { width:100vw; max-width:100vw; max-height:94vh; margin:auto auto 0; border-radius:18px 18px 0 0; padding-bottom:max(18px, env(safe-area-inset-bottom)); } }
+  @media (max-width: 600px) { dialog { width:100vw; max-width:100vw; max-height:94vh; margin:auto auto 0; border-radius:22px 22px 0 0; padding-bottom:max(18px, env(safe-area-inset-bottom)); } }
   label.l { display:block; font-weight:700; margin:10px 0 4px; }
   .row { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; flex-wrap:wrap; }
   .row .sp { flex:1; }
-  #msg { position:fixed; bottom:max(16px, env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:12px; font-weight:700; display:none; z-index:99; max-width:92vw; text-align:center; }
-  .big { font:800 22px ui-monospace, Menlo, monospace; background:#f3f0fa; border:2px dashed var(--p); border-radius:12px; padding:10px; text-align:center; margin:10px 0; }
+  #msg { position:fixed; bottom:max(16px, env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); background:var(--gold); color:var(--gelap); padding:10px 18px; border-radius:14px; font-weight:800; display:none; z-index:99; max-width:92vw; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+  .big { font:800 22px ui-monospace, Menlo, monospace; background:rgba(255,212,59,.1); border:2px dashed var(--gold); border-radius:14px; padding:10px; text-align:center; margin:10px 0; }
   .tpl { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
   .tpl button { border-radius:99px; font-size:13px; min-height:34px; }
-  .tpl button[aria-pressed="true"] { background:var(--wa); border-color:var(--wa); color:#073b1c; }
+  .tpl button[aria-pressed="true"] { background:var(--wa); border-color:var(--wa); color:#06321a; }
   .tab { display:flex; gap:6px; margin:6px 0 10px; flex-wrap:wrap; }
-  .tab button[aria-selected="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
-  .ted { border:2px solid var(--line); border-radius:14px; padding:10px; margin-bottom:10px; }
+  .tab button[aria-selected="true"] { background:#fff; color:var(--gelap); border-color:#fff; }
+  .ted { border:1px solid var(--line); border-radius:16px; padding:10px; margin-bottom:10px; background:rgba(255,255,255,.04); }
   .ted .h { display:flex; gap:6px; } .ted .h input { flex:1; } .ted select { margin-top:6px; } .ted textarea { margin-top:6px; min-height:120px; }
   .ses { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); } .ses div { flex:1; }
-  code { background:#f3f0fa; padding:1px 5px; border-radius:6px; font-size:13px; }
-  .lagi-bawah { text-align:center; margin:14px 0; }
-  .kosong { text-align:center; padding:30px; color:var(--soft); background:#fff; border-radius:14px; }
+  code { background:rgba(255,255,255,.1); padding:1px 6px; border-radius:6px; font-size:13px; }
+  .lagi-bawah { text-align:center; margin:16px 0; }
+  .kosong { text-align:center; padding:30px; color:var(--soft); background:var(--glass); border:1px dashed var(--line); border-radius:18px; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>BIJAKU · Admin</h1><span class="sp"></span>
+  <h1><i aria-hidden="true">★</i>BIJAKU <span>Admin</span></h1><span class="sp"></span>
   <button id="pasang" hidden title="Pasang di skrin utama">📲 Pasang</button>
   <button id="segar" hidden title="Muat semula">⟳</button>
   <button id="tetapan" hidden title="Tetapan">⚙</button>
 </header>
 
-<form id="login" class="card" hidden autocomplete="on">
+<form id="login" class="card gl" hidden autocomplete="on">
   <h2>🔐 Log masuk admin</h2>
   <p class="m">Masukkan ADMIN_TOKEN. Pada peranti ini anda akan kekal log masuk, jadi tak perlu taip lagi (token sebenar tidak disimpan dalam pelayar).</p>
   <input type="text" name="username" value="admin" autocomplete="username" hidden>
@@ -100,6 +147,11 @@
 </form>
 
 <main id="app" hidden>
+  <section class="gl niat" id="niat" aria-label="Peringatan niat hari ini"></section>
+  <div class="hero">
+    <div class="gl" id="heroHari"></div>
+    <div class="gl" id="heroMinggu"></div>
+  </div>
   <div class="stats" id="stats"></div>
   <div id="amaran"></div>
   <div class="bar">
@@ -178,8 +230,37 @@
 const $ = (s) => document.querySelector(s);
 const KEY = 'bijaku-admin-sesi';
 let token = localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || '';
-let K = { laman: 'https://bijaku.online', toyyibpay: 'https://toyyibpay.com', had: 10, harga_sen: 3990, emel: false };
+let K = { laman: 'https://bijaku.online', toyyibpay: 'https://toyyibpay.com', had: 10, harga_sen: 3990, emel: false, caj: 100 };
 let TEMPLAT = null, tapisan = '', had = 100, segarTerakhir = 0, jualanHari = null;
+
+// ---------- peringatan niat harian ----------
+// Terjemahan maksud (bukan teks asal). Sumber dinyatakan supaya mudah disemak ustaz.
+const NIAT = [
+  ['Sesungguhnya setiap amalan itu bergantung kepada niat, dan setiap orang hanya mendapat apa yang dia niatkan.', 'Hadis sahih riwayat al-Bukhari (no. 1) dan Muslim (no. 1907)'],
+  ['Padahal mereka tidak diperintahkan melainkan supaya menyembah Allah dengan mengikhlaskan ibadat kepada-Nya.', 'Surah al-Bayyinah, 98:5'],
+  ['Katakanlah: Sesungguhnya solatku, ibadahku, hidupku dan matiku hanyalah untuk Allah, Tuhan sekalian alam.', 'Surah al-An\'am, 6:162'],
+  ['Sesungguhnya Allah tidak melihat kepada rupa dan harta kamu, tetapi Dia melihat kepada hati dan amalan kamu.', 'Hadis sahih riwayat Muslim (no. 2564)'],
+  ['Sesiapa yang mengharapkan pertemuan dengan Tuhannya, hendaklah dia mengerjakan amal soleh dan janganlah mempersekutukan sesiapa pun dalam ibadat kepada Tuhannya.', 'Surah al-Kahfi, 18:110'],
+  ['Penjual dan pembeli, jika kedua-duanya jujur dan berterus terang, diberkati jual beli mereka. Jika mereka menyembunyikan dan berdusta, dihapuskan keberkatan jual beli mereka.', 'Hadis sahih riwayat al-Bukhari (no. 2079) dan Muslim (no. 1532)'],
+  ['Sesiapa yang bertakwa kepada Allah, nescaya Allah mengadakan baginya jalan keluar, dan memberinya rezeki dari arah yang tidak disangka-sangka. Sesiapa yang bertawakal kepada Allah, maka Allah cukup baginya.', 'Surah at-Talaq, 65:2–3'],
+  ['Dan tiada sesuatu pun yang melata di bumi melainkan Allah jualah yang menanggung rezekinya.', 'Surah Hud, 11:6'],
+  ['Jika kamu bersyukur, nescaya Aku akan tambahi nikmat-Ku kepada kamu.', 'Surah Ibrahim, 14:7'],
+  ['Apabila seseorang meninggal dunia, terputuslah amalannya kecuali tiga perkara: sedekah jariah, ilmu yang dimanfaatkan, atau anak soleh yang mendoakannya.', 'Hadis sahih riwayat Muslim (no. 1631)'],
+  ['Sesiapa yang menunjukkan kepada kebaikan, baginya pahala seperti pahala orang yang melakukannya.', 'Hadis sahih riwayat Muslim (no. 1893)'],
+  ['Tidaklah seseorang memakan makanan yang lebih baik daripada makanan hasil usaha tangannya sendiri.', 'Hadis sahih riwayat al-Bukhari (no. 2072)'],
+  ['Apabila selesai solat, bertebaranlah kamu di muka bumi dan carilah kurnia Allah, serta ingatlah Allah banyak-banyak supaya kamu berjaya.', 'Surah al-Jumu\'ah, 62:10'],
+  ['Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.', 'Surah al-Baqarah, 2:286'],
+  ['Allah menghalalkan jual beli dan mengharamkan riba.', 'Surah al-Baqarah, 2:275'],
+  ['Wahai orang-orang yang beriman, penuhilah akad-akad (perjanjian) kamu.', 'Surah al-Ma\'idah, 5:1'],
+];
+let niatI = Math.floor((Date.now() + 8 * 3600000) / 86400000) % NIAT.length; // bertukar setiap hari (waktu Malaysia)
+function paparNiat() {
+  const [t, sumber] = NIAT[niatI];
+  $('#niat').replaceChildren(
+    el('div', { class: 'ik', 'aria-hidden': 'true' }, '🤲'),
+    el('div', {}, el('h2', {}, 'Luruskan niat kerana Allah'), el('p', {}, '“' + t + '”'), el('small', {}, sumber + ' · maksud')),
+    el('button', { type: 'button', class: 'kecil', title: 'Tunjuk ayat lain', onclick: () => { niatI = (niatI + 1) % NIAT.length; paparNiat(); } }, 'Lain'));
+}
 
 const TEMPLAT_ASAL = [
   { id: 'kod', tajuk: 'Hantar kod', perlu: 'kod', teks: 'Assalamualaikum {nama} 😊\n\nTerima kasih kerana membeli BIJAKU! Ini kod akses peribadi anda:\n\n*{kod}*\n\n▶ Tekan untuk buka terus: {pautan}\n📲 Cara pasang di telefon/tablet: {mula}\n\nKod boleh digunakan pada {had} peranti keluarga anda. Mohon jangan kongsi ya. Ada apa-apa soalan, WhatsApp sahaja di sini 🙏' },
@@ -244,6 +325,7 @@ async function masuk(e) {
   $('#masuk').disabled = false;
 }
 async function mula() {
+  paparNiat();
   $('#login').hidden = true; $('#app').hidden = false; ['#segar', '#tetapan'].forEach((s) => { $(s).hidden = false; });
   await Promise.all([statistik(), cari(), muatTemplat()]);
 }
@@ -254,16 +336,30 @@ async function segar(senyap) {
 
 async function statistik(senyap) {
   const s = await api('ringkasan');
-  Object.assign(K, { laman: s.laman || K.laman, toyyibpay: s.toyyibpay || K.toyyibpay, had: s.had, harga_sen: s.harga_sen || K.harga_sen, emel: !!s.emel });
+  Object.assign(K, { laman: s.laman || K.laman, toyyibpay: s.toyyibpay || K.toyyibpay, had: s.had, harga_sen: s.harga_sen || K.harga_sen, emel: !!s.emel, caj: s.caj_sen ?? K.caj });
   if (senyap && jualanHari != null && s.hari.n > jualanHari) { mesej('🎉 Jualan baharu masuk!', 5000); navigator.vibrate?.(200); }
   jualanHari = s.hari.n; segarTerakhir = Date.now();
-  const kad = (t, n, sub, cls = '') => el('div', { class: 'st ' + cls }, el('small', {}, t), el('b', {}, typeof n === 'number' ? n.toLocaleString('ms-MY') : n), el('small', {}, sub));
+  // bersih = kasar − caj ToyyibPay (RM1) bagi setiap jualan ToyyibPay
+  const bersih = (x) => Math.max(0, x.s - x.n * K.caj);
+  $('#heroHari').replaceChildren(
+    el('small', {}, 'Pendapatan bersih hari ini'),
+    el('div', { class: 'angka' }, rm(bersih(s.hari))),
+    el('div', { class: 'pecah' }, el('b', {}, s.hari.n + ' jualan'), ` · kasar ${rm(s.hari.s)} − caj ToyyibPay ${rm(s.hari.n * K.caj)}`),
+    s.menunggu ? el('div', { class: 'pecah' }, `⏳ ${s.menunggu} pesanan belum bayar`) : null);
+  const mg = s.minggu || [];
+  const maks = Math.max(1, ...mg.map(bersih));
+  const hariNama = (t) => new Date(t).toLocaleDateString('ms-MY', { weekday: 'short', timeZone: 'Asia/Kuala_Lumpur' });
+  const jum7 = mg.reduce((a, x) => ({ n: a.n + x.n, s: a.s + x.s }), { n: 0, s: 0 });
+  $('#heroMinggu').replaceChildren(
+    el('small', {}, `7 hari terakhir: ${rm(bersih(jum7))} bersih (${jum7.n} jualan)`),
+    el('div', { class: 'carta', role: 'img', 'aria-label': 'Pendapatan bersih 7 hari: ' + mg.map((x) => hariNama(x.t) + ' ' + rm(bersih(x))).join(', ') },
+      ...mg.map((x, i) => el('div', { class: i === mg.length - 1 ? 'ini' : '' },
+        el('b', {}, x.n ? rm(bersih(x)) : ''), el('i', { style: `height:${Math.round(bersih(x) / maks * 78)}%` }), i === mg.length - 1 ? 'Hari ini' : hariNama(x.t)))));
+  const kad = (t, n, sub) => el('div', { class: 'st gl' }, el('small', {}, t), el('b', {}, typeof n === 'number' ? n.toLocaleString('ms-MY') : n), el('div', { class: 'm' }, sub));
   $('#stats').replaceChildren(
-    kad('Jualan hari ini', s.hari.n, rm(s.hari.s), 'g'),
-    kad('Bulan ini', s.bulan.n, rm(s.bulan.s)),
-    kad('Jumlah ToyyibPay', s.jumlah.n, rm(s.jumlah.s)),
+    kad('Bersih bulan ini', rm(bersih(s.bulan)), `${s.bulan.n} jualan · kasar ${rm(s.bulan.s)}`),
+    kad('Bersih keseluruhan', rm(bersih(s.jumlah)), `${s.jumlah.n} jualan ToyyibPay`),
     kad('Kod aktif', s.kodAktif, `${s.manual} manual · had ${s.had} peranti`),
-    kad('Belum bayar', s.menunggu, 'disemak setiap 15 minit'),
     kad('Mod percuma', s.bakiHariBebas + ' hari', 'jika tiada log masuk admin'));
   $('#amaran').replaceChildren(...(s.bebas ? [el('div', { class: 'amaran' }, '⚠ BIJAKU kini dalam MOD PERCUMA (jualan ditutup).')] : s.bakiHariBebas < 60 ? [el('div', { class: 'amaran' }, `⚠ Mod percuma automatik bermula dalam ${s.bakiHariBebas} hari.`)] : []));
 }
@@ -286,6 +382,7 @@ function baris(r) {
   const status = r.status !== 'dibayar' ? el('span', { class: 'pill w' }, r.status === 'menunggu' ? 'Belum bayar' : r.status)
     : r.batal ? el('span', { class: 'pill x' }, 'Dibatalkan')
     : r.sumber === 'manual' ? el('span', { class: 'pill mn' }, 'Manual') : el('span', { class: 'pill ok' }, 'Dibayar ' + rm(r.jumlah_sen));
+  const bersihR = r.status === 'dibayar' && r.sumber === 'toyyibpay' && !r.batal ? el('div', { class: 'm' }, `Bersih ${rm(Math.max(0, r.jumlah_sen - K.caj))} (caj ${rm(K.caj)})`) : null;
   const no = noWa(r.telefon);
   const hub = r.wa_masa ? el('div', { class: 'hub ya' }, `💬 ${namaTpl(r.wa_templat)} · ${lalu(r.wa_masa)}${r.wa_n > 1 ? ` (${r.wa_n}×)` : ''}`)
     : r.kod && !r.batal ? el('div', { class: 'hub belum' }, '● Belum dihubungi') : null;
@@ -308,7 +405,7 @@ function baris(r) {
   if (menu.children.length) act.append(el('details', { class: 'lagi' }, el('summary', { class: 'btn kecil', role: 'button', 'aria-label': 'Tindakan lain' }, '⋯'), menu));
   return el('div', { class: 'kad' + (r.batal ? ' batal' : '') },
     el('div', { class: 'ka' }, el('div', { class: 'nama' }, r.nama), el('div', { class: 'm' }, tarikh(r.dicipta), r.rujukan ? ' · ' + r.rujukan : '')),
-    el('div', { class: 'ks' }, status, r.batal && r.sebab_batal ? el('div', { class: 'm' }, r.sebab_batal) : null),
+    el('div', { class: 'ks' }, status, bersihR, r.batal && r.sebab_batal ? el('div', { class: 'm' }, r.sebab_batal) : null),
     el('div', { class: 'kb' }, no ? el('div', {}, '📱 ' + cantikTel(no)) : el('div', { class: 'm' }, r.telefon || 'tiada telefon'), r.emel ? el('div', { class: 'm', style: 'overflow-wrap:anywhere' }, r.emel) : null),
     el('div', { class: 'kc' }, r.kod ? el('div', { class: 'k' }, r.kod) : el('div', { class: 'm' }, r.billcode ? 'bil ' + r.billcode : '—'), r.kod ? el('div', { class: 'm' }, `📱 ${r.peranti_n} / ${r.had_peranti || K.had} peranti`) : null, r.catatan ? el('div', { class: 'm' }, '📝 ' + r.catatan) : null),
     el('div', { class: 'kd' }, hub),
@@ -436,7 +533,7 @@ $('#csv').addEventListener('click', async () => {
   try {
     const j = await api(`cari?q=${encodeURIComponent($('#q').value.trim())}&f=${tapisan}&had=500`);
     const lajur = [['Tarikh', (r) => tarikh(r.dicipta)], ['Nama', 'nama'], ['Emel', 'emel'], ['Telefon', 'telefon'], ['Kod', 'kod'], ['Status', (r) => r.batal ? 'dibatalkan' : r.sumber === 'manual' ? 'manual' : r.status],
-      ['Jumlah (RM)', (r) => (r.jumlah_sen / 100).toFixed(2)], ['Peranti', 'peranti_n'], ['Rujukan', 'rujukan'], ['Billcode', 'billcode'], ['Catatan', 'catatan'], ['WhatsApp terakhir', (r) => r.wa_masa ? tarikh(r.wa_masa) + ' ' + namaTpl(r.wa_templat) : '']];
+      ['Jumlah (RM)', (r) => (r.jumlah_sen / 100).toFixed(2)], ['Bersih (RM)', (r) => r.status === 'dibayar' && r.sumber === 'toyyibpay' ? (Math.max(0, r.jumlah_sen - K.caj) / 100).toFixed(2) : ''], ['Peranti', 'peranti_n'], ['Rujukan', 'rujukan'], ['Billcode', 'billcode'], ['Catatan', 'catatan'], ['WhatsApp terakhir', (r) => r.wa_masa ? tarikh(r.wa_masa) + ' ' + namaTpl(r.wa_templat) : '']];
     const sel = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const csv = '﻿' + [lajur.map((l) => l[0]).join(','), ...j.baris.map((r) => lajur.map(([, f]) => sel(typeof f === 'function' ? f(r) : r[f])).join(','))].join('\r\n');
     const a = el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: `bijaku-${new Date().toISOString().slice(0, 10)}.csv` });
