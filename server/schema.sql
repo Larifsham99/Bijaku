@@ -12,7 +12,9 @@ CREATE TABLE IF NOT EXISTS pesanan (
   dicipta INTEGER NOT NULL,
   dibayar INTEGER,
   emel_dihantar INTEGER NOT NULL DEFAULT 0,
-  semak_terakhir INTEGER            -- had kadar semakan ToyyibPay
+  semak_terakhir INTEGER,           -- had kadar semakan ToyyibPay
+  baucar TEXT,                      -- kod promo yang digunakan (jika ada)
+  harga_asas_sen INTEGER            -- harga sebelum diskaun baucar (untuk kiraan kuota perintis)
 );
 CREATE INDEX IF NOT EXISTS pesanan_emel ON pesanan(emel);
 CREATE INDEX IF NOT EXISTS pesanan_telefon ON pesanan(telefon);
@@ -46,3 +48,5 @@ CREATE TABLE IF NOT EXISTS sesi_admin (hash TEXT PRIMARY KEY, nama TEXT, ua TEXT
 -- rekod mesej WhatsApp yang dihantar dari /admin (rujukan = kod atau id pesanan)
 CREATE TABLE IF NOT EXISTS hubungan (rujukan TEXT NOT NULL, templat TEXT NOT NULL, masa INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS hubungan_rujukan ON hubungan(rujukan, masa);
+-- baucar / kod promo (jenis: peratus | rm; nilai = peratus atau sen; mula/tamat/had pilihan)
+CREATE TABLE IF NOT EXISTS baucar (kod TEXT PRIMARY KEY, nama TEXT NOT NULL, jenis TEXT NOT NULL, nilai INTEGER NOT NULL, mula INTEGER, tamat INTEGER, had INTEGER, aktif INTEGER NOT NULL DEFAULT 1, dicipta INTEGER NOT NULL);

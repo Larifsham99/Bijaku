@@ -123,6 +123,12 @@
   .ted .h { display:flex; gap:6px; } .ted .h input { flex:1; } .ted select { margin-top:6px; } .ted textarea { margin-top:6px; min-height:120px; }
   .ses { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); } .ses div { flex:1; }
   code { background:rgba(255,255,255,.1); padding:1px 6px; border-radius:6px; font-size:13px; }
+  .vc { border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:10px; background:rgba(255,255,255,.04); display:grid; gap:4px; }
+  .vc.mati { opacity:.6; }
+  .vc .h { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .vc .h .k { font-size:17px; } .vc .h .sp { flex:1; }
+  .vc .act { margin-top:6px; }
+  .vgrid { display:grid; grid-template-columns:1fr 1fr; gap:0 10px; } .vgrid > div { min-width:0; }
+  .vpra { margin-top:10px; padding:10px 12px; border-radius:14px; background:rgba(29,209,161,.12); border:1px solid rgba(29,209,161,.35); font-weight:700; }
   .lagi-bawah { text-align:center; margin:16px 0; }
   .kosong { text-align:center; padding:30px; color:var(--soft); background:var(--glass); border:1px dashed var(--line); border-radius:18px; }
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
@@ -158,6 +164,7 @@
     <input id="q" type="search" placeholder="Cari nama, emel, telefon, kod, billcode…" enterkeyhint="search">
     <button class="p" id="cari">Cari</button>
     <button class="g" id="baru">+ Kod manual</button>
+    <button id="bukaBaucar">🏷 Harga &amp; Baucar</button>
   </div>
   <div class="cip" id="tapis">
     <button data-f="" aria-pressed="true">Semua</button>
@@ -195,6 +202,37 @@
   <div class="row"><button id="waTutup" type="button">Tutup</button><span class="sp"></span><button id="waSalin" type="button">📋 Salin</button><a class="btn wa" id="waBuka" target="_blank" rel="noopener">💬 Buka WhatsApp</a></div>
 </dialog>
 
+<dialog id="dlgBaucar">
+  <h3>🏷 Harga jualan</h3>
+  <div class="vgrid">
+    <div><label class="l" for="hHarga">Harga jualan sekarang (RM)</label><input id="hHarga" type="number" inputmode="decimal" min="1" step="0.01"></div>
+    <div><label class="l" for="hAsal">Harga asal / biasa (RM, dicoret)</label><input id="hAsal" type="number" inputmode="decimal" min="0" step="0.01" placeholder="kosong = tiada coretan"></div>
+    <div><label class="l" for="hNaik">Harga selepas perintis (RM)</label><input id="hNaik" type="number" inputmode="decimal" min="0" step="0.01" placeholder="kosong = tiada kenaikan"></div>
+    <div><label class="l" for="hKuota">Bilangan pembeli perintis</label><input id="hKuota" type="number" inputmode="numeric" min="0" step="1" placeholder="cth. 100"></div>
+  </div>
+  <p class="m">Harga asal mesti harga sebenar yang pernah/sedang anda jual (cth. jualan tunai), bukan harga rekaan.</p>
+  <div class="vpra" id="hPra"></div>
+  <div class="row"><button id="hReset" class="r" type="button">Guna harga lalai</button><span class="sp"></span><button class="p" id="hSimpan" type="button">Simpan harga</button></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0 12px">
+  <h3>🎟 Baucar &amp; kod promo</h3>
+  <p class="m">Pembeli masukkan kod di borang bayaran, atau buka pautan promo yang anda kongsi. Harga asas semasa: <b id="vAsas">RM39.90</b>.</p>
+  <div id="vSenarai"></div>
+  <details id="vBorangD" open>
+    <summary style="font-weight:800;cursor:pointer;margin:6px 0" id="vBorangT">+ Baucar baharu</summary>
+    <div class="vgrid">
+      <div><label class="l" for="vKod">Kod promo</label><input id="vKod" placeholder="RAMADHAN26" maxlength="20" autocomplete="off" style="text-transform:uppercase"></div>
+      <div><label class="l" for="vNama">Nama paparan</label><input id="vNama" placeholder="Baucar Awal Ramadhan" maxlength="60" autocomplete="off"></div>
+      <div><label class="l" for="vJenis">Jenis diskaun</label><select id="vJenis"><option value="peratus">Peratus (%)</option><option value="rm">Jumlah (RM)</option></select></div>
+      <div><label class="l" for="vNilai">Nilai</label><input id="vNilai" type="number" inputmode="decimal" min="1" step="any" placeholder="10"></div>
+      <div><label class="l" for="vMula">Mula (pilihan)</label><input id="vMula" type="datetime-local"></div>
+      <div><label class="l" for="vTamat">Tamat (pilihan)</label><input id="vTamat" type="datetime-local"></div>
+      <div><label class="l" for="vHad">Had pembeli (pilihan)</label><input id="vHad" type="number" inputmode="numeric" min="1" placeholder="tanpa had"></div>
+    </div>
+    <div class="vpra" id="vPra" hidden></div>
+    <div class="row"><button id="vBatalUbah" type="button" hidden>Batal ubah</button><span class="sp"></span><button class="g" id="vSimpan" type="button">Simpan baucar</button></div>
+  </details>
+  <div class="row"><button id="vTutup" type="button">Tutup</button></div>
+</dialog>
 <dialog id="dlgSet">
   <h3>⚙ Tetapan</h3>
   <div class="tab" role="tablist">
@@ -405,7 +443,7 @@ function baris(r) {
   if (menu.children.length) act.append(el('details', { class: 'lagi' }, el('summary', { class: 'btn kecil', role: 'button', 'aria-label': 'Tindakan lain' }, '⋯'), menu));
   return el('div', { class: 'kad' + (r.batal ? ' batal' : '') },
     el('div', { class: 'ka' }, el('div', { class: 'nama' }, r.nama), el('div', { class: 'm' }, tarikh(r.dicipta), r.rujukan ? ' · ' + r.rujukan : '')),
-    el('div', { class: 'ks' }, status, bersihR, r.batal && r.sebab_batal ? el('div', { class: 'm' }, r.sebab_batal) : null),
+    el('div', { class: 'ks' }, status, r.baucar ? el('div', { class: 'm' }, '🎟 ' + r.baucar) : null, bersihR, r.batal && r.sebab_batal ? el('div', { class: 'm' }, r.sebab_batal) : null),
     el('div', { class: 'kb' }, no ? el('div', {}, '📱 ' + cantikTel(no)) : el('div', { class: 'm' }, r.telefon || 'tiada telefon'), r.emel ? el('div', { class: 'm', style: 'overflow-wrap:anywhere' }, r.emel) : null),
     el('div', { class: 'kc' }, r.kod ? el('div', { class: 'k' }, r.kod) : el('div', { class: 'm' }, r.billcode ? 'bil ' + r.billcode : '—'), r.kod ? el('div', { class: 'm' }, `📱 ${r.peranti_n} / ${r.had_peranti || K.had} peranti`) : null, r.catatan ? el('div', { class: 'm' }, '📝 ' + r.catatan) : null),
     el('div', { class: 'kd' }, hub),
@@ -533,7 +571,7 @@ $('#csv').addEventListener('click', async () => {
   try {
     const j = await api(`cari?q=${encodeURIComponent($('#q').value.trim())}&f=${tapisan}&had=500`);
     const lajur = [['Tarikh', (r) => tarikh(r.dicipta)], ['Nama', 'nama'], ['Emel', 'emel'], ['Telefon', 'telefon'], ['Kod', 'kod'], ['Status', (r) => r.batal ? 'dibatalkan' : r.sumber === 'manual' ? 'manual' : r.status],
-      ['Jumlah (RM)', (r) => (r.jumlah_sen / 100).toFixed(2)], ['Bersih (RM)', (r) => r.status === 'dibayar' && r.sumber === 'toyyibpay' ? (Math.max(0, r.jumlah_sen - K.caj) / 100).toFixed(2) : ''], ['Peranti', 'peranti_n'], ['Rujukan', 'rujukan'], ['Billcode', 'billcode'], ['Catatan', 'catatan'], ['WhatsApp terakhir', (r) => r.wa_masa ? tarikh(r.wa_masa) + ' ' + namaTpl(r.wa_templat) : '']];
+      ['Jumlah (RM)', (r) => (r.jumlah_sen / 100).toFixed(2)], ['Bersih (RM)', (r) => r.status === 'dibayar' && r.sumber === 'toyyibpay' ? (Math.max(0, r.jumlah_sen - K.caj) / 100).toFixed(2) : ''], ['Baucar', 'baucar'], ['Peranti', 'peranti_n'], ['Rujukan', 'rujukan'], ['Billcode', 'billcode'], ['Catatan', 'catatan'], ['WhatsApp terakhir', (r) => r.wa_masa ? tarikh(r.wa_masa) + ' ' + namaTpl(r.wa_templat) : '']];
     const sel = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const csv = '﻿' + [lajur.map((l) => l[0]).join(','), ...j.baris.map((r) => lajur.map(([, f]) => sel(typeof f === 'function' ? f(r) : r[f])).join(','))].join('\r\n');
     const a = el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: `bijaku-${new Date().toISOString().slice(0, 10)}.csv` });
@@ -555,6 +593,107 @@ $('#mJana').addEventListener('click', async () => {
         tindakan('💬 Hantar melalui WhatsApp', 'wa', async () => { $('#dlgKod').close(); bukaWa(r, 'kod'); })));
     ['#mNama', '#mEmel', '#mTel', '#mCat'].forEach((s) => { $(s).value = ''; });
     cari(); statistik();
+  } catch (e) { mesej('✗ ' + e.message); }
+  b.disabled = false;
+});
+
+// ---------- harga jualan ----------
+const rmIn = (sen) => (sen ? (sen / 100).toFixed(2).replace(/\.00$/, '') : '');
+function hBaca() { const f = (id) => parseFloat($(id).value) || 0; return { harga: f('#hHarga'), asal: f('#hAsal'), naik: f('#hNaik'), kuota: parseInt($('#hKuota').value, 10) || 0 }; }
+function hPratonton(semasa) {
+  const h = hBaca(), sen = (x) => Math.round(x * 100), p = $('#hPra');
+  const harga = sen(h.harga), asal = sen(h.asal), naik = sen(h.naik);
+  if (!(harga > 0)) { p.textContent = 'Isi harga jualan.'; return; }
+  let t = `Laman jualan: ${asal > harga ? `~${rm(asal)}~ ` : ''}${rm(harga)}`;
+  if (naik > harga && h.kuota > 0) t += ` untuk ${h.kuota} pembeli pertama, kemudian ${rm(naik)}${asal > naik ? ` (~${rm(asal)}~)` : ''}`;
+  if (semasa?.perintis) t += ` · terjual ${semasa.perintis.terjual}, baki ${semasa.perintis.baki}`;
+  else if (semasa && naik > harga && h.kuota > 0 && semasa.harga_sen === naik) t += ' · kuota perintis sudah habis';
+  p.textContent = t;
+}
+let hSemasa = null;
+async function muatHarga(j) {
+  j = j || await api('harga');
+  const t = j.tetapan; hSemasa = j.semasa;
+  $('#hHarga').value = rmIn(t.harga_sen); $('#hAsal').value = rmIn(t.asal_sen); $('#hNaik').value = rmIn(t.naik_sen); $('#hKuota').value = t.kuota || '';
+  hPratonton(hSemasa);
+}
+['#hHarga', '#hAsal', '#hNaik', '#hKuota'].forEach((s) => $(s).addEventListener('input', () => hPratonton(hSemasa)));
+$('#hSimpan').addEventListener('click', async () => {
+  const b = $('#hSimpan'); b.disabled = true;
+  try { await muatHarga(await api('harga', hBaca())); mesej('✓ Harga disimpan (laman jualan dikemas kini dalam ~1 minit)'); await senaraiBaucar(); statistik(); }
+  catch (e) { mesej('✗ ' + e.message); }
+  b.disabled = false;
+});
+$('#hReset').addEventListener('click', async () => {
+  if (!confirm('Kembali ke harga lalai (wrangler.toml)?')) return;
+  try { await muatHarga(await api('harga', { reset: true })); mesej('✓ Harga lalai digunakan'); await senaraiBaucar(); statistik(); } catch (e) { mesej('✗ ' + e.message); }
+});
+
+// ---------- baucar / kod promo ----------
+let vUbah = null, vAsas = K.harga_sen;
+const vMasa = (v) => (v ? new Date(v + ':00+08:00').getTime() : null);
+const vInput = (ms) => (ms ? new Date(ms + 8 * 3600000).toISOString().slice(0, 16) : '');
+const vDiskaun = (v) => (v.jenis === 'peratus' ? `${v.nilai}%` : rm(v.nilai));
+const vHarga = (v) => Math.max(100, vAsas - (v.jenis === 'peratus' ? Math.round(vAsas * v.nilai / 100) : v.nilai));
+const vPautan = (k) => `${K.laman}/jualan/?promo=${k}`;
+function vStatus(v) {
+  const kini = Date.now();
+  if (!v.aktif) return ['Dimatikan', 'x'];
+  if (v.mula && kini < v.mula) return ['Belum mula', 'w'];
+  if (v.tamat && kini > v.tamat) return ['Tamat', 'x'];
+  if (v.had && v.guna >= v.had) return ['Habis', 'x'];
+  return ['Aktif', 'ok'];
+}
+async function senaraiBaucar() {
+  const j = await api('baucar');
+  vAsas = j.harga_sen; $('#vAsas').textContent = rm(vAsas);
+  $('#vSenarai').replaceChildren(...(j.baucar.length ? j.baucar.map((v) => {
+    const [st, cls] = vStatus(v);
+    const tempoh = v.mula || v.tamat ? `${v.mula ? tarikh(v.mula) : 'sekarang'} → ${v.tamat ? tarikh(v.tamat) : 'tiada tarikh tamat'}` : 'Tiada had masa';
+    return el('div', { class: 'vc' + (st === 'Aktif' ? '' : ' mati') },
+      el('div', { class: 'h' }, el('span', { class: 'k' }, v.kod), el('span', { class: 'pill ' + cls }, st), el('span', { class: 'sp' }), el('b', {}, `-${vDiskaun(v)}`)),
+      el('div', {}, v.nama, el('span', { class: 'm' }, ` · pembeli bayar ${rm(vHarga(v))}`)),
+      el('div', { class: 'm' }, `🗓 ${tempoh}`),
+      el('div', { class: 'm' }, `🛒 ${v.guna}${v.had ? ' / ' + v.had : ''} pembeli · jualan ${rm(v.jualan_sen)} · diskaun diberi ${rm(v.diskaun_sen)}`),
+      el('div', { class: 'act' },
+        tindakan('🔗 Salin pautan promo', 'kecil', async () => { await salin(vPautan(v.kod)); mesej('Pautan promo disalin'); }),
+        tindakan(v.aktif ? '⏸ Matikan' : '▶ Hidupkan', 'kecil', async () => { await api('baucar-suis', { kod: v.kod, aktif: !v.aktif }); mesej(v.aktif ? 'Baucar dimatikan' : '✓ Baucar dihidupkan'); senaraiBaucar(); }),
+        tindakan('✏ Ubah', 'kecil', async () => vIsi(v)),
+        v.guna ? null : tindakan('🗑', 'kecil r', async () => { if (!confirm(`Padam baucar ${v.kod}?`)) return; await api('baucar-padam', { kod: v.kod }); mesej('Baucar dipadam'); senaraiBaucar(); }, 'Padam')));
+  }) : [el('div', { class: 'kosong' }, 'Belum ada baucar. Cipta yang pertama di bawah.')]));
+  vPratonton();
+}
+function vIsi(v) {
+  vUbah = v ? v.kod : null;
+  $('#vKod').value = v ? v.kod : ''; $('#vKod').disabled = !!v;
+  $('#vNama').value = v ? v.nama : ''; $('#vJenis').value = v ? v.jenis : 'peratus';
+  $('#vNilai').value = v ? (v.jenis === 'rm' ? v.nilai / 100 : v.nilai) : '';
+  $('#vMula').value = vInput(v?.mula); $('#vTamat').value = vInput(v?.tamat); $('#vHad').value = v?.had || '';
+  $('#vBorangT').textContent = v ? `✏ Ubah ${v.kod}` : '+ Baucar baharu'; $('#vBatalUbah').hidden = !v;
+  $('#vBorangD').open = true; if (v) $('#vNama').focus();
+  vPratonton();
+}
+function vBaca() {
+  const jenis = $('#vJenis').value, n = parseFloat($('#vNilai').value);
+  return { kod: normKod($('#vKod').value).slice(0, 20), nama: $('#vNama').value.trim(), jenis, nilai: jenis === 'rm' ? Math.round(n * 100) : Math.round(n), mula: vMasa($('#vMula').value), tamat: vMasa($('#vTamat').value), had: parseInt($('#vHad').value, 10) || null };
+}
+function vPratonton() {
+  const v = vBaca(), p = $('#vPra');
+  if (!(v.nilai > 0)) { p.hidden = true; return; }
+  p.hidden = false;
+  p.textContent = `Pratonton: ${v.kod || 'KOD'} → pembeli bayar ${rm(vHarga(v))} (dari ${rm(vAsas)}, jimat ${rm(vAsas - vHarga(v))})${v.had ? ` · ${v.had} pembeli pertama` : ''}`;
+}
+['#vKod', '#vNama', '#vJenis', '#vNilai', '#vHad'].forEach((s) => $(s).addEventListener('input', vPratonton));
+$('#bukaBaucar').addEventListener('click', async () => { vIsi(null); $('#dlgBaucar').showModal(); try { await Promise.all([muatHarga(), senaraiBaucar()]); } catch (e) { mesej('✗ ' + e.message); } });
+$('#vTutup').addEventListener('click', () => $('#dlgBaucar').close());
+$('#vBatalUbah').addEventListener('click', () => vIsi(null));
+$('#vSimpan').addEventListener('click', async () => {
+  const b = $('#vSimpan'); b.disabled = true;
+  try {
+    const d = vBaca();
+    if (vUbah) d.kod = vUbah;
+    const j = await api('baucar', { ...d, baru: !vUbah });
+    mesej(`✓ Baucar ${j.kod} disimpan`); vIsi(null); await senaraiBaucar();
   } catch (e) { mesej('✗ ' + e.message); }
   b.disabled = false;
 });
