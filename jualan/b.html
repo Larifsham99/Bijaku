@@ -59,6 +59,23 @@
   .card { background:#fff; margin:-46px 14px 0; border-radius:26px; padding:20px; box-shadow:0 20px 40px -20px rgba(36,34,74,.5); position:relative; }
   .card + .card { margin-top:14px; }
   .card h2 { font-size:22px; margin:0 0 6px; line-height:1.2; }
+  /* "Apa yang bestnya?" — kelebihan BIJAKU */
+  .best { background:linear-gradient(180deg, #fff, #fff7fb); }
+  .best .eyebrow { display:inline-block; background:#ffe7ef; color:var(--pkd); font-weight:900; font-size:13px; padding:5px 11px; border-radius:99px; }
+  .best h2 { font-size:26px; margin:10px 0 4px; }
+  .best .lede { margin:0 0 6px; color:var(--soft); font-weight:600; font-size:15px; }
+  .pt { display:flex; gap:12px; align-items:flex-start; padding:14px 0; border-bottom:1px dashed #f0e6ee; }
+  .pt:last-of-type { border:0; }
+  .pt .ic { flex:none; width:48px; height:48px; border-radius:16px; display:grid; place-items:center; font-size:26px; background:var(--bg, #fff1c2); }
+  .pt b { display:block; font-size:17px; line-height:1.25; }
+  .pt p { margin:4px 0 0; color:var(--soft); font-size:14.5px; font-weight:600; }
+  .pt img { width:100%; border-radius:14px; border:2px solid var(--ink); margin-top:10px; display:block; }
+  .vs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; font-size:13px; font-weight:700; }
+  .vs div { border-radius:12px; padding:10px; } .vs .a { background:#f3f1f8; color:var(--soft); } .vs .b { background:#e6fff2; color:#11734a; }
+  .vs h4 { margin:0 0 4px; font-size:13px; color:var(--ink); }
+  .close { text-align:center; background:linear-gradient(160deg, #2b1f6e, #4b2fb5); color:#fff; }
+  .close h2 { color:#fff; font-size:24px; } .close p { color:#e4e0ff; margin:6px 0 14px; font-weight:600; }
+  .close .masc { display:flex; justify-content:center; gap:6px; margin-bottom:6px; } .close .masc img { width:46px; }
   .reaksi .r-sub { margin:0 0 12px; color:var(--soft); font-weight:600; font-size:15px; }
   .r-opt { display:flex; align-items:center; gap:12px; width:100%; text-align:left; border:2px solid #ece7fb; background:#faf9ff; border-radius:16px; padding:12px 14px; margin-top:8px; font-family:inherit; font-size:16px; color:var(--ink); cursor:pointer; }
   .r-opt span { font-size:28px; } .r-opt.on { border-color:var(--pk); background:#fff0f5; }
@@ -177,6 +194,36 @@
     </ul>
   </div>
 
+  <div class="card best" id="bestnya">
+    <span class="eyebrow">✨ Apa yang bestnya BIJAKU?</span>
+    <h2>Ini sebab ibu bapa memilih BIJAKU</h2>
+    <p class="lede">Ringkas sahaja, ini yang anda dapat.</p>
+
+    <div class="pt"><span class="ic" style="--bg:#ffe3e3">🚫</span><div><b>Apa yang bestnya? Tiada iklan langsung.</b><p>Tiada iklan, tiada video lain, tiada sembang dan tiada pautan keluar. Tiada pembelian dalam aplikasi. Hati ibu bapa tenang walaupun anak bermain sendiri.</p></div></div>
+
+    <div class="pt"><span class="ic" style="--bg:#e6fff2">💸</span><div><b>Sekali bayar sahaja. Tiada bayaran bulanan.</b><p>Tiada langganan yang perlu diingat atau dibatalkan. Bayar sekali, dan semua 27 permainan serta 2,000 level menjadi milik keluarga anda.</p></div></div>
+
+    <div class="pt"><span class="ic" style="--bg:#fff1c2">🎁</span><div><b>InsyaAllah, permainan baharu akan datang.</b><p>Kami terus menambah baik BIJAKU. Kemas kini diberikan tanpa bayaran tambahan.</p></div></div>
+
+    <div class="pt"><span class="ic" style="--bg:#e8f0ff">👨‍👩‍👧‍👦</span><div><b>Satu kod untuk sehingga 10 peranti.</b><p>Telefon ibu, telefon ayah, tablet di rumah: satu kod boleh digunakan pada sehingga 10 peranti milik keluarga anda. Setiap anak ada profil dan kemajuan sendiri.</p></div></div>
+
+    <div class="pt"><span class="ic" style="--bg:#e6f8ff">🚗</span><div><b>Mudah dibawa ke mana-mana.</b><p>Semuanya dalam telefon. Selepas dibuka kali pertama, BIJAKU boleh dimainkan tanpa internet: dalam kereta, di rumah atuk, atau semasa menunggu di klinik.</p></div></div>
+
+    <div class="pt"><span class="ic" style="--bg:#e6fff2">🤲</span><div><b>Alhamdulillah, diselitkan nilai murni.</b><p>Bismillah sebelum bermula, Alhamdulillah bila berjaya. Ada doa harian, adab, Rukun Islam &amp; Iman, dan 30 kisah akhlak. Lafaz doa hanya daripada al-Quran dan hadis sahih, dengan sumber dipaparkan.</p><img src="img/soleh.jpg" alt="Permainan Si Cilik Soleh" loading="lazy" style="width:150px"></div></div>
+
+    <div class="pt"><span class="ic" style="--bg:#f1e9ff">📱</span><div><b>Sesuai untuk anak zaman digital.</b><p>Anak-anak sekarang memang membesar dengan skrin. Dengan BIJAKU, masa skrin itu menjadi masa belajar. Ibu bapa pula menetapkan had masa, dan BIJAKU sendiri mengajak anak berehat bila masa tamat.</p></div></div>
+
+    <div class="pt"><span class="ic" style="--bg:#fff1c2">✏️</span><div><b>Alternatif selain buku latihan.</b><p>Buku latihan tetap ada tempatnya. BIJAKU melengkapkannya dengan cara yang anak suka.</p>
+      <div class="vs"><div class="a"><h4>📕 Buku latihan</h4>Habis diisi, perlu beli lagi. Anak perlu dibantu membaca arahan.</div><div class="b"><h4>📱 BIJAKU</h4>2,000 level dalam satu aplikasi. Setiap arahan dibacakan. Salah? “Cuba lagi, ya.”</div></div></div></div>
+  </div>
+
+  <div class="card close">
+    <div class="masc"><img src="../visual-assets/mascots/mimi.svg" alt=""><img src="../visual-assets/mascots/bobo.svg" alt=""><img src="../visual-assets/mascots/coco.svg" alt=""><img src="../visual-assets/mascots/dino.svg" alt=""><img src="../visual-assets/mascots/lala.svg" alt=""></div>
+    <h2>Berikan yang terbaik untuk si kecil</h2>
+    <p>Belajar sambil bermain, dalam Bahasa Melayu, dengan nilai yang kita mahu.</p>
+    <a class="btn" data-buy href="#harga"><span>Dapatkan BIJAKU</span> · <span data-h="baru">RM39.90</span></a>
+  </div>
+
   <div class="card price" id="harga">
     <div class="promo-tag" data-perintis hidden>🚀 Harga perintis</div>
     <div class="promo-tag" data-h-diskaun hidden>🎉 Promosi</div>
@@ -203,6 +250,8 @@
     <details><summary>Sesuai untuk umur berapa?</summary><p>Direka untuk kanak-kanak 4–6 tahun. Level awal mudah untuk anak 4 tahun, level akhir masih mencabar untuk anak 6 tahun.</p></details>
     <details><summary>Boleh guna di iPhone?</summary><p>Boleh. BIJAKU berfungsi di telefon dan tablet Android, iPhone dan iPad, melalui Chrome atau Safari. Tak perlu Play Store atau App Store.</p></details>
     <details><summary>Ada iklan atau bayaran tersembunyi?</summary><p>Tiada. Sekali bayar sahaja: <span data-h="baru">RM39.90</span><span data-perintis hidden> (harga perintis untuk <span data-p="kuota">100</span> pembeli pertama; selepas itu <span data-p="naik">RM49</span>)</span>. Tiada iklan dan tiada pembelian dalam aplikasi.</p></details>
+    <details><summary>Boleh guna di berapa peranti?</summary><p>Satu kod boleh digunakan pada sehingga 10 peranti milik keluarga anda. Jika menukar peranti dan sudah mencapai had, hubungi kami untuk menetapkan semula.</p></details>
+    <details><summary>Ada permainan baharu nanti?</summary><p>InsyaAllah. Kami terus menambah baik BIJAKU, dan kemas kini diberikan tanpa bayaran tambahan.</p></details>
     <details><summary>Boleh untuk lebih seorang anak?</summary><p>Boleh. Tambah profil untuk setiap anak dalam Ruang Ibu Bapa. Setiap anak ada level dan laporan sendiri.</p></details>
     <details><summary>Takut anak ketagih skrin.</summary><p>Ibu bapa tetapkan had masa bermain dalam Ruang Ibu Bapa. Bila masa tamat, BIJAKU ajak anak berehat.</p></details>
     <details><summary>Bagaimana kandungan agama disemak?</summary><p>Doa harian hanya menggunakan lafaz daripada al-Quran dan hadis sahih, dan sumbernya dipaparkan dalam aplikasi.</p></details>
