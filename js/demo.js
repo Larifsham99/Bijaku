@@ -19,19 +19,20 @@ export const demoLocked = (level) => LIMITED && level > DEMO_MAX;
 // Apabila level selesai, halaman jualan dimaklumkan (postMessage) untuk memberi pelekat.
 export const SOLO = DEMO ? Q.get('solo') : null;
 export const DEMO_GAMES = {
+  // Semua ayat sapaan di bawah sudah ada rakaman suara (audio/ms-MY); semak dengan hasClip().
   abc: {
     n: 'ABC Ceria', char: 'mimi', c: '#ff6b6b', route: '/main/abc/1',
-    hi: 'Hai, kawan comel! Saya Mimi.',
-    say: 'Jom cari huruf sama-sama. Dengar baik-baik, kemudian tekan huruf yang betul, ya!',
+    hi: 'Assalamualaikum, kawan! Saya Mimi.',
+    say: 'Jom main ABC Ceria! Dengar baik-baik, kemudian tekan huruf yang betul, ya!',
   },
   bunyi: {
     n: 'Teka Bunyi', char: 'coco', c: '#48dbfb', route: '/main/bunyi/1',
-    hi: 'Hai, saya Coco!',
-    say: 'Telinga sudah sedia? Dengar bunyinya, kemudian teka siapa yang berbunyi, ya!',
+    hi: 'Assalamualaikum, kawan! Hai, saya Coco!',
+    say: 'Jom main Teka Bunyi! Dengar baik-baik, ya.',
   },
   nombor: {
     n: 'Dunia Nombor', char: 'bobo', c: '#54a0ff', route: '/main/nombor/1',
-    hi: 'Hai, kawan comel! Saya Bobo.',
+    hi: 'Assalamualaikum, kawan! Saya Bobo.',
     say: 'Jom main Dunia Nombor! Dengar baik-baik, ya.',
   },
   soleh: {
@@ -39,15 +40,40 @@ export const DEMO_GAMES = {
     hi: 'Assalamualaikum, Adik!',
     say: 'Jom main Si Cilik Soleh! Jom belajar sambil bermain!',
   },
+  warna: {
+    n: 'Warna & Bentuk', char: 'coco', c: '#ff9ff3', route: '/main/warna/1',
+    hi: 'Assalamualaikum, kawan! Hai, saya Coco!',
+    say: 'Jom main Warna dan Bentuk! Dengar baik-baik, ya.',
+  },
+  haiwan: {
+    n: 'Dunia Haiwan', char: 'dino', c: '#feca57', route: '/main/haiwan/1',
+    hi: 'Assalamualaikum, kawan! Saya Dino.',
+    say: 'Jom main Dunia Haiwan! Jom belajar sambil bermain!',
+  },
+  ingatan: {
+    n: 'Ingatan Hebat', char: 'mimi', c: '#a29bfe', route: '/main/ingatan/1',
+    hi: 'Assalamualaikum, kawan! Saya Mimi.',
+    say: 'Jom main Ingatan Hebat! Dengar baik-baik, ya.',
+  },
+  harian: {
+    n: 'Kehidupan Harian', char: 'bobo', c: '#ff9f43', route: '/main/harian/1',
+    hi: 'Assalamualaikum, kawan! Saya Bobo.',
+    say: 'Jom main Kehidupan Harian! Jom belajar sambil bermain!',
+  },
   puzzle: {
     n: 'Puzzle Pintar', char: 'dino', c: '#1dd1a1', route: '/main/puzzle/1',
-    hi: 'Hai, kawan comel! Saya Dino.',
+    hi: 'Assalamualaikum, kawan! Saya Dino.',
     say: 'Jom main Puzzle Pintar! Jom belajar sambil bermain!',
   },
   makmal: {
     n: 'Makmal Cilik', char: 'dino', c: '#18b7c9', route: '/g/makmal/1',
     hi: 'Wah, hari ini kita jadi saintis cilik!',
     say: 'Saya Dino. Campur dua warna cat, dan lihat warna baharu muncul. Ajaib!',
+  },
+  kedai: {
+    n: 'Kedai Runcit Cilik', char: 'bobo', c: '#ff8a3d', route: '/g/kedai/1',
+    hi: 'Assalamualaikum, kawan! Saya Bobo.',
+    say: 'Jom belajar sambil bermain! Tekan duit. Kemudian tekan bayar!',
   },
   wuduk: {
     n: 'Jom Berwuduk', char: 'bobo', c: '#2f9eea', route: '/g/wuduk/1',

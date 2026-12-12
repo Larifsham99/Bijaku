@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRATONTON · 10 calon demo BIJAKU</title>
+<meta name="robots" content="noindex">
+<style>
+  /* 10 calon demo: setiap satu ialah aplikasi sebenar dalam mod demo SOLO (level 1 sahaja),
+     dengan sapaan bersuara, pujian "Alhamdulillah" dan skrin penutup. Semua ayat ada rakaman. */
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:#fff4d6; color:#24224a; }
+  .pv { background:#24224a; color:#fff; text-align:center; font-weight:800; font-size:12px; padding:6px; }
+  .wrap { width:min(980px, 100%); margin:0 auto; padding:18px 14px 40px; }
+  h1 { font-size:26px; margin:6px 0 4px; } p { margin:0 0 16px; color:#5f5d82; font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:12px; }
+  .g { border:0; cursor:pointer; text-align:left; background:#fff; border-radius:20px; padding:14px; box-shadow:0 5px 0 rgba(36,34,74,.1); font:inherit; color:inherit; border-top:6px solid var(--c); }
+  .g b { display:block; font-size:18px; } .g span { font-size:13px; color:#5f5d82; font-weight:700; }
+  .g .n { float:right; background:var(--c); color:#fff; border-radius:99px; padding:1px 9px; font-weight:900; }
+  .g.on { outline:3px solid var(--c); }
+  .stage { display:flex; justify-content:center; margin-top:20px; }
+  .phone { width:min(360px, 92vw); aspect-ratio:9/18.5; background:#111; border-radius:42px; padding:10px; box-shadow:0 30px 60px -20px rgba(0,0,0,.5); }
+  .phone iframe, .phone .ph { width:100%; height:100%; border:0; border-radius:32px; background:#fff; }
+  .phone .ph { display:grid; place-items:center; text-align:center; font-weight:800; color:#5f5d82; padding:20px; }
+</style>
+</head>
+<body>
+<div class="pv">PRATONTON · 10 CALON DEMO · aplikasi sebenar, level 1 sahaja</div>
+<div class="wrap">
+  <h1>Pilih demo untuk dicuba 👇</h1>
+  <p>Hidupkan bunyi. Setiap demo bermula dengan sapaan maskot, kemudian level 1 sebenar, dan pujian “Alhamdulillah” bila selesai.</p>
+  <div class="grid" id="grid"></div>
+  <div class="stage"><div class="phone" id="phone"><div class="ph">Tekan mana-mana permainan di atas untuk mula ▶</div></div></div>
+</div>
+<script>
+  const G = [
+    ['abc', 'ABC Ceria', 'Kenal huruf A–Z', '#ff6b6b'],
+    ['nombor', 'Dunia Nombor', 'Mengira bergambar', '#54a0ff'],
+    ['soleh', 'Si Cilik Soleh', 'Adab & amalan harian', '#00b894'],
+    ['warna', 'Warna & Bentuk', 'Kenal warna', '#ff9ff3'],
+    ['haiwan', 'Dunia Haiwan', 'Nama & bunyi haiwan', '#feca57'],
+    ['ingatan', 'Ingatan Hebat', 'Kad memori', '#a29bfe'],
+    ['harian', 'Kehidupan Harian', 'Anggota badan & rutin', '#ff9f43'],
+    ['puzzle', 'Puzzle Pintar', 'Jigsaw 2 keping', '#1dd1a1'],
+    ['makmal', 'Makmal Cilik', 'Campur warna cat', '#18b7c9'],
+    ['kedai', 'Kedai Runcit Cilik', 'Kenal duit Ringgit', '#ff8a3d'],
+  ];
+  const grid = document.getElementById('grid'), phone = document.getElementById('phone');
+  G.forEach(([id, n, s, c], i) => {
+    const b = document.createElement('button');
+    b.className = 'g'; b.style.setProperty('--c', c);
+    b.innerHTML = `<span class="n">${i + 1}</span><b>${n}</b><span>${s}</span>`;
+    b.onclick = () => {
+      grid.querySelectorAll('.g').forEach((x) => x.classList.toggle('on', x === b));
+      const f = document.createElement('iframe');
+      f.src = `../../index.html?demo&solo=${id}#/demo/${id}`; f.allow = 'autoplay'; f.title = `Demo ${n}`;
+      phone.replaceChildren(f);
+      phone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    grid.appendChild(b);
+  });
+</script>
+</body>
+</html>
