@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BIJAKU oleh Mawar Ikhlas Digital — Aplikasi Belajar Sambil Bermain untuk Anak 4–6 Tahun</title>
 <meta name="author" content="Mawar Ikhlas Digital">
-<meta name="description" content="Cuba sekarang: permainan ABC Ceria sebenar daripada BIJAKU. 27 permainan pendidikan, 2,000 level, suara Bahasa Melayu, tanpa iklan. Harga perintis RM39.90 untuk 100 pembeli pertama, sekali bayar.">
+<meta name="description" content="Cuba sekarang: permainan Teka Bunyi daripada BIJAKU. 27 permainan pendidikan, 2,000 level, suara Bahasa Melayu, tanpa iklan. Harga perintis RM39.90 untuk 100 pembeli pertama, sekali bayar.">
 <meta name="theme-color" content="#ffd36b">
 <meta property="og:title" content="BIJAKU · Cuba sekarang dengan anak anda">
 <meta property="og:description" content="27 permainan · 2,000 level · Bahasa Melayu · Tanpa iklan · Harga perintis RM39.90 sekali bayar">
 <meta property="og:image" content="img/home.jpg">
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../audio/sfx/kucing.mp3" as="audio">
 <style>
   /* LAMAN JUALAN · "Main Terus" (untuk pelawat dari video TikTok).
      Skrin pertama ialah permainan Teka Bunyi (bunyi sebenar dari aplikasi), bukan teks.
-     Selepas level 1 ABC Ceria (atau "Lihat harga"), ibu bapa ditanya reaksi anak, kemudian tawaran. Tiada font luar supaya laju
+     Selepas 3 soalan (atau "Langkau"), tawaran dipaparkan. Tiada font luar supaya laju
      dalam pelayar TikTok. Laman lama "Sehari Bersama Adik" kekal di sehari.html. */
   :root { --ink:#24224a; --soft:#5f5d82; --pk:#ff2d6f; --pkd:#c3124d; --yel:#ffd84d; --grn:#1fc77a; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -25,23 +26,27 @@
   :focus-visible { outline:3px solid #8d5cff; outline-offset:3px; }
 
   /* PERMAINAN */
-  .game { min-height:100svh; height:100svh; display:flex; flex-direction:column; padding:10px 12px calc(18px + env(safe-area-inset-bottom)); background:radial-gradient(120% 70% at 50% 0%, #fff6d6, #ffd36b 70%, #ffb547); }
+  .game { min-height:100svh; display:flex; flex-direction:column; padding:16px 18px calc(18px + env(safe-area-inset-bottom)); background:radial-gradient(120% 70% at 50% 0%, #fff6d6, #ffd36b 70%, #ffb547); }
   .hdr { display:flex; align-items:center; justify-content:space-between; gap:10px; font-weight:800; }
   .logo { display:flex; align-items:center; gap:8px; font-size:18px; text-decoration:none; }
   .logo img { width:32px; height:32px; border-radius:9px; }
   .hdr-r { display:flex; align-items:center; gap:10px; }
+  .dots { display:flex; gap:6px; } .dots i { width:12px; height:12px; border-radius:50%; background:rgba(36,34,74,.18); } .dots i.ok { background:var(--grn); }
   .skip { font-weight:800; font-size:14px; background:rgba(255,255,255,.7); border:0; border-radius:99px; padding:7px 12px; color:var(--ink); cursor:pointer; }
-  .hook { text-align:center; font-weight:900; font-size:clamp(19px, 5.4vw, 26px); line-height:1.15; margin:8px 0 8px; }
-  .sub { text-align:center; font-weight:700; opacity:.75; margin:0 0 10px; font-size:15px; }
-  .frame { flex:1; min-height:420px; position:relative; background:#24224a; border-radius:30px; padding:7px; box-shadow:0 18px 40px -18px rgba(36,34,74,.6); }
-  .frame iframe { position:absolute; left:7px; top:7px; width:calc((100% - 14px) / .84); height:calc((100% - 14px) / .84); transform:scale(.84); transform-origin:0 0; border:0; border-radius:28px; background:#fff; display:block; }
-  .frame .load { position:absolute; inset:7px; border-radius:24px; background:#ffe3e3; display:grid; place-items:center; text-align:center; font-weight:800; color:var(--soft); }
-  .frame .load img { width:84px; margin:0 auto 8px; display:block; animation:hop 1s ease-in-out infinite; }
-  .done-go { display:none; position:absolute; left:16px; right:16px; bottom:18px; z-index:2; text-decoration:none; text-align:center; background:linear-gradient(180deg, #ff5a8f, var(--pkd)); color:#fff; font-weight:900; font-size:19px; padding:15px; border-radius:18px; box-shadow:0 5px 0 #8e0d39; border:0; cursor:pointer; font-family:inherit; animation:pulse 1.4s infinite; }
-  .frame.done .done-go { display:block; }
-  @keyframes pulse { 50% { transform:scale(1.04); } }
-  .tip { text-align:center; font-size:12px; font-weight:700; opacity:.7; margin-top:6px; }
-  @keyframes hop { 50% { translate:0 -10px } }
+  .hook { text-align:center; font-weight:900; font-size:clamp(26px, 7.5vw, 34px); line-height:1.1; margin:20px 0 4px; }
+  .sub { text-align:center; font-weight:700; opacity:.75; margin:0 0 14px; }
+  .mimi { display:flex; align-items:center; gap:10px; background:#fff; border-radius:20px; padding:10px 14px; box-shadow:0 4px 0 rgba(36,34,74,.1); font-weight:800; font-size:17px; }
+  .mimi img { width:54px; height:54px; flex:none; }
+  .speaker { margin:18px auto; width:132px; height:132px; border-radius:50%; border:0; background:linear-gradient(180deg, #5aa6ff, #2f6fe0); color:#fff; font-size:56px; box-shadow:0 8px 0 #1d4fb0; animation:ping 1.6s infinite; cursor:pointer; }
+  .speaker:active { transform:translateY(4px); box-shadow:0 4px 0 #1d4fb0; }
+  @keyframes ping { 0% { box-shadow:0 8px 0 #1d4fb0, 0 0 0 0 rgba(47,111,224,.5); } 100% { box-shadow:0 8px 0 #1d4fb0, 0 0 0 26px rgba(47,111,224,0); } }
+  .choices { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:auto; }
+  .ch { aspect-ratio:1; border:0; border-radius:24px; background:#fff; font-size:clamp(44px, 13vw, 60px); box-shadow:0 6px 0 rgba(36,34,74,.15); cursor:pointer; transition:transform .1s; }
+  .ch:active { transform:scale(.94); }
+  .ch.wrong { animation:shake .4s; background:#ffe0e0; }
+  .ch.right { background:#d7ffe9; box-shadow:0 6px 0 var(--grn); }
+  @keyframes shake { 25% { translate:-8px } 75% { translate:8px } }
+  .tip { text-align:center; font-size:13px; font-weight:700; opacity:.65; margin-top:14px; }
 
   /* TAWARAN */
   .offer { display:none; padding-bottom:calc(120px + env(safe-area-inset-bottom)); }
@@ -59,12 +64,6 @@
   .card { background:#fff; margin:-46px 14px 0; border-radius:26px; padding:20px; box-shadow:0 20px 40px -20px rgba(36,34,74,.5); position:relative; }
   .card + .card { margin-top:14px; }
   .card h2 { font-size:22px; margin:0 0 6px; line-height:1.2; }
-  .reaksi .r-sub { margin:0 0 12px; color:var(--soft); font-weight:600; font-size:15px; }
-  .r-opt { display:flex; align-items:center; gap:12px; width:100%; text-align:left; border:2px solid #ece7fb; background:#faf9ff; border-radius:16px; padding:12px 14px; margin-top:8px; font-family:inherit; font-size:16px; color:var(--ink); cursor:pointer; }
-  .r-opt span { font-size:28px; } .r-opt.on { border-color:var(--pk); background:#fff0f5; }
-  .r-ans { display:none; margin-top:14px; background:#fff8e1; border-radius:16px; padding:14px; font-weight:600; font-size:15px; }
-  .r-ans.show { display:block; } .r-ans p { margin:0 0 10px; } .r-ans .btn { font-size:17px; padding:13px; }
-  .no-reaksi .reaksi { display:none; }
   .stat { display:grid; grid-template-columns:repeat(3, 1fr); text-align:center; gap:6px; }
   .stat b { display:block; font-size:24px; } .stat span { font-size:12px; font-weight:700; color:var(--soft); }
   .shots { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; margin:18px -20px 6px; padding:0 20px 8px; }
@@ -127,35 +126,26 @@
 
 <div class="app">
 <!-- 1 · PERMAINAN DAHULU -->
-<section class="game" id="game" aria-label="Cuba demo ABC Ceria">
+<section class="game" id="game" aria-label="Cuba permainan Teka Bunyi">
   <div class="hdr">
     <span class="logo"><img src="../icons/icon-192.png" alt="">BIJAKU</span>
-    <button class="skip" id="skip" type="button">Lihat harga →</button>
+    <span class="hdr-r"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><button class="skip" id="skip" type="button">Langkau →</button></span>
   </div>
-  <div class="hook">Silakan berikan telefon kepada anak anda 👇<br><small style="display:block;font-size:.58em;line-height:1.3;opacity:.78;margin-top:4px">Biarkan si kecil mencuba sendiri, dan perhatikan reaksinya. Level 1 percuma.</small></div>
-  <div class="frame" id="frame">
-    <div class="load" id="load"><div><img src="../visual-assets/mascots/mimi.svg" alt="">Mimi sedang bersiap…</div></div>
-    <button class="done-go" id="doneGo" type="button">🎉 Sudah selesai! Ibu/ayah, sila tekan di sini</button>
-  </div>
-  <div class="tip">🔊 Mohon hidupkan bunyi · Ini aplikasi BIJAKU sebenar, bukan video</div>
+  <div class="hook">Yang dalam video tu? Cuba sekarang 👇</div>
+  <p class="sub">Hulur telefon pada anak. 3 soalan je.</p>
+  <div class="mimi"><img src="../visual-assets/mascots/mimi.svg" alt=""><span id="say" aria-live="polite">Tekan butang biru. Siapa yang berbunyi?</span></div>
+  <button class="speaker" id="spk" type="button" aria-label="Main bunyi">🔊</button>
+  <div class="choices" id="ch"></div>
+  <div class="tip">Hidupkan bunyi telefon 🔈 · Bunyi sebenar daripada permainan Teka Bunyi dalam BIJAKU</div>
 </section>
 
 <!-- 2 · TAWARAN -->
 <section class="offer" id="offer">
   <div class="top">
     <div class="conf" id="conf"></div>
-    <img class="m" src="../visual-assets/mascots/mimi.svg" alt="">
-    <h1 id="winT">Alhamdulillah, <b>si kecil berjaya!</b> 🎉</h1>
-    <p id="winP">Terima kasih kerana memberi peluang kepada anak anda mencuba BIJAKU.</p>
-  </div>
-
-  <div class="card reaksi" id="reaksi">
-    <h2>Bagaimana reaksi si kecil tadi?</h2>
-    <p class="r-sub">Pilih yang paling hampir. Kami cadangkan langkah yang sesuai untuk anda.</p>
-    <button class="r-opt" type="button" data-r="suka"><span>😍</span><b>Dia suka, mahu main lagi</b></button>
-    <button class="r-opt" type="button" data-r="lain"><span>🤔</span><b>Mahu cuba permainan lain dahulu</b></button>
-    <button class="r-opt" type="button" data-r="soalan"><span>💬</span><b>Saya ada soalan</b></button>
-    <div class="r-ans" id="rAns" aria-live="polite"></div>
+    <img class="m" src="../visual-assets/mascots/bobo.svg" alt="">
+    <h1 id="winT">Pandai! <b>3/3</b> 🎉</h1>
+    <p id="winP">Itu baru 3 soalan. Ada 1,997 level lagi menunggu.</p>
   </div>
 
   <div class="card">
@@ -351,36 +341,38 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // ============================================================
-  //  DEMO ABC CERIA: aplikasi sebenar (mod demo SOLO, level 1 sahaja) dimuat terus
-  //  dalam bingkai telefon. Bila level selesai (postMessage dari js/demo.js),
-  //  skrin penutup "Alhamdulillah" dibiarkan bercakap, kemudian tawaran dipaparkan.
-  //  "Langkau" -> tawaran terus. Pelawat yang pernah selesai/langkau dalam 14 hari
-  //  terus nampak tawaran (aplikasi tidak dimuat langsung).
+  //  PERMAINAN "TEKA BUNYI" (3 soalan, bunyi sebenar dari audio/sfx).
+  //  Selesai atau "Langkau" -> tawaran. Pelawat yang pernah selesai/langkau
+  //  dalam 14 hari terus nampak tawaran (tidak perlu main semula).
   // ============================================================
+  const Q = [
+    { s: 'kucing', a: '🐱', o: ['🐶', '🐱', '🐮'] },
+    { s: 'lembu', a: '🐮', o: ['🐮', '🐔', '🐸'] },
+    { s: 'gajah', a: '🐘', o: ['🦁', '🐒', '🐘'] },
+  ];
+  let n = 0;
+  const aud = new Audio();
   const $ = (id) => document.getElementById(id);
-  let frame = null, autoT = 0;
-  function bukaDemo() {
-    frame = document.createElement('iframe');
-    frame.src = '../index.html?demo&solo=abc#/demo/abc';
-    frame.title = 'Demo BIJAKU: ABC Ceria';
-    frame.allow = 'autoplay';
-    frame.addEventListener('load', () => setTimeout(() => $('load')?.remove(), 600));
-    $('frame').prepend(frame);
+  const mainBunyi = () => { aud.src = '../audio/sfx/' + Q[n].s + '.mp3'; aud.currentTime = 0; aud.play().catch(() => {}); };
+  function papar() {
+    document.querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('ok', k < n));
+    $('ch').innerHTML = '';
+    Q[n].o.forEach((e) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ch'; b.textContent = e;
+      b.onclick = () => {
+        if (e !== Q[n].a) { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); $('say').textContent = 'Hampir! Dengar sekali lagi 🔊'; mainBunyi(); return; }
+        b.classList.add('right'); $('say').textContent = 'Betul! Hebat! ⭐'; n++;
+        setTimeout(() => { if (n < Q.length) { papar(); $('say').textContent = 'Yang ini pula. Siapa berbunyi?'; mainBunyi(); } else tawaran(true); }, 700);
+      };
+      $('ch').appendChild(b);
+    });
   }
-  addEventListener('message', (e) => {
-    const d = e.data;
-    if (!frame || e.source !== frame.contentWindow || !d || d.bijakuDemo !== 'done') return;
-    $('frame').classList.add('done');
-    clearTimeout(autoT);
-    autoT = setTimeout(() => tawaran(true), 7000); // masa untuk suara "Alhamdulillah! Wah, pandainya!"
-  });
   function tawaran(menang) {
-    clearTimeout(autoT);
-    if (frame) { frame.remove(); frame = null; } // hentikan suara aplikasi
+    aud.pause();
     document.body.classList.add('won');
     if (!menang) {
-      document.body.classList.add('no-reaksi');
-      $('winT').innerHTML = 'Selamat datang ke <b>BIJAKU</b> 👋';
+      $('winT').innerHTML = 'Ini <b>BIJAKU</b> 👋';
       $('winP').textContent = 'Aplikasi belajar sambil bermain dalam Bahasa Melayu untuk anak 4–6 tahun.';
     } else {
       const c = ['#ffd84d', '#ff4f86', '#2fd28a', '#5aa6ff', '#fff'];
@@ -389,24 +381,13 @@
     try { localStorage.setItem('bijaku-kuiz', String(Date.now())); } catch { /* */ }
     scrollTo(0, 0);
   }
+  $('spk').onclick = mainBunyi;
   $('skip').onclick = () => tawaran(false);
-  // reaksi anak -> langkah seterusnya yang paling sesuai
-  const WA = 'https://wa.me/60107708277?text=' + encodeURIComponent('Assalamualaikum, saya ada soalan tentang BIJAKU.');
-  const LANGKAH = {
-    suka: '<p>Alhamdulillah, gembira kami mendengarnya! Semua 27 permainan dan 2,000 level boleh dibuka dengan satu bayaran sahaja.</p><a class="btn" href="#harga" data-go-harga>Lihat harga &amp; cara dapatkan ↓</a>',
-    lain: '<p>Silakan. Anak anda boleh mencuba level 1 bagi permainan lain secara percuma, seperti Dunia Nombor dan Si Cilik Soleh.</p><a class="btn ghost" href="../index.html?demo">▶ Cuba permainan lain</a>',
-    soalan: `<p>Dengan senang hati. Sila lihat soalan lazim di bawah, atau hubungi kami terus melalui WhatsApp.</p><a class="btn ghost" href="${WA}" target="_blank" rel="noopener">💬 WhatsApp kami</a>`,
-  };
-  document.querySelectorAll('.r-opt').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('.r-opt').forEach((x) => x.classList.toggle('on', x === b));
-    $('rAns').innerHTML = LANGKAH[b.dataset.r]; $('rAns').classList.add('show');
-    $('rAns').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }));
-  $('rAns').addEventListener('click', (e) => { if (e.target.closest('[data-go-harga]')) { e.preventDefault(); $('harga').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
-  $('doneGo').onclick = () => tawaran(true);
-  let terusTawaran = location.hash === '#harga';
-  try { const t = +localStorage.getItem('bijaku-kuiz') || 0; if (t && Date.now() - t < 14 * 864e5) terusTawaran = true; } catch { /* */ }
-  if (terusTawaran) tawaran(false); else bukaDemo();
+  papar();
+  try {
+    const t = +localStorage.getItem('bijaku-kuiz') || 0;
+    if ((t && Date.now() - t < 14 * 864e5) || location.hash === '#harga') tawaran(false);
+  } catch { /* */ }
 </script>
 </body>
 </html>
