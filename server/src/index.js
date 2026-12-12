@@ -367,8 +367,13 @@ async function admin(laluan, req, env, ctx, sesi) {
       const [h, bl, j, m, ak, mn] = await Promise.all([q(hari), q(bulan), q(0),
         satu("SELECT COUNT(*) AS n FROM pesanan WHERE status = 'menunggu' AND billcode IS NOT NULL AND dicipta > ?", Date.now() - 2 * HARI),
         satu('SELECT COUNT(*) AS n FROM kod WHERE batal = 0'), satu("SELECT COUNT(*) AS n FROM kod WHERE sumber = 'manual'")]);
+      // 7 hari terakhir (waktu Malaysia), hari ini = indeks 6
+      const mula7 = hari - 6 * HARI;
+      const r7 = await DB.prepare("SELECT CAST((dibayar - ?1) / 86400000 AS INTEGER) AS d, COUNT(*) AS n, COALESCE(SUM(jumlah_sen),0) AS s FROM pesanan WHERE status = 'dibayar' AND dibayar >= ?1 GROUP BY d").bind(mula7).all();
+      const minggu = Array.from({ length: 7 }, (_, i) => ({ t: mula7 + i * HARI, n: 0, s: 0 }));
+      for (const x of r7.results || []) if (minggu[x.d]) Object.assign(minggu[x.d], { n: x.n, s: x.s });
       const sb = await statusBebas(env);
-      return json({ ok: true, hari: h, bulan: bl, jumlah: j, menunggu: m.n, kodAktif: ak.n, manual: mn.n, had: maxPeranti(env), bebas: sb.bebas, bakiHariBebas: sb.bakiHari, hariBebas: hariBebas(env),
+      return json({ ok: true, hari: h, bulan: bl, jumlah: j, minggu, caj_sen: parseInt(env.CAJ_TOYYIBPAY_SEN ?? '100', 10) || 0, menunggu: m.n, kodAktif: ak.n, manual: mn.n, had: maxPeranti(env), bebas: sb.bebas, bakiHariBebas: sb.bakiHari, hariBebas: hariBebas(env),
         laman: env.LAMAN, toyyibpay: env.TOYYIBPAY_URL, harga_sen: (await hargaSemasa(env)).harga_sen, whatsapp: env.WHATSAPP, emel: !!env.RESEND_API_KEY });
     }
     case 'cari': {
