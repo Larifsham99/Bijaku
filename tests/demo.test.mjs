@@ -9,7 +9,7 @@ let fails = 0; const ok = (c, m) => { console.log(c ? '✓' : '✗', m); if (!c)
 try {
   const pg = await (await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })).newPage();
   const errs = []; pg.on('pageerror', (e) => errs.push(e.message));
-  await pg.goto('http://localhost:8816/jualan/index.html');
+  await pg.goto('http://localhost:8816/jualan/sehari.html');
   const ids = await pg.$$eval('.play[data-game]', (els) => els.map((e) => e.dataset.game));
   // 2 stesen demo dalam garis masa "Sehari Bersama Adik" (Jom Berwuduk ditangguh: js/tangguh.js)
   ok(ids.join() === 'abc,bunyi', `2 stesen demo (${ids.join(', ')})`);
@@ -58,7 +58,7 @@ try {
   ok((await pg.locator('#trk').innerText()) === '2/2', 'pelekat kekal selepas muat semula');
   // aliran bayar: tetingkap 'sebelum bayar' -> ToyyibPay; pembeli kembali nampak sepanduk ke /mula
   ok(!(await pg.locator('#paidBar').isVisible()), 'tiada sepanduk "Sudah bayar?" sebelum membeli');
-  await pg.evaluate(() => { window.__BIJAKU_PAY_TEST = location.origin + '/jualan/index.html?bayar-ujian'; });
+  await pg.evaluate(() => { window.__BIJAKU_PAY_TEST = location.origin + '/jualan/sehari.html?bayar-ujian'; });
   await pg.locator('.hero .btn-big[data-buy]').click();
   ok(await pg.locator('#payModal').isVisible(), 'butang beli membuka langkah "selepas bayar" dahulu');
   ok(/kod akses/i.test(await pg.locator('#payModal').innerText()) && !(await pg.locator('#payModal').innerText()).includes('github.io'), 'tetingkap menerangkan emel + kod akses (tanpa pautan aplikasi)');
