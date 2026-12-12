@@ -331,7 +331,41 @@
     .price-body { padding: 22px 20px 24px; }
     .sticky .btn { padding: 11px 18px; font-size: 17px; }
   }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .reveal, .price-card { opacity: 1; transform: none; } }
+
+  /* ===== EFEK HIDUP: stat berkira, reben bergerak, ikon terapung, kad condong, telefon parallax ===== */
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 0 auto; max-width: 980px; }
+  .stat { background: #fff; border-radius: 22px; padding: 16px 8px; text-align: center; box-shadow: var(--shadow-s); }
+  .stat b { display: block; font-family: Fredoka; font-weight: 700; font-size: clamp(26px, 4.4vw, 40px); color: var(--pk-d); line-height: 1.05; }
+  .stat span { font-weight: 800; font-size: 13.5px; color: var(--soft); }
+  .ribbon { overflow: hidden; background: var(--ink); color: #fff; transform: rotate(-1.2deg); margin: 34px -20px; padding: 12px 0; box-shadow: 0 8px 0 rgba(36,34,74,.18); }
+  .ribbon .tr { display: flex; width: max-content; gap: 34px; animation: marq 32s linear infinite; font-family: Fredoka; font-weight: 600; font-size: 18px; white-space: nowrap; }
+  .ribbon:hover .tr { animation-play-state: paused; }
+  @keyframes marq { to { transform: translateX(-50%); } }
+  .fl { position: absolute; font-size: clamp(30px, 5vw, 56px); pointer-events: none; z-index: 0; will-change: transform; filter: drop-shadow(0 6px 6px rgba(36,34,74,.15)); animation: bobf 5s ease-in-out infinite; }
+  .fl > i { display: block; font-style: normal; translate: 0 var(--fy, 0px); }
+  @keyframes bobf { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-14px) rotate(6deg); } }
+  header.hero, section { position: relative; }
+  .rv-l { transform: translateX(-40px) !important; } .rv-r { transform: translateX(40px) !important; } .rv-z { transform: scale(.8) !important; }
+  .reveal.in.rv-l, .reveal.in.rv-r, .reveal.in.rv-z { transform: none !important; }
+  .best .b.in { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out, opacity .7s; }
+  .best .b.in.rv-l, .best .b.in.rv-r { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important; }
+  .best .b.in:hover { box-shadow: 0 14px 0 #ffe0ea, 0 22px 36px rgba(36,34,74,.14); }
+  .best .b .e { display: inline-block; transition: transform .4s cubic-bezier(.3,1.8,.5,1); }
+  .best .b.in .e { animation: pop .6s both; animation-delay: inherit; }
+  .best .b:hover .e { transform: scale(1.25) rotate(-8deg); }
+  .ev .vis .phone, .ev .vis .tablet { translate: 0 var(--py, 0px); rotate: var(--pr, 0deg); }
+  .ev.in-view .dot { animation: ring 1.6s ease-out infinite; }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(255,79,134,.6); } 100% { box-shadow: 0 0 0 20px rgba(255,79,134,0); } }
+  .ev .gain span { animation: none; }
+  .ev.in-view .gain span { animation: pop .5s both; } .ev.in-view .gain span:nth-child(2) { animation-delay: .12s; } .ev.in-view .gain span:nth-child(3) { animation-delay: .24s; } .ev.in-view .gain span:nth-child(4) { animation-delay: .36s; }
+  .btn-buy.shine { position: relative; overflow: hidden; }
+  .btn-buy.shine::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); animation: shine 3.2s ease-in-out infinite; }
+  @keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  .btn-big.beat { animation: beat 2.4s ease-in-out infinite; } @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  .conf { position: fixed; z-index: 90; pointer-events: none; font-size: 22px; animation: conf 1.6s ease-out forwards; }
+  @keyframes conf { to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(3, 1fr); } .ribbon { margin: 26px -20px; } .fl { font-size: 28px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; translate: none !important; rotate: none !important; transition: none !important; scroll-behavior: auto !important; } .reveal, .price-card { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -361,6 +395,24 @@
     <div class="scrollhint"><i></i>Tatal untuk ikut hari Adik</div>
   </div>
 </header>
+
+<!-- ===================== STAT + REBEN ===================== -->
+<section style="padding-top:10px;padding-bottom:0">
+  <span class="fl" style="left:3%;top:-10px" data-sp="-.12" aria-hidden="true"><i>🎈</i></span>
+  <span class="fl" style="right:4%;top:30px;animation-delay:-2s" data-sp=".1" aria-hidden="true"><i>⭐</i></span>
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b data-count="27">27</b><span>permainan</span></div>
+      <div class="stat"><b data-count="2000" data-fmt="1">2,000</b><span>level</span></div>
+      <div class="stat"><b data-count="4000" data-fmt="1" data-plus="1">4,000+</b><span>arahan bersuara</span></div>
+      <div class="stat"><b data-count="10">10</b><span>peranti, satu kod</span></div>
+      <div class="stat"><b data-count="0">0</b><span>iklan &amp; langganan</span></div>
+    </div>
+  </div>
+  <div class="ribbon" aria-hidden="true"><div class="tr" id="tr">
+    <span>🚫 Tiada iklan</span><span>💰 Tiada bayaran bulanan</span><span>📴 Main tanpa internet</span><span>🗣️ Semua arahan bersuara</span><span>📱 10 peranti satu kod</span><span>🕌 Nilai moral &amp; doa</span><span>🌱 Permainan baharu insyaAllah</span><span>🎒 Mudah dibawa</span>
+  </div></div>
+</section>
 
 <!-- ===================== MASALAH ===================== -->
 <section>
@@ -463,6 +515,7 @@
 
 <!-- ===================== APA YANG BESTNYA ===================== -->
 <section id="bestnya">
+  <span class="fl" style="left:1%;top:40px" data-sp="-.1" aria-hidden="true"><i>🦁</i></span><span class="fl" style="right:2%;top:50%;animation-delay:-1.5s" data-sp=".12" aria-hidden="true"><i>🕌</i></span><span class="fl" style="left:3%;bottom:6%;animation-delay:-3s" data-sp=".08" aria-hidden="true"><i>🔤</i></span>
   <div class="wrap">
     <div class="sheet reveal">
       <div class="center">
@@ -608,6 +661,7 @@
 
 <!-- ===================== HARGA ===================== -->
 <section class="pricing" id="harga">
+  <span class="fl" style="left:5%;top:90px" data-sp="-.1" aria-hidden="true"><i>🎁</i></span><span class="fl" style="right:6%;top:140px;animation-delay:-2s" data-sp=".12" aria-hidden="true"><i>🌟</i></span><span class="fl" style="right:12%;bottom:200px;animation-delay:-3.5s" data-sp=".08" aria-hidden="true"><i>🎉</i></span>
   <div class="wrap center">
     <h2 class="h2 on-sky reveal">Hadiah yang Adik buka setiap hari</h2>
     <p class="lead on-sky reveal" style="color:#fff">Satu pembelian untuk semua 27 permainan dan 2,000 level. Sekali bayar, tiada langganan bulanan.</p>
@@ -973,6 +1027,58 @@
   if (!reduce) {
     const imgs = [...document.querySelectorAll('#heroCycle img')]; let i = 0;
     setInterval(() => { imgs[i].classList.add('off'); i = (i + 1) % imgs.length; imgs[i].classList.remove('off'); }, 2800);
+  }
+
+
+  // ============================================================
+  //  EFEK HIDUP: muncul berperingkat, kiraan angka, parallax, kad condong, konfeti
+  // ============================================================
+  {
+    const mq = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 1) muncul berperingkat untuk kad dalam kumpulan
+    const groups = ['.best .b', '.calm > div', '.pain-card', '.how > div', '.stats .stat', '.ticks li'];
+    groups.forEach((sel) => document.querySelectorAll(sel).forEach((el, i) => {
+      if (!el.classList.contains('reveal')) { el.classList.add('reveal'); (io ? io.observe(el) : el.classList.add('in')); }
+      const n = i % 4; el.style.transitionDelay = (n * 90) + 'ms'; el.style.animationDelay = (n * 90 + 250) + 'ms';
+      if (el.matches('.best .b')) el.classList.add(i % 2 ? 'rv-r' : 'rv-l');
+      if (el.matches('.stats .stat')) el.classList.add('rv-z');
+    }));
+    // 2) kiraan angka
+    const fmt = (n, el) => (el.dataset.fmt ? n.toLocaleString('en-US') : String(n)) + (el.dataset.plus && n >= +el.dataset.count ? '+' : '');
+    const cio = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; cio.unobserve(e.target);
+      const el = e.target, to = +el.dataset.count; if (mq || !to) return;
+      const t0 = performance.now(), dur = 1400;
+      (function tick(t) { const k = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = fmt(v, el); if (k < 1) requestAnimationFrame(tick); })(t0);
+    }), { threshold: .6 }) : null;
+    document.querySelectorAll('[data-count]').forEach((el) => { if (cio && !mq && +el.dataset.count) el.textContent = '0'; cio && cio.observe(el); });
+    // 3) reben bergerak: gandakan kandungan untuk gelung tanpa putus
+    const tr = document.getElementById('tr'); if (tr) tr.innerHTML += tr.innerHTML;
+    // 4) garis masa: tandakan kejadian yang sedang dilihat
+    const evIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting)), { rootMargin: '-25% 0px -25% 0px' }) : null;
+    document.querySelectorAll('.ev').forEach((el) => evIO && evIO.observe(el));
+    // 5) parallax: ikon terapung & telefon dalam garis masa
+    const fls = [...document.querySelectorAll('.fl')], vis = [...document.querySelectorAll('.ev .vis .phone, .ev .vis .tablet')];
+    let pt = false;
+    function par() {
+      pt = false; const h = innerHeight;
+      fls.forEach((el) => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -100 || r.top > h + 100) return; el.firstElementChild.style.setProperty('--fy', ((r.top + r.height / 2 - h / 2) * (+el.dataset.sp)).toFixed(1) + 'px'); });
+      vis.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > h + 100) return; const d = (r.top + r.height / 2 - h / 2) / h; el.style.setProperty('--py', (d * -26).toFixed(1) + 'px'); el.style.setProperty('--pr', (d * 3).toFixed(2) + 'deg'); });
+    }
+    if (!mq) { addEventListener('scroll', () => { if (!pt) { pt = true; requestAnimationFrame(par); } }, { passive: true }); addEventListener('resize', par); par(); }
+    // 6) kad condong ikut kursor (desktop)
+    if (!mq && matchMedia('(hover: hover)').matches) document.querySelectorAll('.best .b').forEach((c) => {
+      c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 9).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 9).toFixed(2) + 'deg'); });
+      c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+    // 7) butang beli berkilau; butang besar berdenyut bila terlihat
+    document.querySelectorAll('.btn-buy').forEach((b) => b.classList.add('shine'));
+    const bigIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('beat', e.isIntersecting && !mq))) : null;
+    document.querySelectorAll('.btn-big').forEach((b) => bigIO && bigIO.observe(b));
+    // 8) konfeti bila kotak hadiah dibuka
+    const confetti = (x, y) => { if (mq) return; for (let i = 0; i < 26; i++) { const e = document.createElement('span'); e.className = 'conf'; e.textContent = ['🎉', '⭐', '✨', '💖', '🎈', '🟡'][i % 6]; e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.setProperty('--dx', ((Math.random() - .5) * 460) + 'px'); e.style.setProperty('--dy', (-80 - Math.random() * 300) + 'px'); e.style.setProperty('--r', ((Math.random() - .5) * 720) + 'deg'); document.body.appendChild(e); setTimeout(() => e.remove(), 1700); } };
+    const gb = document.getElementById('gift');
+    if (gb && 'MutationObserver' in window) new MutationObserver(() => { if (gb.classList.contains('open')) { const r = gb.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + 40); } }).observe(gb, { attributes: true, attributeFilter: ['class'] });
   }
 
   // TESTIMONI: dipaparkan hanya dengan ?pratonton sehingga mesej SEBENAR dimasukkan di sini.
