@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   /* KONSEP C · "Sehari Bersama Adik": langit berubah dari pagi ke malam ikut skrol,
-     garis masa sehari dengan 2 demo sebenar (level 1), kotak hadiah mendedahkan harga. */
+     garis masa sehari dengan 3 demo sebenar (level 1), kotak hadiah mendedahkan harga. */
   :root {
     --ink: #24224a; --soft: #5f5d82; --card: #fff;
     --pk: #ff4f86; --pk-d: #d93269; --green: #2fc77a; --green-d: #1fa45f; --yellow: #ffd84d; --purple: #8d5cff;
@@ -134,6 +134,12 @@
   @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
   .stk { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 18px auto 0; width: fit-content; max-width: 100%; background: #fff; border-radius: 99px; padding: 8px 16px; font-weight: 800; font-size: 14.5px; color: var(--soft); box-shadow: var(--shadow-s); border: 2px dashed #f3c7d6; transition: background .3s, color .3s; }
   .stk-e { font-size: 20px; filter: grayscale(1); opacity: .6; transition: filter .3s, opacity .3s; }
+  .after { display: none; margin: 10px auto 0; width: fit-content; max-width: 100%; text-align: center; background: var(--pk); color: #fff; border-radius: 99px; padding: 9px 18px; font-family: Fredoka; font-weight: 600; font-size: 15.5px; text-decoration: none; box-shadow: 0 5px 0 var(--pk-d); }
+  .after.show { display: block; animation: pop .5s; }
+  .baki-pill { display: inline-block; background: #fff3bf; color: #7a4a00; border: 2px solid #ffd54a; border-radius: 999px; padding: 4px 14px; font-weight: 800; font-size: 14px; margin-top: 12px; }
+  .sticky .baki { display: block; font-family: Nunito; font-weight: 800; font-size: 11.5px; color: #7a4a00; margin-top: 2px; }
+  .decide { margin-top: 22px; }
+  .decide-cta { text-align: center; margin-top: 24px; }
   .stk.got { background: #fff8d6; color: #7a4a00; border: 2px solid var(--yellow); }
   .stk.got .stk-e { filter: none; opacity: 1; animation: pop .5s; }
   @keyframes pop { 0% { transform: scale(.4); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
@@ -331,6 +337,7 @@
       <a class="btn btn-ghost" href="#main">▶ Main demo sekarang</a>
     </div>
     <div class="cta-note">Sekali bayar · Telefon &amp; tablet · Bayaran FPX selamat melalui ToyyibPay</div>
+    <div class="baki-pill" data-perintis hidden>🚀 Harga perintis: tinggal <b data-p="baki"></b> tempat sebelum naik ke <span data-p="naik">RM49</span></div>
     <div class="duo" id="duo">
       <div class="tablet"><div class="scr"><img src="img/tablet-home.jpg" alt="BIJAKU di tablet" width="1180" height="820"></div></div>
       <div class="phone"><div class="scr" id="heroCycle"><img src="img/home.jpg" alt="BIJAKU di telefon" width="390" height="844"><img class="off" src="img/soleh.jpg" alt="" width="390" height="844"><img class="off" src="img/abc.jpg" alt="" width="390" height="844"></div></div>
@@ -357,7 +364,7 @@
       <div class="turn">
         <div class="e">🌈</div>
         <div><h3>Jadi, macam mana hari Adik bersama BIJAKU?</h3>
-        <p>Jom ikut dari pagi hingga malam. Dua permainan di bawah boleh terus dimainkan di halaman ini.</p></div>
+        <p>Jom ikut dari pagi hingga malam. Tiga permainan di bawah boleh terus dimainkan di halaman ini, lengkap dengan suara.</p></div>
       </div>
     </div>
   </div>
@@ -376,7 +383,7 @@
 
       <section class="ev flip" id="main">
         <span class="dot"></span>
-        <div class="txt reveal"><span class="time">10:00 pagi</span><span class="live">▶ Main terus · 1/2</span><h3>A untuk Ayam, B untuk Bola</h3><p>Ibu sibuk mengemas. Adik main <b>ABC Ceria</b>: Mimi sebut huruf, Adik tekan yang betul. Ini aplikasi sebenar, bukan video. Cuba level 1 sekarang!</p><div class="gain"><span>🔤 Kenal huruf</span><span>🗣️ Arahan bersuara</span><span>😊 Salah? Cuba lagi</span></div></div>
+        <div class="txt reveal"><span class="time">10:00 pagi</span><span class="live">▶ Main terus · 1/3</span><h3>A untuk Ayam, B untuk Bola</h3><p>Ibu sibuk mengemas. Adik main <b>ABC Ceria</b>: Mimi sebut huruf, Adik tekan yang betul. Ini aplikasi sebenar, bukan video. Cuba level 1 sekarang!</p><div class="gain"><span>🔤 Kenal huruf</span><span>🗣️ Arahan bersuara</span><span>😊 Salah? Cuba lagi</span></div></div>
         <div class="vis reveal">
           <div class="play" data-game="abc">
             <div class="phone"><div class="scr">
@@ -385,19 +392,36 @@
               </button>
             </div></div>
             <div class="stk"><span class="stk-e">🏅</span><span class="stk-t">Habiskan level 1, dapat pelekat!</span></div>
+            <a class="after" data-buy href="#harga">Anak suka? Dapatkan semua 27 permainan →</a>
           </div>
         </div>
       </section>
 
-      <article class="ev">
+      <section class="ev" id="demo-haiwan">
+        <span class="dot"></span>
+        <div class="txt reveal"><span class="time">12:30 tengah hari</span><span class="live">▶ Main terus · 2/3</span><h3>“Mana ayam?” Adik terus tunjuk!</h3><p>Sambil menunggu makan tengah hari, Adik jalan-jalan dalam <b>Dunia Haiwan</b>. Dino sebut nama haiwan, tanya mana ibu panda dan apa tikus suka makan. <b>Setiap soalan dibacakan dengan suara Bahasa Melayu</b>, jadi anak yang belum pandai membaca pun boleh main sendiri. Tekan, dengar dan cuba!</p><div class="gain"><span>🦁 Nama haiwan</span><span>🔊 Semua soalan bersuara</span><span>🐼 Anak &amp; ibu haiwan</span><span>🥕 Makanan haiwan</span></div></div>
+        <div class="vis reveal">
+          <div class="play" data-game="haiwan">
+            <div class="phone"><div class="scr">
+              <button class="poster" type="button" style="--img:url(img/demo-haiwan.jpg)" aria-label="Main demo Dunia Haiwan">
+                <span class="pc"><span class="play-btn">▶</span><span class="pc-t">Tekan untuk main</span><small>🔊 Hidupkan bunyi</small></span>
+              </button>
+            </div></div>
+            <div class="stk"><span class="stk-e">🏅</span><span class="stk-t">Habiskan level 1, dapat pelekat!</span></div>
+            <a class="after" data-buy href="#harga">Anak suka? Dapatkan semua 27 permainan →</a>
+          </div>
+        </div>
+      </section>
+
+      <article class="ev flip">
         <span class="dot"></span>
         <div class="txt reveal"><span class="time">2:00 petang</span><h3>Ibu masak, Adik berfikir</h3><p><b>Puzzle Pintar</b> dan <b>Maze</b> buat Adik fokus. Ibu tetapkan had masa bermain, dan bila tamat, BIJAKU sendiri ajak Adik berehat.</p><div class="gain"><span>Logik</span><span>Fokus</span><span>Had masa</span></div></div>
         <div class="vis reveal pop"><div class="phone"><div class="scr"><img loading="lazy" src="img/puzzle.jpg" alt="Puzzle Pintar" width="390" height="844"></div></div></div>
       </article>
 
-      <section class="ev flip" id="demo-bunyi">
+      <section class="ev" id="demo-bunyi">
         <span class="dot"></span>
-        <div class="txt reveal"><span class="time">4:30 petang</span><span class="live">▶ Main terus · 2/2</span><h3>Bunyi apa tu, Adik?</h3><p>Belum pandai membaca? Tak apa! Dalam <b>Teka Bunyi</b>, Adik dengar bunyi haiwan sebenar dan teka siapa yang berbunyi. Setiap arahan dibacakan.</p><div class="gain"><span>👂 Latih pendengaran</span><span>🐘 Bunyi sebenar</span><span>📖 Tak perlu membaca</span></div></div>
+        <div class="txt reveal"><span class="time">4:30 petang</span><span class="live">▶ Main terus · 3/3</span><h3>Bunyi apa tu, Adik?</h3><p>Belum pandai membaca? Tak apa! Dalam <b>Teka Bunyi</b>, Adik dengar bunyi haiwan sebenar dan teka siapa yang berbunyi. Setiap arahan dibacakan.</p><div class="gain"><span>👂 Latih pendengaran</span><span>🐘 Bunyi sebenar</span><span>📖 Tak perlu membaca</span></div></div>
         <div class="vis reveal">
           <div class="play" data-game="bunyi">
             <div class="phone"><div class="scr">
@@ -406,11 +430,12 @@
               </button>
             </div></div>
             <div class="stk"><span class="stk-e">🏅</span><span class="stk-t">Habiskan level 1, dapat pelekat!</span></div>
+            <a class="after" data-buy href="#harga">Anak suka? Dapatkan semua 27 permainan →</a>
           </div>
         </div>
       </section>
 
-      <article class="ev">
+      <article class="ev flip">
         <span class="dot"></span>
         <div class="txt reveal"><span class="time">8:30 malam</span><h3>Ibu lihat apa Adik capai hari ini</h3><p>Di <b>Ruang Ibu Bapa</b>, ibu nampak kemahiran yang sudah dikuasai dan yang perlu dilatih. Adik pula tunjuk trofi barunya dengan bangga.</p>
           <ul class="ticks"><li><b>77 kemahiran</b> dengan tahap penguasaan</li><li>Cadangan permainan untuk kemahiran yang lemah</li><li>Rekod masa bermain harian &amp; mingguan</li></ul></div>
@@ -494,6 +519,31 @@
     <div class="chat" id="chat">
       <div class="top"><i></i><div style="text-align:left">Ibu Sarah<small>dalam talian</small></div></div>
       <div class="msgs"><div class="typing"><b></b><b></b><b></b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KEPUTUSAN MUDAH (sebelum harga) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sheet reveal">
+      <div class="center">
+        <span class="eyebrow">Sebelum anda bayar</span>
+        <h2 class="h2">Anak dah cuba. Ini yang ibu bapa perlu tahu.</h2>
+        <p class="lead">Tiga permainan tadi hanya level 1. Selebihnya, 27 permainan dan 2,000 level, terbuka dengan satu kod akses.</p>
+      </div>
+      <div class="calm decide">
+        <div><span class="e">💳</span><p style="margin:0"><b>Sekali bayar, tiada langganan</b><span><span data-h="baru">RM39.90</span> sahaja. Kira-kira <span data-h="perlevel">2 sen</span> setiap level.</span></p></div>
+        <div><span class="e">⚡</span><p style="margin:0"><b>Terus dapat kod</b><span>Kod akses terpapar sebaik bayaran berjaya. Pasang dalam beberapa minit.</span></p></div>
+        <div><span class="e">🛡️</span><p style="margin:0"><b>Jaminan akses</b><span>Kod tak dapat diberikan atau masalah teknikal tak selesai? Wang dipulangkan.</span></p></div>
+        <div><span class="e">🗣️</span><p style="margin:0"><b>Bersuara, tak perlu membaca</b><span>Hampir 4,000 arahan Bahasa Melayu. Anak 4 tahun boleh main sendiri.</span></p></div>
+        <div><span class="e">📴</span><p style="margin:0"><b>Tanpa internet, tanpa iklan</b><span>Main dalam kereta atau di kampung. Tiada pautan ke luar.</span></p></div>
+        <div><span class="e">👨‍👩‍👧‍👦</span><p style="margin:0"><b>Ramai anak, satu pembelian</b><span>Setiap anak ada profil dan laporan sendiri.</span></p></div>
+      </div>
+      <div class="decide-cta">
+        <a class="btn btn-buy btn-big" data-buy href="#harga"><span>Ya, saya mahu BIJAKU</span><span class="bp"><s class="was" data-h="asal" hidden></s><span data-h="baru">RM39.90</span></span></a>
+        <div class="cta-note">Masih ragu? Main demo sekali lagi di atas. <a href="#main" style="color:var(--pk-d)">Kembali ke demo ↑</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -613,11 +663,11 @@
   </form>
 </div>
 
-<a class="tracker" id="tracker" href="#main" aria-label="Pelekat demo dikumpul"><span class="tr-e">🏅</span><b id="trk">0/2</b><span class="tr-t">pelekat</span></a>
+<a class="tracker" id="tracker" href="#main" aria-label="Pelekat demo dikumpul"><span class="tr-e">🏅</span><b id="trk">0/3</b><span class="tr-t">pelekat</span></a>
 <div class="burst" id="burst" role="status" aria-live="polite"></div>
 
 <div class="sticky" id="sticky">
-  <div class="p">BIJAKU<br><s class="was" data-h="asal" hidden></s><b data-h="baru">RM39.90</b></div>
+  <div class="p">BIJAKU<br><s class="was" data-h="asal" hidden></s><b data-h="baru">RM39.90</b><span class="baki" data-perintis hidden>Tinggal <span data-p="baki"></span> tempat perintis</span></div>
   <a class="btn btn-buy" data-buy href="#harga">Beli Sekarang</a>
 </div>
 
@@ -717,13 +767,14 @@
 
   // ============================================================
   //  STESEN DEMO: aplikasi sebenar (mod demo SOLO, level 1 sahaja) dalam bingkai telefon.
-  //  2 demo dalam garis masa: ABC Ceria (#main) & Teka Bunyi (#demo-bunyi).
+  //  3 demo dalam garis masa: ABC Ceria (#main), Dunia Haiwan (#demo-haiwan) & Teka Bunyi (#demo-bunyi).
   //  Hanya satu demo berjalan pada satu masa; demo yang ditatal keluar
   //  dari skrin dihentikan (jimat bateri & tiada suara bertindih).
   //  Habiskan level 1 -> pelekat (disimpan dalam pelayar ini sahaja).
   // ============================================================
   const PELEKAT = {
     abc: { n: 'Pelekat Huruf', e: '🔤' },
+    haiwan: { n: 'Pelekat Sahabat Haiwan', e: '🦁' },
     bunyi: { n: 'Pelekat Telinga Tajam', e: '👂' },
   };
   const TOTAL = Object.keys(PELEKAT).length;
@@ -769,6 +820,7 @@
       stk.classList.toggle('got', on);
       stk.querySelector('.stk-e').textContent = on ? pk.e : '🏅';
       stk.querySelector('.stk-t').textContent = on ? `${pk.n} dikumpul!` : 'Habiskan level 1, dapat pelekat!';
+      c.querySelector('.after').classList.toggle('show', on);
     });
     return n;
   }
@@ -801,7 +853,7 @@
     const n = render();
     fly(card.querySelector('.stk'), pk.e);
     tracker.classList.remove('bump'); void tracker.offsetWidth; tracker.classList.add('bump');
-    if (n >= TOTAL) say(`🎉 Wah, ${TOTAL}/${TOTAL} pelekat! Anak anda Juara Demo!<small>Ada ${27 - TOTAL} lagi permainan &amp; 2,000 level menunggu.</small><a href="#harga">Lihat harga</a>`, 6500);
+    if (n >= TOTAL) say(`🎉 Wah, ${TOTAL}/${TOTAL} pelekat! Anak anda Juara Demo!<small>Ada ${27 - TOTAL} lagi permainan &amp; 2,000 level menunggu.</small><a href="#harga" data-buy>Dapatkan BIJAKU sekarang</a>`, 9000);
     else {
       const next = cards.find((c) => !got[c.dataset.game]);
       say(`${pk.e} ${pk.n} dikumpul! (${n}/${TOTAL})<small>Teruskan bermain, atau cuba demo seterusnya ↓</small>${next ? `<a href="#${next.closest('section').id}">Demo seterusnya</a>` : ''}`);
