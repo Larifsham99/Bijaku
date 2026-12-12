@@ -14,7 +14,7 @@
 <style>
   /* LAMAN JUALAN · "Main Terus" (untuk pelawat dari video TikTok).
      Skrin pertama ialah permainan Teka Bunyi (bunyi sebenar dari aplikasi), bukan teks.
-     Selepas 3 soalan (atau "Langkau"), tawaran dipaparkan. Tiada font luar supaya laju
+     Selepas level 1 ABC Ceria (atau "Lihat harga"), ibu bapa ditanya reaksi anak, kemudian tawaran. Tiada font luar supaya laju
      dalam pelayar TikTok. Laman lama "Sehari Bersama Adik" kekal di sehari.html. */
   :root { --ink:#24224a; --soft:#5f5d82; --pk:#ff2d6f; --pkd:#c3124d; --yel:#ffd84d; --grn:#1fc77a; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -59,6 +59,12 @@
   .card { background:#fff; margin:-46px 14px 0; border-radius:26px; padding:20px; box-shadow:0 20px 40px -20px rgba(36,34,74,.5); position:relative; }
   .card + .card { margin-top:14px; }
   .card h2 { font-size:22px; margin:0 0 6px; line-height:1.2; }
+  .reaksi .r-sub { margin:0 0 12px; color:var(--soft); font-weight:600; font-size:15px; }
+  .r-opt { display:flex; align-items:center; gap:12px; width:100%; text-align:left; border:2px solid #ece7fb; background:#faf9ff; border-radius:16px; padding:12px 14px; margin-top:8px; font-family:inherit; font-size:16px; color:var(--ink); cursor:pointer; }
+  .r-opt span { font-size:28px; } .r-opt.on { border-color:var(--pk); background:#fff0f5; }
+  .r-ans { display:none; margin-top:14px; background:#fff8e1; border-radius:16px; padding:14px; font-weight:600; font-size:15px; }
+  .r-ans.show { display:block; } .r-ans p { margin:0 0 10px; } .r-ans .btn { font-size:17px; padding:13px; }
+  .no-reaksi .reaksi { display:none; }
   .stat { display:grid; grid-template-columns:repeat(3, 1fr); text-align:center; gap:6px; }
   .stat b { display:block; font-size:24px; } .stat span { font-size:12px; font-weight:700; color:var(--soft); }
   .shots { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; margin:18px -20px 6px; padding:0 20px 8px; }
@@ -124,14 +130,14 @@
 <section class="game" id="game" aria-label="Cuba demo ABC Ceria">
   <div class="hdr">
     <span class="logo"><img src="../icons/icon-192.png" alt="">BIJAKU</span>
-    <button class="skip" id="skip" type="button">Langkau →</button>
+    <button class="skip" id="skip" type="button">Lihat harga →</button>
   </div>
-  <div class="hook">Yang dalam video tu? Cuba sekarang 👇<br><small style="font-size:.62em;opacity:.75">Hulur telefon pada anak · level 1 percuma</small></div>
+  <div class="hook">Silakan berikan telefon kepada anak anda 👇<br><small style="display:block;font-size:.58em;line-height:1.3;opacity:.78;margin-top:4px">Biarkan si kecil mencuba sendiri, dan perhatikan reaksinya. Level 1 percuma.</small></div>
   <div class="frame" id="frame">
     <div class="load" id="load"><div><img src="../visual-assets/mascots/mimi.svg" alt="">Mimi sedang bersiap…</div></div>
-    <button class="done-go" id="doneGo" type="button">🎉 Alhamdulillah! Lihat 1,999 level lagi →</button>
+    <button class="done-go" id="doneGo" type="button">🎉 Sudah selesai! Ibu/ayah, sila tekan di sini</button>
   </div>
-  <div class="tip">🔊 Hidupkan bunyi · Ini aplikasi BIJAKU sebenar, bukan video</div>
+  <div class="tip">🔊 Mohon hidupkan bunyi · Ini aplikasi BIJAKU sebenar, bukan video</div>
 </section>
 
 <!-- 2 · TAWARAN -->
@@ -139,8 +145,17 @@
   <div class="top">
     <div class="conf" id="conf"></div>
     <img class="m" src="../visual-assets/mascots/mimi.svg" alt="">
-    <h1 id="winT">Alhamdulillah! <b>Pandai!</b> 🎉</h1>
-    <p id="winP">Itu baru level 1 ABC Ceria. Ada 1,999 level lagi menunggu.</p>
+    <h1 id="winT">Alhamdulillah, <b>si kecil berjaya!</b> 🎉</h1>
+    <p id="winP">Terima kasih kerana memberi peluang kepada anak anda mencuba BIJAKU.</p>
+  </div>
+
+  <div class="card reaksi" id="reaksi">
+    <h2>Bagaimana reaksi si kecil tadi?</h2>
+    <p class="r-sub">Pilih yang paling hampir. Kami cadangkan langkah yang sesuai untuk anda.</p>
+    <button class="r-opt" type="button" data-r="suka"><span>😍</span><b>Dia suka, mahu main lagi</b></button>
+    <button class="r-opt" type="button" data-r="lain"><span>🤔</span><b>Mahu cuba permainan lain dahulu</b></button>
+    <button class="r-opt" type="button" data-r="soalan"><span>💬</span><b>Saya ada soalan</b></button>
+    <div class="r-ans" id="rAns" aria-live="polite"></div>
   </div>
 
   <div class="card">
@@ -364,7 +379,8 @@
     if (frame) { frame.remove(); frame = null; } // hentikan suara aplikasi
     document.body.classList.add('won');
     if (!menang) {
-      $('winT').innerHTML = 'Ini <b>BIJAKU</b> 👋';
+      document.body.classList.add('no-reaksi');
+      $('winT').innerHTML = 'Selamat datang ke <b>BIJAKU</b> 👋';
       $('winP').textContent = 'Aplikasi belajar sambil bermain dalam Bahasa Melayu untuk anak 4–6 tahun.';
     } else {
       const c = ['#ffd84d', '#ff4f86', '#2fd28a', '#5aa6ff', '#fff'];
@@ -374,6 +390,19 @@
     scrollTo(0, 0);
   }
   $('skip').onclick = () => tawaran(false);
+  // reaksi anak -> langkah seterusnya yang paling sesuai
+  const WA = 'https://wa.me/60107708277?text=' + encodeURIComponent('Assalamualaikum, saya ada soalan tentang BIJAKU.');
+  const LANGKAH = {
+    suka: '<p>Alhamdulillah, gembira kami mendengarnya! Semua 27 permainan dan 2,000 level boleh dibuka dengan satu bayaran sahaja.</p><a class="btn" href="#harga" data-go-harga>Lihat harga &amp; cara dapatkan ↓</a>',
+    lain: '<p>Silakan. Anak anda boleh mencuba level 1 bagi permainan lain secara percuma, seperti Dunia Nombor dan Si Cilik Soleh.</p><a class="btn ghost" href="../index.html?demo">▶ Cuba permainan lain</a>',
+    soalan: `<p>Dengan senang hati. Sila lihat soalan lazim di bawah, atau hubungi kami terus melalui WhatsApp.</p><a class="btn ghost" href="${WA}" target="_blank" rel="noopener">💬 WhatsApp kami</a>`,
+  };
+  document.querySelectorAll('.r-opt').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.r-opt').forEach((x) => x.classList.toggle('on', x === b));
+    $('rAns').innerHTML = LANGKAH[b.dataset.r]; $('rAns').classList.add('show');
+    $('rAns').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+  $('rAns').addEventListener('click', (e) => { if (e.target.closest('[data-go-harga]')) { e.preventDefault(); $('harga').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   $('doneGo').onclick = () => tawaran(true);
   let terusTawaran = location.hash === '#harga';
   try { const t = +localStorage.getItem('bijaku-kuiz') || 0; if (t && Date.now() - t < 14 * 864e5) terusTawaran = true; } catch { /* */ }
