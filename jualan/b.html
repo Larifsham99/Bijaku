@@ -136,12 +136,37 @@
   .was { color:var(--soft); }
   .buy-err { color:#d33; font-weight:800; font-size:14px; min-height:1em; margin:4px 0 8px; }
   .pay-icons { display:flex; justify-content:center; gap:8px; margin-top:10px; } .pay-icons span { background:#f3f0fa; border-radius:8px; padding:4px 10px; font-weight:800; font-size:13px; }
+  /* ===== KESAN TATAL: kandungan muncul hidup bila ditatal ===== */
+  .scrollbar { position:fixed; left:0; top:0; height:5px; width:100%; z-index:60; background:linear-gradient(90deg, var(--pk), #ffb547, #2fd28a); transform-origin:0 50%; transform:scaleX(var(--p, 0)); display:none; }
+  .won .scrollbar { display:block; }
+  .rv { opacity:0; transform:translateY(34px); transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay:var(--d, 0s); }
+  .rv.rv-l { transform:translateX(-36px); } .rv.rv-r { transform:translateX(36px); }
+  .rv.rv-pop { transform:scale(.86); }
+  .rv.in { opacity:1; transform:none; }
+  .pt.in .ic { animation:icpop .7s cubic-bezier(.3,1.6,.5,1) both; animation-delay:calc(var(--d, 0s) + .15s); }
+  @keyframes icpop { 0% { transform:scale(.3) rotate(-25deg); } 60% { transform:scale(1.15) rotate(8deg); } 100% { transform:none; } }
+  .pt b { background:linear-gradient(transparent 62%, rgba(255,216,77,.0) 62%); transition:background .8s .4s; }
+  .pt.in b { background:linear-gradient(transparent 62%, rgba(255,216,77,.55) 62%); }
+  .card.price.in .price-amt { animation:bounce .9s cubic-bezier(.3,1.6,.5,1) .2s both; }
+  @keyframes bounce { 0% { transform:scale(.6); opacity:0; } 100% { transform:none; opacity:1; } }
+  .promo-tag { position:relative; overflow:hidden; }
+  .promo-tag::after { content:""; position:absolute; inset:0; background:linear-gradient(100deg, transparent 30%, rgba(255,255,255,.85) 50%, transparent 70%); transform:translateX(-100%); animation:shine 2.8s 1s infinite; }
+  @keyframes shine { 60%, 100% { transform:translateX(100%); } }
+  .close .masc img { animation:bob 2.4s ease-in-out infinite; } .close .masc img:nth-child(2n) { animation-delay:-1.2s; }
+  @keyframes bob { 50% { transform:translateY(-8px) rotate(-4deg); } }
+  .shots figure { transition:transform .5s cubic-bezier(.3,1.4,.5,1); } .shots.in figure { animation:slidein .7s cubic-bezier(.2,.8,.2,1) both; }
+  .shots.in figure:nth-child(2) { animation-delay:.08s } .shots.in figure:nth-child(3) { animation-delay:.16s } .shots.in figure:nth-child(4) { animation-delay:.24s } .shots.in figure:nth-child(5) { animation-delay:.32s } .shots.in figure:nth-child(6) { animation-delay:.4s }
+  @keyframes slidein { from { transform:translateX(80px) rotate(4deg); opacity:0; } to { transform:none; opacity:1; } }
+  .stat b { font-variant-numeric:tabular-nums; }
+  .bar { transform:translateY(110%); transition:transform .45s cubic-bezier(.2,.8,.2,1); } .bar.up { transform:none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity:1; transform:none; transition:none; } .bar { transform:none; transition:none; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; } }
 </style>
 </head>
 <body>
 <a class="paid-bar" id="paidBar" href="../mula/" hidden>🎉 Sudah bayar? <b>Buka &amp; pasang BIJAKU di sini →</b></a>
 
+<div class="scrollbar" id="sbar" aria-hidden="true"></div>
 <div class="app">
 <!-- 1 · PERMAINAN DAHULU -->
 <section class="game" id="game" aria-label="Cuba demo ABC Ceria">
@@ -176,7 +201,7 @@
   </div>
 
   <div class="card">
-    <div class="stat"><div><b>27</b><span>permainan</span></div><div><b>2,000</b><span>level</span></div><div><b>0</b><span>iklan</span></div></div>
+    <div class="stat"><div><b data-count="27">27</b><span>permainan</span></div><div><b data-count="2000">2,000</b><span>level</span></div><div><b data-count="0">0</b><span>iklan</span></div></div>
     <div class="shots">
       <figure><img src="img/abc.jpg" alt="" loading="lazy">ABC Ceria</figure>
       <figure><img src="img/nombor.jpg" alt="" loading="lazy">Dunia Nombor</figure>
@@ -423,10 +448,48 @@
     clearTimeout(autoT);
     autoT = setTimeout(() => tawaran(true), 7000); // masa untuk suara "Alhamdulillah! Wah, pandainya!"
   });
+
+  // ============================================================
+  //  KESAN TATAL: setiap kad, kelebihan & langkah muncul bila ditatal;
+  //  nombor dikira naik; bar kemajuan di atas; butang beli naik dari bawah.
+  // ============================================================
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function hidupkan() {
+    const set = (sel, cls = '', step = 0) => document.querySelectorAll(sel).forEach((el, i) => { el.classList.add('rv'); if (cls) el.classList.add(cls); if (step) el.style.setProperty('--d', `${(i % 4) * step}s`); });
+    set('.offer .card');
+    set('.offer .list li', 'rv-l', .07);
+    set('.best .pt', '', 0);
+    document.querySelectorAll('.best .pt').forEach((el, i) => el.classList.add(i % 2 ? 'rv-r' : 'rv-l'));
+    set('.steps li', 'rv-l', .1);
+    set('.card details', '', .05);
+    set('.vs > div', 'rv-pop', .12);
+    set('.close h2, .close p, .close .btn', 'rv-pop', .1);
+    const els = [...document.querySelectorAll('.rv, .shots')];
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      e.target.querySelectorAll?.('[data-count]').forEach(kira);
+    }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+    els.forEach((e) => io.observe(e));
+  }
+  function kira(el) {
+    const n = +el.dataset.count, t0 = performance.now(), ms = 1100;
+    if (!n) return;
+    const step = (t) => { const k = Math.min(1, (t - t0) / ms), v = Math.round(n * (1 - Math.pow(1 - k, 3))); el.textContent = v.toLocaleString('en'); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  const sbar = document.getElementById('sbar'), bar = document.querySelector('.bar');
+  addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    sbar.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h) : 0);
+  }, { passive: true });
   function tawaran(menang) {
     clearTimeout(autoT);
     if (frame) { frame.remove(); frame = null; } // hentikan suara aplikasi
     document.body.classList.add('won');
+    hidupkan();
+    setTimeout(() => bar.classList.add('up'), 900);
     if (!menang) {
       document.body.classList.add('no-reaksi');
       $('winT').innerHTML = 'Selamat datang ke <b>BIJAKU</b> 👋';
