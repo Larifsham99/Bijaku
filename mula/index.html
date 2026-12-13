@@ -58,6 +58,7 @@
   footer a { color: var(--purple); font-weight: 800; }
   @media (prefers-reduced-motion: reduce) { .logo { animation: none; } }
 </style>
+<script src="../js/piksel.js"></script>
 </head>
 <body>
 <header class="top">
@@ -244,6 +245,10 @@
         $('#tBuka').href = '../index.html?kod=' + encodeURIComponent(j.kod);
         $('#tSalin').onclick = async () => { try { await navigator.clipboard.writeText(j.kod); $('#tSalin').textContent = '✓ Kod disalin'; } catch { /* */ } };
         try { localStorage.removeItem('bijaku-beli'); } catch { /* */ }
+        try { // Meta Pixel: Purchase sekali sahaja bagi setiap pesanan (eventID = no. pesanan)
+          const kunci = 'bijaku-fb-beli-' + PESANAN;
+          if (window.fbq && !localStorage.getItem(kunci)) { fbq('track', 'Purchase', { value: Number(j.jumlah), currency: 'MYR', content_name: 'BIJAKU', content_type: 'product' }, { eventID: PESANAN }); localStorage.setItem(kunci, '1'); }
+        } catch { /* */ }
         return;
       }
       if (j && !j.ok) { papar('tBelum'); $('#tBelumT').textContent = 'Pesanan tidak dijumpai'; $('#tBelumP').textContent = 'Semak pautan dalam emel anda, atau WhatsApp kami.'; return; }
