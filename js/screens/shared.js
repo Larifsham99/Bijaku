@@ -4,7 +4,7 @@ import { go } from '../nav.js';
 import { AVATARS, COSTUMES, CHARACTERS } from '../data/content.js';
 import { speak, sfx } from '../audio.js';
 import { playerLevel } from '../store.js';
-import { DEMO_MAX, DEMO_TXT, SALES_URL, TRIAL } from '../demo.js';
+import { DEMO_MAX, DEMO_TXT, SALES_URL, TRIAL, LIMITED } from '../demo.js';
 import { tryKod, GUNA_KOD_LAMA, KOD_LAMA_TAMAT, TARIKH_LAMA_PAPAR } from '../akses.js';
 import { icon } from '../icons.js';
 
@@ -133,6 +133,16 @@ export function kodModal(opts = {}) {
     setTimeout(() => location.reload(), 1200);
   }
   return m;
+}
+
+// Ayat untuk ibu bapa selepas level terakhir yang dibuka dalam demo/percubaan (level 1).
+// Teks sahaja (tiada suara) kerana ia ditujukan kepada ibu bapa, bukan anak.
+export const PROMO_IBUBAPA = 'Macam mana Ibu Ayah? Berminat? Jangan tunggu-tunggu lagi, promosi ini bakal berakhir!';
+export function demoPromo(level) {
+  if (!LIMITED || level !== DEMO_MAX) return null;
+  return h('div', { class: 'demo-promo' },
+    h('p', {}, PROMO_IBUBAPA),
+    h('a', { class: 'btn green', href: SALES_URL, target: '_top', style: { textDecoration: 'none' } }, 'Dapatkan versi penuh'));
 }
 
 export function demoUpgrade(text = `Versi ${TRIAL ? 'percubaan' : 'demo'} membuka ${DEMO_TXT}.`) {
