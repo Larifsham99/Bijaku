@@ -10,6 +10,21 @@
   }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1143380974966917');
   fbq('track', 'PageView');
-  // laman jualan (bukan /mula/): pelawat melihat tawaran BIJAKU
-  if (location.pathname.includes('/jualan/')) fbq('track', 'ViewContent', { content_name: 'BIJAKU', content_type: 'product', currency: 'MYR' });
+  // laman jualan (bukan /mula/): pelawat melihat tawaran BIJAKU, dengan nilai = harga semasa dari pelayan
+  // (ikut tetapan /admin & kenaikan harga automatik; tiada harga ditetapkan dalam kod ini).
+  // window.__bijakuNilai turut digunakan oleh InitiateCheckout di laman jualan.
+  if (!location.pathname.includes('/jualan/')) return;
+  let dihantar = false;
+  const hantar = (nilai) => {
+    if (dihantar) return; dihantar = true;
+    const d = { content_name: 'BIJAKU', content_type: 'product', currency: 'MYR' };
+    if (nilai > 0) { d.value = nilai; window.__bijakuNilai = nilai; }
+    fbq('track', 'ViewContent', d);
+  };
+  setTimeout(() => hantar(0), 4000); // pelayan lambat/gagal: hantar tanpa nilai
+  const konfig = new URL('konfig.js', document.currentScript ? document.currentScript.src : location.origin + '/js/');
+  import(konfig.href)
+    .then(({ API_URL }) => API_URL && fetch(API_URL + '/api/harga').then((r) => r.json()))
+    .then((h) => hantar(h && h.ok && !h.bebas ? h.harga_sen / 100 : 0))
+    .catch(() => hantar(0));
 })();
