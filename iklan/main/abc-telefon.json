@@ -1,0 +1,22 @@
+{
+ "id": "abc-telefon",
+ "mode": "abc",
+ "dev": "telefon",
+ "skrip": "betul",
+ "dur": 9.228,
+ "soalan": "Ini huruf E. Mana satu lagi huruf E?",
+ "said": [
+  {
+   "text": "Bismillah. Ini huruf E. Mana satu lagi huruf E?",
+   "mood": "arahan",
+   "t": -0.16,
+   "end": 5.84
+  },
+  {
+   "text": "Huruf E! Hebatnya kamu!",
+   "mood": "pujian",
+   "t": 5.84,
+   "end": 9.23
+  }
+ ]
+}

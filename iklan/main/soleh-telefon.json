@@ -1,0 +1,22 @@
+{
+ "id": "soleh-telefon",
+ "mode": "soleh",
+ "dev": "telefon",
+ "skrip": "betul",
+ "dur": 9.433,
+ "soalan": "Masuk ke tandas, kita mulakan dengan kaki...",
+ "said": [
+  {
+   "text": "Bismillah. Masuk ke tandas, kita mulakan dengan kaki,",
+   "mood": "tenang",
+   "t": -0.15,
+   "end": 5.76
+  },
+  {
+   "text": "Kiri! Alhamdulillah, terbaik!",
+   "mood": "pujian",
+   "t": 5.76,
+   "end": 9.43
+  }
+ ]
+}

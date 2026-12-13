@@ -1,0 +1,28 @@
+{
+ "id": "haiwan-tablet",
+ "mode": "haiwan",
+ "dev": "tablet",
+ "skrip": "salah",
+ "dur": 14.388,
+ "soalan": "Mana ayam?",
+ "said": [
+  {
+   "text": "Bismillah. Mana ayam?",
+   "mood": "arahan",
+   "t": -0.16,
+   "end": 5.73
+  },
+  {
+   "text": "Bagus, cuba sekali lagi! Cuba tengok yang ini.",
+   "mood": "galakan",
+   "t": 5.73,
+   "end": 10.58
+  },
+  {
+   "text": "Ayam! Alhamdulillah, terbaik!",
+   "mood": "pujian",
+   "t": 10.58,
+   "end": 14.39
+  }
+ ]
+}
