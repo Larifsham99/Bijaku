@@ -2,9 +2,10 @@
 //  RAKAM KOLEKSI PUJIAN & KATA SEMANGAT (bahan iklan "suara keibuan")
 //  Satu klip MP4 (9:16, 1080x1920, dengan audio sebenar aplikasi) bagi setiap ayat
 //  PRAISE / ISLAMIC_PRAISE / ENCOURAGE / ISLAMIC_ENCOURAGE / TALK.done / TALK.doneAll.
-//    node iklan/alat/rakam-pujian.mjs            (15 klip permulaan, lihat PERMULAAN)
-//    node iklan/alat/rakam-pujian.mjs semua      (kesemua 34 ayat)
-//    node iklan/alat/rakam-pujian.mjs 3 7        (nombor tertentu dalam senarai penuh)
+//    node iklan/alat/rakam-pujian.mjs            (01-15: koleksi permulaan)
+//    node iklan/alat/rakam-pujian.mjs baki       (16-34: baki ayat)
+//    node iklan/alat/rakam-pujian.mjs semua      (01-34)
+//    node iklan/alat/rakam-pujian.mjs 3 7        (nombor fail tertentu)
 //  Hasil: iklan/pujian/NN-jenis-ayat.mp4 + iklan/pujian/SENARAI.md
 //  Audio dirakam dari dalam pelayar (semua bunyi ke satu AudioContext -> MediaRecorder),
 //  kemudian digabung dengan video Playwright guna ffmpeg.
@@ -33,12 +34,14 @@ const LIST = [
   ...TALK.doneAll.map((t, i) => ({ kind: 'done', jenis: 'level-sempurna', t, game: i % 2 ? 'kedai' : 'makmal' })),
 ];
 
-// Koleksi permulaan (15): campuran pujian, kata semangat & level selesai. Nombor ikut senarai penuh di atas.
-const PERMULAAN = [1, 2, 10, 13, 14, 18, 21, 22, 24, 27, 28, 29, 31, 32, 34];
+// Susunan koleksi (nombor fail tetap): 15 permulaan (campuran) dahulu = 01-15, baki 19 ayat = 16-34.
+const PERMULAAN = [1, 2, 10, 13, 14, 18, 21, 22, 24, 27, 28, 29, 31, 32, 34]; // indeks dalam LIST (bermula 1)
+const ORDER = [...PERMULAAN, ...LIST.map((_, i) => i + 1).filter((k) => !PERMULAAN.includes(k))]
+  .map((k, i) => { const x = LIST[k - 1]; const no = String(i + 1).padStart(2, '0'); return { ...x, no, file: `${no}-${x.jenis}-${slug(x.t)}.mp4` }; });
 const arg = process.argv.slice(2);
-const pick = arg[0] === 'semua' ? LIST.map((_, i) => i + 1) : arg.length ? arg.map(Number).filter(Boolean) : PERMULAAN;
-const todo = pick.map((k) => LIST[k - 1]).filter(Boolean)
-  .map((x, i) => ({ ...x, no: String(i + 1).padStart(2, '0'), file: `${String(i + 1).padStart(2, '0')}-${x.jenis}-${slug(x.t)}.mp4` }));
+const nos = arg[0] === 'semua' ? ORDER.map((_, i) => i + 1) : arg[0] === 'baki' ? ORDER.map((_, i) => i + 1).slice(15)
+  : arg.length ? arg.map(Number).filter(Boolean) : ORDER.map((_, i) => i + 1).slice(0, 15);
+const todo = nos.map((k) => ORDER[k - 1]).filter(Boolean);
 
 // ---- dipasang sebelum aplikasi dimuat: semua bunyi melalui satu AudioContext yang dirakam ----
 const INIT = (Z) => {
@@ -154,11 +157,14 @@ for (const it of todo) {
 await browser.close(); server.kill();
 rmSync(TMP, { recursive: true, force: true });
 
+// SENARAI.md meliputi semua fail yang ada dalam folder (bukan hanya yang dirakam kali ini)
 {
+  const heardOf = (x) => (x.kind === 'done' ? `Alhamdulillah! ${x.t}` : x.t);
   const md = ['# Koleksi suara pujian & kata semangat BIJAKU', '',
-    'Setiap klip: rakaman skrin sebenar aplikasi (9:16, 1080×1920) dengan suara asal "Aisyah". Jana semula: `node iklan/alat/rakam-pujian.mjs`.', '',
+    'Setiap klip: rakaman skrin sebenar aplikasi (9:16, 1080×1920) dengan suara asal "Aisyah". 01-15 koleksi permulaan, 16-34 baki ayat.',
+    'Jana semula: `node iklan/alat/rakam-pujian.mjs` (01-15), `... baki` (16-34), `... semua`.', '',
     '| No | Jenis | Ayat yang didengar | Fail |', '|---|---|---|---|',
-    ...rows.map((r) => `| ${r.no} | ${r.jenis} | ${r.heard || r.t} | \`${r.file}\` |`)];
+    ...ORDER.filter((x) => existsSync(join(OUT, x.file))).map((x) => `| ${x.no} | ${x.jenis} | ${heardOf(x)} | \`${x.file}\` |`)];
   writeFileSync(join(OUT, 'SENARAI.md'), md.join('\n') + '\n');
 }
 console.log(`Siap: ${rows.length} klip dalam iklan/pujian/`);
