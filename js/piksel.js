@@ -1,4 +1,4 @@
-// Meta Pixel BIJAKU (ID 1143380974966917): untuk mengukur & mengoptimumkan iklan Facebook/Instagram.
+// Meta Pixel BIJAKU (ID 3074354129576142): untuk mengukur & mengoptimumkan iklan Facebook/Instagram.
 // Dimuatkan pada laman jualan dan halaman Tahniah/pasang (/mula/) SAHAJA, bukan dalam aplikasi anak.
 // Tiada data peribadi (nama, emel, telefon) dihantar ke Meta; Purchase hanya membawa nilai RM & no. pesanan.
 (function () {
@@ -8,7 +8,7 @@
     if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
     t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
   }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1143380974966917');
+  fbq('init', '3074354129576142');
   fbq('track', 'PageView');
   // laman jualan (bukan /mula/): pelawat melihat tawaran BIJAKU, dengan nilai = harga semasa dari pelayan
   // (ikut tetapan /admin & kenaikan harga automatik; tiada harga ditetapkan dalam kod ini).
