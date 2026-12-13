@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:B;src:url(../../fonts/baloo2-latin.woff2) format('woff2');font-weight:400 800}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1080px;overflow:hidden;font-family:B,sans-serif;color:#24224a;position:relative;
+ background:radial-gradient(700px 500px at 50% 62%,#fff6d6 0,transparent 70%),linear-gradient(180deg,#ffe58a 0,#ffd84d 100%)}
+.dots i{position:absolute;border-radius:50%;opacity:.35}
+.q{position:absolute;top:54px;left:0;right:0;text-align:center}
+.q .k{display:inline-block;background:#24224a;color:#ffd84d;font-size:28px;font-weight:800;padding:6px 26px;border-radius:40px}
+h1{margin-top:14px;font-size:76px;line-height:1;font-weight:800}
+h1 em{font-style:normal;color:#ff2d6f}
+.q p{margin:14px auto 0;width:820px;font-size:30px;font-weight:600;color:#5f5d82;line-height:1.25}
+.ph{position:absolute;width:220px;height:476px;border-radius:40px;background:#24224a;padding:10px;box-shadow:0 26px 50px rgba(80,50,0,.35)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:31px;display:block}
+.tag{position:absolute;left:50%;top:-24px;transform:translateX(-50%);white-space:nowrap;color:#fff;font-size:28px;font-weight:800;
+ padding:4px 22px;border-radius:30px;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.m{position:absolute;filter:drop-shadow(0 10px 10px rgba(80,50,0,.3))}
+.foot{position:absolute;left:40px;right:40px;bottom:36px;height:120px;background:#fff;border-radius:34px;
+ display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px;box-shadow:0 10px 0 rgba(150,100,0,.25)}
+.logo{display:flex;gap:5px}.logo span{width:48px;height:54px;border-radius:12px;display:grid;place-items:center;font-size:34px;font-weight:800;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.pts{font-size:22px;font-weight:700;color:#5f5d82;line-height:1.25;text-align:center}
+.u{background:#ff2d6f;color:#fff;font-size:34px;font-weight:800;padding:6px 26px;border-radius:40px;box-shadow:0 6px 0 #c3124d}
+</style></head><body>
+<div class="dots" id="d"></div>
+<div class="q"><span class="k">Kenapa BIJAKU dicipta?</span>
+<h1>Supaya masa skrin<br>jadi <em>masa belajar.</em></h1>
+<p>Anak seronok bermain. Mak ayah tenang, sebab tiada iklan dan setiap arahan dibacakan dalam Bahasa Melayu.</p></div>
+<div class="ph" style="left:150px;top:420px;transform:rotate(-8deg)"><img src="../../jualan/img/soleh.jpg"><span class="tag" style="background:#1fc77a">Doa harian</span></div>
+<div class="ph" style="right:150px;top:420px;transform:rotate(8deg)"><img src="../../jualan/img/nombor.jpg"><span class="tag" style="background:#3b8cff">Nombor</span></div>
+<div class="ph" style="left:430px;top:395px;z-index:2"><img src="../../jualan/img/abc.jpg"><span class="tag" style="background:#ff4d6d">Huruf</span></div>
+<img class="m" src="../../visual-assets/mascots/mimi.svg" style="width:150px;left:20px;top:720px;z-index:3;transform:rotate(-10deg)">
+<img class="m" src="../../visual-assets/mascots/dino.svg" style="width:150px;right:20px;top:720px;z-index:3">
+<div class="foot" style="z-index:4">
+ <div class="logo"><span style="background:#ff4d6d">B</span><span style="background:#ffb020">I</span><span style="background:#1fc77a">J</span><span style="background:#3b8cff">A</span><span style="background:#8b5cf6">K</span><span style="background:#ff5fa2">U</span></div>
+ <div class="pts">27 permainan · 2,000 level<br>Anak 4–6 tahun</div>
+ <div class="u">bijaku.online/jualan</div>
+</div>
+<script>const d=document.getElementById('d'),c=['#fff','#ff9ab8','#fff'];for(let i=0;i<30;i++){const e=document.createElement('i');
+const z=10+i%5*8;e.style.width=e.style.height=z+'px';e.style.background=c[i%3];
+e.style.left=((Math.sin(i*12.99)*43758%1+1)%1*1080)+'px';e.style.top=((Math.sin(i*78.23)*12543%1+1)%1*1080)+'px';d.appendChild(e)}</script>
+</body></html>
