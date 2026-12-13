@@ -135,6 +135,10 @@
   .buy-f input:focus { outline:none; border-color:var(--pk); }
   .buy-price { display:flex; justify-content:center; align-items:baseline; gap:8px; margin:0 0 4px; }
   .buy-price b { font-size:30px; }
+  .buy-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:6px 0 8px; }
+  .buy-chips span { background:#eafaf1; color:#1a7a48; border-radius:999px; padding:4px 10px; font-weight:800; font-size:13px; }
+  .buy-urg { background:#fff3e0; color:#b4530a; border:2px dashed #ffb547; border-radius:14px; padding:7px 10px; font-weight:800; font-size:14px; margin:0 0 6px; }
+  .buy-tenang { font-size:14px; color:var(--soft); margin:0 0 4px; }
   .was { color:var(--soft); }
   .promo-f { text-align:left; margin:-4px 0 12px; }
   .promo-f summary { cursor:pointer; font-weight:800; font-size:14px; color:var(--pk-d, #7a4ee0); }
@@ -326,7 +330,10 @@
     <button class="pay-x" type="button" aria-label="Tutup" data-close>×</button>
     <div style="font-size:38px">🛒</div>
     <h3 id="buyT">Dapatkan BIJAKU</h3>
-    <div class="buy-price"><s class="was" data-h="asal" hidden></s><b data-h="baru">RM39.90</b><span style="color:var(--soft);font-size:14px">sekali bayar</span></div>
+    <div class="buy-price"><s class="was" data-h="asal" hidden></s><b data-h="baru">RM39.90</b></div>
+    <div class="buy-chips"><span>✅ Sekali bayar</span><span>🚫 Tiada yuran bulanan</span><span>📵 Tiada iklan</span></div>
+    <div class="buy-urg" data-perintis hidden>🔥 Harga perintis: tinggal <b data-p="baki"></b> tempat sebelum naik ke <span data-p="naik">RM49</span></div>
+    <p class="buy-tenang">💚 <b>Bayar sekali, tenang selamanya.</b> Tiada potongan bulanan, tiada caj tersembunyi.</p>
     <div class="buy-f">
       <label for="bNama">Nama ibu / bapa</label><input id="bNama" name="nama" autocomplete="name" required maxlength="60">
       <label for="bEmel">Emel (resit &amp; pautan kod dihantar ke sini)</label><input id="bEmel" name="emel" type="email" autocomplete="email" inputmode="email" required maxlength="100">
