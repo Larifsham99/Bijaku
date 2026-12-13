@@ -7,3 +7,4 @@
 - `alat/rec.mjs`: rakam halaman penyusun ikut garis masa (Playwright), kemudian ffmpeg gabung video + audio
 - `pujian/`: koleksi rakaman skrin suara pujian & kata semangat (34 klip MP4 9:16: 01-15 permulaan, 16-34 baki; dengan suara asal aplikasi, senarai dalam `pujian/SENARAI.md`)
 - `alat/rakam-pujian.mjs`: jana koleksi itu (`node iklan/alat/rakam-pujian.mjs`; `semua` untuk kesemua 34 ayat)
+- `bijaku-pujian-30s.mp4`: kompilasi 30 s suara pujian (betul -> dipuji, salah -> dipujuk, level selesai -> Alhamdulillah, kad penutup bijaku.online/jualan); jana semula `node iklan/alat/kompilasi-pujian.mjs`
