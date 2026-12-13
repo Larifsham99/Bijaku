@@ -5,5 +5,5 @@
 - `alat/music.py`: muzik latar ceria asli (tiada hak cipta)
 - `alat/mix.py`: garis masa audio (narator + suara aplikasi + bunyi + muzik dengan ducking) -> `garis-masa.json`
 - `alat/rec.mjs`: rakam halaman penyusun ikut garis masa (Playwright), kemudian ffmpeg gabung video + audio
-- `pujian/`: koleksi rakaman skrin suara pujian & kata semangat (15 klip MP4 9:16 dengan suara asal aplikasi, senarai dalam `pujian/SENARAI.md`)
+- `pujian/`: koleksi rakaman skrin suara pujian & kata semangat (34 klip MP4 9:16: 01-15 permulaan, 16-34 baki; dengan suara asal aplikasi, senarai dalam `pujian/SENARAI.md`)
 - `alat/rakam-pujian.mjs`: jana koleksi itu (`node iklan/alat/rakam-pujian.mjs`; `semua` untuk kesemua 34 ayat)
