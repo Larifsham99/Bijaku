@@ -176,6 +176,7 @@
   @media (prefers-reduced-motion: reduce) { .rv { opacity:1; transform:none; transition:none; } .bar { transform:none; transition:none; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; } }
 </style>
+<script src="../js/piksel.js"></script>
 </head>
 <body>
 <a class="paid-bar" id="paidBar" href="../mula/" hidden>🎉 Sudah bayar? <b>Buka &amp; pasang BIJAKU di sini →</b></a>
@@ -468,7 +469,8 @@
       if (j.baucar === false) { promo = null; promoHarga(); promoMsg(j.ralat, 'x'); document.getElementById('promoF').open = true; }
       if (!j.ok) throw new Error(j.ralat || 'Gagal');
       try { localStorage.setItem('bijaku-beli', String(Date.now())); localStorage.setItem('bijaku-pesanan', j.pesanan); } catch { /* */ }
-      location.href = j.url;
+      try { window.fbq && fbq('track', 'InitiateCheckout', { currency: 'MYR', content_name: 'BIJAKU' }); } catch { /* */ }
+      setTimeout(() => { location.href = j.url; }, 300); // beri masa Pixel menghantar acara sebelum ke ToyyibPay
     } catch (x) {
       err.textContent = x.message && x.message !== 'Failed to fetch' ? x.message : 'Tiada sambungan. Sila cuba lagi.';
       go.disabled = false; go.innerHTML = teksBayar;
