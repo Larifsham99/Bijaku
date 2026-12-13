@@ -4,7 +4,7 @@ import { h } from '../ui.js';
 import { go } from '../nav.js';
 import { speak, stopSpeak, sfx } from '../audio.js';
 import { DEMO_GAMES } from '../demo.js';
-import { charOf } from './shared.js';
+import { charOf, PROMO_IBUBAPA } from './shared.js';
 
 export function demoSplash(id) {
   const g = DEMO_GAMES[id];
@@ -39,7 +39,8 @@ export function demoEnd(id) {
     h('button', { class: 'ds-char', type: 'button', 'aria-label': `${ch.n}: dengar sekali lagi`, onclick: () => { sfx.tap(); talk(); } }, ch.e),
     h('div', { class: 'ds-bubble' }, h('b', {}, 'Alhamdulillah! Wah, pandainya!'), h('span', {}, 'Kamu dapat pelekat 🏅')),
     h('button', { class: 'btn green big ds-go', type: 'button', onclick: () => { sfx.tap(); stopSpeak(); go(g.route); } }, 'Main lagi ▶'),
-    h('div', { class: 'ds-hint' }, 'Ada 2,000 level lagi dalam BIJAKU penuh'));
+    h('div', { class: 'ds-hint' }, 'Ada 2,000 level lagi dalam BIJAKU penuh'),
+    h('div', { class: 'demo-promo' }, h('p', {}, PROMO_IBUBAPA)));
   setTimeout(talk, 450);
   return scr;
 }
