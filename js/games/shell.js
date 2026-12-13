@@ -9,7 +9,7 @@ import { icon } from '../icons.js';
 import { speak, sfx, haptic, stopSpeak } from '../audio.js';
 import { overLimit } from '../screens/timeout.js';
 import { LIMITED as DEMO, DEMO_MAX, demoDone } from '../demo.js';
-import { demoUpgrade } from '../screens/shared.js';
+import { demoUpgrade, demoPromo } from '../screens/shared.js';
 import { makeRng } from '../rng.js';
 import { cheer, ribbon, flashRibbon, RIBBON_WORDS, selfieButton, breakStreak, winBar } from '../cheer.js';
 import { shade } from '../brand.js';
@@ -131,6 +131,7 @@ export async function playScreen(id, n, onClean) {
       h('div', { class: 'gm-rays', 'aria-hidden': 'true' }),
       h('img', { class: 'gm-win-art', src: g.img, alt: '' }),
       ribbon(st === 3 ? 'Hebat!' : st === 2 ? 'Syabas!' : 'Tahniah!', { sub: `Level ${n} Selesai!`, stars: st }),
+      demoPromo(n),
       selfieButton(`${g.n} · Level ${n}`),
       res.first && n % 10 === 0 ? h('div', { class: 'gm-unlock' }, icon('medal'), `Bab "${g.chapters[chapterOf(n)]}" tamat!`) : null,
       winBar({ next: nextN ? () => go(`/g/${id}/${nextN}`) : null, replay: () => go(`/g/${id}/${n}`), map: () => go(`/g/${id}`) }));

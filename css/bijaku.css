@@ -556,6 +556,8 @@ html:has(.lp-screen) body { background: #e9f8ff; }
 .ds-bubble b { display: block; font-size: 21px; color: var(--c); filter: brightness(.8); margin-bottom: 2px; }
 .ds-go { font-size: 26px !important; padding: 16px 38px !important; animation: pulse 1.3s ease-in-out infinite; }
 .ds-hint { font-size: 14px; font-weight: 700; color: #6b628c; }
+.demo-promo { display: flex; flex-direction: column; gap: 8px; align-items: center; max-width: 340px; padding: 10px 14px; border-radius: 16px; background: #fff3c4; border: 2px dashed #ffb400; text-align: center; }
+.demo-promo p { margin: 0; font-size: 15px; font-weight: 800; color: #6b3d00; line-height: 1.35; }
 .ds-sparkles { position: absolute; inset: 0; pointer-events: none; }
 .ds-sparkles > * { position: absolute; font-size: 26px; animation: float 3s ease-in-out infinite; opacity: .85; }
 .ds-sparkles > :nth-child(1) { left: 8%; top: 10%; } .ds-sparkles > :nth-child(2) { right: 10%; top: 16%; animation-delay: -1s; }

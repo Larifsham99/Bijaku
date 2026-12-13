@@ -17,7 +17,7 @@ import { overLimit } from './timeout.js';
 import { todayKey } from '../ui.js';
 import { dailySet, DAILY_REWARD } from './daily.js';
 import { demoLocked, demoDone } from '../demo.js';
-import { demoUpgrade } from './shared.js';
+import { demoUpgrade, demoPromo } from './shared.js';
 import { autoFit } from '../fit.js';
 
 let active = null; // sesi aktif (untuk pembersihan dan ujian)
@@ -271,6 +271,7 @@ function showLevelDone({ p, mode, level, stars, rewards, totalMistakes, special 
       alh ? h('div', { class: 'win-alh' }, 'Alhamdulillah!') : null,
       ribbon(totalMistakes === 0 ? 'Hebat!' : pick(['Tahniah!', 'Syabas!', 'Bagus!', 'Terbaik!']), { sub: `Level ${level} Selesai!`, stars: totalMistakes === 0 ? 3 : totalMistakes <= 2 ? 2 : 1 })),
     h('p', {}, msg),
+    demoPromo(level),
     selfieButton(`${mode.n} · Level ${level}`),
     h('div', { class: 'reward-list' }, rewards.map((r) => h('span', { class: 'pill', style: r.big ? { background: '#fff3c4' } : null }, r.e === '🪙' ? icon('coin') : emo(r.e), r.n))),
     rewards.find((r) => r.cert) ? h('button', { class: 'btn purple', type: 'button', onclick: () => { m.close(); go('/sijil/' + mode.id); } }, emo('📜'), 'Lihat sijil') : null,
