@@ -21,5 +21,5 @@ Anak belajar dengan rasa yakin, bukan takut salah.
 ✅ Satu pembelian untuk sampai 10 peranti
 ✅ RM39.90 sekali bayar, bukan langganan
 
-Cuba Level 1 percuma dulu, dengar sendiri suara dia 👇
+Download demo PERCUMA dulu, dengar sendiri suara dia 👇
 https://bijaku.online/jualan/

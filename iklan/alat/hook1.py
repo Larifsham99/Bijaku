@@ -178,6 +178,13 @@ def items_img(active):
 ITEM_IMGS = [items_img(i) for i in range(4)]
 BADGES = [pill('0 iklan', 66, WHITE, CORAL, padx=52, pady=16), pill('Main tanpa internet', 66, WHITE, PURPLE, padx=52, pady=16), pill('10 peranti', 66, WHITE, GREEN, padx=52, pady=16)]
 
+def download_icon(sz=50, color=WHITE):
+    im = Image.new('RGBA', (sz, sz), (0, 0, 0, 0)); d = ImageDraw.Draw(im); s = sz / 50
+    d.rounded_rectangle((21 * s, 3 * s, 29 * s, 27 * s), 3 * s, fill=color)
+    d.polygon([(10 * s, 22 * s), (40 * s, 22 * s), (25 * s, 37 * s)], fill=color)
+    d.rounded_rectangle((5 * s, 40 * s, 45 * s, 47 * s), 3 * s, fill=color)
+    return im
+
 def end_card():
     cw, ch = 840, 900
     card = Image.new('RGBA', (cw, ch), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
@@ -189,7 +196,7 @@ def end_card():
                      (text_img(['RM39.90'], 150, CORAL), 20), (text_img(['sekali bayar'], 54, NAVY), 0)]:
         y += gap; card.alpha_composite(img, ((cw - img.width) // 2, y)); y += img.height + 6
     y += 22
-    p1 = pill('Cuba Level 1 percuma', 52, WHITE, GREEN, padx=44, pady=14); card.alpha_composite(p1, ((cw - p1.width) // 2, y)); y += p1.height + 18
+    p1 = pill('Download demo PERCUMA', 54, WHITE, GREEN, padx=44, pady=16, icon=download_icon(50)); card.alpha_composite(p1, ((cw - p1.width) // 2, y)); y += p1.height + 18
     p2 = pill('bijaku.online/jualan', 56, WHITE, PURPLE, padx=44, pady=14); card.alpha_composite(p2, ((cw - p2.width) // 2, y)); y += p2.height + 40
     return card.crop((0, 0, cw, y))
 CARD = end_card()
