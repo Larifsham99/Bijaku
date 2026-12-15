@@ -6,3 +6,4 @@
 - `alat/music.py`: muzik latar ceria asli (tiada hak cipta)
 - `alat/mix.py`: garis masa audio (narator + suara aplikasi + bunyi + muzik dengan ducking) -> `garis-masa.json`
 - `alat/rec.mjs`: rakam halaman penyusun ikut garis masa (Playwright), kemudian ffmpeg gabung video + audio
+- `bijaku-hook1-pujuk.mp4`: Hook #1 (9:16, 1080×1920, 32 s), "Dengar apa app ni cakap bila anak saya salah…". Tiada narator; suara app (klip pujian 07, 01, 11, 14) + teks skrin + muzik asli dengan ducking. Muka depan: `bijaku-hook1-pujuk-muka-depan.png`. Caption: `bijaku-hook1-pujuk-caption.md`. Semakan zon selamat Meta Reels + TikTok (teks dalam x 65–940, y 270–1250): `semakan-zon/` (bukan sebahagian video). Jana semula: `python3 iklan/alat/hook1.py` (perlu ffmpeg, Pillow, numpy, fonttools, brotli).

@@ -1,0 +1,28 @@
+{
+ "id": "bunyi-telefon",
+ "mode": "bunyi",
+ "dev": "telefon",
+ "skrip": "betul",
+ "dur": 9.881,
+ "soalan": "Dengar baik-baik, ya. Ini bunyi apa?",
+ "said": [
+  {
+   "text": "Bismillah. Dengar baik-baik, ya. Ini bunyi apa?",
+   "mood": "arahan",
+   "t": -0.16,
+   "end": 4.3
+  },
+  {
+   "text": "Mbeee!",
+   "mood": "arahan",
+   "t": 4.3,
+   "end": 7.07
+  },
+  {
+   "text": "Kambing! Syabas!",
+   "mood": "pujian",
+   "t": 7.07,
+   "end": 9.88
+  }
+ ]
+}

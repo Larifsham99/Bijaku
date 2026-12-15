@@ -1,0 +1,28 @@
+{
+ "id": "warna-tablet",
+ "mode": "warna",
+ "dev": "tablet",
+ "skrip": "salah",
+ "dur": 13.683,
+ "soalan": "Mana warna ungu?",
+ "said": [
+  {
+   "text": "Bismillah. Mana warna ungu?",
+   "mood": "arahan",
+   "t": -0.17,
+   "end": 6.03
+  },
+  {
+   "text": "Bagus, cuba sekali lagi! Cuba tengok yang ini.",
+   "mood": "galakan",
+   "t": 6.03,
+   "end": 10.9
+  },
+  {
+   "text": "Ungu! Bagus, sayang!",
+   "mood": "pujian",
+   "t": 10.9,
+   "end": 13.68
+  }
+ ]
+}
