@@ -1,6 +1,7 @@
-# Iklan Hook #1 "Dengar apa app ni cakap bila anak saya salah…" (9:16, 1080x1920, ~32 s)
+# Iklan Hook #1 "Dengar apa app ni cakap bila anak saya salah…" (~32 s) dalam 3 format: 9:16, 1:1, 16:9
 # Suara app ialah bintangnya: tiada narator. Bahan: iklan/pujian/*.mp4, iklan/main/*.mp4, muzik asli alat/music.py.
-# Guna:  python3 iklan/alat/hook1.py            -> iklan/bijaku-hook1-pujuk.mp4 + muka depan + semakan zon
+# Guna:  python3 iklan/alat/hook1.py [9x16|1x1|16x9]  (lalai 9x16)
+#        -> iklan/bijaku-hook1-pujuk[-1x1|-16x9].mp4 + muka depan + semakan zon (iklan/semakan-zon/)
 # Perlu: ffmpeg, Pillow, numpy, fonttools+brotli (untuk tukar fonts/baloo2-latin.woff2 -> ttf)
 import os, sys, json, subprocess, tempfile, wave
 import numpy as np
@@ -9,8 +10,21 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 IK = os.path.join(ROOT, 'iklan')
 TMP = tempfile.mkdtemp(prefix='hook1-')
-W, H, FPS = 1080, 1920, 30
-SAFE = (65, 270, 940, 1250)  # x0, y0, x1, y1: semua teks mesti dalam kotak ini
+FPS = 30
+FMT = sys.argv[1] if len(sys.argv) > 1 else '9x16'
+# SAFE = x0, y0, x1, y1: semua teks mesti dalam kotak ini.
+#  9:16 = gabungan zon Meta Reels + TikTok; 1:1 & 16:9 = margin ~5-6% (suapan/in-stream).
+# SIDE = teks di kiri, telefon di kanan (1:1 & 16:9).
+CFG = {
+    '9x16': dict(W=1080, H=1920, SAFE=(65, 270, 940, 1250), FS=1.0, MAXW=780, CX=502, SIDE=False,
+                 SCR=(600, 944), SM=(520, 800), PH_CX=540, suffix=''),
+    '1x1':  dict(W=1080, H=1080, SAFE=(60, 60, 1020, 1020), FS=0.9, MAXW=470, CX=310, SIDE=True,
+                 SCR=(420, 662), PH_CX=790, suffix='-1x1'),
+    '16x9': dict(W=1920, H=1080, SAFE=(96, 54, 1824, 1026), FS=1.4, MAXW=940, CX=650, SIDE=True,
+                 SCR=(560, 882), PH_CX=1490, suffix='-16x9'),
+}[FMT]
+W, H, SAFE, FS, SIDE, SUF = CFG['W'], CFG['H'], CFG['SAFE'], CFG['FS'], CFG['SIDE'], CFG['suffix']
+def z(n): return int(round(n * FS))
 NAVY, CORAL, PURPLE, GREEN, WHITE = (43, 34, 87), (240, 82, 96), (123, 77, 224), (34, 166, 98), (255, 255, 255)
 
 def P(*a): return os.path.join(IK, *a)
@@ -41,6 +55,7 @@ def make_bg():
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     for cx, cy, r, c in [(90, 180, 150, (255, 200, 220, 90)), (1000, 420, 120, (200, 190, 255, 90)), (60, 1350, 130, (190, 230, 255, 90)),
                          (1010, 1500, 170, (255, 214, 180, 80)), (920, 120, 70, (255, 230, 150, 90)), (180, 1800, 110, (210, 200, 255, 80))]:
+        cx, cy = cx / 1080 * W, cy / 1920 * H
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=c)
     ov = ov.filter(ImageFilter.GaussianBlur(30))
     return Image.alpha_composite(img, ov).convert('RGB')
@@ -151,32 +166,41 @@ def speaker_icon(sz=46, color=PURPLE):
     return im
 
 # ---------- aset teks siap ----------
-CX = 502  # pusat kotak selamat (65..940)
-MAXW = 780
-HOOK = text_img([[('Dengar apa app ni cakap', NAVY)], [('bila anak saya ', NAVY), ('salah…', CORAL)]], 70, NAVY)
+CX = CFG['CX']      # pusat lajur teks
+MAXW = CFG['MAXW']  # lebar maksimum teks
+def fit(img, maxw=None):
+    maxw = maxw or MAXW
+    if img.width <= maxw: return img
+    return img.resize((maxw, int(img.height * maxw / img.width)), Image.LANCZOS)
+if FMT == '1x1':
+    HOOK = text_img([[('Dengar apa app', NAVY)], [('ni cakap bila', NAVY)], [('anak saya ', NAVY), ('salah…', CORAL)]], z(70), NAVY)
+else:
+    HOOK = text_img([[('Dengar apa app ni cakap', NAVY)], [('bila anak saya ', NAVY), ('salah…', CORAL)]], z(70), NAVY)
+HOOK = fit(HOOK)
 def quote_block(label, quote, qcolor=PURPLE, qsize=64):
-    lab = pill(label, 38, WHITE, PURPLE, padx=28, pady=10, icon=speaker_icon(40, WHITE))
-    q = text_img(wrap(quote, font(qsize), MAXW), qsize, qcolor, lh=1.08)
+    qsize = z(qsize)
+    lab = fit(pill(label, z(38), WHITE, PURPLE, padx=z(28), pady=z(10), icon=speaker_icon(z(40), WHITE)))
+    q = fit(text_img(wrap(quote, font(qsize), MAXW - 20), qsize, qcolor, lh=1.08))
     img = Image.new('RGBA', (max(lab.width, q.width), lab.height + 14 + q.height), (0, 0, 0, 0))
     img.alpha_composite(lab, ((img.width - lab.width) // 2, 0)); img.alpha_composite(q, ((img.width - q.width) // 2, lab.height + 14))
     return img
 Q07 = quote_block('Suara app bila anak salah', '“Tidak mengapa, cuba lagi. Insya-Allah boleh!”', CORAL, 60)
 Q01 = quote_block('Anak cuba lagi… bila betul', '“Alhamdulillah, betul!”', GREEN, 72)
 Q11 = quote_block('Suara app', '“Tak apa, sayang. Kita cuba lagi, ya?”', PURPLE, 54)
-BUKAN = text_img(['Bukan marah.'], 116, NAVY)
-DIPUJUK = text_img(['Dipujuk.'], 150, CORAL)
+BUKAN = fit(text_img(['Bukan marah.'], z(116), NAVY))
+DIPUJUK = fit(text_img(['Dipujuk.'], z(150), CORAL))
 ITEMS = ['Huruf', 'Nombor', 'Logik', 'Doa & adab']
 def items_img(active):
-    rows = [[0, 1], [2, 3]]; lines = []
+    rows = [[0], [1], [2], [3]] if FMT == '1x1' else [[0, 1], [2, 3]]; lines = []
     for r in rows:
         l = []
         for j, i in enumerate(r):
             if j: l.append(('  •  ', (170, 160, 200)))
             l.append((ITEMS[i], CORAL if i == active else NAVY))
         lines.append(l)
-    return text_img(lines, 84, NAVY, lh=1.05)
+    return fit(text_img(lines, z(84), NAVY, lh=1.05))
 ITEM_IMGS = [items_img(i) for i in range(4)]
-BADGES = [pill('0 iklan', 66, WHITE, CORAL, padx=52, pady=16), pill('Main tanpa internet', 66, WHITE, PURPLE, padx=52, pady=16), pill('10 peranti', 66, WHITE, GREEN, padx=52, pady=16)]
+BADGES = [fit(pill(txt, z(66), WHITE, c, padx=z(52), pady=z(16))) for txt, c in [('0 iklan', CORAL), ('Main tanpa internet', PURPLE), ('10 peranti', GREEN)]]
 
 def download_icon(sz=50, color=WHITE):
     im = Image.new('RGBA', (sz, sz), (0, 0, 0, 0)); d = ImageDraw.Draw(im); s = sz / 50
@@ -200,10 +224,15 @@ def end_card():
     p2 = pill('bijaku.online/jualan', 56, WHITE, PURPLE, padx=44, pady=14); card.alpha_composite(p2, ((cw - p2.width) // 2, y)); y += p2.height + 40
     return card.crop((0, 0, cw, y))
 CARD = end_card()
+_k = min(1.0, (SAFE[2] - SAFE[0] - 20) / CARD.width, (SAFE[3] - SAFE[1] - 20) / CARD.height)
+if _k < 1: CARD = CARD.resize((int(CARD.width * _k), int(CARD.height * _k)), Image.LANCZOS)
 
 # ---------- garis masa ----------
-SCR_W, SCR_H = 600, 944            # skrin telefon besar (apl 1080x1920 dipotong atas ~1700 px)
-SM_W, SM_H = 520, 800              # skrin telefon kecil
+SCR_W, SCR_H = CFG['SCR']          # skrin telefon besar (apl 1080x1920 dipotong atas ~1700 px)
+SM_W, SM_H = CFG.get('SM', CFG['SCR'])  # skrin telefon kecil (9:16 sahaja)
+PH_CX = CFG['PH_CX']
+PH_SIDE_TOP = (H - SCR_H - 2 * BEZ) // 2  # 1:1 & 16:9: telefon di tengah menegak
+FK = SCR_W / 600                   # skala jari
 SEG = [  # (mula, tamat, nama)
     (0.0, 5.4, 'salah'), (5.4, 9.6, 'betul'), (9.6, 15.0, 'pujuk'), (15.0, 21.0, 'montaj'), (21.0, 26.2, 'lencana'), (26.2, 32.0, 'penutup')]
 TOTAL = 32.0
@@ -211,7 +240,7 @@ MONTAJ = [(P('main', 'abc-telefon.mp4'), 3.6), (pujian('04'), 0.3), (pujian('05'
 
 def finger_at(canvas, x, y, press):
     """x,y = kedudukan hujung jari pada kanvas; press 0..1 = animasi tekan + riak."""
-    s = 1 - 0.12 * press
+    s = (1 - 0.12 * press) * FK
     h = HAND.resize((int(120 * s), int(120 * s)), Image.LANCZOS)
     if press > 0:
         r = int(20 + 50 * press); a = int(220 * (1 - press))
@@ -241,44 +270,52 @@ def render():
     nfr = int(TOTAL * FPS)
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                             '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', os.path.join(TMP, 'video.mp4')], stdin=subprocess.PIPE)
-    PH_TOP = 600  # atas telefon besar
+    PH_TOP = PH_SIDE_TOP if SIDE else 600  # atas telefon besar
+    CY = H // 2
+    def ytop(*imgs, gap=0):  # SIDE: atas blok berpusat menegak
+        return CY - (sum(i.height for i in imgs) + gap * (len(imgs) - 1)) // 2
     for fi in range(nfr):
         t = fi / FPS
         cv = BG.copy().convert('RGBA')
         if t < 5.4:  # 1. jawapan salah + suara 07
             s = src('07', pujian('07'), 0.45, SCR_W, SCR_H)
-            ox, oy = put_phone(cv, s.next(), 540, PH_TOP); sc = s.scale
+            ox, oy = put_phone(cv, s.next(), PH_CX, PH_TOP); sc = s.scale
             bay = (ox + 925 * sc, oy + 1125 * sc)
             fp = finger_path(t, [(0.0, bay[0] + 160, bay[1] + 260, 0), (0.22, *bay, 0), (1.12, *bay, 0), (1.6, *bay, 0), (1.9, bay[0] + 200, bay[1] + 320, 0)])
             if fp: finger_at(cv, *fp, press_amt(t, [0.27, 1.17]))
-            if t < 2.7: place(cv, HOOK, CX, 300, t, 'hook', 1.0, fade(t, 0, 2.7, 0, 0.2))
-            else: place(cv, Q07, CX, 300, t, 'q07', pop(t, 2.7), 1.0)
+            if t < 2.7: place(cv, HOOK, CX, ytop(HOOK) if SIDE else 300, t, 'hook', 1.0, fade(t, 0, 2.7, 0, 0.2))
+            else: place(cv, Q07, CX, ytop(Q07) if SIDE else 300, t, 'q07', pop(t, 2.7), 1.0)
         elif t < 9.6:  # 2. cuba lagi -> betul, reben Hebat! + suara 01
             s = src('16', pujian('16'), 0.1, SCR_W, SCR_H)
-            ox, oy = put_phone(cv, s.next(), 540, PH_TOP); sc = s.scale
+            ox, oy = put_phone(cv, s.next(), PH_CX, PH_TOP); sc = s.scale
             rm1, bay = (ox + 540 * sc, oy + 1500 * sc), (ox + 925 * sc, oy + 1125 * sc)
             fp = finger_path(t, [(5.4, rm1[0] + 150, rm1[1] + 250, 0), (5.55, *rm1, 0), (5.75, *rm1, 0), (5.92, *bay, 0), (6.25, *bay, 0), (6.6, bay[0] + 200, bay[1] + 320, 0)])
             if fp: finger_at(cv, *fp, press_amt(t, [5.6, 5.95]))
-            place(cv, Q01, CX, 330, t, 'q01', pop(t, 5.45))
+            place(cv, Q01, CX, ytop(Q01) if SIDE else 330, t, 'q01', pop(t, 5.45))
         elif t < 15.0:  # 3. Bukan marah. Dipujuk. + suara 11
             s = src('11', pujian('11'), 0.3, SM_W, SM_H)
-            put_phone(cv, s.next(), 540, 880)
-            place(cv, BUKAN, CX, 300, t, 'bukan', pop(t, 9.7))
-            place(cv, DIPUJUK, CX, 440, t, 'dipujuk', pop(t, 10.3, 0.45))
-            if t >= 10.9: place(cv, Q11, CX, 650, t, 'q11', pop(t, 10.9))
+            if SIDE:
+                put_phone(cv, s.next(), PH_CX, PH_TOP)
+                y0 = ytop(BUKAN, DIPUJUK, Q11, gap=z(30)); y1 = y0 + BUKAN.height + z(30); y2 = y1 + DIPUJUK.height + z(30)
+            else:
+                put_phone(cv, s.next(), 540, 880); y0, y1, y2 = 300, 440, 650
+            place(cv, BUKAN, CX, y0, t, 'bukan', pop(t, 9.7))
+            place(cv, DIPUJUK, CX, y1, t, 'dipujuk', pop(t, 10.3, 0.45))
+            if t >= 10.9: place(cv, Q11, CX, y2, t, 'q11', pop(t, 10.9))
         elif t < 21.0:  # 4. montaj
             i = min(3, int((t - 15.0) / 1.5)); path, ss = MONTAJ[i]
             s = src(f'm{i}', path, ss, SCR_W, SCR_H)
-            put_phone(cv, s.next(), 540, PH_TOP)
-            place(cv, ITEM_IMGS[i], CX, 320, t, 'items', pop(t, 15.0, 0.3) if i == 0 else 1.0)
+            put_phone(cv, s.next(), PH_CX, PH_TOP)
+            place(cv, ITEM_IMGS[i], CX, ytop(ITEM_IMGS[i]) if SIDE else 320, t, 'items', pop(t, 15.0, 0.3) if i == 0 else 1.0)
         elif t < 26.2:  # 5. lencana + suara 14
             s = src('14', pujian('14'), 0.9, SM_W, SM_H)
-            put_phone(cv, s.next(), 540, 760)
-            y = 300
+            put_phone(cv, s.next(), PH_CX, PH_TOP if SIDE else 760)
+            y = ytop(*BADGES, gap=z(26)) if SIDE else 300
             for j, b in enumerate(BADGES):
-                place(cv, b, CX, y, t, f'badge{j}', pop(t, 21.1 + 0.55 * j)); y += b.height + 22
+                place(cv, b, CX, y, t, f'badge{j}', pop(t, 21.1 + 0.55 * j)); y += b.height + z(26 if SIDE else 22)
         else:  # 6. penutup
-            place(cv, CARD, CX, 320, t, 'card', pop(t, 26.25, 0.45))
+            if SIDE: place(cv, CARD, W // 2, (H - CARD.height) // 2, t, 'card', pop(t, 26.25, 0.45))
+            else: place(cv, CARD, CX, 320, t, 'card', pop(t, 26.25, 0.45))
         cv = cv.convert('RGB')
         if fi in KEYFRAMES: cv.save(os.path.join(TMP, f'kf_{fi}.png'))
         enc.stdin.write(cv.tobytes())
@@ -332,33 +369,39 @@ def check_and_sheet(outdir):
         d = ImageDraw.Draw(im)
         for b in TEXT_BOXES:
             if abs(b[0] - t) < 1e-6: d.rectangle(b[1:5], outline=(0, 160, 0, 255), width=3)
-        d.rounded_rectangle((20, 1830, 300, 1900), 20, fill=(0, 0, 0, 200)); d.text((40, 1836), f'{t:.0f} s', font=font(52), fill=WHITE)
-        tiles.append(im.convert('RGB').resize((360, 640), Image.LANCZOS))
-    sheet = Image.new('RGB', (360 * 4 + 50, 640 * 2 + 30), WHITE)
-    for i, tl in enumerate(tiles): sheet.paste(tl, (10 + (i % 4) * 370, 10 + (i // 4) * 650))
-    sheet.save(os.path.join(outdir, 'hook1-pujuk-zon-selamat.png'))
+        d.rounded_rectangle((20, H - 90, 300, H - 20), 20, fill=(0, 0, 0, 200)); d.text((40, H - 84), f'{t:.0f} s', font=font(52), fill=WHITE)
+        tw = 360 if H > W else 480; th = int(tw * H / W)
+        tiles.append(im.convert('RGB').resize((tw, th), Image.LANCZOS))
+    tw, th = tiles[0].size
+    sheet = Image.new('RGB', ((tw + 10) * 4 + 10, (th + 10) * 2 + 10), WHITE)
+    for i, tl in enumerate(tiles): sheet.paste(tl, (10 + (i % 4) * (tw + 10), 10 + (i // 4) * (th + 10)))
+    sheet.save(os.path.join(outdir, f'hook1-pujuk{SUF}-zon-selamat.png'))
     return bad
 
 def thumbnail(path):
     cv = BG.copy().convert('RGBA')
     s = Src(pujian('16'), 1.6, SCR_W, SCR_H); fr = s.next(); s.p.kill()
-    put_phone(cv, fr, 540, 600)
     TEXT_BOXES.clear()
-    place(cv, HOOK, CX, 300, -1, 'hook')
-    sub = pill('Bukan marah. Dipujuk.', 54, WHITE, CORAL, padx=36, pady=12)
-    place(cv, sub, CX, 300 + HOOK.height + 26, -1, 'sub')
+    sub = fit(pill('Bukan marah. Dipujuk.', z(54), WHITE, CORAL, padx=z(36), pady=z(12)))
+    if SIDE:
+        put_phone(cv, fr, PH_CX, PH_SIDE_TOP)
+        y = H // 2 - (HOOK.height + z(26) + sub.height) // 2
+    else:
+        put_phone(cv, fr, 540, 600); y = 300
+    place(cv, HOOK, CX, y, -1, 'hook')
+    place(cv, sub, CX, y + HOOK.height + z(26), -1, 'sub')
     cv = cv.convert('RGB'); cv.save(path)
-    zone_overlay(cv).convert('RGB').save(os.path.join(IK, 'semakan-zon', 'hook1-pujuk-muka-depan-zon.png'))
+    zone_overlay(cv).convert('RGB').save(os.path.join(IK, 'semakan-zon', f'hook1-pujuk{SUF}-muka-depan-zon.png'))
     return [b for b in TEXT_BOXES if b[1] < SAFE[0] or b[2] < SAFE[1] or b[3] > SAFE[2] or b[4] > SAFE[3]]
 
 if __name__ == '__main__':
-    out = P('bijaku-hook1-pujuk.mp4')
+    out = P(f'bijaku-hook1-pujuk{SUF}.mp4')
     render(); a = audio()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(TMP, 'video.mp4'), '-i', a, '-map', '0:v', '-map', '1:a',
                     '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
                     '-movflags', '+faststart', '-shortest', out], check=True)
     bad = check_and_sheet(P('semakan-zon'))
-    bad2 = thumbnail(P('bijaku-hook1-pujuk-muka-depan.png'))
+    bad2 = thumbnail(P(f'bijaku-hook1-pujuk{SUF}-muka-depan.png'))
     print('siap:', out)
     print('teks luar zon selamat:', len(bad) + len(bad2))
     for b in (bad + bad2)[:10]: print('  ', b)
