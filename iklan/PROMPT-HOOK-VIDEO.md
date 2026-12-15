@@ -43,7 +43,7 @@ TUGAS:
    - mula dengan SATU masalah sebenar ibu bapa (bukan ciri produk);
    - rasa "clickbait" (ingin tahu, terkejut, kena batang hidung) TETAPI 100% benar;
    - beri: teks atas skrin (maks 8 patah perkataan) + ayat suara (VO) + visual 3 saat.
-2. Pilih 3 hook terbaik dan tulis skrip penuh 25–35 saat setiap satu, ikut struktur:
+2. Pilih 3 hook PALING UNIK (bersandar pada aset yang pesaing tak boleh tiru: suara pujukan app, 0 iklan + BM, nilai Islam bersumber) dan tulis skrip penuh 25–35 saat setiap satu, ikut struktur:
    0–3s HOOK masalah → 3–8s kesan/rasa ibu bapa → 8–22s BIJAKU sebagai jalan keluar
    (tunjuk skrin sebenar, dengar suara pujian) → 22–28s kenapa berbaloi RM39.90
    → 28–32s ajakan + pautan.
@@ -106,27 +106,43 @@ Umur sasaran iklan: ibu bapa ~25–40 tahun. Jangan sasar kanak-kanak.
 
 ### 4. 15 HOOK "clickbait jujur" (3 saat pertama)
 
+Disusun ikut keunikan. **Tahap 1** bersandar pada aset yang pesaing tidak boleh tiru: boost ini dahulu. **Tahap 2** menggunakan kelebihan tawaran (harga/model bayaran). **Tahap 3** ialah hook generik yang ramai pesaing guna; jadikan **kawalan** dalam ujian A/B sahaja.
+
+#### Tahap 1 — UNIK (boost dahulu)
+
+| # | Teks skrin | Ayat suara (VO) | Visual 0–3s | Aset unik yang digunakan |
+|---|---|---|---|---|
+| 1 | "Dengar apa app ni cakap bila anak saya salah…" | (biar suara app) "Tidak mengapa, cuba lagi. Insya-Allah boleh!" | Skrin jawapan salah → suara pujuk | Suara keibuan sebenar app (klip siap dalam `iklan/pujian/`) |
+| 2 | "Bukan video. Bukan game kosong." | "Ini app belajar BM, 0 iklan." | Lencana "0 IKLAN" muncul besar | 0 iklan + Bahasa Melayu sekali gus |
+| 3 | "Kenapa anak saya sebut 'Bismillah' sebelum main?" | "Sebab app ni ajar macam tu." | Skrin Bismillah, anak senyum | Nilai Islam terbina, sumber doa dipaparkan |
+| 4 | "Iklan ni muncul dalam YouTube anak saya 😳" | "Sejak hari tu saya cari app TANPA iklan." | Mak cepat-cepat rampas telefon | 0 iklan, tiada video lain, tiada pautan keluar |
+| 5 | "Saya uji app ni pada anak saya. Reaksi dia…" | "…tengok sendiri." | Muka anak bersorak (rakaman sebenar, dengan izin) | Demo Level 1 terus main dalam pelayar |
+
+#### Tahap 2 — KELEBIHAN TAWARAN
+
+| # | Teks skrin | Ayat suara (VO) | Visual 0–3s | Kelebihan |
+|---|---|---|---|---|
+| 6 | "RM39.90 je… tapi bukan sebulan." | "Sekali bayar. Sampai bila-bila." | Tag harga, cop "SEKALI BAYAR" | Sekali bayar vs langganan |
+| 7 | "Mak ayah, berhenti bayar langganan bulanan" | "Ini sekali bayar, untuk satu keluarga." | Senarai langganan dipangkah | Sekali bayar vs langganan |
+| 8 | "Satu bayaran, 3 anak, 3 telefon" | "Satu kod, sampai 10 peranti." | 3 peranti berbaris, profil berbeza | 10 peranti, profil setiap anak |
+| 9 | "2 sen je satu level?!" | "2,000 level, RM39.90, sekali bayar." | Kira-kira di skrin, level berlari | Nilai per level (tunjuk RM39.90 sekali) |
+| 10 | "Anak meragam dalam kereta, tiada internet?" | "Ini boleh main tanpa internet." | Ikon wifi dipangkah, anak tenang di kerusi | Main tanpa internet |
+
+#### Tahap 3 — GENERIK (kawalan A/B sahaja)
+
 | # | Teks skrin | Ayat suara (VO) | Visual 0–3s |
 |---|---|---|---|
-| 1 | "Anak saya 3 jam tengok YouTube…" | "Saya ingat dia belajar. Rupanya…" | Tangan kecil scroll video, mak berkerut |
-| 2 | "Iklan ni muncul dalam YouTube anak saya 😳" | "Sejak hari tu saya cari app TANPA iklan." | Mak cepat-cepat rampas telefon |
-| 3 | "Tolong jangan bagi anak telefon… KECUALI ini" | "Kalau terpaksa bagi juga, bagi yang ni." | Mak hulur telefon, skrin BIJAKU |
-| 4 | "Anak 5 tahun belum kenal huruf?" | "Jangan panik dulu. Cuba cara ni." | Anak tekan huruf, reben "Hebat!" |
-| 5 | "Dengar apa app ni cakap bila anak saya salah…" | (biar suara app) "Tidak mengapa, cuba lagi. Insya-Allah boleh!" | Skrin jawapan salah → suara pujuk |
-| 6 | "RM39.90 je… tapi bukan sebulan." | "Sekali bayar. Sampai bila-bila." | Tag harga, cop "SEKALI BAYAR" |
-| 7 | "2 sen je satu level?!" | "2,000 level, RM39.90, sekali bayar." | Kira-kira di skrin, level berlari |
-| 8 | "Mak ayah, berhenti bayar langganan bulanan" | "Ini sekali bayar, untuk satu keluarga." | Senarai langganan dipangkah |
-| 9 | "Kenapa anak saya sebut 'Bismillah' sebelum main?" | "Sebab app ni ajar macam tu." | Skrin Bismillah, anak senyum |
-| 10 | "Masa skrin yang mak tak rasa bersalah" | "Dia main, tapi dia belajar." | Anak main, mak minum kopi tenang |
-| 11 | "Anak meragam dalam kereta, tiada internet?" | "Ini boleh main tanpa internet." | Ikon wifi dipangkah, anak tenang di kerusi |
-| 12 | "Buku latihan habis, anak tak nak buat…" | "Saya tukar cara. Dia yang minta nak main." | Buku latihan tertutup → tablet |
-| 13 | "Satu bayaran, 3 anak, 3 telefon" | "Satu kod, sampai 10 peranti." | 3 peranti berbaris, profil berbeza |
-| 14 | "Saya uji app ni pada anak saya. Reaksi dia…" | "…tengok sendiri." | Muka anak bersorak (rakaman sebenar, dengan izin) |
-| 15 | "Bukan video. Bukan game kosong." | "Ini app belajar BM, 0 iklan." | Lencana "0 IKLAN" muncul besar |
+| 11 | "Tolong jangan bagi anak telefon… KECUALI ini" | "Kalau terpaksa bagi juga, bagi yang ni." | Mak hulur telefon, skrin BIJAKU |
+| 12 | "Anak saya 3 jam tengok YouTube…" | "Saya ingat dia belajar. Rupanya…" | Tangan kecil scroll video, mak berkerut |
+| 13 | "Anak 5 tahun belum kenal huruf?" | "Jangan panik dulu. Cuba cara ni." | Anak tekan huruf, reben "Hebat!" |
+| 14 | "Masa skrin yang mak tak rasa bersalah" | "Dia main, tapi dia belajar." | Anak main, mak minum kopi tenang |
+| 15 | "Buku latihan habis, anak tak nak buat…" | "Saya tukar cara. Dia yang minta nak main." | Buku latihan tertutup → tablet |
 
-**3 terbaik untuk mula boost:** #5 (suara pujian ialah aset paling unik, pakai klip dalam `iklan/pujian/`), #2/#15 (ketakutan iklan YouTube ialah emosi paling kuat), #6 (nilai sekali bayar).
+**Pelan boost:** Mula dengan #1, #2 dan #3 (Tahap 1), tambah satu hook Tahap 3 (cth #12) sebagai kawalan. Hook #5 hanya selepas ada rakaman reaksi anak sebenar dengan izin.
 
-### 5. Contoh skrip penuh — Hook #5 (±30 s)
+**Kenapa Tahap 1 menonjol di feed:** mula dengan BUNYI suara app (bukan teks besar + muzik trending), rakaman tangan anak di skrin sebenar (bukan animasi), dan sudut pandang seorang ibu (POV), bukan suara jenama.
+
+### 5. Contoh skrip penuh — Hook #1 (±30 s)
 
 | Saat | Visual | Teks skrin | Suara |
 |---|---|---|---|
@@ -158,7 +174,7 @@ Caption: *Anak takut salah, terus tak nak cuba? 😔 … BIJAKU pujuk dengan sua
 **Kenapa hook masalah > hook harga:** hambatan utama (dianggap) ialah *motivasi*: ibu bapa belum nampak masalah mereka diselesaikan. Jadi hook mesti cetus masalah dulu; harga hanya penutup.
 
 **Kad hipotesis (uji A/B dalam Meta):**
-1. *Hipotesis:* Hook #5 (suara pujuk, emosi) vs Hook #6 (harga) — kerana bingkai masalah menangani hambatan motivasi, Hook #5 patut naikkan klik ke laman jualan bagi ibu bapa anak 4–6. *Pengawal:* aduan, permohonan pulangan wang. Satu perubahan sahaja setiap ujian.
+1. *Hipotesis:* Hook #1 (suara pujuk, unik) vs Hook #12 (generik, kawalan) — kerana bingkai masalah menangani hambatan motivasi, Hook #1 patut naikkan klik ke laman jualan bagi ibu bapa anak 4–6. *Pengawal:* aduan, permohonan pulangan wang. Satu perubahan sahaja setiap ujian.
 2. *Hipotesis:* Penutup "Cuba Level 1 percuma" vs "Beli RM39.90" (L07, B) patut naikkan klik. *Sah hanya jika:* level 1 memang percuma. *Pengawal:* kadar beli selepas demo.
 
 Purata kesan "nudge" pada skala besar hanya sekitar +1.4 mata peratus (L21); jangan jangka satu hook ubah segalanya. Uji 3–5 hook serentak, kekalkan pemenang.
@@ -172,4 +188,4 @@ Bukan nasihat undang-undang. Peraturan dibaca pada 2026-10-03; semak semula sele
 1. **Harga selepas perintis tidak konsisten:** laman jualan tulis **RM49**, nota dalaman tulis harga asal **RM49.90**. Pilih satu dan guna sama dalam video.
 2. **"100 pembeli pertama"**: hanya sebut jika kiraan baki di laman memang datang dari jualan sebenar (pelayan), bukan nombor tetap.
 3. **"Semua arahan bersuara"** masih ada di laman jualan, tetapi dakwaan ini telah dipotong daripada video iklan 01 v2. Jangan guna dalam video baharu sehingga disahkan.
-4. **Testimoni / reaksi anak** (hook #14): guna rakaman sebenar dengan izin ibu bapa sahaja.
+4. **Testimoni / reaksi anak** (hook #5): guna rakaman sebenar dengan izin ibu bapa sahaja.
