@@ -50,7 +50,7 @@
 
 - **Selepas bayar (ToyyibPay tiada Return URL):**
   - Butang beli membuka tetingkap "Apa berlaku selepas bayar?" (semak emel untuk pautan dan kod akses). Tetingkap ini sengaja **tidak** memaparkan pautan aplikasi.
-  - Pautan bayaran ToyyibPay: `https://toyyibpay.com/Bijaku-Edu-Kidz-Promo` (`PAYMENT_URL` dalam `jualan/index.html`).
+  - Pautan bayaran tetap lama sudah dibuang (30 Dis 2026, akaun ToyyibPay ditukar): bayaran hanya melalui borang + bil automatik pelayan. `PAYMENT_URL` dikosongkan.
   - Pembeli yang kembali ke laman jualan nampak sepanduk "Sudah bayar?" selama 14 hari.
   - Halaman `mula/` ialah halaman "Terima kasih, jom pasang". Ia memaparkan langkah Android atau iPhone ikut peranti, butang pasang terus (Chrome), amaran untuk pelayar dalam aplikasi (FB/Gmail), dan kod QR untuk komputer.
   - Nombor WhatsApp bantuan boleh diisi dalam `WHATSAPP` di `mula/index.html`.
